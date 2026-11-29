@@ -1,13 +1,41 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
+  "knowledgePointId": "energy-step",
   "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "能量与守恒",
-  "page": 45,
-  "figure": "fig8.2",
-  "quote": "教材P27图1.1：Energy Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "能量与守恒"
+  "grade": 2,
+  "semester": 1,
+  "publisher": "People's Education Press",
+  "textbook": "普通高中教科书 物理 选修必修 第三册",
+  "chapter": "第3章 电场与电路",
+  "section": "3.5 能量转换",
+  "pages": "0-0",
+  "figures": [
+    "图: 电路能量转换与功率相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 电功率 P=UI、焦耳定律 Q=I²Rt、电能转化效率、最大功率传输",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

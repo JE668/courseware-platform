@@ -1,41 +1,105 @@
-[
-  {
-    "key": "ph",
-    "label": "pH",
-    "unit": "",
-    "min": 0,
-    "max": 14,
-    "step": 0.1,
-    "default": 7,
-    "affects": [
-      "rate"
-    ],
-    "textbookRef": "p48-fig3.2"
-  },
-  {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": 0,
-    "max": 100,
-    "step": 1,
-    "default": 25,
-    "affects": [
-      "rate"
-    ],
-    "textbookRef": "p49-fig3.3"
-  },
-  {
-    "key": "concentration",
-    "label": "浓度",
-    "unit": "mol/L",
-    "min": 0.01,
-    "max": 1,
-    "step": 0.01,
-    "default": 0.1,
-    "affects": [
-      "rate"
-    ],
-    "textbookRef": "p49-fig3.4"
-  }
-]
+{
+  "id": "hydrolysis-step",
+  "subject": "chemistry",
+  "grade": 2,
+  "semester": 1,
+  "chapter": "第1章 电解质溶液",
+  "section": "1.3 盐类水解",
+  "name": "盐类水解规律与应用",
+  "description": "强弱酸碱盐水解方程、水解程度比较、溶液酸碱性判断、缓冲溶液配制",
+  "parameters": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output1"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "chemistry",
+        "semester": 1,
+        "chapter": "第1章 电解质溶液",
+        "section": "1.3 盐类水解",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param2",
+      "label": "参数2",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output2"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "chemistry",
+        "semester": 1,
+        "chapter": "第1章 电解质溶液",
+        "section": "1.3 盐类水解",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param3",
+      "label": "参数3",
+      "unit": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "opt1",
+          "label": "选项1"
+        },
+        {
+          "value": "opt2",
+          "label": "选项2"
+        }
+      ],
+      "default": "opt1",
+      "affects": [
+        "mode"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "chemistry",
+        "semester": 1,
+        "chapter": "第1章 电解质溶液",
+        "section": "1.3 盐类水解",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

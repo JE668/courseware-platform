@@ -1,28 +1,105 @@
-[
-  {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": 400,
-    "max": 600,
-    "step": 10,
-    "default": 450,
-    "affects": [
-      "conversion"
-    ],
-    "textbookRef": "p70-fig4.6"
-  },
-  {
-    "key": "catalyst",
-    "label": "催化剂",
-    "unit": "",
-    "min": 0,
-    "max": 1,
-    "step": 0.1,
-    "default": 0.5,
-    "affects": [
-      "rate"
-    ],
-    "textbookRef": "p71-fig4.7"
-  }
-]
+{
+  "id": "sulfur-step",
+  "subject": "chemistry",
+  "grade": 1,
+  "semester": 2,
+  "chapter": "第3章 非金属及其化合物",
+  "section": "3.6 硫及其化合物",
+  "name": "硫单质与二氧化硫",
+  "description": "硫同素异形体、SO₂制备/性质/漂白/酸性氧化物、接触法制硫酸",
+  "parameters": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output1"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "chemistry",
+        "semester": 2,
+        "chapter": "第3章 非金属及其化合物",
+        "section": "3.6 硫及其化合物",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param2",
+      "label": "参数2",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output2"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "chemistry",
+        "semester": 2,
+        "chapter": "第3章 非金属及其化合物",
+        "section": "3.6 硫及其化合物",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param3",
+      "label": "参数3",
+      "unit": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "opt1",
+          "label": "选项1"
+        },
+        {
+          "value": "opt2",
+          "label": "选项2"
+        }
+      ],
+      "default": "opt1",
+      "affects": [
+        "mode"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "chemistry",
+        "semester": 2,
+        "chapter": "第3章 非金属及其化合物",
+        "section": "3.6 硫及其化合物",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

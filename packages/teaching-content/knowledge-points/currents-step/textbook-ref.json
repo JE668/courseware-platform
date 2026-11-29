@@ -1,13 +1,41 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
+  "knowledgePointId": "currents-step",
+  "subject": "geography",
+  "grade": 1,
   "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 17,
-  "figure": "fig8.3",
-  "quote": "教材P55图6.3：Currents Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "publisher": "People's Education Press",
+  "textbook": "普通高中教科书 地理 必修 1",
+  "chapter": "第2章 地球上的水",
+  "section": "2.2 洋流",
+  "pages": "0-0",
+  "figures": [
+    "图: 全球洋流分布与成因相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 风流/密度流/补偿流、西风漂流/赤道流/边界流、厄尔尼诺/拉尼娜机制",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

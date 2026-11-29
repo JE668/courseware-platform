@@ -1,13 +1,41 @@
 {
+  "knowledgePointId": "nitric-lab-step",
+  "subject": "chemistry",
+  "grade": 1,
+  "semester": 2,
   "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 32,
-  "figure": "fig6.3",
-  "quote": "教材P43图1.2：Nitric Lab Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "textbook": "普通高中教科书 化学 必修 第一册",
+  "chapter": "第3章 非金属及其化合物",
+  "section": "3.5 氮及其化合物",
+  "pages": "0-0",
+  "figures": [
+    "图: 实验室制硝酸相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 浓硝酸分馏制备、硝酸氧化性/挥发性/不稳定性、铜浓稀硝酸反应差异",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

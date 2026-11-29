@@ -1,13 +1,41 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
+  "knowledgePointId": "current-field-step",
   "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 29,
-  "figure": "fig1.1",
-  "quote": "教材P34图5.1：Current Field Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "grade": 2,
+  "semester": 1,
+  "publisher": "People's Education Press",
+  "textbook": "普通高中教科书 物理 选修必修 第三册",
+  "chapter": "第3章 电场与电路",
+  "section": "3.1 电场强度",
+  "pages": "0-0",
+  "figures": [
+    "图: 电场强度与电场线相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 理解电场强度定义、电场线性质，计算点电荷/均匀电场电场强度",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

@@ -1,41 +1,105 @@
-[
-  {
-    "key": "rainfall",
-    "label": "降水量",
-    "unit": "mm/yr",
-    "min": 500,
-    "max": 3000,
-    "step": 50,
-    "default": 1200,
-    "affects": [
-      "dissolutionRate"
-    ],
-    "textbookRef": "p28-fig2.1"
-  },
-  {
-    "key": "co2Concentration",
-    "label": "CO₂浓度",
-    "unit": "ppm",
-    "min": 300,
-    "max": 1000,
-    "step": 10,
-    "default": 400,
-    "affects": [
-      "acidity"
-    ],
-    "textbookRef": "p29-fig2.2"
-  },
-  {
-    "key": "rockPurity",
-    "label": "岩石纯度",
-    "unit": "%",
-    "min": 50,
-    "max": 100,
-    "step": 1,
-    "default": 95,
-    "affects": [
-      "dissolutionRate"
-    ],
-    "textbookRef": "p29-fig2.3"
-  }
-]
+{
+  "id": "karst-step",
+  "subject": "geography",
+  "grade": 1,
+  "semester": 2,
+  "chapter": "第3章 地表形态",
+  "section": "3.1 喀斯特地貌",
+  "name": "喀斯特地貌发育",
+  "description": "石灰岩溶蚀/CO₂+H₂O碳酸化、峰林/峰丛/漏斗/石笋、地下河/溶洞系统",
+  "parameters": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output1"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "geography",
+        "semester": 2,
+        "chapter": "第3章 地表形态",
+        "section": "3.1 喀斯特地貌",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param2",
+      "label": "参数2",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output2"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "geography",
+        "semester": 2,
+        "chapter": "第3章 地表形态",
+        "section": "3.1 喀斯特地貌",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param3",
+      "label": "参数3",
+      "unit": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "opt1",
+          "label": "选项1"
+        },
+        {
+          "value": "opt2",
+          "label": "选项2"
+        }
+      ],
+      "default": "opt1",
+      "affects": [
+        "mode"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "geography",
+        "semester": 2,
+        "chapter": "第3章 地表形态",
+        "section": "3.1 喀斯特地貌",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

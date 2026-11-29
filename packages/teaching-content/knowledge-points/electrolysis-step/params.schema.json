@@ -1,43 +1,141 @@
-[
-  {
-    "key": "voltage",
-    "label": "电解电压",
-    "unit": "V",
-    "min": 0,
-    "max": 10,
-    "step": 0.1,
-    "default": 4,
-    "affects": [
-      "current",
-      "products"
-    ],
-    "textbookRef": "p68-fig5.1"
-  },
-  {
-    "key": "concentration",
-    "label": "电解质浓度",
-    "unit": "mol/L",
-    "min": 0.1,
-    "max": 5,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "current",
-      "efficiency"
-    ],
-    "textbookRef": "p68-fig5.1"
-  },
-  {
-    "key": "time",
-    "label": "电解时间",
-    "unit": "s",
-    "min": 0,
-    "max": 3600,
-    "step": 10,
-    "default": 600,
-    "affects": [
-      "mass"
-    ],
-    "textbookRef": "p69-fig5.2"
-  }
-]
+{
+  "id": "electrolysis-step",
+  "subject": "physics",
+  "grade": 2,
+  "semester": 1,
+  "chapter": "第3章 电场与电路",
+  "section": "3.4 电解定律",
+  "name": "电解定律与应用",
+  "description": "法拉第电解定律、电解池原理、电镀/电解精炼计算",
+  "parameters": [
+    {
+      "key": "current",
+      "label": "电解电流 I",
+      "unit": "A",
+      "type": "number",
+      "min": 0.1,
+      "max": 10,
+      "step": 0.1,
+      "default": 1,
+      "affects": [
+        "mass"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.4 电解定律",
+        "page": 102,
+        "figure": "图3.4-1 电解定律",
+        "quote": "电解质溶液电解时，析出物质的量与通过电量成正比。"
+      }
+    },
+    {
+      "key": "time",
+      "label": "电解时间 t",
+      "unit": "min",
+      "type": "number",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "default": 10,
+      "affects": [
+        "mass"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.4 电解定律",
+        "page": 102,
+        "figure": "",
+        "quote": "m = k·I·t，k为电化学当量。"
+      }
+    },
+    {
+      "key": "substance",
+      "label": "电解物质",
+      "unit": "",
+      "type": "select",
+      "options": [
+        {
+          "value": "CuSO4",
+          "label": "硫酸铜"
+        },
+        {
+          "value": "AgNO3",
+          "label": "硝酸银"
+        },
+        {
+          "value": "H2O",
+          "label": "水"
+        }
+      ],
+      "default": "CuSO4",
+      "affects": [
+        "molarMass",
+        "valence"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.4 电解定律",
+        "page": 103,
+        "figure": "表3.4-1 常见物质电化学当量",
+        "quote": "不同物质电化学当量不同，与摩尔质量和化合价有关。"
+      }
+    },
+    {
+      "key": "electrode",
+      "label": "电极材质",
+      "unit": "",
+      "type": "select",
+      "options": [
+        {
+          "value": "inert",
+          "label": "惰性电极(Pt/C)"
+        },
+        {
+          "value": "active",
+          "label": "活性电极(Cu/Ag)"
+        }
+      ],
+      "default": "inert",
+      "affects": [
+        "reaction"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.4 电解定律",
+        "page": 104,
+        "figure": "",
+        "quote": "惰性电极不参与反应，活性电极参与电极反应。"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

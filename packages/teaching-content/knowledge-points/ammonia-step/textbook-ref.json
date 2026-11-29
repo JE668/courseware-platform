@@ -1,13 +1,41 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
+  "knowledgePointId": "ammonia-step",
+  "subject": "chemistry",
+  "grade": 2,
   "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 21,
-  "figure": "fig5.5",
-  "quote": "教材P37图2.1：Ammonia Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "publisher": "People's Education Press",
+  "textbook": "普通高中教科书 化学 必修 第一册",
+  "chapter": "第2章 化学反应速率与化学平衡",
+  "section": "2.3 合成氨工业",
+  "pages": "0-0",
+  "figures": [
+    "图: 合成氨工业优化相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 哈伯法合成氨、压强/温度/催化剂/循环流程对平衡转化率影响",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

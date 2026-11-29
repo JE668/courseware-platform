@@ -1,41 +1,105 @@
-[
-  {
-    "key": "tradeWind",
-    "label": "信风强度",
-    "unit": "m/s",
-    "min": 0,
-    "max": 20,
-    "step": 0.5,
-    "default": 8,
-    "affects": [
-      "sstAnomaly"
-    ],
-    "textbookRef": "p48-fig3.2"
-  },
-  {
-    "key": "thermoclineDepth",
-    "label": "温跃层深度",
-    "unit": "m",
-    "min": 50,
-    "max": 200,
-    "step": 10,
-    "default": 120,
-    "affects": [
-      "upwelling"
-    ],
-    "textbookRef": "p49-fig3.3"
-  },
-  {
-    "key": "sstAnomaly",
-    "label": "海温异常",
-    "unit": "°C",
-    "min": -3,
-    "max": 3,
-    "step": 0.1,
-    "default": 0,
-    "affects": [
-      "phase"
-    ],
-    "textbookRef": "p49-fig3.3"
-  }
-]
+{
+  "id": "enso-step",
+  "subject": "geography",
+  "grade": 1,
+  "semester": 1,
+  "chapter": "第2章 地球上的水",
+  "section": "2.3 海气相互作用",
+  "name": "厄尔尼诺-南方涛动",
+  "description": "沃克环流/信风/赤道暖池、ENSO正负位相、全球气候遥相关影响",
+  "parameters": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output1"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "geography",
+        "semester": 1,
+        "chapter": "第2章 地球上的水",
+        "section": "2.3 海气相互作用",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param2",
+      "label": "参数2",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output2"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "geography",
+        "semester": 1,
+        "chapter": "第2章 地球上的水",
+        "section": "2.3 海气相互作用",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param3",
+      "label": "参数3",
+      "unit": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "opt1",
+          "label": "选项1"
+        },
+        {
+          "value": "opt2",
+          "label": "选项2"
+        }
+      ],
+      "default": "opt1",
+      "affects": [
+        "mode"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "geography",
+        "semester": 1,
+        "chapter": "第2章 地球上的水",
+        "section": "2.3 海气相互作用",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

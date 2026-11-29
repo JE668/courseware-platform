@@ -1,28 +1,122 @@
-[
-  {
-    "key": "current",
-    "label": "电流",
-    "unit": "A",
-    "min": 0,
-    "max": 10,
-    "step": 0.1,
-    "default": 2,
-    "affects": [
-      "magneticField"
-    ],
-    "textbookRef": "p55-fig7.2"
-  },
-  {
-    "key": "distance",
-    "label": "距离",
-    "unit": "m",
-    "min": 0.01,
-    "max": 1,
-    "step": 0.01,
-    "default": 0.1,
-    "affects": [
-      "magneticField"
-    ],
-    "textbookRef": "p55-fig7.2"
-  }
-]
+{
+  "id": "current-field-step",
+  "subject": "physics",
+  "grade": 2,
+  "semester": 1,
+  "chapter": "第3章 电场与电路",
+  "section": "3.1 电场强度",
+  "name": "电场强度与电场线",
+  "description": "理解电场强度定义、电场线性质，计算点电荷/均匀电场电场强度",
+  "parameters": [
+    {
+      "key": "charge",
+      "label": "点电荷量 Q",
+      "unit": "C",
+      "type": "number",
+      "min": -0.000001,
+      "max": 0.000001,
+      "step": 1e-7,
+      "default": 0.000001,
+      "affects": [
+        "fieldStrength"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.1 电场强度",
+        "page": 92,
+        "figure": "图3.1-2 点电荷电场",
+        "quote": "点电荷产生的电场，电场强度与电荷量成正比，与距离平方成反比。"
+      }
+    },
+    {
+      "key": "distance",
+      "label": "距离 r",
+      "unit": "m",
+      "type": "number",
+      "min": 0.01,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.1,
+      "affects": [
+        "fieldStrength"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.1 电场强度",
+        "page": 92,
+        "figure": "",
+        "quote": "均匀电场中电场强度处处相等，电场线平行且等密度分布。"
+      }
+    },
+    {
+      "key": "voltage",
+      "label": "极板电压 U",
+      "unit": "V",
+      "type": "number",
+      "min": 10,
+      "max": 500,
+      "step": 10,
+      "default": 100,
+      "affects": [
+        "uniformField"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.1 电场强度",
+        "page": 94,
+        "figure": "图3.1-4 均匀电场",
+        "quote": "均匀电场电场强度 E = U/d。"
+      }
+    },
+    {
+      "key": "plateDistance",
+      "label": "极板间距 d",
+      "unit": "m",
+      "type": "number",
+      "min": 0.01,
+      "max": 0.5,
+      "step": 0.01,
+      "default": 0.1,
+      "affects": [
+        "uniformField"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.1 电场强度",
+        "page": 94,
+        "figure": "",
+        "quote": "电容器极板间电场近似均匀电场。"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

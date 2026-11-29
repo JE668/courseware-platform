@@ -1,13 +1,41 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
+  "knowledgePointId": "photoelectric-step",
   "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "电学",
-  "page": 52,
-  "figure": "fig3.4",
-  "quote": "教材P16图4.3：Photoelectric Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "电学"
+  "grade": 2,
+  "semester": 2,
+  "publisher": "People's Education Press",
+  "textbook": "普通高中教科书 物理 选修必修 第三册",
+  "chapter": "第6章 光的波粒二象性",
+  "section": "6.1 光电效应",
+  "pages": "0-0",
+  "figures": [
+    "图: 光电效应与光子说相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 光电效应实验规律、爱因斯坦光电效应方程、光子能量、阻止电压",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

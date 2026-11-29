@@ -1,28 +1,105 @@
-[
-  {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": 300,
-    "max": 600,
-    "step": 10,
-    "default": 450,
-    "affects": [
-      "yield"
-    ],
-    "textbookRef": "p80-fig5.4"
-  },
-  {
-    "key": "pressure",
-    "label": "压强",
-    "unit": "MPa",
-    "min": 1,
-    "max": 30,
-    "step": 1,
-    "default": 15,
-    "affects": [
-      "yield"
-    ],
-    "textbookRef": "p80-fig5.4"
-  }
-]
+{
+  "id": "ammonia-step",
+  "subject": "chemistry",
+  "grade": 2,
+  "semester": 1,
+  "chapter": "第2章 化学反应速率与化学平衡",
+  "section": "2.3 合成氨工业",
+  "name": "合成氨工业优化",
+  "description": "哈伯法合成氨、压强/温度/催化剂/循环流程对平衡转化率影响",
+  "parameters": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output1"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "chemistry",
+        "semester": 1,
+        "chapter": "第2章 化学反应速率与化学平衡",
+        "section": "2.3 合成氨工业",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param2",
+      "label": "参数2",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output2"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "chemistry",
+        "semester": 1,
+        "chapter": "第2章 化学反应速率与化学平衡",
+        "section": "2.3 合成氨工业",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param3",
+      "label": "参数3",
+      "unit": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "opt1",
+          "label": "选项1"
+        },
+        {
+          "value": "opt2",
+          "label": "选项2"
+        }
+      ],
+      "default": "opt1",
+      "affects": [
+        "mode"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "chemistry",
+        "semester": 1,
+        "chapter": "第2章 化学反应速率与化学平衡",
+        "section": "2.3 合成氨工业",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

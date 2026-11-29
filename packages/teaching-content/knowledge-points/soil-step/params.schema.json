@@ -1,41 +1,105 @@
-[
-  {
-    "key": "climate",
-    "label": "气候类型",
-    "unit": "",
-    "min": 0,
-    "max": 5,
-    "step": 1,
-    "default": 2,
-    "affects": [
-      "soilType"
-    ],
-    "textbookRef": "p32-fig2.2"
-  },
-  {
-    "key": "parentMaterial",
-    "label": "母质",
-    "unit": "",
-    "min": 0,
-    "max": 4,
-    "step": 1,
-    "default": 1,
-    "affects": [
-      "texture"
-    ],
-    "textbookRef": "p33-fig2.3"
-  },
-  {
-    "key": "time",
-    "label": "成土时间",
-    "unit": "kyr",
-    "min": 1,
-    "max": 1000,
-    "step": 10,
-    "default": 100,
-    "affects": [
-      "horizon"
-    ],
-    "textbookRef": "p33-fig2.4"
-  }
-]
+{
+  "id": "soil-step",
+  "subject": "biology",
+  "grade": 2,
+  "semester": 2,
+  "chapter": "第5章 生态系统结构与功能",
+  "section": "5.2 物质循环与能量流动",
+  "name": "土壤形成与肥力",
+  "description": "风化/腐殖质/土壤剖面、阳离子交换量、pH/有机质/微生物对肥力影响",
+  "parameters": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output1"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "biology",
+        "semester": 2,
+        "chapter": "第5章 生态系统结构与功能",
+        "section": "5.2 物质循环与能量流动",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param2",
+      "label": "参数2",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output2"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "biology",
+        "semester": 2,
+        "chapter": "第5章 生态系统结构与功能",
+        "section": "5.2 物质循环与能量流动",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param3",
+      "label": "参数3",
+      "unit": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "opt1",
+          "label": "选项1"
+        },
+        {
+          "value": "opt2",
+          "label": "选项2"
+        }
+      ],
+      "default": "opt1",
+      "affects": [
+        "mode"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "biology",
+        "semester": 2,
+        "chapter": "第5章 生态系统结构与功能",
+        "section": "5.2 物质循环与能量流动",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

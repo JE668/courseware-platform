@@ -1,41 +1,105 @@
-[
-  {
-    "key": "humidity",
-    "label": "相对湿度",
-    "unit": "%",
-    "min": 0,
-    "max": 100,
-    "step": 1,
-    "default": 60,
-    "affects": [
-      "corrosionRate"
-    ],
-    "textbookRef": "p72-fig5.3"
-  },
-  {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": -20,
-    "max": 60,
-    "step": 1,
-    "default": 25,
-    "affects": [
-      "corrosionRate"
-    ],
-    "textbookRef": "p73-fig5.4"
-  },
-  {
-    "key": "saltConcentration",
-    "label": "盐浓度",
-    "unit": "g/L",
-    "min": 0,
-    "max": 100,
-    "step": 1,
-    "default": 10,
-    "affects": [
-      "corrosionRate"
-    ],
-    "textbookRef": "p73-fig5.5"
-  }
-]
+{
+  "id": "corrosion-step",
+  "subject": "chemistry",
+  "grade": 1,
+  "semester": 2,
+  "chapter": "第4章 金属的化学性质",
+  "section": "4.1 金属腐蚀与防护",
+  "name": "金属腐蚀电化学原理",
+  "description": "电化学腐蚀原电池模型、阴极保护/阳极保护/涂层防护原理",
+  "parameters": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output1"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "chemistry",
+        "semester": 2,
+        "chapter": "第4章 金属的化学性质",
+        "section": "4.1 金属腐蚀与防护",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param2",
+      "label": "参数2",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output2"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "chemistry",
+        "semester": 2,
+        "chapter": "第4章 金属的化学性质",
+        "section": "4.1 金属腐蚀与防护",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param3",
+      "label": "参数3",
+      "unit": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "opt1",
+          "label": "选项1"
+        },
+        {
+          "value": "opt2",
+          "label": "选项2"
+        }
+      ],
+      "default": "opt1",
+      "affects": [
+        "mode"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "chemistry",
+        "semester": 2,
+        "chapter": "第4章 金属的化学性质",
+        "section": "4.1 金属腐蚀与防护",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

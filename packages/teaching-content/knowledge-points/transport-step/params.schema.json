@@ -1,28 +1,105 @@
-[
-  {
-    "key": "concentrationGradient",
-    "label": "浓度梯度",
-    "unit": "mmol/L",
-    "min": 0,
-    "max": 50,
-    "step": 1,
-    "default": 20,
-    "affects": [
-      "flux"
-    ],
-    "textbookRef": "p24-fig1.8"
-  },
-  {
-    "key": "membranePermeability",
-    "label": "膜通透性",
-    "unit": "",
-    "min": 0,
-    "max": 1,
-    "step": 0.01,
-    "default": 0.5,
-    "affects": [
-      "flux"
-    ],
-    "textbookRef": "p24-fig1.8"
-  }
-]
+{
+  "id": "transport-step",
+  "subject": "biology",
+  "grade": 1,
+  "semester": 1,
+  "chapter": "第2章 细胞的结构",
+  "section": "2.4 细胞核",
+  "name": "跨膜运输方式",
+  "description": "自由/易化/主动运输、内吞/胞吐、载体蛋白特异性/饱和性、Na⁺-K⁺泵",
+  "parameters": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output1"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "biology",
+        "semester": 1,
+        "chapter": "第2章 细胞的结构",
+        "section": "2.4 细胞核",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param2",
+      "label": "参数2",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output2"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "biology",
+        "semester": 1,
+        "chapter": "第2章 细胞的结构",
+        "section": "2.4 细胞核",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param3",
+      "label": "参数3",
+      "unit": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "opt1",
+          "label": "选项1"
+        },
+        {
+          "value": "opt2",
+          "label": "选项2"
+        }
+      ],
+      "default": "opt1",
+      "affects": [
+        "mode"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "biology",
+        "semester": 1,
+        "chapter": "第2章 细胞的结构",
+        "section": "2.4 细胞核",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

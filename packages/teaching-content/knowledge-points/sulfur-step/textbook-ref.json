@@ -1,13 +1,41 @@
 {
+  "knowledgePointId": "sulfur-step",
+  "subject": "chemistry",
+  "grade": 1,
+  "semester": 2,
   "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 47,
-  "figure": "fig1.4",
-  "quote": "教材P28图6.1：Sulfur Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "textbook": "普通高中教科书 化学 必修 第一册",
+  "chapter": "第3章 非金属及其化合物",
+  "section": "3.6 硫及其化合物",
+  "pages": "0-0",
+  "figures": [
+    "图: 硫单质与二氧化硫相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 硫同素异形体、SO₂制备/性质/漂白/酸性氧化物、接触法制硫酸",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

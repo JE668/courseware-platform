@@ -1,13 +1,41 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
+  "knowledgePointId": "emf-step",
   "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 29,
-  "figure": "fig7.5",
-  "quote": "教材P23图10.4：Emf Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "grade": 2,
+  "semester": 1,
+  "publisher": "People's Education Press",
+  "textbook": "普通高中教科书 物理 选修必修 第三册",
+  "chapter": "第3章 电场与电路",
+  "section": "3.2 电源与电流",
+  "pages": "0-0",
+  "figures": [
+    "图: 电动势与内阻相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 电源电动势、内阻、闭合电路欧姆定律 U=E-Ir、测量实验",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

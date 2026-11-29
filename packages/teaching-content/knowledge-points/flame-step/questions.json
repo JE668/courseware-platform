@@ -1,34 +1,60 @@
-[
-  {
-    "type": "single",
-    "stem": "下列关于Flame Step的叙述正确的是",
-    "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
-    ],
-    "answer": "C",
-    "difficulty": 2,
-    "knowledgePoint": "Flame Step",
-    "id": "flame-step-q1"
-  },
-  {
-    "type": "calculation",
-    "stem": "已知条件A、B，求C",
-    "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Flame Step",
-    "id": "flame-step-q2"
-  },
-  {
-    "type": "experiment",
-    "stem": "设计实验验证Flame Step规律",
-    "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Flame Step",
-    "id": "flame-step-q3"
-  }
-]
+{
+  "knowledgePointId": "flame-step",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single_choice",
+      "stem": "关于电磁感应现象与楞次定律，下列说法正确的是（ ）",
+      "options": [
+        "A. 选项1",
+        "B. 选项2",
+        "C. 选项3",
+        "D. 选项4"
+      ],
+      "answer": "C",
+      "explanation": "正确答案解析",
+      "difficulty": 1,
+      "tags": [
+        "概念理解"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "calculation",
+      "stem": "电磁感应现象与楞次定律相关计算题",
+      "answer": "计算结果",
+      "explanation": "计算过程解析",
+      "difficulty": 2,
+      "tags": [
+        "基础计算"
+      ],
+      "steps": [
+        "步骤1",
+        "步骤2",
+        "步骤3"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "experiment",
+      "stem": "电磁感应现象与楞次定律实验设计题",
+      "answer": "实验方案",
+      "explanation": "实验原理解析",
+      "difficulty": 2,
+      "tags": [
+        "实验设计"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "comprehensive",
+      "stem": "电磁感应现象与楞次定律综合应用题",
+      "answer": "综合答案",
+      "explanation": "综合解析",
+      "difficulty": 3,
+      "tags": [
+        "综合应用"
+      ]
+    }
+  ]
+}

@@ -1,13 +1,41 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
+  "knowledgePointId": "plasmolysis-step",
+  "subject": "biology",
+  "grade": 1,
   "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 46,
-  "figure": "fig3.5",
-  "quote": "教材P59图7.1：Plasmolysis Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "publisher": "People's Education Press",
+  "textbook": "普通高中教科书 生物学 必修 1",
+  "chapter": "第2章 细胞的结构",
+  "section": "2.3 细胞膜",
+  "pages": "0-0",
+  "figures": [
+    "图: 质壁分离与恢复相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 原生层/细胞壁、渗透压差异、质壁分离过程/恢复条件、细胞膜流动性",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

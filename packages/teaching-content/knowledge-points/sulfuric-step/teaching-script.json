@@ -2,33 +2,52 @@
   "steps": [
     {
       "step": 1,
-      "title": "引入现象",
-      "content": "演示实验现象，提出核心问题",
-      "duration": 5
+      "title": "情境引入",
+      "content": "接触法制硫酸工艺现象演示，提出核心问题",
+      "duration": 3,
+      "params": {}
     },
     {
       "step": 2,
-      "title": "参数探究",
-      "content": "调节参数，观察物理量变化",
-      "duration": 15
+      "title": "核心概念建立",
+      "content": "建立接触法制硫酸工艺核心概念、定义、公式",
+      "duration": 8,
+      "params": {}
     },
     {
       "step": 3,
-      "title": "规律归纳",
-      "content": "总结物理规律，推导公式",
-      "duration": 10
+      "title": "参数探究与规律发现",
+      "content": "调节参数，观察变化，归纳规律",
+      "duration": 12,
+      "params": {}
     },
     {
       "step": 4,
-      "title": "例题演练",
-      "content": "典型例题讲解，强化应用",
-      "duration": 10
+      "title": "定量分析与公式验证",
+      "content": "代入数据验证公式，进行定量计算",
+      "duration": 10,
+      "params": {}
     },
     {
       "step": 5,
-      "title": "课堂小结",
-      "content": "知识点梳理，布置课后作业",
-      "duration": 5
+      "title": "实验演示与操作规范",
+      "content": "演示相关实验，强调操作细节与误差分析",
+      "duration": 10,
+      "params": {}
+    },
+    {
+      "step": 6,
+      "title": "典型例题与易错点辨析",
+      "content": "讲解典型例题，辨析常见误区",
+      "duration": 10,
+      "params": {}
+    },
+    {
+      "step": 7,
+      "title": "课堂小结与拓展",
+      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "duration": 5,
+      "params": {}
     }
   ]
 }

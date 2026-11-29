@@ -1,43 +1,105 @@
-[
-  {
-    "key": "discharge",
-    "label": "流量",
-    "unit": "m³/s",
-    "min": 1,
-    "max": 50000,
-    "step": 100,
-    "default": 5000,
-    "affects": [
-      "velocity",
-      "erosion"
-    ],
-    "textbookRef": "p22-fig1.6"
-  },
-  {
-    "key": "slope",
-    "label": "坡度",
-    "unit": "°",
-    "min": 0,
-    "max": 30,
-    "step": 0.1,
-    "default": 2,
-    "affects": [
-      "velocity",
-      "erosion"
-    ],
-    "textbookRef": "p22-fig1.6"
-  },
-  {
-    "key": "sedimentLoad",
-    "label": "含沙量",
-    "unit": "kg/m³",
-    "min": 0,
-    "max": 50,
-    "step": 0.1,
-    "default": 5,
-    "affects": [
-      "deposition"
-    ],
-    "textbookRef": "p23-fig1.7"
-  }
-]
+{
+  "id": "river-step",
+  "subject": "geography",
+  "grade": 1,
+  "semester": 2,
+  "chapter": "第3章 地表形态",
+  "section": "3.2 河流地貌",
+  "name": "河流侵蚀搬运沉积",
+  "description": "纵向剖面凹陷、河谷/冲积扇/三角洲、流速/含沙量/河床演变、分级河床",
+  "parameters": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output1"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "geography",
+        "semester": 2,
+        "chapter": "第3章 地表形态",
+        "section": "3.2 河流地貌",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param2",
+      "label": "参数2",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output2"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "geography",
+        "semester": 2,
+        "chapter": "第3章 地表形态",
+        "section": "3.2 河流地貌",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param3",
+      "label": "参数3",
+      "unit": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "opt1",
+          "label": "选项1"
+        },
+        {
+          "value": "opt2",
+          "label": "选项2"
+        }
+      ],
+      "default": "opt1",
+      "affects": [
+        "mode"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "geography",
+        "semester": 2,
+        "chapter": "第3章 地表形态",
+        "section": "3.2 河流地貌",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

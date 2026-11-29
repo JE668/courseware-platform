@@ -1,13 +1,41 @@
 {
+  "knowledgePointId": "sulfuric-step",
+  "subject": "chemistry",
+  "grade": 1,
+  "semester": 2,
   "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 18,
-  "figure": "fig3.2",
-  "quote": "教材P58图8.3：Sulfuric Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "textbook": "普通高中教科书 化学 必修 第一册",
+  "chapter": "第3章 非金属及其化合物",
+  "section": "3.6 硫及其化合物",
+  "pages": "0-0",
+  "figures": [
+    "图: 接触法制硫酸工艺相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: SO₂→SO₃催化氧化(V₂O₅)、吸收塔设计、浓硫酸性质(吸水/脱水/氧化/非挥发)",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

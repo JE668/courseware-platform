@@ -1,42 +1,127 @@
-[
-  {
-    "key": "mass",
-    "label": "质量",
-    "unit": "kg",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 2,
-    "affects": [
-      "kineticEnergy",
-      "potentialEnergy"
-    ],
-    "textbookRef": "p20-fig2.3"
-  },
-  {
-    "key": "height",
-    "label": "高度",
-    "unit": "m",
-    "min": 0,
-    "max": 50,
-    "step": 1,
-    "default": 10,
-    "affects": [
-      "potentialEnergy"
-    ],
-    "textbookRef": "p20-fig2.3"
-  },
-  {
-    "key": "velocity",
-    "label": "速度",
-    "unit": "m/s",
-    "min": 0,
-    "max": 30,
-    "step": 0.5,
-    "default": 10,
-    "affects": [
-      "kineticEnergy"
-    ],
-    "textbookRef": "p20-fig2.3"
-  }
-]
+{
+  "id": "energy-step",
+  "subject": "physics",
+  "grade": 2,
+  "semester": 1,
+  "chapter": "第3章 电场与电路",
+  "section": "3.5 能量转换",
+  "name": "电路能量转换与功率",
+  "description": "电功率 P=UI、焦耳定律 Q=I²Rt、电能转化效率、最大功率传输",
+  "parameters": [
+    {
+      "key": "voltage",
+      "label": "电源电压 U",
+      "unit": "V",
+      "type": "number",
+      "min": 3,
+      "max": 24,
+      "step": 1,
+      "default": 12,
+      "affects": [
+        "power",
+        "current"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.5 能量转换",
+        "page": 106,
+        "figure": "图3.5-1 电功率",
+        "quote": "电功率 P = UI，纯电阻电路 P = I²R = U²/R。"
+      }
+    },
+    {
+      "key": "resistance",
+      "label": "负载电阻 R",
+      "unit": "Ω",
+      "type": "number",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "affects": [
+        "current",
+        "power",
+        "efficiency"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.5 能量转换",
+        "page": 107,
+        "figure": "图3.5-2 焦耳定律",
+        "quote": "焦耳定律 Q = I²Rt，电能转化为内能。"
+      }
+    },
+    {
+      "key": "internalR",
+      "label": "电源内阻 r",
+      "unit": "Ω",
+      "type": "number",
+      "min": 0.1,
+      "max": 5,
+      "step": 0.1,
+      "default": 0.5,
+      "affects": [
+        "efficiency",
+        "maxPower"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.5 能量转换",
+        "page": 108,
+        "figure": "图3.5-3 最大功率",
+        "quote": "R = r 时输出功率最大，P_max = E²/(4r)。"
+      }
+    },
+    {
+      "key": "time",
+      "label": "通电时间 t",
+      "unit": "s",
+      "type": "number",
+      "min": 1,
+      "max": 300,
+      "step": 1,
+      "default": 60,
+      "affects": [
+        "energy",
+        "heat"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.5 能量转换",
+        "page": 107,
+        "figure": "",
+        "quote": "电能 W = Pt = UIt = I²Rt。"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

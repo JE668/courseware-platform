@@ -1,13 +1,41 @@
 {
+  "knowledgePointId": "soil-step",
+  "subject": "biology",
+  "grade": 2,
+  "semester": 2,
   "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 42,
-  "figure": "fig2.1",
-  "quote": "教材P40图9.5：Soil Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "textbook": "普通高中教科书 生物学 必修 1",
+  "chapter": "第5章 生态系统结构与功能",
+  "section": "5.2 物质循环与能量流动",
+  "pages": "0-0",
+  "figures": [
+    "图: 土壤形成与肥力相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 风化/腐殖质/土壤剖面、阳离子交换量、pH/有机质/微生物对肥力影响",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

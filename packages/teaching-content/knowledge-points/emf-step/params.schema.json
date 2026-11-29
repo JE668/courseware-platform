@@ -1,41 +1,132 @@
-[
-  {
-    "key": "magneticField",
-    "label": "磁感应强度",
-    "unit": "T",
-    "min": 0,
-    "max": 2,
-    "step": 0.01,
-    "default": 0.5,
-    "affects": [
-      "inducedEMF"
-    ],
-    "textbookRef": "p58-fig7.5"
-  },
-  {
-    "key": "area",
-    "label": "线圈面积",
-    "unit": "m²",
-    "min": 0.01,
-    "max": 1,
-    "step": 0.01,
-    "default": 0.1,
-    "affects": [
-      "inducedEMF"
-    ],
-    "textbookRef": "p58-fig7.5"
-  },
-  {
-    "key": "angularVelocity",
-    "label": "角速度",
-    "unit": "rad/s",
-    "min": 0,
-    "max": 100,
-    "step": 1,
-    "default": 50,
-    "affects": [
-      "inducedEMF"
-    ],
-    "textbookRef": "p58-fig7.5"
-  }
-]
+{
+  "id": "emf-step",
+  "subject": "physics",
+  "grade": 2,
+  "semester": 1,
+  "chapter": "第3章 电场与电路",
+  "section": "3.2 电源与电流",
+  "name": "电动势与内阻",
+  "description": "电源电动势、内阻、闭合电路欧姆定律 U=E-Ir、测量实验",
+  "parameters": [
+    {
+      "key": "emf",
+      "label": "电动势 E",
+      "unit": "V",
+      "type": "number",
+      "min": 1,
+      "max": 12,
+      "step": 0.5,
+      "default": 6,
+      "affects": [
+        "terminalVoltage"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.2 电源与电流",
+        "page": 96,
+        "figure": "图3.2-2 电源模型",
+        "quote": "电动势是电源内部非静电力做功与电荷量之比。"
+      }
+    },
+    {
+      "key": "internalR",
+      "label": "内阻 r",
+      "unit": "Ω",
+      "type": "number",
+      "min": 0.1,
+      "max": 5,
+      "step": 0.1,
+      "default": 0.5,
+      "affects": [
+        "terminalVoltage",
+        "current"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.2 电源与电流",
+        "page": 97,
+        "figure": "图3.2-3 闭合电路",
+        "quote": "闭合电路欧姆定律：I = E/(R+r)。"
+      }
+    },
+    {
+      "key": "externalR",
+      "label": "外阻 R",
+      "unit": "Ω",
+      "type": "number",
+      "min": 0.5,
+      "max": 50,
+      "step": 0.5,
+      "default": 10,
+      "affects": [
+        "current",
+        "terminalVoltage",
+        "power"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.2 电源与电流",
+        "page": 97,
+        "figure": "图3.2-4 U-I 图像",
+        "quote": "端电压 U = E - Ir = IR，U-I 图像为斜率为 -r 的直线。"
+      }
+    },
+    {
+      "key": "method",
+      "label": "测量方法",
+      "unit": "",
+      "type": "select",
+      "options": [
+        {
+          "value": "volt-amp",
+          "label": "伏安法"
+        },
+        {
+          "value": "open-short",
+          "label": "开路/短路法"
+        }
+      ],
+      "default": "volt-amp",
+      "affects": [
+        "procedure"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.2 电源与电流",
+        "page": 98,
+        "figure": "图3.2-5 测电动势内阻",
+        "quote": "伏安法多次测量作 U-I 图，斜率得 r，截距得 E。"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

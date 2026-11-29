@@ -1,28 +1,105 @@
-[
-  {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": 1000,
-    "max": 2000,
-    "step": 10,
-    "default": 1500,
-    "affects": [
-      "reduction"
-    ],
-    "textbookRef": "p84-fig5.5"
-  },
-  {
-    "key": "cokeRatio",
-    "label": "焦比",
-    "unit": "",
-    "min": 300,
-    "max": 600,
-    "step": 10,
-    "default": 450,
-    "affects": [
-      "ironQuality"
-    ],
-    "textbookRef": "p85-fig5.6"
-  }
-]
+{
+  "id": "blast-furnace-step",
+  "subject": "chemistry",
+  "grade": 1,
+  "semester": 2,
+  "chapter": "第4章 金属的化学性质",
+  "section": "4.2 铁的冶炼",
+  "name": "高炉炼铁原理",
+  "description": "高炉结构、焦碳燃烧/还原反应区、炉渣形成、生铁成分控制",
+  "parameters": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output1"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "chemistry",
+        "semester": 2,
+        "chapter": "第4章 金属的化学性质",
+        "section": "4.2 铁的冶炼",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param2",
+      "label": "参数2",
+      "unit": "单位",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "output2"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "chemistry",
+        "semester": 2,
+        "chapter": "第4章 金属的化学性质",
+        "section": "4.2 铁的冶炼",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    },
+    {
+      "key": "param3",
+      "label": "参数3",
+      "unit": "单位",
+      "type": "select",
+      "options": [
+        {
+          "value": "opt1",
+          "label": "选项1"
+        },
+        {
+          "value": "opt2",
+          "label": "选项2"
+        }
+      ],
+      "default": "opt1",
+      "affects": [
+        "mode"
+      ],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 1,
+        "subject": "chemistry",
+        "semester": 2,
+        "chapter": "第4章 金属的化学性质",
+        "section": "4.2 铁的冶炼",
+        "page": 0,
+        "figure": "",
+        "quote": "教材相关内容"
+      }
+    }
+  ],
+  "observables": [
+    {
+      "key": "output1",
+      "label": "输出量1",
+      "unit": "单位",
+      "decimals": 2
+    },
+    {
+      "key": "output2",
+      "label": "输出量2",
+      "unit": "单位",
+      "decimals": 2
+    }
+  ]
+}

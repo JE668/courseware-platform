@@ -1,13 +1,41 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
+  "knowledgePointId": "titration-step",
+  "subject": "chemistry",
+  "grade": 1,
   "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 46,
-  "figure": "fig9.3",
-  "quote": "教材P15图7.4：Titration Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "publisher": "People's Education Press",
+  "textbook": "普通高中教科书 化学 必修 第一册",
+  "chapter": "第1章 物质的量",
+  "section": "1.4 滴定分析",
+  "pages": "0-0",
+  "figures": [
+    "图: 酸碱滴定实验操作相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 滴定管/锥形瓶使用、指示剂选择(酚酞/甲基橙)、终点判断、误差分析",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }

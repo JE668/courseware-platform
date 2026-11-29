@@ -1,13 +1,41 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
+  "knowledgePointId": "coal-gas-step",
+  "subject": "chemistry",
+  "grade": 2,
   "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 17,
-  "figure": "fig8.2",
-  "quote": "教材P22图8.5：Coal Gas Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "publisher": "People's Education Press",
+  "textbook": "普通高中教科书 化学 必修 第一册",
+  "chapter": "第3章 有机化合物基础",
+  "section": "3.2 烃的衍生物",
+  "pages": "0-0",
+  "figures": [
+    "图: 煤气化与合成相关图示"
+  ],
+  "coreQuotes": [
+    {
+      "quote": "教材核心内容: 煤气化合成气、费托合成油品、甲醇合成、合成气调比调节",
+      "location": "相关页码"
+    }
+  ],
+  "keyFormulas": [
+    {
+      "formula": "相关公式",
+      "name": "核心公式",
+      "variables": "变量说明"
+    }
+  ],
+  "experimentSteps": [
+    "实验步骤1",
+    "实验步骤2",
+    "实验步骤3"
+  ],
+  "commonMisconceptions": [
+    "易错点1",
+    "易错点2"
+  ],
+  "examFocus": [
+    "考点1",
+    "考点2",
+    "考点3"
+  ]
 }
