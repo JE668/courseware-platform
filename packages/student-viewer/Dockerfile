@@ -14,8 +14,8 @@ COPY packages/three-world/package.json ./packages/three-world/
 COPY packages/student-viewer/package.json ./packages/student-viewer/
 COPY tsconfig.base.json ./
 
-# Install dependencies
-RUN corepack enable pnpm && pnpm install --frozen-lockfile --filter=@courseware/student-viewer...
+# Install ALL dependencies (not filtered) so all packages can be built
+RUN corepack enable pnpm && pnpm install --frozen-lockfile
 
 # Build the application
 FROM base AS builder

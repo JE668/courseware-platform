@@ -13,8 +13,8 @@ COPY packages/sim-kernels/package.json ./packages/sim-kernels/
 COPY packages/three-world/package.json ./packages/three-world/
 COPY packages/teacher-api/package.json ./packages/teacher-api/
 
-# Install dependencies
-RUN corepack enable pnpm && pnpm install --frozen-lockfile --filter=@courseware/teacher-api...
+# Install ALL dependencies (not filtered) so all packages can be built
+RUN corepack enable pnpm && pnpm install --frozen-lockfile
 
 # Copy prisma schema and generate client
 COPY packages/teacher-api/prisma ./packages/teacher-api/prisma/
