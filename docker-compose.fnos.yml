@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # 统一入口：nginx 网关（唯一对外暴露 80 端口）
   gateway:
     image: nginx:alpine
     container_name: courseware-gateway
@@ -37,7 +36,6 @@ http {
     gzip on;
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
 
-    # 上游服务定义
     upstream teacher_api {
         server teacher-api:3001;
     }
@@ -50,10 +48,8 @@ http {
         listen 80;
         server_name _;
 
-        # 客户端最大请求体
         client_max_body_size 50M;
 
-        # ========== API & WebSocket -> teacher-api ==========
         location /api/ {
             proxy_pass http://teacher_api;
             proxy_http_version 1.1;
@@ -100,7 +96,6 @@ http {
             proxy_send_timeout 86400;
         }
 
-        # ========== 教师中控台 -> console-ui (根路径) ==========
         location / {
             proxy_pass http://console_ui;
             proxy_http_version 1.1;
@@ -108,12 +103,9 @@ http {
             proxy_set_header X-Real-IP $remote_addr;
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
             proxy_set_header X-Forwarded-Proto $scheme;
-            
-            # SPA 路由支持
             try_files $uri $uri/ /index.html;
         }
 
-        # 健康检查（给 Lucky/监控用）
         location /health {
             access_log off;
             return 200 "healthy\n";
@@ -179,7 +171,6 @@ NGINXEOF
     networks:
       - courseware-net
 
-  # 可选：Watchtower 自动更新
   watchtower:
     image: containrrr/watchtower:latest
     container_name: courseware-watchtower
