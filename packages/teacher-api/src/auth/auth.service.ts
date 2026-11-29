@@ -32,7 +32,7 @@ export class AuthService {
   }
 
   async login(email: string, password: string) {
-    let user = await this.prisma.teacher.findUnique({ where: { email } });
+    let user: any = await this.prisma.teacher.findUnique({ where: { email } });
     let role = 'teacher';
     if (!user) {
       user = await this.prisma.student.findUnique({ where: { email } });
@@ -43,9 +43,9 @@ export class AuthService {
     const valid = await bcrypt.compare(password, user.passwordHash);
     if (!valid) throw new UnauthorizedException('Invalid credentials');
 
-    const subject = 'subject' in user ? (user as any).subject : undefined;
-    const grade = 'grade' in user ? (user as any).grade : undefined;
-    return this.generateTokens(user.id, role as 'teacher' | 'student', user.name, subject, grade);
+    const subject = role === 'teacher' ? (user as any).subject : undefined;
+    const grade = user.grade;
+    return this.generateTokens(user.id, role, user.name, subject, grade ?? undefined);
   }
 
   async refresh(refreshToken: string) {
@@ -61,9 +61,9 @@ export class AuthService {
       }
       if (!user) throw new UnauthorizedException('User not found');
 
-      const subject = 'subject' in user ? (user as any).subject : undefined;
-      const grade = 'grade' in user ? (user as any).grade : undefined;
-      return this.generateTokens(user.id, payload.role as 'teacher' | 'student', user.name, subject, grade);
+      const subject = payload.role === 'teacher' ? (user as any).subject : undefined;
+      const grade = user.grade;
+      return this.generateTokens(user.id, payload.role as 'teacher' | 'student', user.name, subject, grade ?? undefined);
     } catch {
       throw new UnauthorizedException('Invalid refresh token');
     }
