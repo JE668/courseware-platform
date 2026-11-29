@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  teacher-api:
+    image: ghcr.io/je668/courseware-platform-teacher-api:latest
+    container_name: courseware-teacher-api
+    restart: unless-stopped
+    ports:
+      - "33001:3001"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:{{POSTGRES_PASSWORD}}@db:5432/courseware
+      - JWT_SECRET={{JWT_SECRET}}
+      - JWT_EXPIRES_IN=7d
+      - CORS_ORIGIN=https://{{DOMAIN}}
+      - RATE_LIMIT_WINDOW_MS=60000
+      - RATE_LIMIT_MAX_REQUESTS=100
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - courseware-net
+
+  console-ui:
+    image: ghcr.io/je668/courseware-platform-console-ui:latest
+    container_name: courseware-console-ui
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - teacher-api
+    networks:
+      - courseware-net
+
+  student-viewer:
+    image: ghcr.io/je668/courseware-platform-student-viewer:latest
+    container_name: courseware-student-viewer
+    restart: unless-stopped
+    ports:
+      - "33080:80"
+    depends_on:
+      - teacher-api
+    networks:
+      - courseware-net
+
+  db:
+    image: postgres:16-alpine
+    container_name: courseware-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=courseware
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD={{POSTGRES_PASSWORD}}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d courseware"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - courseware-net
+
+  # 可选：Watchtower 自动更新（每小时检查 GHCR 新镜像）
+  watchtower:
+    image: containrrr/watchtower:latest
+    container_name: courseware-watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /root/.docker/config.json:/config.json  # 如需私有镜像，挂载 GHCR 认证
+    environment:
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_POLL_INTERVAL=3600
+      - WATCHTOWER_LABEL_ENABLE=true
+      - WATCHTOWER_INCLUDE_RESTARTING=true
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    networks:
+      - courseware-net
+
+volumes:
+  postgres_data:
+
+networks:
+  courseware-net:
+    driver: bridge
