@@ -33,7 +33,7 @@ export class AuthService {
 
   async login(email: string, password: string) {
     let user: any = await this.prisma.teacher.findUnique({ where: { email } });
-    let role = 'teacher';
+    let role: 'teacher' | 'student' = 'teacher';
     if (!user) {
       user = await this.prisma.student.findUnique({ where: { email } });
       role = 'student';
