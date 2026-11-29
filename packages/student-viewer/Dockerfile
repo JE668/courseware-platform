@@ -7,7 +7,7 @@ RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 # Copy package files and lockfile
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY packages/core/package.json ./packages/core/
 COPY packages/sim-kernels/package.json ./packages/sim-kernels/
 COPY packages/three-world/package.json ./packages/three-world/
