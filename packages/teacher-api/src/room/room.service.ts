@@ -68,7 +68,7 @@ export class RoomService {
 
   async addAnnotation(roomId: string, userId: string, annotation: any) {
     const room = await this.findById(roomId, userId);
-    const annotations = [...room.annotations, { ...annotation, userId, timestamp: Date.now() }];
+    const annotations = [...(room.annotations as any[]), { ...annotation, userId, timestamp: Date.now() }];
     return this.prisma.room.update({ where: { id: roomId }, data: { annotations } });
   }
 
@@ -89,7 +89,10 @@ export class RoomService {
     await this.prisma.room.update({ where: { id: roomId }, data: { endedAt: new Date() } });
     const session = await this.prisma.session.findFirst({ where: { roomId, endedAt: null } });
     if (session) {
-      await this.prisma.session.update({ where: { id: session.id }, data: { endedAt: new Date(), replayData: room.annotations } });
+      await this.prisma.session.update({ 
+        where: { id: session.id }, 
+        data: { endedAt: new Date(), replayData: room.annotations as any } 
+      });
     }
     return { ended: true };
   }

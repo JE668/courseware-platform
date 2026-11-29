@@ -22,12 +22,12 @@ export class AuthService {
       const teacher = await this.prisma.teacher.create({
         data: { email: data.email, passwordHash, name: data.name, subject: data.subject, grade: data.grade },
       });
-      return this.generateTokens(teacher.id, 'teacher', teacher.name, teacher.subject, teacher.grade);
+      return this.generateTokens(teacher.id, 'teacher', teacher.name, teacher.subject ?? undefined, teacher.grade ?? undefined);
     } else {
       const student = await this.prisma.student.create({
         data: { email: data.email, passwordHash, name: data.name, grade: data.grade },
       });
-      return this.generateTokens(student.id, 'student', student.name, undefined, student.grade);
+      return this.generateTokens(student.id, 'student', student.name, undefined, student.grade ?? undefined);
     }
   }
 
@@ -43,7 +43,9 @@ export class AuthService {
     const valid = await bcrypt.compare(password, user.passwordHash);
     if (!valid) throw new UnauthorizedException('Invalid credentials');
 
-    return this.generateTokens(user.id, role as 'teacher' | 'student', user.name, user.subject, user.grade);
+    const subject = 'subject' in user ? (user as any).subject : undefined;
+    const grade = 'grade' in user ? (user as any).grade : undefined;
+    return this.generateTokens(user.id, role as 'teacher' | 'student', user.name, subject, grade);
   }
 
   async refresh(refreshToken: string) {
@@ -59,7 +61,9 @@ export class AuthService {
       }
       if (!user) throw new UnauthorizedException('User not found');
 
-      return this.generateTokens(user.id, payload.role as 'teacher' | 'student', user.name, user.subject, user.grade);
+      const subject = 'subject' in user ? (user as any).subject : undefined;
+      const grade = 'grade' in user ? (user as any).grade : undefined;
+      return this.generateTokens(user.id, payload.role as 'teacher' | 'student', user.name, subject, grade);
     } catch {
       throw new UnauthorizedException('Invalid refresh token');
     }

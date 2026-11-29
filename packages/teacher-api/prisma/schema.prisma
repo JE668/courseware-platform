@@ -24,6 +24,19 @@ model Teacher {
   sessions      Session[] @relation("TeacherSessions")
 }
 
+model Student {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  name          String
+  grade         Int?      // 10, 11, 12
+  avatar        String?
+  role          String    @default("student")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[] @relation("StudentSessions")
+}
+
 model Courseware {
   id          String   @id @default(cuid())
   simUnitId   String
@@ -61,12 +74,14 @@ model Room {
 }
 
 model Session {
-  id        String   @id @default(cuid())
-  roomId    String
-  room      Room     @relation(fields: [roomId], references: [id])
-  teacherId String
-  teacher   Teacher  @relation("TeacherSessions", fields: [teacherId], references: [id])
-  startedAt DateTime @default(now())
-  endedAt   DateTime?
-  replayData Json?
+  id            String   @id @default(cuid())
+  roomId        String
+  room          Room     @relation(fields: [roomId], references: [id])
+  teacherId     String
+  teacher       Teacher  @relation("TeacherSessions", fields: [teacherId], references: [id])
+  studentId     String?
+  student       Student? @relation("StudentSessions", fields: [studentId], references: [id])
+  startedAt     DateTime @default(now())
+  endedAt       DateTime?
+  replayData    Json?
 }
