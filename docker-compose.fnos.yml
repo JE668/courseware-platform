@@ -1,12 +1,27 @@
 version: '3.8'
 
 services:
+  # 统一入口：nginx 网关（唯一对外暴露 80 端口）
+  gateway:
+    image: nginx:alpine
+    container_name: courseware-gateway
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - console-ui
+      - teacher-api
+      - student-viewer
+    networks:
+      - courseware-net
+
   teacher-api:
     image: ghcr.io/je668/courseware-platform-teacher-api:latest
     container_name: courseware-teacher-api
     restart: unless-stopped
-    ports:
-      - "33001:3001"
+    # 不再对外暴露端口，仅内网访问
     environment:
       - NODE_ENV=production
       - DATABASE_URL=postgresql://postgres:{{POSTGRES_PASSWORD}}@db:5432/courseware
@@ -31,10 +46,7 @@ services:
     image: ghcr.io/je668/courseware-platform-console-ui:latest
     container_name: courseware-console-ui
     restart: unless-stopped
-    ports:
-      - "80:80"
-    depends_on:
-      - teacher-api
+    # 不再对外暴露端口，仅内网访问
     networks:
       - courseware-net
 
@@ -42,10 +54,7 @@ services:
     image: ghcr.io/je668/courseware-platform-student-viewer:latest
     container_name: courseware-student-viewer
     restart: unless-stopped
-    ports:
-      - "33080:80"
-    depends_on:
-      - teacher-api
+    # 不再对外暴露端口，仅内网访问
     networks:
       - courseware-net
 
@@ -67,14 +76,14 @@ services:
     networks:
       - courseware-net
 
-  # 可选：Watchtower 自动更新（每小时检查 GHCR 新镜像）
+  # 可选：Watchtower 自动更新
   watchtower:
     image: containrrr/watchtower:latest
     container_name: courseware-watchtower
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /root/.docker/config.json:/config.json  # 如需私有镜像，挂载 GHCR 认证
+      - /root/.docker/config.json:/config.json
     environment:
       - WATCHTOWER_CLEANUP=true
       - WATCHTOWER_POLL_INTERVAL=3600
