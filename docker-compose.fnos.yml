@@ -13,7 +13,6 @@ services:
     depends_on:
       - console-ui
       - teacher-api
-      - student-viewer
     networks:
       - courseware-net
 
@@ -21,7 +20,6 @@ services:
     image: ghcr.io/je668/courseware-platform-teacher-api:latest
     container_name: courseware-teacher-api
     restart: unless-stopped
-    # 不再对外暴露端口，仅内网访问
     environment:
       - NODE_ENV=production
       - DATABASE_URL=postgresql://postgres:{{POSTGRES_PASSWORD}}@db:5432/courseware
@@ -46,15 +44,6 @@ services:
     image: ghcr.io/je668/courseware-platform-console-ui:latest
     container_name: courseware-console-ui
     restart: unless-stopped
-    # 不再对外暴露端口，仅内网访问
-    networks:
-      - courseware-net
-
-  student-viewer:
-    image: ghcr.io/je668/courseware-platform-student-viewer:latest
-    container_name: courseware-student-viewer
-    restart: unless-stopped
-    # 不再对外暴露端口，仅内网访问
     networks:
       - courseware-net
 
