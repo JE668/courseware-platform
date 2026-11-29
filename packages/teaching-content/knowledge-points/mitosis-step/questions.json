@@ -1,34 +1,48 @@
 [
   {
     "type": "single",
-    "stem": "下列关于Mitosis Step的叙述正确的是",
+    "stem": "某生物体细胞有 10 条染色体，处于有丝分裂后期，此时细胞中染色单体数目为？",
     "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
+      "A. 10",
+      "B. 20",
+      "C. 40",
+      "D. 5"
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
-    "knowledgePoint": "Mitosis Step",
+    "knowledgePoint": "染色体/染色单体数目变化",
     "id": "mitosis-step-q1"
   },
   {
-    "type": "calculation",
-    "stem": "已知条件A、B，求C",
-    "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Mitosis Step",
+    "type": "single",
+    "stem": "下列关于有丝分裂的叙述，错误的是？",
+    "options": [
+      "A. 前期：染色质高度螺旋化形成染色体，核膜核仁消失",
+      "B. 中期：染色体排列在赤道板上，着丝粒分裂",
+      "C. 后期：染色单体分离，向两极移动",
+      "D. 末期：染色体解螺旋，核膜核仁重现"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "有丝分裂各期特征",
     "id": "mitosis-step-q2"
   },
   {
-    "type": "experiment",
-    "stem": "设计实验验证Mitosis Step规律",
+    "type": "calculation",
+    "stem": "某植物根尖分生区细胞，染色体数 2n=14。该细胞经历一个细胞周期后：(1) DNA 分子数最大为多少？(2) 染色体数最大为多少？(3) 后期染色单体数为多少？",
     "options": [],
-    "answer": "见解析",
+    "answer": "(1) 间期末期 S 期结束后：DNA 分子数 = 4n = 56；(2) 前期~中期：染色体数 = 2n = 14（每条染色体含 2 个染色单体）；(3) 后期：染色单体分离为染色体，数目暂时为 4n = 28",
     "difficulty": 3,
-    "knowledgePoint": "Mitosis Step",
+    "knowledgePoint": "DNA/染色体/染色单体数目计算",
     "id": "mitosis-step-q3"
+  },
+  {
+    "type": "experiment",
+    "stem": "设计实验：观察洋葱根尖分生区细胞有丝分裂。简述材料选择、处理步骤、显微镜观察要点。",
+    "options": [],
+    "answer": "材料：洋葱根尖(分生区旺盛)。步骤：解离(1mol/L HCl, 60℃, 8min)→ 水洗 → 染色(龙胆紫/乙酸洋红)→ 压片(吸水纸+盖玻片+拇指压)→ 观察。要点：低倍找分生区→高倍找各期典型像→画图标注。",
+    "difficulty": 3,
+    "knowledgePoint": "有丝分裂观察实验",
+    "id": "mitosis-step-q4"
   }
 ]

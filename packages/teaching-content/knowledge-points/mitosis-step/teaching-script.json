@@ -2,33 +2,52 @@
   "steps": [
     {
       "step": 1,
-      "title": "引入现象",
-      "content": "演示实验现象，提出核心问题",
-      "duration": 5
+      "title": "情境引入",
+      "content": "展示：受精卵发育、伤口愈合、植物根尖生长。核心问题：一个细胞如何变成两个相同的细胞？遗传物质如何准确分配？",
+      "duration": 3,
+      "params": { "phase": 1, "speed": 1, "showLabels": 1, "highlightDNA": 1 }
     },
     {
       "step": 2,
-      "title": "参数探究",
-      "content": "调节参数，观察物理量变化",
-      "duration": 15
+      "title": "间期与前期：准备与凝缩",
+      "content": "演示：间期 S 期 DNA 复制(2C→4C)，染色质螺旋化成染色体(各含 2 条染色单体)。中心体复制，星射线形成。核膜核仁解体。开启标注显示：着丝粒、姐妹染色单体。",
+      "duration": 10,
+      "params": { "phase": 1, "speed": 0.5, "showLabels": 1, "highlightDNA": 1 }
     },
     {
       "step": 3,
-      "title": "规律归纳",
-      "content": "总结物理规律，推导公式",
-      "duration": 10
+      "title": "中期：精准排列",
+      "content": "演示：纺锤丝连接着丝粒，染色体排列在赤道板(细胞中部)。强调：这是观察染色体形态最佳时期(染色体最短粗、染色单体清晰)。解释：为何着丝粒未分裂？",
+      "duration": 8,
+      "params": { "phase": 2, "speed": 0.5, "showLabels": 1, "highlightDNA": 1 }
     },
     {
       "step": 4,
-      "title": "例题演练",
-      "content": "典型例题讲解，强化应用",
-      "duration": 10
+      "title": "后期：均等分配",
+      "content": "演示：着丝粒分裂，姐妹染色单体分离→成为子代染色体，向两极移动。DNA 含量：4C→2C(每极)。强调：这是遗传物质准确分配的关键时刻。对比：减数分裂后期 I 是同源染色体分离。",
+      "duration": 8,
+      "params": { "phase": 3, "speed": 0.5, "showLabels": 1, "highlightDNA": 1 }
     },
     {
       "step": 5,
-      "title": "课堂小结",
-      "content": "知识点梳理，布置课后作业",
-      "duration": 5
+      "title": "末期与胞质分裂：复原与分离",
+      "content": "演示：染色体解螺旋→染色质，核膜核仁重现，纺锤丝消失。动物细胞：赤道面向内收缩形成分裂沟；植物细胞：赤道面形成胞板→细胞壁。两子细胞遗传物质完全相同。",
+      "duration": 8,
+      "params": { "phase": 4, "speed": 0.5, "showLabels": 1, "highlightDNA": 1 }
+    },
+    {
+      "step": 6,
+      "title": "核心规律归纳",
+      "content": "梳理：(1) 染色体数目：间期末 2n→前期/中期 2n(每条 2 单体)→后期暂时 4n→子细胞 2n；(2) DNA 分子数：G1 2C→S 期末 4C→后期分配→子细胞 2C；(3) 遗传稳定性：亲代→子代染色体组成、基因完全相同。",
+      "duration": 8,
+      "params": { "phase": 5, "speed": 1, "showLabels": 1, "highlightDNA": 1 }
+    },
+    {
+      "step": 7,
+      "title": "课堂小结与实验联系",
+      "content": "总结：有丝分裂是生物体生长、发育、繁殖的基础。复习洋葱根尖实验要点。布置：画出 2n=4 细胞有丝分裂全过程示意图，标注 DNA/染色体/染色单体数目变化。",
+      "duration": 5,
+      "params": { "phase": 1, "speed": 1, "showLabels": 1, "highlightDNA": 1 }
     }
   ]
 }

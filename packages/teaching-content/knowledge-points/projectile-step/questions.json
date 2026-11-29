@@ -1,34 +1,48 @@
 [
   {
     "type": "single",
-    "stem": "下列关于Projectile Step的叙述正确的是",
+    "stem": "抛体运动中，忽略空气阻力，下列物理量保持不变的是？",
     "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
+      "A. 速度大小",
+      "B. 速度方向",
+      "C. 水平分速度",
+      "D. 竖直分速度"
     ],
     "answer": "C",
-    "difficulty": 2,
-    "knowledgePoint": "Projectile Step",
+    "difficulty": 1,
+    "knowledgePoint": "抛体运动速度分量",
     "id": "projectile-step-q1"
   },
   {
-    "type": "calculation",
-    "stem": "已知条件A、B，求C",
-    "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Projectile Step",
+    "type": "single",
+    "stem": "相同初速度，发射角互补(θ 和 90°-θ)的两次抛体运动，下列相同的是？",
+    "options": [
+      "A. 最大高度",
+      "B. 飞行时间",
+      "C. 射程",
+      "D. 落地速度大小"
+    ],
+    "answer": "C",
+    "difficulty": 2,
+    "knowledgePoint": "互补角抛体射程相同",
     "id": "projectile-step-q2"
   },
   {
-    "type": "experiment",
-    "stem": "设计实验验证Projectile Step规律",
+    "type": "calculation",
+    "stem": "某抛体 v₀ = 20 m/s，θ = 30°，从 10m 高平台发射。求：(1) 最大高度(相对发射点)；(2) 飞行时间；(3) 射程；(4) 落地速度大小与方向。g = 10 m/s²。",
     "options": [],
-    "answer": "见解析",
+    "answer": "(1) H = v₀²sin²θ/2g = 5m；(2) 竖直方向：-10 = 10t - 5t² → t = 1+√3 ≈ 2.73s；(3) x = v₀cosθ·t = 20×√3/2 × 2.73 ≈ 47.3m；(4) v_x = 17.3 m/s，v_y = 10 - 10×2.73 = -17.3 m/s，v = √(17.3²+17.3²) ≈ 24.5 m/s，方向 θ = -45°",
     "difficulty": 3,
-    "knowledgePoint": "Projectile Step",
+    "knowledgePoint": "台上抛体完整计算",
     "id": "projectile-step-q3"
+  },
+  {
+    "type": "experiment",
+    "stem": "利用光电门/视频分析测定抛体运动轨迹。简述：实验设计、数据采集、轨迹拟合、验证抛物线方程。",
+    "options": [],
+    "answer": "装置：发射装置(可调 v₀、θ)、光电门测 v₀、高速摄像机/手机拍摄轨迹。步骤：设定 v₀、θ，光电门测初速度，拍摄全程轨迹，视频逐帧分析得 x-t、y-t 数据。处理：作 y-x 图，拟合 y = ax²+bx+c，对比理论 a = -g/(2v₀²cos²θ)。误差：空气阻力、测量读数、帧率限制。",
+    "difficulty": 3,
+    "knowledgePoint": "抛体运动实验测定",
+    "id": "projectile-step-q4"
   }
 ]

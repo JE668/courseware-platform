@@ -3,11 +3,11 @@
   "grade": 10,
   "semester": 1,
   "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 39,
-  "figure": "fig8.5",
-  "quote": "教材P54图3.4：Centripetal Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "chapter": "曲线运动",
+  "section": "匀速圆周运动",
+  "page": 22,
+  "figure": "fig2.1",
+  "quote": "向心力 F = mω²r = mv²/r = mr(2π/T)²；向心加速度 a = ω²r = v²/r；匀速圆周运动受力分析：合外力指向圆心，大小等于向心力",
+  "chapterTitle": "第二章 运动与力",
+  "sectionTitle": "第二节 匀速圆周运动"
 }

@@ -1,34 +1,48 @@
 [
   {
     "type": "single",
-    "stem": "下列关于Centripetal Step的叙述正确的是",
+    "stem": "物体做匀速圆周运动，若半径不变，角速度增大为原来的 2 倍，则向心力变为原来的多少倍？",
     "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
+      "A. 2",
+      "B. 4",
+      "C. 8",
+      "D. 1/2"
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
-    "knowledgePoint": "Centripetal Step",
+    "knowledgePoint": "向心力公式应用",
     "id": "centripetal-step-q1"
   },
   {
-    "type": "calculation",
-    "stem": "已知条件A、B，求C",
-    "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Centripetal Step",
+    "type": "single",
+    "stem": "小球绑绳水平面内匀速圆周运动，若绳长不变，角速度逐渐增大，绳的张力？",
+    "options": [
+      "A. 不变",
+      "B. 增大",
+      "C. 减小",
+      "D. 先增大后减小"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "水平面圆周运动受力",
     "id": "centripetal-step-q2"
   },
   {
-    "type": "experiment",
-    "stem": "设计实验验证Centripetal Step规律",
+    "type": "calculation",
+    "stem": "质量 m = 0.5kg 的小球，绳长 L = 1.2m，竖直平面内圆周运动。若最高点绳刚好绷直，求：(1) 最高点速度；(2) 最低点张力；(3) 周期。",
     "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Centripetal Step",
+    "answer": "(1) 最高点 mg = mv²/L → v_top = √(gL) ≈ 3.43 m/s；(2) 能量守恒：最低点 v_bottom² = v_top² + 4gL = 5gL → T = mg + mv²/L = 6mg = 30N；(3) 非匀速圆周运动，周期需积分或近似，若视为匀速取平均角速度 ω_avg ≈ √(g/L) → T ≈ 2π/ω_avg ≈ 2.2s",
+    "difficulty": 4,
+    "knowledgePoint": "竖直平面圆周运动临界条件",
     "id": "centripetal-step-q3"
+  },
+  {
+    "type": "experiment",
+    "stem": "利用向心力演示仪验证 F = mω²r。简述：实验装置、测量物理量、数据处理、误差分析。",
+    "options": [],
+    "answer": "装置：旋转支架、滑块(可变 m)、弹簧测力计(测 F)、光电门(测 ω)、刻度尺(量 r)。步骤：固定 m、r，变 ω 记录 F；固定 ω、r，变 m 记录 F；固定 m、ω，变 r 记录 F。作 F-ω²、F-m、F-r 图，验证正比关系。误差：弹簧滞后、转速不稳、读数误差。",
+    "difficulty": 3,
+    "knowledgePoint": "向心力实验验证",
+    "id": "centripetal-step-q4"
   }
 ]

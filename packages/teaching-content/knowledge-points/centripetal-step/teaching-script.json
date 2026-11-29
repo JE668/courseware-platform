@@ -2,33 +2,52 @@
   "steps": [
     {
       "step": 1,
-      "title": "引入现象",
-      "content": "演示实验现象，提出核心问题",
-      "duration": 5
+      "title": "情境引入",
+      "content": "展示：汽车过弯倾侧、卫星绕地球、回旋加速器、甩干机。核心问题：物体为何能绕圈运动？是什么力让它不飞出去？",
+      "duration": 3,
+      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 1 }
     },
     {
       "step": 2,
-      "title": "参数探究",
-      "content": "调节参数，观察物理量变化",
-      "duration": 15
+      "title": "向心加速度与向心力",
+      "content": "推导：Δv 指向圆心，a = v²/r = ω²r。牛顿二定律：F = ma = mv²/r = mω²r。演示：改变 ω、r、m，观察 F 变化。验证三公式等价：F = mω²r = mv²/r = mr(2π/T)²。",
+      "duration": 10,
+      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 1 }
     },
     {
       "step": 3,
-      "title": "规律归纳",
-      "content": "总结物理规律，推导公式",
-      "duration": 10
+      "title": "水平面圆周运动：锥形摆/转盘",
+      "content": "场景 1：绳长 L、夹角 θ，求 ω、T。受力：Tcosθ=mg，Tsinθ=mω²Lsinθ → ω=√(g/Lcosθ)。场景 2：转盘上物体临界滑动：f_max=μmg=mω²r。调节参数观察临界条件。",
+      "duration": 10,
+      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 1 }
     },
     {
       "step": 4,
-      "title": "例题演练",
-      "content": "典型例题讲解，强化应用",
-      "duration": 10
+      "title": "竖直平面圆周运动：临界条件",
+      "content": "场景 3/4：绳/杆模型。受力：最高点 T+mg=mv²/L(绳) 或 N+mg=mv²/L(杆)。临界：绳 T=0 → v_min=√(gL)；杆 N=0 → v_min=√(gL)。能量守恒联立最低点：v_bottom²=v_top²+4gL。演示：绳最低点 T=6mg，杆最低点 N=6mg。",
+      "duration": 12,
+      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 3 }
     },
     {
       "step": 5,
+      "title": "实际应用：汽车过弯/倾斜铁路/卫星",
+      "content": "汽车平路过弯：f=mgμ ≥ mv²/R → R_min=v²/μg。倾斜路面：tanθ=v²/Rg(无侧向摩擦)。卫星环绕：GMm/R²=mv²/R → v=√(GM/R)。演示：调节倾斜角 θ，观察不依靠摩擦过弯的临界速度。",
+      "duration": 8,
+      "params": { "mass": 1000, "radius": 50, "angularVelocity": 0.5, "scenario": 4 }
+    },
+    {
+      "step": 6,
+      "title": "典型题型归类",
+      "content": "三大模型：(1) 水平面(锥形摆/转盘/圆管)；(2) 竖直面(绳/杆/光滑球面/碗)；(3) 临界/临界(刚好绷直/刚好脱离/刚好压紧)。解题套路：选物体→画受力→合外力指向圆心=向心力→联立运动学/能量/动量。",
+      "duration": 10,
+      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 2 }
+    },
+    {
+      "step": 7,
       "title": "课堂小结",
-      "content": "知识点梳理，布置课后作业",
-      "duration": 5
+      "content": "核心公式：a=ω²r=v²/r，F=mω²r。两大关键：(1) 向心力是合外力的作用效果，不是独立的力；(2) 竖直面运动必须结合能量守恒。考点：受力分析、临界条件、多过程运动。布置课后练习。",
+      "duration": 5,
+      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 1 }
     }
   ]
 }

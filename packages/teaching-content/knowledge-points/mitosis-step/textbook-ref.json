@@ -1,13 +1,13 @@
 {
   "publisher": "People's Education Press",
   "grade": 10,
-  "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 16,
-  "figure": "fig7.4",
-  "quote": "教材P31图3.5：Mitosis Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "semester": 2,
+  "subject": "biology",
+  "chapter": "细胞的分裂",
+  "section": "有丝分裂的过程",
+  "page": 28,
+  "figure": "fig2.1",
+  "quote": "有丝分裂连续进行，为叙述方便分为前、中、后、末四期。间期 DNA 复制，染色体数目加倍；分裂期染色体均等分配至两子细胞，染色体数目、性状稳定遗传",
+  "chapterTitle": "第四章 细胞的生命历程",
+  "sectionTitle": "第二节 细胞的分裂"
 }

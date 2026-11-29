@@ -1,34 +1,48 @@
 [
   {
     "type": "single",
-    "stem": "下列关于Enzyme Step的叙述正确的是",
+    "stem": "某酶催化反应，底物浓度 [S] 很大时，反应速率接近 Vmax。若加入竞争性抑制剂，下列变化正确的是？",
     "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
+      "A. Vmax 减小，Km 不变",
+      "B. Vmax 不变，Km 增大",
+      "C. Vmax 增大，Km 减小",
+      "D. Vmax、Km 都不变"
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
-    "knowledgePoint": "Enzyme Step",
+    "knowledgePoint": "竞争性抑制特征",
     "id": "enzyme-step-q1"
   },
   {
-    "type": "calculation",
-    "stem": "已知条件A、B，求C",
-    "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Enzyme Step",
+    "type": "single",
+    "stem": "酶的最适温度为 37℃，若将反应温度升至 60℃，酶活性下降的主要原因是？",
+    "options": [
+      "A. 分子运动减缓",
+      "B. 酶变性，空间结构破坏",
+      "C. 底物浓度相对降低",
+      "D. 反应平衡常数改变"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "高温酶变性",
     "id": "enzyme-step-q2"
   },
   {
-    "type": "experiment",
-    "stem": "设计实验验证Enzyme Step规律",
+    "type": "calculation",
+    "stem": "某酶催化反应，Vmax = 100 μmol/(L·min)，Km = 2 mmol/L。求：(1) [S] = 2 mmol/L 时反应速率；(2) [S] = 8 mmol/L 时反应速率；(3) 反应速率达到 Vmax 90% 所需 [S]。",
     "options": [],
-    "answer": "见解析",
+    "answer": "(1) v = 100×2/(2+2) = 50 μmol/(L·min)；(2) v = 100×8/(2+8) = 80 μmol/(L·min)；(3) 0.9 = [S]/(2+[S]) → [S] = 18 mmol/L",
     "difficulty": 3,
-    "knowledgePoint": "Enzyme Step",
+    "knowledgePoint": "米氏方程计算",
     "id": "enzyme-step-q3"
+  },
+  {
+    "type": "experiment",
+    "stem": "实验：探究温度/ pH/ 底物浓度/ 抑制剂对过氧化氢酶活性的影响。简述：对照组设置、测定指标(氧气产生速率/高度)、结果分析。",
+    "options": [],
+    "answer": "原理：2H₂O₂ --酶--> 2H₂O+O₂↑。测定：集气法/气压传感器测 O₂ 产生速率。分组：(1) 温度梯度(0-80℃)；(2) pH 梯度(1-12)；(3) 底物浓度梯度；(4) 加抑制剂(重金属离子/氰化物)。对照：同等条件不加酶/变性酶。分析：作 v-T、v-pH、v-[S] 曲线，确定最适条件。",
+    "difficulty": 3,
+    "knowledgePoint": "酶活性影响因素实验",
+    "id": "enzyme-step-q4"
   }
 ]

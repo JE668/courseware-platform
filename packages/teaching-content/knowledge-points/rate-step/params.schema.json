@@ -7,9 +7,7 @@
     "max": 2,
     "step": 0.01,
     "default": 0.5,
-    "affects": [
-      "rate"
-    ],
+    "affects": ["rate", "halfLife"],
     "textbookRef": "p42-fig3.1"
   },
   {
@@ -20,9 +18,7 @@
     "max": 400,
     "step": 1,
     "default": 298,
-    "affects": [
-      "rateConstant"
-    ],
+    "affects": ["rateConstant", "halfLife"],
     "textbookRef": "p43-fig3.2"
   },
   {
@@ -33,9 +29,18 @@
     "max": 1,
     "step": 0.01,
     "default": 0.1,
-    "affects": [
-      "rate"
-    ],
+    "affects": ["rate", "activationEnergy"],
     "textbookRef": "p43-fig3.3"
+  },
+  {
+    "key": "order",
+    "label": "反应级数",
+    "unit": "",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 1,
+    "affects": ["rate", "halfLife", "concentrationProfile"],
+    "textbookRef": "p41-fig2.4"
   }
 ]

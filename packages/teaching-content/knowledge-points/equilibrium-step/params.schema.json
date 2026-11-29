@@ -4,14 +4,11 @@
     "label": "温度",
     "unit": "K",
     "min": 273,
-    "max": 600,
-    "step": 1,
+    "max": 800,
+    "step": 10,
     "default": 298,
-    "affects": [
-      "Kp",
-      "conversion"
-    ],
-    "textbookRef": "p56-fig4.2"
+    "affects": ["Kc", "Kp", "conversion", "direction"],
+    "textbookRef": "p52-fig3.1"
   },
   {
     "key": "pressure",
@@ -21,22 +18,73 @@
     "max": 100,
     "step": 0.1,
     "default": 1,
-    "affects": [
-      "conversion"
-    ],
-    "textbookRef": "p56-fig4.2"
+    "affects": ["Kp", "conversion", "partialPressure"],
+    "textbookRef": "p53-fig3.2"
   },
   {
-    "key": "initialRatio",
-    "label": "初始摩尔比",
-    "unit": "",
+    "key": "initialConcA",
+    "label": "A 初始浓度",
+    "unit": "mol/L",
     "min": 0.1,
-    "max": 10,
+    "max": 5,
     "step": 0.1,
+    "default": 2,
+    "affects": ["equilibriumConc", "conversion", "Qc"],
+    "textbookRef": "p51-fig2.4"
+  },
+  {
+    "key": "initialConcB",
+    "label": "B 初始浓度",
+    "unit": "mol/L",
+    "min": 0,
+    "max": 5,
+    "step": 0.1,
+    "default": 0,
+    "affects": ["equilibriumConc", "conversion", "Qc"],
+    "textbookRef": "p51-fig2.4"
+  },
+  {
+    "key": "deltaH",
+    "label": "反应焓 ΔH",
+    "unit": "kJ/mol",
+    "min": -200,
+    "max": 200,
+    "step": 10,
+    "default": -92,
+    "affects": ["Kc_T_dependence", "LeChatelier_T"],
+    "textbookRef": "p54-fig3.3"
+  },
+  {
+    "key": "stoichA",
+    "label": "A 化学计量数",
+    "unit": "",
+    "min": 1,
+    "max": 3,
+    "step": 1,
     "default": 1,
-    "affects": [
-      "equilibriumConcentration"
-    ],
-    "textbookRef": "p57-fig4.3"
+    "affects": ["Kc_expression", "conversion_definition"],
+    "textbookRef": "p50-fig2.3"
+  },
+  {
+    "key": "stoichB",
+    "label": "B 化学计量数",
+    "unit": "",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "default": 1,
+    "affects": ["Kc_expression", "conversion_definition"],
+    "textbookRef": "p50-fig2.3"
+  },
+  {
+    "key": "stoichC",
+    "label": "C 化学计量数",
+    "unit": "",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "default": 1,
+    "affects": ["Kc_expression", "conversion_definition"],
+    "textbookRef": "p50-fig2.3"
   }
 ]

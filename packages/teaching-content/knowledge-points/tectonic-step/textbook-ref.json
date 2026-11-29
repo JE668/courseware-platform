@@ -2,12 +2,12 @@
   "publisher": "People's Education Press",
   "grade": 10,
   "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 33,
-  "figure": "fig9.2",
-  "quote": "教材P11图5.3：Tectonic Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "subject": "geography",
+  "chapter": "地球的运动",
+  "section": "板块构造理论",
+  "page": 55,
+  "figure": "fig3.5",
+  "quote": "板块在软流圈上运动，边界分离、汇聚、转换三类。欧拉极定理：球面上刚体运动等效于绕某轴旋转。v = ωRsinΔ，扩张脊生成新地壳，俯冲带消减旧地壳",
+  "chapterTitle": "第一章 地球的宇宙环境与运动",
+  "sectionTitle": "第四节 板块构造理论"
 }

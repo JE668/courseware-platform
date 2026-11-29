@@ -1,13 +1,13 @@
 {
   "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 11,
-  "figure": "fig1.3",
-  "quote": "教材P32图4.3：Rate Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "grade": 11,
+  "semester": 2,
+  "subject": "chemistry",
+  "chapter": "化学反应速率与化学平衡",
+  "section": "化学反应速率",
+  "page": 41,
+  "figure": "fig2.4",
+  "quote": "化学反应速率 v = -1/ν_A × d[A]/dt = k[A]^x[B]^y；阿伦尼乌斯方程：k = Ae^(-Ea/RT)；升高 10℃ 反应速率约增 2-4 倍",
+  "chapterTitle": "第二章 化学反应速率与化学平衡",
+  "sectionTitle": "第一节 化学反应速率"
 }

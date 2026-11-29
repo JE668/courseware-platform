@@ -2,33 +2,52 @@
   "steps": [
     {
       "step": 1,
-      "title": "引入现象",
-      "content": "演示实验现象，提出核心问题",
-      "duration": 5
+      "title": "情境引入",
+      "content": "展示：洗衣粉酶去污、酸奶发酵、DNA 聚合酶 PCR、消化道消化酶。核心问题：为什么生物反应在常温常压下能极快进行？酶有什么特殊本领？",
+      "duration": 3,
+      "params": { "substrateConc": 5, "temperature": 37, "pH": 7, "enzymeConc": 1, "inhibitorType": 0, "inhibitorConc": 0 }
     },
     {
       "step": 2,
-      "title": "参数探究",
-      "content": "调节参数，观察物理量变化",
-      "duration": 15
+      "title": "酶的本质与特性",
+      "content": "演示：酶是蛋白质(少数 RNA)，高效性(比无机催化剂高 10⁶-10¹³ 倍)、专一性(一酶一底物/一类)、温和条件下工作。对比：无机催化剂 vs 酶。展示活性中心模型：锁钥模型→诱导契合模型。",
+      "duration": 8,
+      "params": { "substrateConc": 5, "temperature": 37, "pH": 7, "enzymeConc": 1, "inhibitorType": 0, "inhibitorConc": 0 }
     },
     {
       "step": 3,
-      "title": "规律归纳",
-      "content": "总结物理规律，推导公式",
-      "duration": 10
+      "title": "底物浓度影响：米氏方程",
+      "content": "演示：低 [S] 一级反应(v∝[S])，高 [S] 零级反应(v≈Vmax)。推导 v = Vmax[S]/(Km+[S])。Km 意义：半饱和浓度，反映酶对底物亲和力(Km 越小亲和力越大)。Lineweaver-Burk 双倒数图：1/v = Km/Vmax·1/[S] + 1/Vmax。",
+      "duration": 10,
+      "params": { "substrateConc": 5, "temperature": 37, "pH": 7, "enzymeConc": 1, "inhibitorType": 0, "inhibitorConc": 0 }
     },
     {
       "step": 4,
-      "title": "例题演练",
-      "content": "典型例题讲解，强化应用",
-      "duration": 10
+      "title": "温度与 pH 影响：最适条件",
+      "content": "温度：升高→分子运动加快→活性升；过高→变性失活(不可逆)。演示钟形曲线，最适温度 37℃(人体)、50-60℃(嗜热菌)。pH：影响电离基团、空间结构，最适 pH 各异(胃蛋白酶 pH 1.5-2.5，胰蛋白酶 pH 7.5-8.5)。",
+      "duration": 10,
+      "params": { "substrateConc": 5, "temperature": 37, "pH": 7, "enzymeConc": 1, "inhibitorType": 0, "inhibitorConc": 0 }
     },
     {
       "step": 5,
+      "title": "抑制剂分类与作用机理",
+      "content": "竞争性：结构似底物，竞争活性中心，Km↑、Vmax 不变，高 [S] 可解除。非竞争性：结合变构位点，改变构象，Km 不变、Vmax↓，高 [S] 不能解除。反竞争性：只结合 ES 复合物，Km↓、Vmax↓。演示 Lineweaver-Burk 图识别三类抑制。",
+      "duration": 12,
+      "params": { "substrateConc": 5, "temperature": 37, "pH": 7, "enzymeConc": 1, "inhibitorType": 1, "inhibitorConc": 2 }
+    },
+    {
+      "step": 6,
+      "title": "酶在生产生活中的应用",
+      "content": "洗涤酶(耐碱蛋白酶/脂肪酶)→低温洗涤；固定化酶(葡萄糖异构酶)→果糖浆生产，可重复利用；生物传感器(葡萄糖氧化酶)→血糖检测；PCR(Taq 酶)→DNA 扩增；基因工程改造酶→提高稳定性/专一性。",
+      "duration": 8,
+      "params": { "substrateConc": 10, "temperature": 37, "pH": 7, "enzymeConc": 2, "inhibitorType": 0, "inhibitorConc": 0 }
+    },
+    {
+      "step": 7,
       "title": "课堂小结",
-      "content": "知识点梳理，布置课后作业",
-      "duration": 5
+      "content": "核心：酶 = 蛋白质催化剂，高效专一。米氏方程 v = Vmax[S]/(Km+[S])。影响因素：[S]、T、pH、抑制剂、激活剂、酶浓度。抑制识别：竞争性 Km↑ Vmax 不变，非竞争性 Km 不变 Vmax↓。考点：曲线判读、计算、实验设计、应用。布置课后练习。",
+      "duration": 5,
+      "params": { "substrateConc": 5, "temperature": 37, "pH": 7, "enzymeConc": 1, "inhibitorType": 0, "inhibitorConc": 0 }
     }
   ]
 }

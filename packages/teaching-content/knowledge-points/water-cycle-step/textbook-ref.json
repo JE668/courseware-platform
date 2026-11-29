@@ -2,12 +2,12 @@
   "publisher": "People's Education Press",
   "grade": 10,
   "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 30,
-  "figure": "fig3.5",
-  "quote": "教材P40图6.3：Water Cycle Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "subject": "geography",
+  "chapter": "水圈的运动",
+  "section": "水循环",
+  "page": 68,
+  "figure": "fig5.1",
+  "quote": "水循环是水在太阳辐射和重力作用下，在气、水、岩三圈层中不断进行的相变和循环。内陆/海洋/大陆水循环。水量平衡：降水=蒸发+径流(±蓄水量变化)。人类活动影响：城市热岛增强蒸发、水库调节径流、地下水超采",
+  "chapterTitle": "第二章 大气与水环境",
+  "sectionTitle": "第二节 水圈的运动"
 }

@@ -2,33 +2,52 @@
   "steps": [
     {
       "step": 1,
-      "title": "引入现象",
-      "content": "演示实验现象，提出核心问题",
-      "duration": 5
+      "title": "情境引入",
+      "content": "演示：手电筒电容器快速充电照明、相机闪光灯充电过程。提问：为什么充电开始快、后来慢？电容器里存储了什么？",
+      "duration": 3,
+      "params": { "mode": 0, "voltage": 6, "capacitance": 100, "resistance": 10 }
     },
     {
       "step": 2,
-      "title": "参数探究",
-      "content": "调节参数，观察物理量变化",
-      "duration": 15
+      "title": "充电过程探究",
+      "content": "开启充电模式，观察电压/电荷/电流随时间变化曲线。调节 R、C，观察时间常数 τ=RC 对充电速度的影响。引导发现：电压 U = U₀(1-e^(-t/τ))，电流 I = I₀e^(-t/τ)。",
+      "duration": 12,
+      "params": { "mode": 0, "voltage": 6, "capacitance": 100, "resistance": 10 }
     },
     {
       "step": 3,
-      "title": "规律归纳",
-      "content": "总结物理规律，推导公式",
-      "duration": 10
+      "title": "放电过程探究",
+      "content": "切换到放电模式，观察电压/电荷/电流衰减曲线。对比充放电对称性：时间常数相同，电流方向相反。验证 t=τ 时电压降至 37%，电荷量降至 37%。",
+      "duration": 10,
+      "params": { "mode": 1, "voltage": 6, "capacitance": 100, "resistance": 10 }
     },
     {
       "step": 4,
-      "title": "例题演练",
-      "content": "典型例题讲解，强化应用",
-      "duration": 10
+      "title": "参数联动规律",
+      "content": "分别改变 C、R、U₀，观察：(1) C↑ → τ↑，充放电变慢，储存电荷/能量↑；(2) R↑ → τ↑，电流↓；(3) U₀↑ → 终值↑，τ不变。建立物理量联系图。",
+      "duration": 8,
+      "params": { "mode": 0, "voltage": 6, "capacitance": 100, "resistance": 10 }
     },
     {
       "step": 5,
+      "title": "能量视角分析",
+      "content": "展示能量随时间变化：充电时电源做功，一半储存电场能，一半焦耳热损耗；放电时电场能转化为焦耳热。验证 W = ½CU² = ½QU。",
+      "duration": 5,
+      "params": { "mode": 0, "voltage": 6, "capacitance": 100, "resistance": 10 }
+    },
+    {
+      "step": 6,
+      "title": "典型例题演练",
+      "content": "讲解：(1) 多电容器串并联充放电；(2) 传感器实验读图求 τ；(3) 电容器定时电路应用。学生口述解题思路，教师演示验证。",
+      "duration": 10,
+      "params": { "mode": 0, "voltage": 6, "capacitance": 100, "resistance": 10 }
+    },
+    {
+      "step": 7,
       "title": "课堂小结",
-      "content": "知识点梳理，布置课后作业",
-      "duration": 5
+      "content": "梳理核心公式：q=Q(1-e^(-t/τ))、U=U₀(1-e^(-t/τ))、I=I₀e^(-t/τ)、τ=RC、W=½CU²。强调：τ 只与 R、C 有关，与 U₀ 无关。布置课后练习。",
+      "duration": 5,
+      "params": { "mode": 0, "voltage": 6, "capacitance": 100, "resistance": 10 }
     }
   ]
 }

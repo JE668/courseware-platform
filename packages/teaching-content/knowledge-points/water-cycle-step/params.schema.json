@@ -1,41 +1,57 @@
 [
   {
-    "key": "evaporation",
-    "label": "蒸发量",
-    "unit": "mm/yr",
+    "key": "evaporationRate",
+    "label": "蒸发速率",
+    "unit": "mm/d",
     "min": 0,
-    "max": 2000,
-    "step": 50,
-    "default": 800,
-    "affects": [
-      "precipitation"
-    ],
-    "textbookRef": "p18-fig1.3"
+    "max": 20,
+    "step": 0.5,
+    "default": 5,
+    "affects": ["waterVapor", "latentHeat", "humidity"],
+    "textbookRef": "p68-fig5.1"
   },
   {
-    "key": "precipitation",
-    "label": "降水量",
-    "unit": "mm/yr",
+    "key": "precipitationRate",
+    "label": "降水速率",
+    "unit": "mm/d",
     "min": 0,
-    "max": 3000,
-    "step": 50,
-    "default": 1000,
-    "affects": [
-      "runoff"
-    ],
-    "textbookRef": "p19-fig1.4"
+    "max": 50,
+    "step": 1,
+    "default": 5,
+    "affects": ["runoff", "infiltration", "soilMoisture"],
+    "textbookRef": "p69-fig5.2"
   },
   {
-    "key": "infiltration",
-    "label": "下渗量",
-    "unit": "mm/yr",
-    "min": 0,
-    "max": 1000,
-    "step": 50,
-    "default": 300,
-    "affects": [
-      "groundwater"
-    ],
-    "textbookRef": "p19-fig1.5"
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": -20,
+    "max": 40,
+    "step": 1,
+    "default": 20,
+    "affects": ["evaporationRate", "saturationVaporPressure", "phaseChange"],
+    "textbookRef": "p68-fig5.1"
+  },
+  {
+    "key": "landCover",
+    "label": "下垫面类型",
+    "unit": "",
+    "min": 1,
+    "max": 5,
+    "step": 1,
+    "default": 1,
+    "affects": ["infiltration", "runoff", "evapotranspiration"],
+    "textbookRef": "p70-fig5.3"
+  },
+  {
+    "key": "timeDays",
+    "label": "模拟天数",
+    "unit": "d",
+    "min": 1,
+    "max": 365,
+    "step": 1,
+    "default": 30,
+    "affects": ["waterStorage", "cumulativeFlux"],
+    "textbookRef": ""
   }
 ]

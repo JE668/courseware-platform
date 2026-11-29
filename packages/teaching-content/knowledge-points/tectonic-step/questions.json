@@ -1,34 +1,48 @@
 [
   {
     "type": "single",
-    "stem": "下列关于Tectonic Step的叙述正确的是",
+    "stem": "大西洋中脊是典型的哪类板块边界？",
     "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
+      "A. 汇聚边界",
+      "B. 分离边界",
+      "C. 转换边界",
+      "D. 板内边界"
     ],
-    "answer": "C",
-    "difficulty": 2,
-    "knowledgePoint": "Tectonic Step",
+    "answer": "B",
+    "difficulty": 1,
+    "knowledgePoint": "板块边界类型",
     "id": "tectonic-step-q1"
   },
   {
-    "type": "calculation",
-    "stem": "已知条件A、B，求C",
-    "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Tectonic Step",
+    "type": "single",
+    "stem": "根据欧拉极定理，板块运动线速度最大的位置在？",
+    "options": [
+      "A. 欧拉极点",
+      "B. 距欧拉极 90° 的大圆上",
+      "C. 板块中心",
+      "D. 俯冲带"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "欧拉极定理应用",
     "id": "tectonic-step-q2"
   },
   {
-    "type": "experiment",
-    "stem": "设计实验验证Tectonic Step规律",
+    "type": "calculation",
+    "stem": "某板块欧拉极位于 (0°N, 0°E)，角速度 ω = 0.5°/Myr。求：(1) 赤道上 (0°N, 90°E) 点的线速度；(2) 该点运动方位角。地球半径 R = 6371 km。",
     "options": [],
-    "answer": "见解析",
+    "answer": "(1) v = ωRsinΔ = 0.5°/Myr × (π/180) × 6371 km × sin(90°) ≈ 5.56 cm/yr；(2) 运动方位正北(沿经线向北)，或根据右手螺旋法则确定",
     "difficulty": 3,
-    "knowledgePoint": "Tectonic Step",
+    "knowledgePoint": "欧拉极计算线速度",
     "id": "tectonic-step-q3"
+  },
+  {
+    "type": "experiment",
+    "stem": "利用 GPS 数据反演板块运动欧拉极。简述：数据来源、处理步骤、反演原理、结果验证。",
+    "options": [],
+    "answer": "数据：IGS 全球 GPS 站坐标时间序列。处理：去除季节项、跳变、地壳形变残差。反演：最小二乘法拟合 v = ω × r，求解 ω 向量(欧拉极位置+角速度)。验证：残差分析、与 NUVEL-1A 模型对比、预测地震机制解一致性。",
+    "difficulty": 4,
+    "knowledgePoint": "GPS 反演板块运动",
+    "id": "tectonic-step-q4"
   }
 ]

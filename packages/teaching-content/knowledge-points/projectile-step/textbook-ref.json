@@ -3,11 +3,11 @@
   "grade": 10,
   "semester": 1,
   "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 50,
-  "figure": "fig8.3",
-  "quote": "教材P20图6.5：Projectile Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "chapter": "运动学",
+  "section": "抛体运动",
+  "page": 15,
+  "figure": "fig1.4",
+  "quote": "抛体运动是水平匀速运动与竖直向上抛运动的合成。x = v₀cosθ·t，y = v₀sinθ·t - ½gt²；轨迹方程 y = x·tanθ - gx²/(2v₀²cos²θ)，最大射程 θ=45° 时",
+  "chapterTitle": "第一章 运动的描述",
+  "sectionTitle": "第三节 抛体运动"
 }

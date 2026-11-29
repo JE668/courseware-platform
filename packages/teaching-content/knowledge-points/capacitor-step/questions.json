@@ -1,34 +1,48 @@
 [
   {
     "type": "single",
-    "stem": "下列关于Capacitor Step的叙述正确的是",
+    "stem": "某电容器通过电阻充电，当充电时间 t = RC 时，电容器两端电压约为电源电压的多少？",
     "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
+      "A. 37%",
+      "B. 50%",
+      "C. 63%",
+      "D. 86%"
     ],
     "answer": "C",
     "difficulty": 2,
-    "knowledgePoint": "Capacitor Step",
+    "knowledgePoint": "电容器充电规律",
     "id": "capacitor-step-q1"
   },
   {
-    "type": "calculation",
-    "stem": "已知条件A、B，求C",
-    "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Capacitor Step",
+    "type": "single",
+    "stem": "电容器放电回路中，若电阻增大，下列物理量变化正确的是？",
+    "options": [
+      "A. 时间常数增大，放电电流初值增大",
+      "B. 时间常数增大，放电电流初值减小",
+      "C. 时间常数减小，放电电流初值增大",
+      "D. 时间常数减小，放电电流初值减小"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "电容器放电规律",
     "id": "capacitor-step-q2"
   },
   {
-    "type": "experiment",
-    "stem": "设计实验验证Capacitor Step规律",
+    "type": "calculation",
+    "stem": "已知 C = 100μF，R = 10kΩ，U₀ = 6V。求：(1) 时间常数 τ；(2) 充电 0.5s 后电容器电荷量；(3) 充电 1s 后电容器储存的能量。",
     "options": [],
-    "answer": "见解析",
+    "answer": "(1) τ = RC = 1s；(2) q = CU₀(1-e^(-0.5)) ≈ 0.39mC；(3) W = ½CU² = ½C[U₀(1-e^(-1))]² ≈ 0.72mJ",
     "difficulty": 3,
-    "knowledgePoint": "Capacitor Step",
+    "knowledgePoint": "电容器充放电计算",
     "id": "capacitor-step-q3"
+  },
+  {
+    "type": "experiment",
+    "stem": "利用传感器实验研究电容器充放电规律，画出 U-t 图像，如何从图像中测定时间常数？",
+    "options": [],
+    "answer": "充电：电压达到 U₀ × 63% 所需时间；放电：电压降至 U₀ × 37% 所需时间。均为 τ = RC。",
+    "difficulty": 3,
+    "knowledgePoint": "电容器充放电实验",
+    "id": "capacitor-step-q4"
   }
 ]

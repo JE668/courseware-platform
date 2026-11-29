@@ -1,42 +1,46 @@
 [
   {
     "key": "mass",
-    "label": "质量",
+    "label": "物体质量",
     "unit": "kg",
     "min": 0.1,
     "max": 5,
     "step": 0.1,
     "default": 1,
-    "affects": [
-      "centripetalForce"
-    ],
-    "textbookRef": "p28-fig4.1"
+    "affects": ["centripetalForce", "tension", "normalForce"],
+    "textbookRef": "p22-fig2.1"
   },
   {
     "key": "radius",
-    "label": "半径",
+    "label": "回转半径",
     "unit": "m",
-    "min": 0.1,
-    "max": 10,
+    "min": 0.2,
+    "max": 3,
     "step": 0.1,
-    "default": 2,
-    "affects": [
-      "centripetalForce",
-      "angularVelocity"
-    ],
-    "textbookRef": "p28-fig4.1"
+    "default": 1,
+    "affects": ["centripetalForce", "angularVelocity", "period"],
+    "textbookRef": "p22-fig2.1"
   },
   {
     "key": "angularVelocity",
     "label": "角速度",
     "unit": "rad/s",
-    "min": 0.1,
-    "max": 20,
+    "min": 0.5,
+    "max": 10,
     "step": 0.1,
     "default": 3,
-    "affects": [
-      "centripetalForce"
-    ],
-    "textbookRef": "p28-fig4.1"
+    "affects": ["centripetalForce", "linearVelocity", "period"],
+    "textbookRef": "p23-fig2.2"
+  },
+  {
+    "key": "scenario",
+    "label": "运动场景",
+    "unit": "",
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "default": 1,
+    "affects": ["forceAnalysis", "criticalCondition"],
+    "textbookRef": "p24-fig2.3"
   }
 ]

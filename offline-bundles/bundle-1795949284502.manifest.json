@@ -1,0 +1,21 @@
+{
+  "bundleId": "bundle-1795949284502",
+  "name": "Courseware Offline Bundle 1.0.0",
+  "description": "包含 54 个知识点的离线教学包",
+  "version": "1.0.0",
+  "size": 408812,
+  "checksum": "67e3d904bf248f991d780e26ed91df9c66350a4d4e5d45a9b1673321061559f4",
+  "subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography"
+  ],
+  "grades": [
+    10,
+    11,
+    12
+  ],
+  "simUnitCount": 54,
+  "createdAt": "2026-11-29T10:48:04.502Z"
+}

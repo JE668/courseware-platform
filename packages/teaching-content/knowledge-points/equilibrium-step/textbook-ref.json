@@ -1,13 +1,13 @@
 {
   "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 41,
-  "figure": "fig5.4",
-  "quote": "教材P57图5.1：Equilibrium Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "grade": 11,
+  "semester": 2,
+  "subject": "chemistry",
+  "chapter": "化学反应速率与化学平衡",
+  "section": "化学平衡",
+  "page": 50,
+  "figure": "fig2.3",
+  "quote": "可逆反应在一定条件下，正逆反应速率相等，各组分浓度不再变化，达到化学平衡。平衡常数 Kc = [C]^c[D]^d/[A]^a[B]^b(仅与温度有关)。勒夏特列原理：改变条件，平衡向减弱变化方向移动",
+  "chapterTitle": "第二章 化学反应速率与化学平衡",
+  "sectionTitle": "第二节 化学平衡"
 }

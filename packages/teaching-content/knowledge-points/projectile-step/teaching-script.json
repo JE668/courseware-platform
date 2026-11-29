@@ -2,33 +2,52 @@
   "steps": [
     {
       "step": 1,
-      "title": "引入现象",
-      "content": "演示实验现象，提出核心问题",
-      "duration": 5
+      "title": "情境引入",
+      "content": "展示：篮球投篮、大炮发射、航天器发射、喷泉抛物线。核心问题：为什么抛出的物体都画出抛物线？如何预测落点？",
+      "duration": 3,
+      "params": { "initialVelocity": 20, "launchAngle": 45, "initialHeight": 0, "airResistance": 0, "showComponents": 1 }
     },
     {
       "step": 2,
-      "title": "参数探究",
-      "content": "调节参数，观察物理量变化",
-      "duration": 15
+      "title": "运动分解与合成",
+      "content": "演示：抛体运动 = 水平匀速(vₓ=v₀cosθ) + 竖直上抛(vᵧ=v₀sinθ-gt)。推导：x=v₀cosθ·t，y=v₀sinθ·t-½gt²。消去 t 得轨迹方程：y = x·tanθ - gx²/(2v₀²cos²θ) → 抛物线。",
+      "duration": 10,
+      "params": { "initialVelocity": 20, "launchAngle": 45, "initialHeight": 0, "airResistance": 0, "showComponents": 1 }
     },
     {
       "step": 3,
-      "title": "规律归纳",
-      "content": "总结物理规律，推导公式",
-      "duration": 10
+      "title": "关键物理量：射程/高度/飞行时间",
+      "content": "地面发射(H=0)：T = 2v₀sinθ/g，H_max = v₀²sin²θ/2g，R = v₀²sin2θ/g。最大射程 θ=45°。互补角(θ, 90°-θ)射程相同。开启分量显示：观察 vₓ 恒定，vᵧ 线性减小再增大。",
+      "duration": 10,
+      "params": { "initialVelocity": 20, "launchAngle": 45, "initialHeight": 0, "airResistance": 0, "showComponents": 1 }
     },
     {
       "step": 4,
-      "title": "例题演练",
-      "content": "典型例题讲解，强化应用",
-      "duration": 10
+      "title": "台上/斜面/高度差：通用解法",
+      "content": "初始高度 h ≠ 0：竖直位移 -h = v₀sinθ·t - ½gt² 解 t，再求 x。斜面着落：y = x·tanα 联立轨迹方程。演示：调节 initialHeight、launchAngle，观察落点偏移。强调：分解→列方程→联立的通用套路。",
+      "duration": 10,
+      "params": { "initialVelocity": 20, "launchAngle": 30, "initialHeight": 10, "airResistance": 0, "showComponents": 1 }
     },
     {
       "step": 5,
+      "title": "空气阻力影响：真实轨迹",
+      "content": "开启 airResistance：轨迹不对称、下落更陡、射程减小、出现终端速度。对比无阻力/有阻力轨迹。说明：实际弹道需数值积分(龙格-库塔)，考试近似忽略阻力。展示高尔夫球/炮弹的真实弹道修正。",
+      "duration": 8,
+      "params": { "initialVelocity": 30, "launchAngle": 45, "initialHeight": 0, "airResistance": 0.05, "showComponents": 0 }
+    },
+    {
+      "step": 6,
+      "title": "典型题型与技巧",
+      "content": "三大模型：(1) 地面发射求极值/互补角；(2) 台上/平台发射；(3) 斜面/曲面着落(切线条件)。技巧：位移公式法、推导公式法、运动合成法(平抛+竖直)。演示：切线着落条件 tanθ = dy/dx。",
+      "duration": 10,
+      "params": { "initialVelocity": 25, "launchAngle": 40, "initialHeight": 0, "airResistance": 0, "showComponents": 1 }
+    },
+    {
+      "step": 7,
       "title": "课堂小结",
-      "content": "知识点梳理，布置课后作业",
-      "duration": 5
+      "content": "核心：分解合成思想。公式：x=v₀cosθ·t, y=v₀sinθ·t-½gt², y=x·tanθ-gx²/(2v₀²cos²θ)。关键点：水平匀速、竖直匀变速、轨迹抛物线。考点：射程/高度/时间计算、斜面着落、空气阻力定性。布置课后练习。",
+      "duration": 5,
+      "params": { "initialVelocity": 20, "launchAngle": 45, "initialHeight": 0, "airResistance": 0, "showComponents": 1 }
     }
   ]
 }

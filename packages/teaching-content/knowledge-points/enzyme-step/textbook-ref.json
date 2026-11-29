@@ -1,13 +1,13 @@
 {
   "publisher": "People's Education Press",
   "grade": 10,
-  "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 21,
-  "figure": "fig10.1",
-  "quote": "教材P55图4.2：Enzyme Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "semester": 2,
+  "subject": "biology",
+  "chapter": "细胞的物质输入和输出",
+  "section": "酶降低反应活化能",
+  "page": 34,
+  "figure": "fig3.1",
+  "quote": "酶是生物催化剂，绝大多数是蛋白质，少数是 RNA。酶具有高效性、专一性、在适宜条件下活性最高。米氏方程：v = Vmax[S]/(Km+[S])。竞争性抑制：Km↑、Vmax 不变；非竞争性抑制：Km 不变、Vmax↓",
+  "chapterTitle": "第三章 细胞的代谢",
+  "sectionTitle": "第一节 酶降低反应活化能"
 }
