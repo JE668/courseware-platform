@@ -1,0 +1,40 @@
+{
+  "name": "courseware-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:*\"",
+    "dev:api": "npm run dev --workspace=packages/teacher-api",
+    "dev:viewer": "npm run dev --workspace=packages/student-viewer",
+    "build": "npm run build --workspaces",
+    "build:api": "npm run build --workspace=packages/teacher-api",
+    "build:viewer": "npm run build --workspace=packages/student-viewer",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "db:generate": "npm run db:generate --workspace=packages/db",
+    "db:push": "npm run db:push --workspace=packages/db",
+    "db:migrate": "npm run db:migrate --workspace=packages/db",
+    "db:studio": "npm run db:studio --workspace=packages/db",
+    "migrate:tongjiang": "tsx scripts/migrate-from-tongjiang.ts",
+    "import:knowledge": "tsx scripts/import-knowledge-points.ts",
+    "init:admin": "tsx scripts/init-admin.ts",
+    "backup": "tsx scripts/backup.ts",
+    "offline:bundle": "tsx scripts/offline-bundle.ts"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^20.19.43",
+    "concurrently": "^8.2.2",
+    "jsdom": "^31.0.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

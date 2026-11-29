@@ -1,0 +1,18 @@
+{
+  "name": "@courseware/blender-pipeline",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "程序化建模脚本模板 - 用于在 Blender 中生成课件 3D 模型",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo blender-pipeline: no build step",
+    "generate:physics": "blender --background --python scripts/generate_physics.py",
+    "generate:chemistry": "blender --background --python scripts/generate_chemistry.py",
+    "generate:biology": "blender --background --python scripts/generate_biology.py",
+    "generate:geography": "blender --background --python scripts/generate_geography.py",
+    "export:all": "npm run generate:physics && npm run generate:chemistry && npm run generate:biology && npm run generate:geography"
+  },
+  "devDependencies": {},
+  "keywords": ["blender", "3d", "procedural", "courseware"],
+  "license": "CC-BY-NC-4.0"
+}

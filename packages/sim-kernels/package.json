@@ -1,0 +1,26 @@
+{
+  "name": "@courseware/sim-kernels",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./physics": "./dist/physics/index.js",
+    "./chemistry": "./dist/chemistry/index.js",
+    "./biology": "./dist/biology/index.js",
+    "./geography": "./dist/geography/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@courseware/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.3.0"
+  }
+}

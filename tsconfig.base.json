@@ -1,0 +1,56 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": [
+      "ES2022"
+    ],
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": false,
+    "baseUrl": ".",
+    "paths": {
+      "@courseware/core/*": [
+        "packages/core/src/*"
+      ],
+      "@courseware/core/sim-core": [
+        "packages/core/src/sim-core.ts"
+      ],
+      "@courseware/sim-kernels/*": [
+        "packages/sim-kernels/src/*"
+      ],
+      "@courseware/three-world/*": [
+        "packages/three-world/src/*"
+      ],
+      "@courseware/console-ui/*": [
+        "packages/console-ui/src/*"
+      ],
+      "@courseware/teaching-content/*": [
+        "packages/teaching-content/*"
+      ],
+      "@courseware/teacher-api/*": [
+        "packages/teacher-api/src/*"
+      ],
+      "@courseware/student-viewer/*": [
+        "packages/student-viewer/src/*"
+      ],
+      "@courseware/shared/*": [
+        "packages/core/src/*"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  teacher-api:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/courseware-platform-teacher-api:${IMAGE_TAG:-latest}
+    container_name: courseware-teacher-api
+    restart: unless-stopped
+    ports:
+      - "33001:3001"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/courseware
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_IN=7d
+      - CORS_ORIGIN=https://${DOMAIN}
+      - RATE_LIMIT_WINDOW_MS=60000
+      - RATE_LIMIT_MAX_REQUESTS=100
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  console-ui:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/courseware-platform-console-ui:${IMAGE_TAG:-latest}
+    container_name: courseware-console-ui
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - teacher-api
+
+  student-viewer:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/courseware-platform-student-viewer:${IMAGE_TAG:-latest}
+    container_name: courseware-student-viewer
+    restart: unless-stopped
+    ports:
+      - "33080:80"
+    depends_on:
+      - teacher-api
+
+  db:
+    image: postgres:16-alpine
+    container_name: courseware-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=courseware
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d courseware"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

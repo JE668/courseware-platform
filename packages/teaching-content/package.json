@@ -1,0 +1,19 @@
+{
+  "name": "@courseware/teaching-content",
+  "version": "1.0.0",
+  "description": "54 knowledge point content packages for courseware platform",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "echo 'teaching-content: no build step (static JSON only)'",
+    "dev": "echo 'teaching-content: no dev server'",
+    "lint": "eslint . --ext .ts",
+    "test": "echo 'teaching-content: no tests'"
+  },
+  "keywords": ["courseware", "teaching-content", "knowledge-points"],
+  "author": "",
+  "license": "CC-BY-NC-4.0",
+  "publishConfig": {
+    "access": "restricted"
+  }
+}

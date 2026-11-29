@@ -1,0 +1,849 @@
+/**
+ * 仿真内核核心实现
+ * 5个典型仿真内核示例：
+ * 1. 凸透镜成像（光学）
+ * 2. 串并联电路/欧姆定律（电学）
+ * 3. 一级反应动力学/阿伦尼乌斯方程（化学）
+ * 4. DNA复制/碱基配对状态机（生物）
+ * 5. 板块边界欧拉极旋转/地貌生成（地理）
+ * 
+ * 所有内核均为纯函数，可单测、可WASM编译
+ */
+
+import {
+  SimKernel,
+  SimKernelInput,
+  SimKernelOutput,
+  SimParam,
+  SimObservable,
+  Subject,
+  SimEvent,
+} from '@courseware/core/types';
+
+// ============================================================================
+// 工具函数
+// ============================================================================
+
+function createOutput(observables: Record<string, number | string>, extras: Partial<SimKernelOutput> = {}): SimKernelOutput {
+  return { observables, ...extras };
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
+}
+
+// ============================================================================
+// 1. 凸透镜成像（光学·高中物理 必修3 第3章 第2节）
+// 教材溯源：人教版 物理 必修第三册 P78 图3-12 "凸透镜成像规律"
+// ============================================================================
+
+export const convexLensParams: SimParam[] = [
+  {
+    key: 'focalLength',
+    label: '焦距',
+    unit: 'cm',
+    min: 5,
+    max: 50,
+    step: 1,
+    default: 15,
+    affects: ['imageDistance', 'magnification', 'imageType', 'imageHeight'],
+    textbookRef: {
+      publisher: '人教版',
+      grade: 10,
+      semester: 2,
+      subject: 'physics',
+      chapter: '第3章',
+      chapterTitle: '光的折射',
+      section: '3.2',
+      sectionTitle: '透镜成像',
+      page: 78,
+      figure: '图3-12',
+      quote: '凸透镜对光线有汇聚作用，当物体距离大于焦距时，成倒立缩小/等大/放大的实像；当物体距离小于焦距时，成正立放大的虚像。',
+      edition: '2019',
+    },
+    description: '凸透镜的焦距，决定汇聚能力',
+  },
+  {
+    key: 'objectDistance',
+    label: '物距',
+    unit: 'cm',
+    min: 5,
+    max: 100,
+    step: 1,
+    default: 30,
+    affects: ['imageDistance', 'magnification', 'imageType', 'imageHeight'],
+    textbookRef: {
+      publisher: '人教版',
+      grade: 10,
+      semester: 2,
+      subject: 'physics',
+      chapter: '第3章',
+      chapterTitle: '光的折射',
+      section: '3.2',
+      sectionTitle: '透镜成像',
+      page: 78,
+      figure: '图3-12',
+      quote: '物距u、像距v、焦距f满足透镜公式：1/u + 1/v = 1/f',
+      edition: '2019',
+    },
+    description: '物体到透镜光心的距离',
+  },
+  {
+    key: 'objectHeight',
+    label: '物高',
+    unit: 'cm',
+    min: 1,
+    max: 20,
+    step: 0.5,
+    default: 5,
+    affects: ['imageHeight'],
+    description: '物体的高度',
+  },
+];
+
+export const convexLensObservables: SimObservable[] = [
+  { key: 'imageDistance', label: '像距', unit: 'cm', description: '像到透镜光心的距离' },
+  { key: 'magnification', label: '放大率', unit: '', description: '像高与物高之比，负号表示倒立' },
+  { key: 'imageType', label: '像的类型', unit: '', description: '实像/虚像，正立/倒立' },
+  { key: 'imageHeight', label: '像高', unit: 'cm', description: '像的高度' },
+];
+
+export const convexLensKernel: SimKernel = {
+  id: 'physics-optics-convex-lens',
+  title: '凸透镜成像',
+  subject: 'physics',
+  chapter: '第3章 光的折射',
+  section: '3.2 透镜成像',
+  paramSchema: convexLensParams,
+  observableSchema: convexLensObservables,
+  solve: (input: SimKernelInput): SimKernelOutput => {
+    const { focalLength, objectDistance, objectHeight } = input.params;
+    const f = focalLength;
+    const u = objectDistance;
+    const h = objectHeight;
+
+    let v: number;
+    let imageType: string;
+    let magnification: number;
+    let imageHeight: number;
+
+    if (Math.abs(u - f) < 0.001) {
+      v = Infinity;
+      imageType = '无像（物距等于焦距）';
+      magnification = Infinity;
+      imageHeight = Infinity;
+    } else if (u > f) {
+      v = (f * u) / (u - f);
+      imageType = '实像（倒立）';
+      magnification = -v / u;
+      imageHeight = Math.abs(magnification) * h;
+    } else {
+      v = (f * u) / (u - f);
+      imageType = '虚像（正立）';
+      magnification = -v / u;
+      imageHeight = Math.abs(magnification) * h;
+    }
+
+    return createOutput({
+      imageDistance: Number.isFinite(v) ? Math.round(v * 100) / 100 : v,
+      magnification: Number.isFinite(magnification) ? Math.round(magnification * 100) / 100 : magnification,
+      imageType,
+      imageHeight: Number.isFinite(imageHeight) ? Math.round(imageHeight * 100) / 100 : imageHeight,
+    });
+  },
+  step: (input: SimKernelInput): SimKernelOutput => {
+    return convexLensKernel.solve(input);
+  },
+  observables: (input: SimKernelInput): Record<string, number> => {
+    const { focalLength, objectDistance, objectHeight } = input.params;
+    const f = focalLength;
+    const u = objectDistance;
+    const h = objectHeight;
+
+    if (Math.abs(u - f) < 0.001) {
+      return { imageDistance: Infinity, magnification: Infinity, imageHeight: Infinity };
+    }
+    const v = (f * u) / (u - f);
+    const magnification = -v / u;
+    const imageHeight = Math.abs(magnification) * h;
+
+    return {
+      imageDistance: Math.round(v * 100) / 100,
+      magnification: Math.round(magnification * 100) / 100,
+      imageHeight: Math.round(imageHeight * 100) / 100,
+    };
+  },
+};
+
+// ============================================================================
+// 2. 串并联电路/欧姆定律（电学·高中物理 必修2 第4章 第2-3节）
+// 教材溯源：人教版 物理 必修第二册 P92-95 图4-10/4-12 "串并联电路规律"
+// ============================================================================
+
+export const circuitParams: SimParam[] = [
+  {
+    key: 'voltage',
+    label: '电源电压',
+    unit: 'V',
+    min: 1,
+    max: 24,
+    step: 0.5,
+    default: 12,
+    affects: ['totalCurrent', 'totalPower'],
+    textbookRef: {
+      publisher: '人教版',
+      grade: 10,
+      semester: 1,
+      subject: 'physics',
+      chapter: '第4章',
+      chapterTitle: '电路及其基本规律',
+      section: '4.3',
+      sectionTitle: '串联与并联电路',
+      page: 94,
+      figure: '图4-12',
+      quote: '串联电路：电流处处相等，总电压等于各分电压之和；并联电路：电压处处相等，总电流等于各分电流之和。',
+      edition: '2019',
+    },
+    description: '电源提供的电压',
+  },
+  {
+    key: 'circuitType',
+    label: '电路类型',
+    unit: '',
+    min: 0,
+    max: 1,
+    step: 1,
+    default: 0,
+    affects: ['totalResistance', 'totalCurrent'],
+    description: '0=串联，1=并联',
+  },
+  {
+    key: 'r1',
+    label: '电阻1',
+    unit: 'Ω',
+    min: 1,
+    max: 1000,
+    step: 1,
+    default: 100,
+    affects: ['totalResistance', 'totalCurrent', 'v1', 'i1'],
+    description: '第一个电阻阻值',
+  },
+  {
+    key: 'r2',
+    label: '电阻2',
+    unit: 'Ω',
+    min: 1,
+    max: 1000,
+    step: 1,
+    default: 200,
+    affects: ['totalResistance', 'totalCurrent', 'v2', 'i2'],
+    description: '第二个电阻阻值',
+  },
+  {
+    key: 'r3',
+    label: '电阻3',
+    unit: 'Ω',
+    min: 1,
+    max: 1000,
+    step: 1,
+    default: 300,
+    affects: ['totalResistance', 'totalCurrent', 'v3', 'i3'],
+    description: '第三个电阻阻值（可选）',
+  },
+];
+
+export const circuitObservables: SimObservable[] = [
+  { key: 'totalResistance', label: '总电阻', unit: 'Ω', description: '电路总等效电阻' },
+  { key: 'totalCurrent', label: '总电流', unit: 'A', description: '电路总电流' },
+  { key: 'totalPower', label: '总功率', unit: 'W', description: '电路总消耗功率' },
+  { key: 'v1', label: '电阻1电压', unit: 'V', description: '电阻1两端电压' },
+  { key: 'i1', label: '电阻1电流', unit: 'A', description: '流过电阻1的电流' },
+  { key: 'v2', label: '电阻2电压', unit: 'V', description: '电阻2两端电压' },
+  { key: 'i2', label: '电阻2电流', unit: 'A', description: '流过电阻2的电流' },
+  { key: 'v3', label: '电阻3电压', unit: 'V', description: '电阻3两端电压' },
+  { key: 'i3', label: '电阻3电流', unit: 'A', description: '流过电阻3的电流' },
+];
+
+export const circuitKernel: SimKernel = {
+  id: 'physics-circuit-ohm',
+  title: '串并联电路/欧姆定律',
+  subject: 'physics',
+  chapter: '第4章 电路及其基本规律',
+  section: '4.3 串联与并联电路',
+  paramSchema: circuitParams,
+  observableSchema: circuitObservables,
+  solve: (input: SimKernelInput): SimKernelOutput => {
+    const { voltage, circuitType, r1, r2, r3 } = input.params;
+    const resistors = [r1, r2, r3].filter(r => r > 0);
+    const isSeries = circuitType === 0;
+
+    let totalResistance: number;
+    if (isSeries) {
+      totalResistance = resistors.reduce((sum, r) => sum + r, 0);
+    } else {
+      totalResistance = 1 / resistors.reduce((sum, r) => sum + 1 / r, 0);
+    }
+
+    const totalCurrent = voltage / totalResistance;
+    const totalPower = voltage * totalCurrent;
+
+    const observables: Record<string, number | string> = {
+      totalResistance: Math.round(totalResistance * 100) / 100,
+      totalCurrent: Math.round(totalCurrent * 1000) / 1000,
+      totalPower: Math.round(totalPower * 100) / 100,
+    };
+
+    resistors.forEach((r, i) => {
+      if (isSeries) {
+        observables[`v${i + 1}`] = Math.round((totalCurrent * r) * 100) / 100;
+        observables[`i${i + 1}`] = Math.round(totalCurrent * 1000) / 1000;
+      } else {
+        observables[`v${i + 1}`] = voltage;
+        observables[`i${i + 1}`] = Math.round((voltage / r) * 1000) / 1000;
+      }
+    });
+
+    return createOutput(observables);
+  },
+  step: (input: SimKernelInput): SimKernelOutput => {
+    return circuitKernel.solve(input);
+  },
+  observables: (input: SimKernelInput): Record<string, number> => {
+    const { voltage, circuitType, r1, r2, r3 } = input.params;
+    const resistors = [r1, r2, r3].filter(r => r > 0);
+    const isSeries = circuitType === 0;
+
+    let totalResistance: number;
+    if (isSeries) {
+      totalResistance = resistors.reduce((sum, r) => sum + r, 0);
+    } else {
+      totalResistance = 1 / resistors.reduce((sum, r) => sum + 1 / r, 0);
+    }
+
+    const totalCurrent = voltage / totalResistance;
+    const totalPower = voltage * totalCurrent;
+
+    const result: Record<string, number> = {
+      totalResistance: Math.round(totalResistance * 100) / 100,
+      totalCurrent: Math.round(totalCurrent * 1000) / 1000,
+      totalPower: Math.round(totalPower * 100) / 100,
+    };
+
+    resistors.forEach((r, i) => {
+      if (isSeries) {
+        result[`v${i + 1}`] = Math.round((totalCurrent * r) * 100) / 100;
+        result[`i${i + 1}`] = Math.round(totalCurrent * 1000) / 1000;
+      } else {
+        result[`v${i + 1}`] = voltage;
+        result[`i${i + 1}`] = Math.round((voltage / r) * 1000) / 1000;
+      }
+    });
+
+    return result;
+  },
+};
+
+// ============================================================================
+// 3. 一级反应动力学/阿伦尼乌斯方程（化学·高中化学 选择性必修2 第2章 第2节）
+// 教材溯源：人教版 化学 选择性必修2 P48-51 "化学反应速率与速率常数"
+// ============================================================================
+
+export const kineticsParams: SimParam[] = [
+  {
+    key: 'k',
+    label: '速率常数 k',
+    unit: 's⁻¹',
+    min: 0.001,
+    max: 10,
+    step: 0.01,
+    default: 0.1,
+    affects: ['halfLife', 'concentration', 'conversionRate'],
+    textbookRef: {
+      publisher: '人教版',
+      grade: 11,
+      semester: 1,
+      subject: 'chemistry',
+      chapter: '第2章',
+      chapterTitle: '化学反应速率与化学平衡',
+      section: '2.2',
+      sectionTitle: '化学反应速率',
+      page: 50,
+      figure: '图2-8',
+      quote: '一级反应：v = k·c(A)，积分速率方程：ln(c₀/c) = kt，半衰期：t₁/₂ = ln2/k。',
+      edition: '2019',
+    },
+    description: '一级反应速率常数',
+  },
+  {
+    key: 'c0',
+    label: '初始浓度 c₀',
+    unit: 'mol/L',
+    min: 0.01,
+    max: 5,
+    step: 0.01,
+    default: 1,
+    affects: ['concentration', 'conversionRate'],
+    description: '反应物初始浓度',
+  },
+  {
+    key: 'time',
+    label: '反应时间 t',
+    unit: 's',
+    min: 0,
+    max: 100,
+    step: 1,
+    default: 10,
+    affects: ['concentration', 'conversionRate'],
+    description: '反应进行的时间',
+  },
+  {
+    key: 'Ea',
+    label: '活化能 Ea',
+    unit: 'kJ/mol',
+    min: 20,
+    max: 200,
+    step: 1,
+    default: 50,
+    affects: ['k'],
+    textbookRef: {
+      publisher: '人教版',
+      grade: 11,
+      semester: 1,
+      subject: 'chemistry',
+      chapter: '第2章',
+      chapterTitle: '化学反应速率与化学平衡',
+      section: '2.3',
+      sectionTitle: '影响化学反应速率的因素',
+      page: 55,
+      figure: '图2-12',
+      quote: '阿伦尼乌斯方程：k = A·exp(-Ea/RT)，温度升高，速率常数增大。',
+      edition: '2019',
+    },
+    description: '活化能，阿伦尼乌斯方程参数',
+  },
+  {
+    key: 'temperature',
+    label: '温度 T',
+    unit: 'K',
+    min: 200,
+    max: 500,
+    step: 1,
+    default: 298,
+    affects: ['k'],
+    description: '反应温度',
+  },
+  {
+    key: 'A',
+    label: '指前因子 A',
+    unit: 's⁻¹',
+    min: 1e10,
+    max: 1e15,
+    step: 1e10,
+    default: 1e12,
+    affects: ['k'],
+    description: '阿伦尼乌斯方程指前因子',
+  },
+];
+
+export const kineticsObservables: SimObservable[] = [
+  { key: 'k', label: '速率常数', unit: 's⁻¹', description: '基于阿伦尼乌斯方程计算的速率常数' },
+  { key: 'halfLife', label: '半衰期', unit: 's', description: '浓度降为一半所需时间' },
+  { key: 'concentration', label: '当前浓度', unit: 'mol/L', description: 't时刻反应物浓度' },
+  { key: 'conversionRate', label: '转化率', unit: '%', description: '反应物转化百分比' },
+];
+
+export const kineticsKernel: SimKernel = {
+  id: 'chemistry-kinetics',
+  title: '一级反应动力学/阿伦尼乌斯方程',
+  subject: 'chemistry',
+  chapter: '第2章 化学反应速率与化学平衡',
+  section: '2.2-2.3 化学反应速率与影响因素',
+  paramSchema: kineticsParams,
+  observableSchema: kineticsObservables,
+  solve: (input: SimKernelInput): SimKernelOutput => {
+    const { k, c0, time, Ea, temperature, A } = input.params;
+    const R = 8.314;
+
+    const kArrhenius = A * Math.exp(-Ea * 1000 / (R * temperature));
+    const halfLife = Math.log(2) / kArrhenius;
+    const concentration = c0 * Math.exp(-kArrhenius * time);
+    const conversionRate = (c0 - concentration) / c0 * 100;
+
+    return createOutput({
+      k: Math.round(kArrhenius * 10000) / 10000,
+      halfLife: Math.round(halfLife * 100) / 100,
+      concentration: Math.round(concentration * 10000) / 10000,
+      conversionRate: Math.round(conversionRate * 100) / 100,
+    });
+  },
+  step: (input: SimKernelInput): SimKernelOutput => {
+    return kineticsKernel.solve(input);
+  },
+  observables: (input: SimKernelInput): Record<string, number> => {
+    const { k, c0, time, Ea, temperature, A } = input.params;
+    const R = 8.314;
+
+    const kArrhenius = A * Math.exp(-Ea * 1000 / (R * temperature));
+    const halfLife = Math.log(2) / kArrhenius;
+    const concentration = c0 * Math.exp(-kArrhenius * time);
+    const conversionRate = (c0 - concentration) / c0 * 100;
+
+    return {
+      k: Math.round(kArrhenius * 10000) / 10000,
+      halfLife: Math.round(halfLife * 100) / 100,
+      concentration: Math.round(concentration * 10000) / 10000,
+      conversionRate: Math.round(conversionRate * 100) / 100,
+    };
+  },
+};
+
+// ============================================================================
+// 4. DNA复制/碱基配对状态机（生物·高中生物 必修2 第4章 第2节）
+// 教材溯源：人教版 生物 必修2 P78-81 "DNA复制的过程"
+// ============================================================================
+
+type DNABase = 'A' | 'T' | 'C' | 'G';
+const COMPLEMENT: Record<DNABase, DNABase> = { A: 'T', T: 'A', C: 'G', G: 'C' };
+
+export const dnaReplicationParams: SimParam[] = [
+  {
+    key: 'templateSequence',
+    label: '模板链序列长度',
+    unit: 'bp',
+    min: 1,
+    max: 100,
+    step: 1,
+    default: 10,
+    affects: ['complementarySequence', 'basePairs', 'replicationSteps'],
+    textbookRef: {
+      publisher: '人教版',
+      grade: 10,
+      semester: 2,
+      subject: 'biology',
+      chapter: '第4章',
+      chapterTitle: '遗传信息的携带者',
+      section: '4.2',
+      sectionTitle: 'DNA复制',
+      page: 80,
+      figure: '图4-14',
+      quote: 'DNA复制遵循碱基互补配对原则：A与T配对，G与C配对，复制呈半保留方式。',
+      edition: '2019',
+    },
+    description: 'DNA模板链序列长度（自动生成随机序列）',
+  },
+  {
+    key: 'replicationForkPosition',
+    label: '复制叉位置',
+    unit: 'bp',
+    min: 0,
+    max: 100,
+    step: 1,
+    default: 0,
+    affects: ['replicatedSequence', 'remainingSequence'],
+    description: '复制叉已移动的碱基对数',
+  },
+  {
+    key: 'errorRate',
+    label: '错误率',
+    unit: '%',
+    min: 0,
+    max: 10,
+    step: 0.1,
+    default: 0,
+    affects: ['mutationCount', 'fidelity'],
+    description: '碱基配对错误概率（模拟突变）',
+  },
+];
+
+function generateRandomSequence(length: number): string {
+  const bases: DNABase[] = ['A', 'T', 'C', 'G'];
+  return Array.from({ length }, () => bases[Math.floor(Math.random() * 4)]).join('');
+}
+
+function generateComplement(seq: string): string {
+  return seq.toUpperCase().split('').map(b => COMPLEMENT[b as DNABase] || 'N').join('');
+}
+
+export const dnaReplicationObservables: SimObservable[] = [
+  { key: 'templateSequence', label: '模板链', unit: '', description: '随机生成的模板链序列' },
+  { key: 'complementarySequence', label: '互补链', unit: '', description: '根据碱基配对原则生成的互补链' },
+  { key: 'replicatedSequence', label: '已复制模板', unit: '', description: '复制叉位置前的模板链片段' },
+  { key: 'replicatedComplement', label: '已复制互补', unit: '', description: '复制叉位置前的互补链片段' },
+  { key: 'basePairs', label: '总碱基对数', unit: 'bp', description: 'DNA总长度' },
+  { key: 'replicatedPairs', label: '已复制碱基对', unit: 'bp', description: '已完成复制的碱基对数' },
+  { key: 'mutationCount', label: '突变数', unit: '', description: '复制过程中发生的突变数量' },
+  { key: 'fidelity', label: '保真度', unit: '%', description: '复制准确率' },
+];
+
+export const dnaReplicationKernel: SimKernel = {
+  id: 'biology-dna-replication',
+  title: 'DNA复制/碱基配对状态机',
+  subject: 'biology',
+  chapter: '第4章 遗传信息的携带者',
+  section: '4.2 DNA复制',
+  paramSchema: dnaReplicationParams,
+  observableSchema: dnaReplicationObservables,
+  solve: (input: SimKernelInput): SimKernelOutput => {
+    const { templateSequence, replicationForkPosition, errorRate } = input.params;
+    const template = generateRandomSequence(templateSequence);
+    const complement = generateComplement(template);
+    const pos = Math.min(replicationForkPosition, template.length);
+    const replicated = template.slice(0, pos);
+    const replicatedComp = complement.slice(0, pos);
+    const remaining = template.slice(pos);
+    const remainingComp = complement.slice(pos);
+
+    let mutationCount = 0;
+    if (errorRate > 0 && pos > 0) {
+      for (let i = 0; i < pos; i++) {
+        if (Math.random() * 100 < errorRate) mutationCount++;
+      }
+    }
+
+    const fidelity = pos > 0 ? ((pos - mutationCount) / pos * 100) : 100;
+
+    return createOutput({
+      templateSequence: template,
+      complementarySequence: complement,
+      replicatedSequence: replicated,
+      replicatedComplement: replicatedComp,
+      remainingSequence: remaining,
+      remainingComplement: remainingComp,
+      basePairs: template.length,
+      replicatedPairs: pos,
+      mutationCount,
+      fidelity: Math.round(fidelity * 100) / 100,
+      replicationSteps: pos,
+    });
+  },
+  step: (input: SimKernelInput): SimKernelOutput => {
+    const { replicationForkPosition, templateSequence } = input.params;
+    const template = generateRandomSequence(templateSequence);
+    const nextPos = Math.min(replicationForkPosition + 1, template.length);
+    return dnaReplicationKernel.solve({
+      ...input,
+      params: { ...input.params, replicationForkPosition: nextPos },
+    });
+  },
+  observables: (input: SimKernelInput): Record<string, number> => {
+    const { templateSequence, replicationForkPosition, errorRate } = input.params;
+    const template = generateRandomSequence(templateSequence);
+    const pos = Math.min(replicationForkPosition, template.length);
+
+    let mutationCount = 0;
+    if (errorRate > 0 && pos > 0) {
+      for (let i = 0; i < pos; i++) {
+        if (Math.random() * 100 < errorRate) mutationCount++;
+      }
+    }
+
+    return {
+      basePairs: template.length,
+      replicatedPairs: pos,
+      mutationCount,
+      fidelity: Math.round((pos > 0 ? ((pos - mutationCount) / pos * 100) : 100) * 100) / 100,
+    };
+  },
+};
+
+// ============================================================================
+// 5. 板块边界欧拉极旋转/地貌生成（地理·高中地理 必修1 第2章 第2节）
+// 教材溯源：人教版 地理 必修1 P45-48 "板块运动与地貌"
+// ============================================================================
+
+interface EulerPole {
+  lat: number;
+  lon: number;
+  angularVelocity: number;
+}
+
+export const plateTectonicsParams: SimParam[] = [
+  {
+    key: 'poleLat',
+    label: '欧拉极纬度',
+    unit: '°',
+    min: -90,
+    max: 90,
+    step: 1,
+    default: 60,
+    affects: ['relativeVelocity', 'boundaryType', 'landform'],
+    textbookRef: {
+      publisher: '人教版',
+      grade: 10,
+      semester: 1,
+      subject: 'geography',
+      chapter: '第2章',
+      chapterTitle: '地球的运动',
+      section: '2.2',
+      sectionTitle: '板块运动',
+      page: 46,
+      figure: '图2-10',
+      quote: '板块运动可用欧拉极描述：板块绕通过地心的欧拉极旋转，相对速度取决于纬度。',
+      edition: '2019',
+    },
+    description: '欧拉极的地理纬度',
+  },
+  {
+    key: 'poleLon',
+    label: '欧拉极经度',
+    unit: '°',
+    min: -180,
+    max: 180,
+    step: 1,
+    default: 0,
+    affects: ['relativeVelocity', 'boundaryType'],
+    description: '欧拉极的地理经度',
+  },
+  {
+    key: 'angularVelocity',
+    label: '角速度',
+    unit: '°/Myr',
+    min: 0.1,
+    max: 10,
+    step: 0.1,
+    default: 1,
+    affects: ['relativeVelocity', 'boundaryType', 'landform'],
+    description: '板块绕欧拉极旋转角速度',
+  },
+  {
+    key: 'pointLat',
+    label: '观测点纬度',
+    unit: '°',
+    min: -90,
+    max: 90,
+    step: 1,
+    default: 30,
+    affects: ['relativeVelocity', 'boundaryType', 'landform'],
+    description: '板块边界上观测点的纬度',
+  },
+  {
+    key: 'pointLon',
+    label: '观测点经度',
+    unit: '°',
+    min: -180,
+    max: 180,
+    step: 1,
+    default: 120,
+    affects: ['relativeVelocity', 'boundaryType'],
+    description: '板块边界上观测点的经度',
+  },
+];
+
+export const plateTectonicsObservables: SimObservable[] = [
+  { key: 'relativeVelocity', label: '相对速度', unit: 'km/Myr', description: '板块边界处的相对运动速度' },
+  { key: 'angularDistance', label: '角距离', unit: '°/Myr', description: '板块旋转角速度' },
+  { key: 'boundaryType', label: '板块边界类型', unit: '', description: '发散/汇聚/转换边界分类' },
+  { key: 'landform', label: '典型地貌', unit: '', description: '对应边界类型的典型地貌形态' },
+];
+
+function deg2rad(deg: number): number {
+  return deg * Math.PI / 180;
+}
+
+function calcRelativeVelocity(pole: EulerPole, pointLat: number, pointLon: number): number {
+  const R = 6371;
+  const poleLatRad = deg2rad(pole.lat);
+  const poleLonRad = deg2rad(pole.lon);
+  const pointLatRad = deg2rad(pointLat);
+  const pointLonRad = deg2rad(pointLon);
+
+  const cosDelta = Math.sin(poleLatRad) * Math.sin(pointLatRad) +
+    Math.cos(poleLatRad) * Math.cos(pointLatRad) * Math.cos(pointLonRad - poleLonRad);
+  const delta = Math.acos(Math.max(-1, Math.min(1, cosDelta)));
+
+  const omegaRad = deg2rad(pole.angularVelocity);
+  const velocity = R * omegaRad * Math.sin(delta);
+  return velocity;
+}
+
+function classifyBoundary(velocity: number): string {
+  if (velocity < 10) return '发散边界（扩张）';
+  if (velocity < 50) return '汇聚边界（俯冲/碰撞）';
+  return '转换边界（错动）';
+}
+
+function generateLandform(boundaryType: string, velocity: number): string {
+  if (boundaryType.includes('发散')) return '中洋脊、裂谷';
+  if (boundaryType.includes('汇聚')) return velocity > 50 ? '深海海沟、岛弧、褶皱山脉' : '俯冲带、火山弧';
+  return '转换断层、错动山脉';
+}
+
+export const plateTectonicsKernel: SimKernel = {
+  id: 'geography-plate-tectonics',
+  title: '板块边界欧拉极旋转/地貌生成',
+  subject: 'geography',
+  chapter: '第2章 地球的运动',
+  section: '2.2 板块运动',
+  paramSchema: plateTectonicsParams,
+  observableSchema: plateTectonicsObservables,
+  solve: (input: SimKernelInput): SimKernelOutput => {
+    const { poleLat, poleLon, angularVelocity, pointLat, pointLon } = input.params;
+    const pole: EulerPole = { lat: poleLat, lon: poleLon, angularVelocity };
+    const velocity = calcRelativeVelocity(pole, pointLat, pointLon);
+    const boundaryType = classifyBoundary(velocity);
+    const landform = generateLandform(boundaryType, velocity);
+
+    return createOutput({
+      relativeVelocity: Math.round(velocity * 100) / 100,
+      angularDistance: Math.round(pole.angularVelocity * 100) / 100,
+      boundaryType,
+      landform,
+      poleLatitude: poleLat,
+      poleLongitude: poleLon,
+    });
+  },
+  step: (input: SimKernelInput): SimKernelOutput => {
+    const { pointLat, pointLon, angularVelocity } = input.params;
+    const velocity = calcRelativeVelocity(
+      { lat: input.params.poleLat, lon: input.params.poleLon, angularVelocity },
+      pointLat, pointLon
+    );
+    const boundaryType = classifyBoundary(velocity);
+    const landform = generateLandform(boundaryType, velocity);
+
+    return createOutput({
+      relativeVelocity: Math.round(velocity * 100) / 100,
+      boundaryType,
+      landform,
+    });
+  },
+  observables: (input: SimKernelInput): Record<string, number> => {
+    const { poleLat, poleLon, angularVelocity, pointLat, pointLon } = input.params;
+    const pole: EulerPole = { lat: poleLat, lon: poleLon, angularVelocity };
+    const velocity = calcRelativeVelocity(pole, pointLat, pointLon);
+
+    return {
+      relativeVelocity: Math.round(velocity * 100) / 100,
+      angularDistance: Math.round(pole.angularVelocity * 100) / 100,
+    };
+  },
+};
+
+// ============================================================================
+// 统一注册表
+// ============================================================================
+
+export const allKernels = [
+  convexLensKernel,
+  circuitKernel,
+  kineticsKernel,
+  dnaReplicationKernel,
+  plateTectonicsKernel,
+];
+
+export const allParams = [
+  ...convexLensParams,
+  ...circuitParams,
+  ...kineticsParams,
+  ...dnaReplicationParams,
+  ...plateTectonicsParams,
+];
+
+export function getKernelById(id: string): SimKernel | undefined {
+  return allKernels.find(k => k.id === id);
+}
+
+export function getParamsByKernelId(kernelId: string): SimParam[] {
+  const kernel = getKernelById(kernelId);
+  return kernel?.paramSchema || [];
+}

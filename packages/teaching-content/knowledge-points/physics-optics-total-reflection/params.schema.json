@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "全反射",
+  "subject": "physics",
+  "simUnitId": "physics-optics-total-reflection",
+  "params": [
+    {
+      "key": "param1",
+      "label": "参数1",
+      "unit": "单位",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "affects": [
+        "observable1"
+      ],
+      "description": "请替换为实际参数"
+    }
+  ]
+}
