@@ -46,7 +46,7 @@ RUN adduser --system --uid 1001 nestjs
 
 # Copy built application
 COPY --from=builder /app/packages/teacher-api/dist ./dist
-COPY --from=builder /app/packages/teacher-api/node_modules ./node_modules
+COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages/teacher-api/package.json ./package.json
 COPY --from=builder /app/packages/teacher-api/prisma ./prisma
 
