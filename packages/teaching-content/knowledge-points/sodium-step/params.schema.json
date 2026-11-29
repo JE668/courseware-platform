@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "current",
+    "label": "电流",
+    "unit": "A",
+    "min": 1000,
+    "max": 100000,
+    "step": 1000,
+    "default": 50000,
+    "affects": [
+      "productionRate"
+    ],
+    "textbookRef": "p64-fig4.6"
+  },
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 100,
+    "max": 300,
+    "step": 1,
+    "default": 250,
+    "affects": [
+      "efficiency"
+    ],
+    "textbookRef": "p65-fig4.7"
+  }
+]

@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 1000,
+    "max": 1800,
+    "step": 10,
+    "default": 1400,
+    "affects": [
+      "recovery"
+    ],
+    "textbookRef": "p82-fig5.4"
+  },
+  {
+    "key": "flux",
+    "label": "助熔剂",
+    "unit": "kg/t",
+    "min": 20,
+    "max": 100,
+    "step": 1,
+    "default": 50,
+    "affects": [
+      "slagComposition"
+    ],
+    "textbookRef": "p83-fig5.5"
+  }
+]

@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "bondLength",
+    "label": "键长",
+    "unit": "Å",
+    "min": 0.5,
+    "max": 3,
+    "step": 0.01,
+    "default": 1.5,
+    "affects": [
+      "geometry"
+    ],
+    "textbookRef": "p10-fig1.2"
+  },
+  {
+    "key": "bondAngle",
+    "label": "键角",
+    "unit": "°",
+    "min": 60,
+    "max": 180,
+    "step": 1,
+    "default": 109.5,
+    "affects": [
+      "geometry"
+    ],
+    "textbookRef": "p11-fig1.3"
+  }
+]

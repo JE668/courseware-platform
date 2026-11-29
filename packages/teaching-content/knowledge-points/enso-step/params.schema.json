@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "key": "tradeWind",
+    "label": "信风强度",
+    "unit": "m/s",
+    "min": 0,
+    "max": 20,
+    "step": 0.5,
+    "default": 8,
+    "affects": [
+      "sstAnomaly"
+    ],
+    "textbookRef": "p48-fig3.2"
+  },
+  {
+    "key": "thermoclineDepth",
+    "label": "温跃层深度",
+    "unit": "m",
+    "min": 50,
+    "max": 200,
+    "step": 10,
+    "default": 120,
+    "affects": [
+      "upwelling"
+    ],
+    "textbookRef": "p49-fig3.3"
+  },
+  {
+    "key": "sstAnomaly",
+    "label": "海温异常",
+    "unit": "°C",
+    "min": -3,
+    "max": 3,
+    "step": 0.1,
+    "default": 0,
+    "affects": [
+      "phase"
+    ],
+    "textbookRef": "p49-fig3.3"
+  }
+]

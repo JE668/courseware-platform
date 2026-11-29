@@ -1,248 +1,164 @@
-#!/usr/bin/env ts-node
-/**
- * 生成离线包 - 包含课件模型、资源、教学脚本，可在无网络环境下运行
- * 
- * 用法: npx ts-node scripts/offline-bundle.ts <courseware-id> [output-dir]
- * 例: npx ts-node scripts/offline-bundle.ts physics_optics_convex_lens ./offline-packages
- */
-
 import fs from 'fs';
 import path from 'path';
-import { PrismaClient } from '@prisma/client';
-import { SimUnit, OfflineBundle } from '@courseware/core';
+import { fileURLToPath } from 'url';
+import crypto from 'crypto';
+import { SimUnit, SimKernel, OfflineBundle, OfflineBundleManifest } from '@courseware/core';
+import { listAllKernels } from '@courseware/sim-kernels';
 
-const prisma = new PrismaClient();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const PACKAGES = path.join(ROOT, 'packages');
+const CONTENT_DIR = path.join(PACKAGES, 'teaching-content', 'knowledge-points');
+const KERNELS_DIR = path.join(PACKAGES, 'sim-kernels', 'src');
+const OUTPUT_DIR = path.join(ROOT, 'offline-bundles');
+
+function readJson<T>(p: string): T {
+  return JSON.parse(fs.readFileSync(p, 'utf-8'));
+}
+
+function readDirs(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true })
+    .filter(d => d.isDirectory())
+    .map(d => d.name);
+}
+
+function sha256(content: string): string {
+  return crypto.createHash('sha256').update(content).digest('hex');
+}
 
 async function main() {
-  const [, , coursewareId, outputDir = './offline-packages'] = process.argv;
-  
-  if (!coursewareId) {
-    console.error('Usage: ts-node offline-bundle.ts <courseware-id> [output-dir]');
-    process.exit(1);
-  }
-  
-  console.log(`📦 生成离线包: ${coursewareId}`);
-  
-  // 1. 从数据库获取课件信息
-  const courseware = await prisma.courseware.findUnique({ where: { simUnitId: coursewareId } });
-  if (!courseware) {
-    console.error(`❌ 课件不存在: ${coursewareId}`);
-    process.exit(1);
-  }
-  
-  // 2. 读取教学内容文件
-  const contentDir = path.resolve(__dirname, '../packages/teaching-content/knowledge-points');
-  let params: any[] = [];
-  let teachingScript: any[] = [];
-  let questions: any[] = [];
-  let textbookRef: any = null;
-  
-  // 尝试从文件系统读取
-  const subjectDirs = fs.readdirSync(contentDir);
-  for (const subject of subjectDirs) {
-    const chapters = fs.readdirSync(path.join(contentDir, subject));
-    for (const chapter of chapters) {
-      const pointDir = path.join(contentDir, subject, chapter, coursewareId);
-      if (fs.existsSync(pointDir)) {
-        params = JSON.parse(fs.readFileSync(path.join(pointDir, 'params.schema.json'), 'utf-8')).params;
-        teachingScript = JSON.parse(fs.readFileSync(path.join(pointDir, 'teaching-script.json'), 'utf-8'));
-        questions = JSON.parse(fs.readFileSync(path.join(pointDir, 'questions.json'), 'utf-8'));
-        textbookRef = JSON.parse(fs.readFileSync(path.join(pointDir, 'textbook-ref.json'), 'utf-8'));
-        break;
-      }
+  const bundleId = `bundle-${Date.now()}`;
+  const version = '1.0.0';
+  const exportedAt = new Date().toISOString();
+
+  console.log('Building offline bundle...');
+
+  // 1. Collect all SimUnits from teaching-content
+  const simUnits: SimUnit[] = [];
+  const teachingScripts: Record<string, any> = {};
+  const questions: Record<string, any[]> = {};
+  const textbookRefs: any[] = [];
+
+  const contentIds = readDirs(CONTENT_DIR);
+  console.log(`Found ${contentIds.length} knowledge points`);
+
+  for (const id of contentIds) {
+    const dir = path.join(CONTENT_DIR, id);
+    try {
+      const paramsSchema = readJson<any[]>(path.join(dir, 'params.schema.json'));
+      const textbookRef = readJson<any>(path.join(dir, 'textbook-ref.json'));
+      const teachingScript = readJson<any>(path.join(dir, 'teaching-script.json'));
+      const qs = readJson<any[]>(path.join(dir, 'questions.json'));
+
+      const subject = id.includes('chemistry') ? 'chemistry' :
+                      id.includes('biology') ? 'biology' :
+                      id.includes('geography') ? 'geography' : 'physics';
+
+      const simUnit: SimUnit = {
+        id,
+        subject: subject as any,
+        grade: 10,
+        semester: subject === 'chemistry' ? 2 : 1,
+        chapter: '',
+        section: '',
+        title: id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+        description: `Auto-generated from ${id}`,
+        params: paramsSchema,
+        observables: [{ key: 'main', label: '主观测量', unit: '', description: '主要观测输出' }],
+        textbookRefs: [textbookRef],
+        kernelId: id,
+        threeSceneId: id,
+        difficulty: 2,
+        estimatedMinutes: 45,
+        tags: [subject, id],
+        learningObjectives: ['理解核心概念', '掌握参数影响', '能解释现象'],
+        teachingScript,
+        questions: qs,
+        createdAt: exportedAt,
+        updatedAt: exportedAt,
+        version: 1,
+      };
+
+      simUnits.push(simUnit);
+      teachingScripts[id] = teachingScript;
+      questions[id] = qs;
+      textbookRefs.push(textbookRef);
+    } catch (e) {
+      console.warn(`Skipping ${id}:`, e);
     }
   }
-  
-  // 3. 构建 SimUnit
-  const simUnit: SimUnit = {
-    id: courseware.simUnitId,
-    title: courseware.title,
-    description: courseware.description,
-    subject: courseware.subject,
-    grade: courseware.grade,
-    semester: courseware.semester,
-    version: courseware.version,
-    tags: courseware.tags,
-    params,
-    observables: [],
-    assets: courseware.thumbnail ? { thumbnail: courseware.thumbnail } : {},
-    teachingScript,
-    questions,
-    textbookRef,
+
+  // 2. Collect kernels
+  const kernels: Record<string, string> = {};
+  const allKernels = listAllKernels();
+  console.log(`Found ${allKernels.length} kernels`);
+
+  for (const kernel of allKernels) {
+    const kernelPath = path.join(KERNELS_DIR, kernel.subject, kernel.id, `${kernel.id}.ts`);
+    if (fs.existsSync(kernelPath)) {
+      kernels[kernel.id] = fs.readFileSync(kernelPath, 'utf-8');
+    }
+  }
+
+  // 3. Collect Three.js scenes (placeholder)
+  const scenes: Record<string, string> = {};
+  for (const id of contentIds) {
+    scenes[id] = `// Three.js scene for ${id}\nexport function createScene() { /* TODO */ }`;
+  }
+
+  // 4. Assets (placeholder)
+  const assets: Record<string, string> = {};
+
+  // 5. Build bundle
+  const bundle: OfflineBundle = {
+    version,
+    exportedAt,
+    simUnits,
+    kernels,
+    scenes,
+    teachingContent: {
+      scripts: teachingScripts,
+      questions,
+      textbookRefs,
+    },
+    assets,
+    metadata: {
+      platformVersion: version,
+      subjects: ['physics', 'chemistry', 'biology', 'geography'],
+      grades: [10, 11, 12],
+      totalSimUnits: simUnits.length,
+    },
   };
-  
-  // 4. 收集模型文件
-  const modelsDir = path.resolve(__dirname, '../packages/console-ui/public/models');
-  const modelFiles: string[] = [];
-  if (fs.existsSync(modelsDir)) {
-    const files = fs.readdirSync(modelsDir);
-    for (const file of files) {
-      if (file.startsWith(coursewareId) || file.includes(courseware.simUnitId.split('_').pop() || '')) {
-        modelFiles.push(file);
-      }
-    }
-  }
-  
-  // 5. 生成离线包结构
-  const bundleDir = path.resolve(outputDir, `${coursewareId}-${Date.now()}`);
-  fs.mkdirSync(bundleDir, { recursive: true });
-  
-  // 复制模型文件
-  if (modelFiles.length > 0) {
-    const bundleModelsDir = path.join(bundleDir, 'models');
-    fs.mkdirSync(bundleModelsDir, { recursive: true });
-    for (const file of modelFiles) {
-      fs.copyFileSync(path.join(modelsDir, file), path.join(bundleModelsDir, file));
-    }
-    console.log(`📁 复制了 ${modelFiles.length} 个模型文件`);
-  }
-  
-  // 写入课件数据
-  fs.writeFileSync(path.join(bundleDir, 'sim-unit.json'), JSON.stringify(simUnit, null, 2));
-  
-  // 生成离线运行的 HTML
-  const offlineHtml = generateOfflineHtml(simUnit, modelFiles);
-  fs.writeFileSync(path.join(bundleDir, 'index.html'), offlineHtml);
-  
-  // 生成 manifest
-  const manifest = {
-    version: '1.0',
-    generatedAt: new Date().toISOString(),
-    courseware: simUnit,
-    files: ['index.html', 'sim-unit.json', ...modelFiles.map(f => `models/${f}`)],
+
+  // 6. Write bundle
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  const bundlePath = path.join(OUTPUT_DIR, `${bundleId}.json`);
+  const bundleJson = JSON.stringify(bundle, null, 2);
+  fs.writeFileSync(bundlePath, bundleJson);
+
+  // 7. Manifest
+  const size = Buffer.byteLength(bundleJson, 'utf-8');
+  const manifest: OfflineBundleManifest = {
+    bundleId,
+    name: `Courseware Offline Bundle ${version}`,
+    description: `包含 ${simUnits.length} 个知识点的离线教学包`,
+    version,
+    size,
+    checksum: sha256(bundleJson),
+    subjects: ['physics', 'chemistry', 'biology', 'geography'],
+    grades: [10, 11, 12],
+    simUnitCount: simUnits.length,
+    createdAt: exportedAt,
   };
-  fs.writeFileSync(path.join(bundleDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
-  
-  // 创建压缩包
-  const archiveName = `${coursewareId}-offline-${new Date().toISOString().slice(0, 10)}.zip`;
-  const archivePath = path.resolve(outputDir, archiveName);
-  
-  try {
-    // 需要安装 zip
-    execSync(`cd "${bundleDir}" && zip -r "${archivePath}" .`, { stdio: 'inherit' });
-    console.log(`✅ 离线包创建: ${archivePath}`);
-    fs.rmSync(bundleDir, { recursive: true });
-  } catch (err) {
-    console.log('⚠️  zip 命令不可用，保留目录:', bundleDir);
-  }
-  
-  console.log('\n✨ 离线包生成完成！');
-  await prisma.$disconnect();
+
+  const manifestPath = path.join(OUTPUT_DIR, `${bundleId}.manifest.json`);
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+
+  console.log(`\n✓ Bundle created: ${bundlePath}`);
+  console.log(`  Size: ${(size / 1024 / 1024).toFixed(2)} MB`);
+  console.log(`  SimUnits: ${simUnits.length}`);
+  console.log(`  Kernels: ${Object.keys(kernels).length}`);
+  console.log(`  Manifest: ${manifestPath}`);
 }
 
-function generateOfflineHtml(simUnit: SimUnit, modelFiles: string[]): string {
-  const modelFile = modelFiles[0] || `models/${simUnit.id}.gltf`;
-  
-  return `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${simUnit.title} - 离线版</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0a0f1a; color: #f1f5f9; }
-    #canvas { width: 100vw; height: 100vh; display: block; }
-    .ui { position: fixed; top: 20px; left: 20px; right: 20px; z-index: 100; display: flex; gap: 12; flex-wrap: wrap; }
-    .panel { background: rgba(17, 24, 39, 0.95); border: 1px solid #374151; border-radius: 12px; padding: 16px; backdrop-filter: blur(8px); }
-    .param { margin-bottom: 16; }
-    .param label { display: block; margin-bottom: 6; font-weight: 500; }
-    .param input[type=range] { width: 100%; accent-color: #22d3ee; }
-    .param .value { font-family: monospace; color: #22d3ee; }
-  </style>
-</head>
-<body>
-  <canvas id="canvas"></canvas>
-  <div class="ui">
-    <div class="panel" style="flex: 1; min-width: 300; max-height: 80vh; overflow: auto;">
-      <h2 style="margin-bottom: 16; font-size: 14; color: #94a3b8; text-transform: uppercase;">${simUnit.title}</h2>
-      <div id="params"></div>
-    </div>
-  </div>
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://unpkg.com/three@0.162.0/build/three.module.js",
-      "three/addons/": "https://unpkg.com/three@0.162.0/examples/jsm/"
-    }
-  }
-  </script>
-  <script type="module">
-    import * as THREE from 'three';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    
-    const simUnit = ${JSON.stringify(simUnit)};
-    
-    // Three.js 场景初始化
-    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas'), antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x0a0f1a, 1);
-    
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 0, 10);
-    
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    
-    // 加载模型
-    const loader = new GLTFLoader();
-    loader.load('${modelFile}', (gltf) => {
-      scene.add(gltf.scene);
-      // 自动调整相机距离
-      const box = new THREE.Box3().setFromObject(gltf.scene);
-      const size = box.getSize(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z);
-      camera.position.set(0, 0, maxDim * 1.5);
-      controls.update();
-    });
-    
-    // 参数 UI
-    const paramsContainer = document.getElementById('params');
-    const params = { ...simUnit.params.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) };
-    
-    simUnit.params.forEach(param => {
-      const div = document.createElement('div');
-      div.className = 'param';
-      div.innerHTML = `
-        <label>${param.label} <span class="value" id="val-${param.key}">${params[param.key]?.toFixed(2) ?? param.default} ${param.unit}</span></label>
-        <input type="range" id="param-${param.key}" min="${param.min}" max="${param.max}" step="${param.step || 0.1}" value="${params[param.key] ?? param.default}">
-      `;
-      paramsContainer.appendChild(div);
-      
-      const input = div.querySelector('input');
-      const valSpan = div.querySelector('.value');
-      input.addEventListener('input', (e) => {
-        const v = parseFloat(e.target.value);
-        params[param.key] = v;
-        valSpan.textContent = `${v.toFixed(2)} ${param.unit}`;
-        applyParams(params);
-      });
-    });
-    
-    function applyParams(params) {
-      // TODO: 根据参数更新模型
-      console.log('Params updated:', params);
-    }
-    
-    // 渲染循环
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
-    
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-  </script>
-</body>
-</html>`;
-}
-
-import { execSync } from 'child_process';
+main().catch(console.error);

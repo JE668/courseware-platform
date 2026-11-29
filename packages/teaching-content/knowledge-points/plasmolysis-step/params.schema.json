@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "soluteConcentration",
+    "label": "溶质浓度",
+    "unit": "mol/L",
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "default": 0.5,
+    "affects": [
+      "plasmolysisDegree"
+    ],
+    "textbookRef": "p18-fig1.4"
+  },
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "default": 25,
+    "affects": [
+      "rate"
+    ],
+    "textbookRef": "p19-fig1.5"
+  }
+]

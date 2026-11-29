@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "key": "humidity",
+    "label": "相对湿度",
+    "unit": "%",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "default": 60,
+    "affects": [
+      "corrosionRate"
+    ],
+    "textbookRef": "p72-fig5.3"
+  },
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": -20,
+    "max": 60,
+    "step": 1,
+    "default": 25,
+    "affects": [
+      "corrosionRate"
+    ],
+    "textbookRef": "p73-fig5.4"
+  },
+  {
+    "key": "saltConcentration",
+    "label": "盐浓度",
+    "unit": "g/L",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "default": 10,
+    "affects": [
+      "corrosionRate"
+    ],
+    "textbookRef": "p73-fig5.5"
+  }
+]

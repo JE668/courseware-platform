@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "key": "latitude",
+    "label": "纬度",
+    "unit": "°",
+    "min": -90,
+    "max": 90,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "insolation"
+    ],
+    "textbookRef": "p12-fig1.2"
+  },
+  {
+    "key": "surfaceType",
+    "label": "下垫面类型",
+    "unit": "",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "albedo",
+      "heatCapacity"
+    ],
+    "textbookRef": "p14-fig1.4"
+  },
+  {
+    "key": "cloudCover",
+    "label": "云量",
+    "unit": "%",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "default": 30,
+    "affects": [
+      "netRadiation"
+    ],
+    "textbookRef": "p15-fig1.5"
+  }
+]

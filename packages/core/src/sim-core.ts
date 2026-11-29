@@ -73,6 +73,34 @@ const makeObservable = (
   formula,
 });
 
+// Helper functions for step, reset, validate
+const createStep = (solve: (input: SimKernelInput) => SimKernelOutput) => {
+  return (input: SimKernelInput): SimKernelOutput => solve(input);
+};
+
+const createReset = (paramSchema: SimParam[]) => {
+  return (): Record<string, unknown> => {
+    const defaults: Record<string, unknown> = {};
+    paramSchema.forEach(p => { defaults[p.key] = p.default; });
+    return defaults;
+  };
+};
+
+const createValidate = (paramSchema: SimParam[]) => {
+  return (params: Record<string, number>): string[] => {
+    const errors: string[] = [];
+    paramSchema.forEach(p => {
+      const val = params[p.key];
+      if (val === undefined || val === null) {
+        errors.push(`Parameter ${p.key} is required`);
+      } else if (val < p.min || val > p.max) {
+        errors.push(`Parameter ${p.key} must be between ${p.min} and ${p.max}`);
+      }
+    });
+    return errors;
+  };
+};
+
 export const convexLensKernel: SimKernel = {
   id: 'convex-lens',
   subject: 'physics',
@@ -102,6 +130,19 @@ export const convexLensKernel: SimKernel = {
       state: {},
     };
   },
+  step: createStep((input: SimKernelInput): SimKernelOutput => {
+    const { f = 15, u = 30 } = input.params;
+    const v = (f * u) / (u - f);
+    const m = -v / u;
+    return {
+      observables: {
+        imageDistance: v,
+        magnification: m,
+        imageType: v > 0 ? '实像' : '虚像',
+      },
+      state: {},
+    };
+  }),
   observables: (input: SimKernelInput): Record<string, number> => {
     const { f = 15, u = 30 } = input.params;
     const v = (f * u) / (u - f);
@@ -111,6 +152,14 @@ export const convexLensKernel: SimKernel = {
       magnification: m,
     };
   },
+  validate: createValidate([
+    makeParam('f', '焦距', 'cm', 5, 50, 1, 15, [], ''),
+    makeParam('u', '物距', 'cm', 5, 100, 1, 30, [], ''),
+  ]),
+  reset: createReset([
+    makeParam('f', '焦距', 'cm', 5, 50, 1, 15, [], ''),
+    makeParam('u', '物距', 'cm', 5, 100, 1, 30, [], ''),
+  ]),
   textbookRef: makeTextbookRef('人教版', 11, 'physics', '光学', '光学', '透镜成像', '透镜成像', 45, 'Fig.3.12', '1/f = 1/u + 1/v'),
 };
 
@@ -148,6 +197,21 @@ export const circuitKernel: SimKernel = {
       state: {},
     };
   },
+  step: createStep((input: SimKernelInput): SimKernelOutput => {
+    const { r1 = 100, r2 = 200, voltage = 12, connection = 0 } = input.params;
+    const isSeries = connection === 0;
+    const totalR = isSeries ? r1 + r2 : (r1 * r2) / (r1 + r2);
+    const current = voltage / totalR;
+    return {
+      observables: {
+        totalR,
+        current,
+        v1: isSeries ? current * r1 : voltage,
+        v2: isSeries ? current * r2 : voltage,
+      },
+      state: {},
+    };
+  }),
   observables: (input: SimKernelInput): Record<string, number> => {
     const { r1 = 100, r2 = 200, voltage = 12, connection = 0 } = input.params;
     const isSeries = connection === 0;
@@ -160,6 +224,18 @@ export const circuitKernel: SimKernel = {
       v2: isSeries ? current * r2 : voltage,
     };
   },
+  validate: createValidate([
+    makeParam('r1', 'R1', 'Ω', 1, 1000, 1, 100, [], ''),
+    makeParam('r2', 'R2', 'Ω', 1, 1000, 1, 200, [], ''),
+    makeParam('voltage', '电源电压', 'V', 1, 24, 0.5, 12, [], ''),
+    makeParam('connection', '连接方式', '', 0, 1, 1, 0, [], ''),
+  ]),
+  reset: createReset([
+    makeParam('r1', 'R1', 'Ω', 1, 1000, 1, 100, [], ''),
+    makeParam('r2', 'R2', 'Ω', 1, 1000, 1, 200, [], ''),
+    makeParam('voltage', '电源电压', 'V', 1, 24, 0.5, 12, [], ''),
+    makeParam('connection', '连接方式', '', 0, 1, 1, 0, [], ''),
+  ]),
   textbookRef: makeTextbookRef('人教版', 11, 'physics', '电学', '电学', '欧姆定律', '欧姆定律', 78, 'Fig.4.5', 'I = U/R'),
 };
 
@@ -195,6 +271,19 @@ export const kineticsKernel: SimKernel = {
       state: {},
     };
   },
+  step: createStep((input: SimKernelInput): SimKernelOutput => {
+    const { k0 = 1e13, ea = 75, temp = 298, c0 = 1, time = 100 } = input.params;
+    const R = 8.314;
+    const k = k0 * Math.exp(-ea * 1000 / (R * temp));
+    return {
+      observables: {
+        k,
+        halfLife: Math.log(2) / k,
+        concentration: c0 * Math.exp(-k * time),
+      },
+      state: {},
+    };
+  }),
   observables: (input: SimKernelInput): Record<string, number> => {
     const { k0 = 1e13, ea = 75, temp = 298, c0 = 1, time = 100 } = input.params;
     const R = 8.314;
@@ -205,6 +294,20 @@ export const kineticsKernel: SimKernel = {
       concentration: c0 * Math.exp(-k * time),
     };
   },
+  validate: createValidate([
+    makeParam('k0', '前指数因子A', 's⁻¹', 1e10, 1e15, 1e10, 1e13, [], ''),
+    makeParam('ea', '活化能Ea', 'kJ/mol', 20, 200, 1, 75, [], ''),
+    makeParam('temp', '温度', 'K', 273, 500, 1, 298, [], ''),
+    makeParam('c0', '初始浓度', 'mol/L', 0.01, 2, 0.01, 1, [], ''),
+    makeParam('time', '时间', 's', 0, 1000, 1, 100, [], ''),
+  ]),
+  reset: createReset([
+    makeParam('k0', '前指数因子A', 's⁻¹', 1e10, 1e15, 1e10, 1e13, [], ''),
+    makeParam('ea', '活化能Ea', 'kJ/mol', 20, 200, 1, 75, [], ''),
+    makeParam('temp', '温度', 'K', 273, 500, 1, 298, [], ''),
+    makeParam('c0', '初始浓度', 'mol/L', 0.01, 2, 0.01, 1, [], ''),
+    makeParam('time', '时间', 's', 0, 1000, 1, 100, [], ''),
+  ]),
   textbookRef: makeTextbookRef('人教版', 11, 'chemistry', '化学反应速率', '化学反应速率', '阿伦尼乌斯方程', '阿伦尼乌斯方程', 112, 'Fig.5.8', 'k = A·e^(-Ea/RT)'),
 };
 
@@ -236,6 +339,18 @@ export const dnaReplicationKernel: SimKernel = {
       state: {},
     };
   },
+  step: createStep((input: SimKernelInput): SimKernelOutput => {
+    const { templateLength = 20, speed = 10 } = input.params;
+    const replicationTime = templateLength / speed;
+    return {
+      observables: {
+        replicationTime,
+        basePairs: templateLength,
+        progress: 100,
+      },
+      state: {},
+    };
+  }),
   observables: (input: SimKernelInput): Record<string, number> => {
     const { templateLength = 20, speed = 10 } = input.params;
     const replicationTime = templateLength / speed;
@@ -245,6 +360,14 @@ export const dnaReplicationKernel: SimKernel = {
       progress: 100,
     };
   },
+  validate: createValidate([
+    makeParam('templateLength', '模板链长度', 'bp', 10, 100, 2, 20, [], ''),
+    makeParam('speed', '复制速度', 'bp/s', 1, 50, 1, 10, [], ''),
+  ]),
+  reset: createReset([
+    makeParam('templateLength', '模板链长度', 'bp', 10, 100, 2, 20, [], ''),
+    makeParam('speed', '复制速度', 'bp/s', 1, 50, 1, 10, [], ''),
+  ]),
   textbookRef: makeTextbookRef('人教版', 11, 'biology', '分子生物学基础', '分子生物学基础', 'DNA复制', 'DNA复制', 156, 'Fig.7.3', '半保留复制，A-T G-C配对'),
 };
 
@@ -289,6 +412,28 @@ export const plateTectonicsKernel: SimKernel = {
       state: {},
     };
   },
+  step: createStep((input: SimKernelInput): SimKernelOutput => {
+    const { poleLat = 30, poleLon = 120, angularSpeed = 1, pointLat = 0, pointLon = 0 } = input.params;
+    const poleLatRad = poleLat * Math.PI / 180;
+    const pointLatRad = pointLat * Math.PI / 180;
+    const dLon = (pointLon - poleLon) * Math.PI / 180;
+    const cosDelta = Math.sin(poleLatRad) * Math.sin(pointLatRad) + Math.cos(poleLatRad) * Math.cos(pointLatRad) * Math.cos(dLon);
+    const delta = Math.acos(Math.max(-1, Math.min(1, cosDelta)));
+    const linearVelocity = angularSpeed * delta * 111.32;
+    let boundaryType = '转换边界';
+    if (poleLat > 0 && pointLat > 0) boundaryType = '汇聚边界';
+    else if (poleLat < 0 && pointLat < 0) boundaryType = '张裂边界';
+    return {
+      observables: {
+        angularVelocityLat: poleLat,
+        angularVelocityLon: poleLon,
+        angularVelocitySpeed: angularSpeed,
+        linearVelocity,
+        boundaryType,
+      },
+      state: {},
+    };
+  }),
   observables: (input: SimKernelInput): Record<string, number> => {
     const { poleLat = 30, poleLon = 120, angularSpeed = 1, pointLat = 0, pointLon = 0 } = input.params;
     const poleLatRad = poleLat * Math.PI / 180;
@@ -304,5 +449,19 @@ export const plateTectonicsKernel: SimKernel = {
       angularSpeed,
     };
   },
+  validate: createValidate([
+    makeParam('poleLat', '欧拉极纬度', '°', -90, 90, 1, 30, [], ''),
+    makeParam('poleLon', '欧拉极经度', '°', -180, 180, 1, 120, [], ''),
+    makeParam('angularSpeed', '角速度', '°/Ma', 0.1, 5, 0.1, 1, [], ''),
+    makeParam('pointLat', '观测点纬度', '°', -90, 90, 1, 0, [], ''),
+    makeParam('pointLon', '观测点经度', '°', -180, 180, 1, 0, [], ''),
+  ]),
+  reset: createReset([
+    makeParam('poleLat', '欧拉极纬度', '°', -90, 90, 1, 30, [], ''),
+    makeParam('poleLon', '欧拉极经度', '°', -180, 180, 1, 120, [], ''),
+    makeParam('angularSpeed', '角速度', '°/Ma', 0.1, 5, 0.1, 1, [], ''),
+    makeParam('pointLat', '观测点纬度', '°', -90, 90, 1, 0, [], ''),
+    makeParam('pointLon', '观测点经度', '°', -180, 180, 1, 0, [], ''),
+  ]),
   textbookRef: makeTextbookRef('人教版', 11, 'geography', '地球运动', '地球运动', '板块构造', '板块构造', 203, 'Fig.9.1', '欧拉极定理描述板块运动'),
 };

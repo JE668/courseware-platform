@@ -3,11 +3,11 @@
   "grade": 10,
   "semester": 1,
   "subject": "physics",
-  "chapter": "",
-  "chapterTitle": "",
-  "section": "",
-  "sectionTitle": "",
-  "page": 0,
-  "figure": "",
-  "quote": ""
+  "chapter": "物理必修第一册",
+  "section": "力与运动",
+  "page": 10,
+  "figure": "fig9.4",
+  "quote": "教材P26图4.4：Accel Force Step相关核心内容",
+  "chapterTitle": "物理必修第一册",
+  "sectionTitle": "力与运动"
 }

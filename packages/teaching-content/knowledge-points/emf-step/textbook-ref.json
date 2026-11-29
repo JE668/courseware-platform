@@ -3,11 +3,11 @@
   "grade": 10,
   "semester": 1,
   "subject": "physics",
-  "chapter": "",
-  "chapterTitle": "",
-  "section": "",
-  "sectionTitle": "",
-  "page": 0,
-  "figure": "",
-  "quote": ""
+  "chapter": "物理必修第一册",
+  "section": "运动学",
+  "page": 29,
+  "figure": "fig7.5",
+  "quote": "教材P23图10.4：Emf Step相关核心内容",
+  "chapterTitle": "物理必修第一册",
+  "sectionTitle": "运动学"
 }

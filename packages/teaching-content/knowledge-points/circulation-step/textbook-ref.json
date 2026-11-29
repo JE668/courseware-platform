@@ -2,12 +2,12 @@
   "publisher": "People's Education Press",
   "grade": 10,
   "semester": 1,
-  "subject": "geography",
-  "chapter": "",
-  "chapterTitle": "",
-  "section": "",
-  "sectionTitle": "",
-  "page": 0,
-  "figure": "",
-  "quote": ""
+  "subject": "physics",
+  "chapter": "物理必修第一册",
+  "section": "运动学",
+  "page": 38,
+  "figure": "fig4.1",
+  "quote": "教材P36图5.2：Circulation Step相关核心内容",
+  "chapterTitle": "物理必修第一册",
+  "sectionTitle": "运动学"
 }

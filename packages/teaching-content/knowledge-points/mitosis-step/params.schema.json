@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "phaseDuration",
+    "label": "各期时长",
+    "unit": "min",
+    "min": 1,
+    "max": 60,
+    "step": 1,
+    "default": 30,
+    "affects": [
+      "progression"
+    ],
+    "textbookRef": "p42-fig3.1"
+  },
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 10,
+    "max": 40,
+    "step": 1,
+    "default": 25,
+    "affects": [
+      "rate"
+    ],
+    "textbookRef": "p43-fig3.2"
+  }
+]

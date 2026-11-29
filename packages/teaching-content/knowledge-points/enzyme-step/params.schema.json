@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 0,
+    "max": 80,
+    "step": 1,
+    "default": 37,
+    "affects": [
+      "activity"
+    ],
+    "textbookRef": "p28-fig2.1"
+  },
+  {
+    "key": "pH",
+    "label": "pH值",
+    "unit": "",
+    "min": 1,
+    "max": 14,
+    "step": 0.1,
+    "default": 7,
+    "affects": [
+      "activity"
+    ],
+    "textbookRef": "p29-fig2.2"
+  },
+  {
+    "key": "substrateConcentration",
+    "label": "底物浓度",
+    "unit": "mmol/L",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "default": 10,
+    "affects": [
+      "rate"
+    ],
+    "textbookRef": "p29-fig2.3"
+  }
+]

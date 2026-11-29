@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "key": "analyteConcentration",
+    "label": "被测浓度",
+    "unit": "mol/L",
+    "min": 0.01,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.1,
+    "affects": [
+      "eqPoint",
+      "pHJump"
+    ],
+    "textbookRef": "p34-fig2.4"
+  },
+  {
+    "key": "titrantConcentration",
+    "label": "标准液浓度",
+    "unit": "mol/L",
+    "min": 0.01,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.1,
+    "affects": [
+      "eqPoint"
+    ],
+    "textbookRef": "p34-fig2.4"
+  },
+  {
+    "key": "indicator",
+    "label": "指示剂",
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.1,
+    "affects": [
+      "endPoint"
+    ],
+    "textbookRef": "p35-fig2.5"
+  }
+]

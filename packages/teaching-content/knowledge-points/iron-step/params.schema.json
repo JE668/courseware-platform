@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 1000,
+    "max": 1600,
+    "step": 10,
+    "default": 1400,
+    "affects": [
+      "purity"
+    ],
+    "textbookRef": "p86-fig5.5"
+  },
+  {
+    "key": "carbonContent",
+    "label": "碳含量",
+    "unit": "%",
+    "min": 2,
+    "max": 5,
+    "step": 0.1,
+    "default": 3.5,
+    "affects": [
+      "steelGrade"
+    ],
+    "textbookRef": "p87-fig5.6"
+  }
+]

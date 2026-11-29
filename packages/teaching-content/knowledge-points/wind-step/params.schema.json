@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "key": "pressureGradient",
+    "label": "气压梯度",
+    "unit": "hPa/100km",
+    "min": 0,
+    "max": 10,
+    "step": 0.1,
+    "default": 2,
+    "affects": [
+      "windSpeed"
+    ],
+    "textbookRef": "p26-fig1.8"
+  },
+  {
+    "key": "coriolis",
+    "label": "科里奥利力",
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.5,
+    "affects": [
+      "windDirection"
+    ],
+    "textbookRef": "p27-fig1.9"
+  },
+  {
+    "key": "friction",
+    "label": "摩擦力",
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.3,
+    "affects": [
+      "windSpeed"
+    ],
+    "textbookRef": "p27-fig1.9"
+  }
+]

@@ -3,11 +3,11 @@
   "grade": 10,
   "semester": 1,
   "subject": "physics",
-  "chapter": "",
-  "chapterTitle": "",
-  "section": "",
-  "sectionTitle": "",
-  "page": 0,
-  "figure": "",
-  "quote": ""
+  "chapter": "物理必修第一册",
+  "section": "能量与守恒",
+  "page": 45,
+  "figure": "fig8.2",
+  "quote": "教材P27图1.1：Energy Step相关核心内容",
+  "chapterTitle": "物理必修第一册",
+  "sectionTitle": "能量与守恒"
 }

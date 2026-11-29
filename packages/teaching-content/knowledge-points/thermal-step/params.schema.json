@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "key": "solarConstant",
+    "label": "太阳常数",
+    "unit": "W/m²",
+    "min": 1300,
+    "max": 1400,
+    "step": 1,
+    "default": 1361,
+    "affects": [
+      "temperature"
+    ],
+    "textbookRef": "p10-fig0.6"
+  },
+  {
+    "key": "albedo",
+    "label": "行星反照率",
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.3,
+    "affects": [
+      "temperature"
+    ],
+    "textbookRef": "p11-fig0.7"
+  },
+  {
+    "key": "greenhouse",
+    "label": "温室效应",
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.4,
+    "affects": [
+      "surfaceTemp"
+    ],
+    "textbookRef": "p11-fig0.8"
+  }
+]

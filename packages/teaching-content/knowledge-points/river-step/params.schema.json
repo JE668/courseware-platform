@@ -1,1 +1,43 @@
-[]
+[
+  {
+    "key": "discharge",
+    "label": "流量",
+    "unit": "m³/s",
+    "min": 1,
+    "max": 50000,
+    "step": 100,
+    "default": 5000,
+    "affects": [
+      "velocity",
+      "erosion"
+    ],
+    "textbookRef": "p22-fig1.6"
+  },
+  {
+    "key": "slope",
+    "label": "坡度",
+    "unit": "°",
+    "min": 0,
+    "max": 30,
+    "step": 0.1,
+    "default": 2,
+    "affects": [
+      "velocity",
+      "erosion"
+    ],
+    "textbookRef": "p22-fig1.6"
+  },
+  {
+    "key": "sedimentLoad",
+    "label": "含沙量",
+    "unit": "kg/m³",
+    "min": 0,
+    "max": 50,
+    "step": 0.1,
+    "default": 5,
+    "affects": [
+      "deposition"
+    ],
+    "textbookRef": "p23-fig1.7"
+  }
+]

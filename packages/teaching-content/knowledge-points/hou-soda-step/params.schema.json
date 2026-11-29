@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "default": 10,
+    "affects": [
+      "crystallization"
+    ],
+    "textbookRef": "p94-fig5.9"
+  },
+  {
+    "key": "ammoniaConcentration",
+    "label": "氨浓度",
+    "unit": "mol/L",
+    "min": 1,
+    "max": 10,
+    "step": 0.1,
+    "default": 5,
+    "affects": [
+      "yield"
+    ],
+    "textbookRef": "p95-fig5.10"
+  }
+]

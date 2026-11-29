@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "current",
+    "label": "电流",
+    "unit": "A",
+    "min": 1000,
+    "max": 200000,
+    "step": 1000,
+    "default": 100000,
+    "affects": [
+      "productionRate"
+    ],
+    "textbookRef": "p66-fig5.1"
+  },
+  {
+    "key": "brineConcentration",
+    "label": "卤水浓度",
+    "unit": "g/L",
+    "min": 200,
+    "max": 350,
+    "step": 1,
+    "default": 300,
+    "affects": [
+      "efficiency"
+    ],
+    "textbookRef": "p67-fig5.2"
+  }
+]

@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "concentrationGradient",
+    "label": "浓度梯度",
+    "unit": "mmol/L",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "default": 20,
+    "affects": [
+      "flux"
+    ],
+    "textbookRef": "p24-fig1.8"
+  },
+  {
+    "key": "membranePermeability",
+    "label": "膜通透性",
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.5,
+    "affects": [
+      "flux"
+    ],
+    "textbookRef": "p24-fig1.8"
+  }
+]

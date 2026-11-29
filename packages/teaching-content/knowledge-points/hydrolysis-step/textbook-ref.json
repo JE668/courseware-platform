@@ -1,13 +1,13 @@
 {
   "publisher": "People's Education Press",
   "grade": 10,
-  "semester": 2,
-  "subject": "chemistry",
-  "chapter": "",
-  "chapterTitle": "",
-  "section": "",
-  "sectionTitle": "",
-  "page": 0,
-  "figure": "",
-  "quote": ""
+  "semester": 1,
+  "subject": "physics",
+  "chapter": "物理必修第一册",
+  "section": "运动学",
+  "page": 46,
+  "figure": "fig9.5",
+  "quote": "教材P52图7.5：Hydrolysis Step相关核心内容",
+  "chapterTitle": "物理必修第一册",
+  "sectionTitle": "运动学"
 }

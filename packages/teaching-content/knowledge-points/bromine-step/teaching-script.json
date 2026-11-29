@@ -1,32 +1,34 @@
-[
-  {
-    "step": 1,
-    "action": "intro",
-    "content": "介绍 海水提溴：空气吹出法 · 3D 互动课件 核心概念",
-    "duration": 60
-  },
-  {
-    "step": 2,
-    "action": "demo",
-    "content": "演示默认参数下的仿真效果",
-    "duration": 120
-  },
-  {
-    "step": 3,
-    "action": "explore",
-    "content": "引导学生调整关键参数观察变化",
-    "duration": 180
-  },
-  {
-    "step": 4,
-    "action": "question",
-    "content": "抛出思考题",
-    "duration": 60
-  },
-  {
-    "step": 5,
-    "action": "summary",
-    "content": "总结知识点",
-    "duration": 60
-  }
-]
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "引入现象",
+      "content": "演示实验现象，提出核心问题",
+      "duration": 5
+    },
+    {
+      "step": 2,
+      "title": "参数探究",
+      "content": "调节参数，观察物理量变化",
+      "duration": 15
+    },
+    {
+      "step": 3,
+      "title": "规律归纳",
+      "content": "总结物理规律，推导公式",
+      "duration": 10
+    },
+    {
+      "step": 4,
+      "title": "例题演练",
+      "content": "典型例题讲解，强化应用",
+      "duration": 10
+    },
+    {
+      "step": 5,
+      "title": "课堂小结",
+      "content": "知识点梳理，布置课后作业",
+      "duration": 5
+    }
+  ]
+}

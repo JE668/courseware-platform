@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "key": "evaporation",
+    "label": "蒸发量",
+    "unit": "mm/yr",
+    "min": 0,
+    "max": 2000,
+    "step": 50,
+    "default": 800,
+    "affects": [
+      "precipitation"
+    ],
+    "textbookRef": "p18-fig1.3"
+  },
+  {
+    "key": "precipitation",
+    "label": "降水量",
+    "unit": "mm/yr",
+    "min": 0,
+    "max": 3000,
+    "step": 50,
+    "default": 1000,
+    "affects": [
+      "runoff"
+    ],
+    "textbookRef": "p19-fig1.4"
+  },
+  {
+    "key": "infiltration",
+    "label": "下渗量",
+    "unit": "mm/yr",
+    "min": 0,
+    "max": 1000,
+    "step": 50,
+    "default": 300,
+    "affects": [
+      "groundwater"
+    ],
+    "textbookRef": "p19-fig1.5"
+  }
+]

@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "key": "mass",
+    "label": "质量",
+    "unit": "kg",
+    "min": 0.1,
+    "max": 10,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "acceleration"
+    ],
+    "textbookRef": "p12-fig3.2"
+  },
+  {
+    "key": "force",
+    "label": "外力",
+    "unit": "N",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "default": 10,
+    "affects": [
+      "acceleration"
+    ],
+    "textbookRef": "p12-fig3.2"
+  },
+  {
+    "key": "friction",
+    "label": "摩擦系数",
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "default": 0.1,
+    "affects": [
+      "acceleration"
+    ],
+    "textbookRef": "p13-fig3.3"
+  }
+]

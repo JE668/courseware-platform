@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "default": 25,
+    "affects": [
+      "equilibrium"
+    ],
+    "textbookRef": "p58-fig4.4"
+  },
+  {
+    "key": "concentration",
+    "label": "浓度",
+    "unit": "mol/L",
+    "min": 0.01,
+    "max": 2,
+    "step": 0.01,
+    "default": 0.5,
+    "affects": [
+      "rate"
+    ],
+    "textbookRef": "p59-fig4.5"
+  }
+]

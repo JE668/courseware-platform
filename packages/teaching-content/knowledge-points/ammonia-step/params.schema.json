@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 300,
+    "max": 600,
+    "step": 10,
+    "default": 450,
+    "affects": [
+      "yield"
+    ],
+    "textbookRef": "p80-fig5.4"
+  },
+  {
+    "key": "pressure",
+    "label": "压强",
+    "unit": "MPa",
+    "min": 1,
+    "max": 30,
+    "step": 1,
+    "default": 15,
+    "affects": [
+      "yield"
+    ],
+    "textbookRef": "p80-fig5.4"
+  }
+]

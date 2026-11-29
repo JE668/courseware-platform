@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "key": "climate",
+    "label": "气候类型",
+    "unit": "",
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "default": 2,
+    "affects": [
+      "soilType"
+    ],
+    "textbookRef": "p32-fig2.2"
+  },
+  {
+    "key": "parentMaterial",
+    "label": "母质",
+    "unit": "",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "texture"
+    ],
+    "textbookRef": "p33-fig2.3"
+  },
+  {
+    "key": "time",
+    "label": "成土时间",
+    "unit": "kyr",
+    "min": 1,
+    "max": 1000,
+    "step": 10,
+    "default": 100,
+    "affects": [
+      "horizon"
+    ],
+    "textbookRef": "p33-fig2.4"
+  }
+]

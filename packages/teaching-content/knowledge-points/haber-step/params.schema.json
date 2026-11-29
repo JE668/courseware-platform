@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "key": "param1",
+    "label": "参数1",
+    "unit": "单位",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "default": 10,
+    "affects": [
+      "output1"
+    ],
+    "textbookRef": "p10-fig1.1"
+  },
+  {
+    "key": "param2",
+    "label": "参数2",
+    "unit": "单位",
+    "min": 0,
+    "max": 50,
+    "step": 0.5,
+    "default": 5,
+    "affects": [
+      "output2"
+    ],
+    "textbookRef": "p10-fig1.1"
+  },
+  {
+    "key": "param3",
+    "label": "参数3",
+    "unit": "单位",
+    "min": 1,
+    "max": 10,
+    "step": 0.1,
+    "default": 3,
+    "affects": [
+      "output1",
+      "output2"
+    ],
+    "textbookRef": "p11-fig1.2"
+  }
+]

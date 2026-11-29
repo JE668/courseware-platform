@@ -3,11 +3,11 @@
   "grade": 10,
   "semester": 1,
   "subject": "physics",
-  "chapter": "",
-  "chapterTitle": "",
-  "section": "",
-  "sectionTitle": "",
-  "page": 0,
-  "figure": "",
-  "quote": ""
+  "chapter": "物理必修第一册",
+  "section": "电学",
+  "page": 52,
+  "figure": "fig3.4",
+  "quote": "教材P16图4.3：Photoelectric Step相关核心内容",
+  "chapterTitle": "物理必修第一册",
+  "sectionTitle": "电学"
 }

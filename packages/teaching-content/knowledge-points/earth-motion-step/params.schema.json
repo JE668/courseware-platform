@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "key": "obliquity",
+    "label": "黄赤交角",
+    "unit": "°",
+    "min": 22,
+    "max": 24.5,
+    "step": 0.01,
+    "default": 23.44,
+    "affects": [
+      "seasons"
+    ],
+    "textbookRef": "p8-fig0.4"
+  },
+  {
+    "key": "eccentricity",
+    "label": "轨道偏心率",
+    "unit": "",
+    "min": 0,
+    "max": 0.06,
+    "step": 0.001,
+    "default": 0.0167,
+    "affects": [
+      "distance"
+    ],
+    "textbookRef": "p8-fig0.4"
+  },
+  {
+    "key": "precession",
+    "label": "岁差角",
+    "unit": "°",
+    "min": 0,
+    "max": 360,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "perihelion"
+    ],
+    "textbookRef": "p9-fig0.5"
+  }
+]

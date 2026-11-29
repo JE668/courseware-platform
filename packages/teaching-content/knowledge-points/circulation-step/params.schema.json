@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "lat",
+    "label": "纬度",
+    "unit": "°",
+    "min": -90,
+    "max": 90,
+    "step": 1,
+    "default": 30,
+    "affects": [
+      "cellType"
+    ],
+    "textbookRef": "p24-fig1.7"
+  },
+  {
+    "key": "season",
+    "label": "季节",
+    "unit": "",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "itczPosition"
+    ],
+    "textbookRef": "p25-fig1.8"
+  }
+]

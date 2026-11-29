@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 400,
+    "max": 600,
+    "step": 10,
+    "default": 450,
+    "affects": [
+      "conversion"
+    ],
+    "textbookRef": "p70-fig4.6"
+  },
+  {
+    "key": "so2Concentration",
+    "label": "SO₂浓度",
+    "unit": "%",
+    "min": 5,
+    "max": 15,
+    "step": 0.1,
+    "default": 10,
+    "affects": [
+      "conversion"
+    ],
+    "textbookRef": "p71-fig4.7"
+  }
+]

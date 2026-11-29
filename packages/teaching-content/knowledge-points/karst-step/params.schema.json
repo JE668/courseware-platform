@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "key": "rainfall",
+    "label": "降水量",
+    "unit": "mm/yr",
+    "min": 500,
+    "max": 3000,
+    "step": 50,
+    "default": 1200,
+    "affects": [
+      "dissolutionRate"
+    ],
+    "textbookRef": "p28-fig2.1"
+  },
+  {
+    "key": "co2Concentration",
+    "label": "CO₂浓度",
+    "unit": "ppm",
+    "min": 300,
+    "max": 1000,
+    "step": 10,
+    "default": 400,
+    "affects": [
+      "acidity"
+    ],
+    "textbookRef": "p29-fig2.2"
+  },
+  {
+    "key": "rockPurity",
+    "label": "岩石纯度",
+    "unit": "%",
+    "min": 50,
+    "max": 100,
+    "step": 1,
+    "default": 95,
+    "affects": [
+      "dissolutionRate"
+    ],
+    "textbookRef": "p29-fig2.3"
+  }
+]
