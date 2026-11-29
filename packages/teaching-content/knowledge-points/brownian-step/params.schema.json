@@ -1,28 +1,105 @@
-[
-  {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "K",
-    "min": 200,
-    "max": 500,
-    "step": 10,
-    "default": 300,
-    "affects": [
-      "velocity"
-    ],
-    "textbookRef": "p45-fig6.1"
-  },
-  {
-    "key": "particleCount",
-    "label": "粒子数",
-    "unit": "个",
-    "min": 10,
-    "max": 500,
-    "step": 10,
-    "default": 100,
-    "affects": [
-      "trajectory"
-    ],
-    "textbookRef": "p45-fig6.1"
-  }
-]
+{
+  "id": "brownian-step",
+  "subject": "physics",
+  "grade": 2,
+  "semester": 1,
+  "chapter": "第1章 分子动理论",
+  "section": "1.1 分子运动的实验证据",
+  "name": "布朗运动演示",
+  "description": "观察花粉/烟粒在液体/气体中无规则运动，理解分子无规则热运动",
+  "parameters": [
+    {
+      "key": "particleCount",
+      "label": "粒子数量",
+      "unit": "个",
+      "type": "number",
+      "min": 10,
+      "max": 200,
+      "step": 10,
+      "default": 50,
+      "affects": ["visualDensity"],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第1章 分子动理论",
+        "section": "1.1 分子运动的实验证据",
+        "page": 4,
+        "figure": "图1.1-1 布朗运动示意图",
+        "quote": "悬浮在液体中的微小颗粒做无规则运动，称为布朗运动。"
+      }
+    },
+    {
+      "key": "temperature",
+      "label": "温度 T",
+      "unit": "K",
+      "type": "number",
+      "min": 200,
+      "max": 500,
+      "step": 50,
+      "default": 300,
+      "affects": ["motionIntensity", "velocityDistribution"],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第1章 分子动理论",
+        "section": "1.1 分子运动的实验证据",
+        "page": 5,
+        "figure": "图1.1-2 不同温度下的布朗运动",
+        "quote": "温度越高，分子热运动越剧烈，布朗运动越明显。"
+      }
+    },
+    {
+      "key": "particleSize",
+      "label": "悬浮粒子直径",
+      "unit": "μm",
+      "type": "number",
+      "min": 0.5,
+      "max": 10.0,
+      "step": 0.5,
+      "default": 2.0,
+      "affects": ["visibility", "motionAmplitude"],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第1章 分子动理论",
+        "section": "1.1 分子运动的实验证据",
+        "page": 5,
+        "figure": "",
+        "quote": "颗粒越小，受到的分子撞击不平衡越明显，运动越剧烈。"
+      }
+    },
+    {
+      "key": "mediumViscosity",
+      "label": "介质粘滞系数",
+      "unit": "mPa·s",
+      "type": "number",
+      "min": 0.3,
+      "max": 5.0,
+      "step": 0.2,
+      "default": 1.0,
+      "affects": ["damping", "terminalVelocity"],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第1章 分子动理论",
+        "section": "1.1 分子运动的实验证据",
+        "page": 5,
+        "figure": "",
+        "quote": "气体中布朗运动比液体中更剧烈，因为气体分子间距大、运动快。"
+      }
+    }
+  ],
+  "observables": [
+    { "key": "meanSquareDisplacement", "label": "平均平方位移 ⟨r²⟩", "unit": "μm²", "decimals": 2 },
+    { "key": "diffusionCoefficient", "label": "扩散系数 D", "unit": "μm²/s", "decimals": 3 },
+    { "key": "velocityRMS", "label": "均方根速度", "unit": "μm/s", "decimals": 2 }
+  ]
+}

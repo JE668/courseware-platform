@@ -1,34 +1,52 @@
-[
-  {
-    "type": "single",
-    "stem": "下列关于Brownian Step的叙述正确的是",
-    "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
-    ],
-    "answer": "C",
-    "difficulty": 2,
-    "knowledgePoint": "Brownian Step",
-    "id": "brownian-step-q1"
-  },
-  {
-    "type": "calculation",
-    "stem": "已知条件A、B，求C",
-    "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Brownian Step",
-    "id": "brownian-step-q2"
-  },
-  {
-    "type": "experiment",
-    "stem": "设计实验验证Brownian Step规律",
-    "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Brownian Step",
-    "id": "brownian-step-q3"
-  }
-]
+{
+  "knowledgePointId": "brownian-step",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single_choice",
+      "stem": "关于布朗运动，下列说法正确的是（ ）",
+      "options": [
+        "A. 布朗运动就是分子的热运动",
+        "B. 颗粒越大，布朗运动越明显",
+        "C. 温度越高，布朗运动越剧烈",
+        "D. 布朗运动在绝对零度时完全停止"
+      ],
+      "answer": "C",
+      "explanation": "布朗运动是悬浮颗粒的无规则运动，是分子热运动的间接证据；颗粒越小运动越明显；温度越高分子运动越剧烈；绝对零度有零点能，运动未完全停止。",
+      "difficulty": 1,
+      "tags": ["概念辨析", "影响因素"]
+    },
+    {
+      "id": "q2",
+      "type": "calculation",
+      "stem": "某颗粒在水中(η=1.0 mPa·s)做布朗运动，颗粒半径 r=1μm，温度 T=300K。求扩散系数 D。(取 k=1.38×10⁻²³ J/K)",
+      "answer": "2.2×10⁻¹³ m²/s",
+      "explanation": "D = kT/(6πηr) = (1.38×10⁻²³ × 300) / (6π × 1.0×10⁻³ × 1×10⁻⁶) ≈ 2.2×10⁻¹³ m²/s。",
+      "difficulty": 3,
+      "tags": ["斯托克斯-爱因斯坦公式", "量纲分析"],
+      "steps": [
+        "代入公式 D = kT/(6πηr)",
+        "k=1.38×10⁻²³, T=300, η=1.0×10⁻³, r=1×10⁻⁶",
+        "计算得 D ≈ 2.2×10⁻¹³ m²/s"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "experiment",
+      "stem": "实验中为何要用显微镜低倍镜观察布朗运动？若用高倍镜会怎样？",
+      "answer": "低倍镜视野大，能观察多个颗粒同时运动，体现无规则性；高倍镜视野小，只能看单个颗粒，难以体现群体统计特征。",
+      "explanation": "布朗运动的统计规律(如⟨r²⟩∝t)需要大量颗粒统计。低倍镜视野大、景深大，适合观察群体运动；高倍镜虽放大倍数高但视野小、景深浅，不利于统计。",
+      "difficulty": 2,
+      "tags": ["实验设计", "显微镜使用", "统计规律"]
+    },
+    {
+      "id": "q4",
+      "type": "comprehensive",
+      "stem": "某实验测得布朗运动颗粒在 t=10s 时平均平方位移 ⟨r²⟩=4.0×10⁻¹⁰ m²。(1) 求扩散系数 D；(2) 若温度升高到 2 倍，颗粒半径减半，粘滞系数不变，求新的 D'。",
+      "answer": "(1) 1.0×10⁻¹¹ m²/s (2) 4.0×10⁻¹¹ m²/s",
+      "explanation": "(1) 2D运动 ⟨r²⟩=4Dt → D=⟨r²⟩/(4t)=1.0×10⁻¹¹ m²/s；(2) D ∝ T/r，T增2倍、r减半 → D'=4D=4.0×10⁻¹¹ m²/s。",
+      "difficulty": 3,
+      "tags": ["综合计算", "比例推导", "公式应用"]
+    }
+  ]
+}

@@ -1,28 +1,132 @@
-[
-  {
-    "key": "concentration",
-    "label": "浓度",
-    "unit": "mol/L",
-    "min": 0.001,
-    "max": 1,
-    "step": 0.001,
-    "default": 0.01,
-    "affects": [
-      "conductivity"
-    ],
-    "textbookRef": "p38-fig2.4"
-  },
-  {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": 0,
-    "max": 100,
-    "step": 1,
-    "default": 25,
-    "affects": [
-      "conductivity"
-    ],
-    "textbookRef": "p39-fig2.5"
-  }
-]
+{
+  "id": "conductivity-step",
+  "subject": "physics",
+  "grade": 2,
+  "semester": 1,
+  "chapter": "第3章 电场与电路",
+  "section": "3.3 导体的电阻",
+  "name": "金属导体电阻率测定",
+  "description": "测量不同材质、长度、横截面积导线的电阻，验证电阻率公式 R=ρL/S",
+  "parameters": [
+    {
+      "key": "material",
+      "label": "导线材质",
+      "unit": "",
+      "type": "select",
+      "options": [
+        { "value": "copper", "label": "铜 ρ=1.68×10⁻⁸ Ω·m" },
+        { "value": "aluminum", "label": "铝 ρ=2.82×10⁻⁸ Ω·m" },
+        { "value": "iron", "label": "铁 ρ=9.71×10⁻⁸ Ω·m" },
+        { "value": "constantan", "label": "康铜 ρ=4.9×10⁻⁷ Ω·m" },
+        { "value": "nichrome", "label": "镍铬合金 ρ=1.0×10⁻⁶ Ω·m" }
+      ],
+      "default": "copper",
+      "affects": ["resistivity", "resistance"],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.3 导体的电阻",
+        "page": 85,
+        "figure": "表3.3-1 常见物质电阻率表",
+        "quote": "电阻率ρ是导体本身的特性，与导体的长度、横截面积无关，只与材料和温度有关。"
+      }
+    },
+    {
+      "key": "length",
+      "label": "导线长度 L",
+      "unit": "m",
+      "type": "number",
+      "min": 0.1,
+      "max": 10.0,
+      "step": 0.1,
+      "default": 1.0,
+      "affects": ["resistance"],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.3 导体的电阻",
+        "page": 84,
+        "figure": "图3.3-2 探究电阻与长度关系",
+        "quote": "对于同种材料、相同横截面积的导体，电阻与长度成正比。"
+      }
+    },
+    {
+      "key": "crossSection",
+      "label": "横截面积 S",
+      "unit": "mm²",
+      "type": "number",
+      "min": 0.1,
+      "max": 5.0,
+      "step": 0.1,
+      "default": 1.0,
+      "affects": ["resistance"],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.3 导体的电阻",
+        "page": 84,
+        "figure": "图3.3-3 探究电阻与横截面积关系",
+        "quote": "对于同种材料、相同长度的导体，电阻与横截面积成反比。"
+      }
+    },
+    {
+      "key": "temperature",
+      "label": "温度 T",
+      "unit": "℃",
+      "type": "number",
+      "min": -50,
+      "max": 200,
+      "step": 10,
+      "default": 20,
+      "affects": ["resistivity", "resistance"],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.3 导体的电阻",
+        "page": 86,
+        "figure": "图3.3-4 金属电阻随温度变化",
+        "quote": "金属导体的电阻率随温度升高而增大，近似呈线性关系：ρ = ρ₀[1+α(t-t₀)]。"
+      }
+    },
+    {
+      "key": "voltage",
+      "label": "测量电压 U",
+      "unit": "V",
+      "type": "number",
+      "min": 0.5,
+      "max": 12.0,
+      "step": 0.5,
+      "default": 3.0,
+      "affects": ["current", "measurementAccuracy"],
+      "textbookRef": {
+        "publisher": "People's Education Press",
+        "grade": 2,
+        "subject": "physics",
+        "semester": 1,
+        "chapter": "第3章 电场与电路",
+        "section": "3.3 导体的电阻",
+        "page": 87,
+        "figure": "图3.3-5 伏安法测电阻电路图",
+        "quote": "伏安法测电阻：外接法适用于大电阻，内接法适用于小电阻。"
+      }
+    }
+  ],
+  "observables": [
+    { "key": "resistance", "label": "电阻 R", "unit": "Ω", "decimals": 4 },
+    { "key": "current", "label": "电流 I", "unit": "A", "decimals": 4 },
+    { "key": "resistivity", "label": "电阻率 ρ", "unit": "Ω·m", "decimals": 2 },
+    { "key": "power", "label": "功率 P", "unit": "W", "decimals": 3 }
+  ]
+}

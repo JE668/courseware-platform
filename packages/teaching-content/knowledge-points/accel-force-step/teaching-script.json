@@ -2,33 +2,52 @@
   "steps": [
     {
       "step": 1,
-      "title": "引入现象",
-      "content": "演示实验现象，提出核心问题",
-      "duration": 5
+      "title": "情境引入",
+      "content": "演示：同一小车，推得越用力跑得越快；同一力推，轻小车跑得快、重小车跑得慢。核心问题：加速度究竟由什么决定？如何用实验定量探究？",
+      "duration": 3,
+      "params": { "force": 2.0, "mass": 0.5, "friction": 0.05, "mode": "force-var" }
     },
     {
       "step": 2,
-      "title": "参数探究",
-      "content": "调节参数，观察物理量变化",
-      "duration": 15
+      "title": "实验设计与装置搭建",
+      "content": "目标：探究 a 与 F、m 的关系。方法：控制变量法。装置：小车、长木板、滑轮、砝码、纸带、点时计(或光栅传感器)。关键预处理：调节木板倾角，使小车无动力匀速滑行(平衡摩擦力)。",
+      "duration": 8,
+      "params": { "force": 2.0, "mass": 0.5, "friction": 0.05, "mode": "force-var" }
     },
     {
       "step": 3,
-      "title": "规律归纳",
-      "content": "总结物理规律，推导公式",
-      "duration": 10
+      "title": "定质量变拉力：a 与 F 的关系",
+      "content": "固定 m=0.5kg，改变挂钩砝码(0.5N, 1.0N, 1.5N, 2.0N, 2.5N)。每次测量纸带计算加速度 a。观察：拉力越大，加速度越大。绘制 a-F 图像，得过原点直线，a ∝ F。",
+      "duration": 10,
+      "params": { "force": 1.0, "mass": 0.5, "friction": 0.05, "mode": "force-var" }
     },
     {
       "step": 4,
-      "title": "例题演练",
-      "content": "典型例题讲解，强化应用",
-      "duration": 10
+      "title": "定拉力变质量：a 与 m 的关系",
+      "content": "固定 F=2.0N，在小车上叠加砝码(0.5kg, 0.7kg, 0.9kg, 1.1kg, 1.3kg)。每次测量加速度 a。观察：质量越大，加速度越小。绘制 a-1/m 图像，得过原点直线，a ∝ 1/m。",
+      "duration": 10,
+      "params": { "force": 2.0, "mass": 0.5, "friction": 0.05, "mode": "mass-var" }
     },
     {
       "step": 5,
-      "title": "课堂小结",
-      "content": "知识点梳理，布置课后作业",
-      "duration": 5
+      "title": "综合得出牛顿第二定律",
+      "content": "综合两步：a ∝ F，a ∝ 1/m → a = k·F/m。实验测定比例常数 k≈1(在SI单位制下)。得定律：a = F/m，即 F = ma。强调：瞬时性、矢量性、合外力。单位：1N = 1kg·m/s²。",
+      "duration": 8,
+      "params": { "force": 2.0, "mass": 0.5, "friction": 0.05, "mode": "combined" }
+    },
+    {
+      "step": 6,
+      "title": "典型例题与易错点辨析",
+      "content": "例1：小车水平受力含摩擦 → 受力分析 → F_net = F - f → a = F_net/m。例2：斜面滑块 → 分解重力 → 合外力 = mg sinθ - f。易错：(1)忽略摩擦直接用拉力；(2)混淆作用力与反作用力；(3)矢量性忽略方向。演示：调节 friction 参数观察 a 变化。",
+      "duration": 12,
+      "params": { "force": 3.0, "mass": 0.5, "friction": 0.15, "mode": "combined" }
+    },
+    {
+      "step": 7,
+      "title": "课堂小结与拓展",
+      "content": "核心：牛顿第二定律 a=F/m，瞬时/矢量/合外力。实验：控制变量法、平衡摩擦、纸带分析。考点：定律理解、纸带求加速度、连接体/斜面/传送带建模、超重失重。拓展：变质量系统(火箭)、相对论修正(高速)。布置：课后习题 P82 第1-3题。",
+      "duration": 7,
+      "params": { "force": 2.0, "mass": 0.5, "friction": 0.05, "mode": "force-var" }
     }
   ]
 }

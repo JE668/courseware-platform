@@ -2,33 +2,52 @@
   "steps": [
     {
       "step": 1,
-      "title": "引入现象",
-      "content": "演示实验现象，提出核心问题",
-      "duration": 5
+      "title": "情境引入：导线为什么有电阻？",
+      "content": "演示：同电压下，铜导线亮、铁丝暗、镍铬丝发红。核心问题：什么决定导线阻碍电流的能力？为什么材质不同、长短不同、粗细不同会有差异？",
+      "duration": 3,
+      "params": { "material": "copper", "length": 1.0, "crossSection": 1.0, "temperature": 20, "voltage": 3.0 }
     },
     {
       "step": 2,
-      "title": "参数探究",
-      "content": "调节参数，观察物理量变化",
-      "duration": 15
+      "title": "电阻与电阻率概念建立",
+      "content": "定义：R=U/I(欧姆定律)，ρ=RS/L(电阻率)。区别：R 取决于几何尺寸，ρ 是材料本质属性。单位：R→Ω，ρ→Ω·m。查表：银最小(1.59×10⁻⁸)，镍铬合金大(10⁻⁶)，绝缘体>10¹⁰。",
+      "duration": 8,
+      "params": { "material": "copper", "length": 1.0, "crossSection": 1.0, "temperature": 20, "voltage": 3.0 }
     },
     {
       "step": 3,
-      "title": "规律归纳",
-      "content": "总结物理规律，推导公式",
-      "duration": 10
+      "title": "实验探究：R 与 L、S 的关系",
+      "content": "控制变量法：(1)同材质同粗细，变长度 L→测 R，绘 R-L 图像过原点直线，R∝L；(2)同材质同长度，变粗细 S→测 R，绘 R-1/S 图像过原点直线，R∝1/S。合成：R=ρL/S。演示：调节 length、crossSection 观察 R 变化。",
+      "duration": 12,
+      "params": { "material": "copper", "length": 2.0, "crossSection": 0.5, "temperature": 20, "voltage": 3.0 }
     },
     {
       "step": 4,
-      "title": "例题演练",
-      "content": "典型例题讲解，强化应用",
-      "duration": 10
+      "title": "温度对电阻率的影响 & 伏安法测电阻",
+      "content": "金属：ρ=ρ₀[1+α(t-t₀)]，α>0，升温电阻增大(晶格振动加剧阻碍电子)。半导体：α<0，升温电阻减小(载流子激发)。伏安法：内接法(Rx≪Rv)测小阻，外接法(Rx≫Ra)测大阻。演示：调节 temperature 观察 ρ 线性变化；切换内外接法对比误差。",
+      "duration": 12,
+      "params": { "material": "copper", "length": 1.0, "crossSection": 1.0, "temperature": 100, "voltage": 3.0 }
     },
     {
       "step": 5,
-      "title": "课堂小结",
-      "content": "知识点梳理，布置课后作业",
-      "duration": 5
+      "title": "材质比较与应用场景",
+      "content": "对比 5 种材质：铜(输电/家用)、铝(高压输电/轻量化)、铁(结构件/电磁)、康铜(标准电阻/温度系数小)、镍铬(发热元件/高温稳定)。演示：相同 L/S 下，不同 material 的 R 差异达 60 倍。",
+      "duration": 8,
+      "params": { "material": "nichrome", "length": 1.0, "crossSection": 1.0, "temperature": 20, "voltage": 3.0 }
+    },
+    {
+      "step": 6,
+      "title": "典型例题：综合计算与误差分析",
+      "content": "例1：导线拉伸体积不变→R 变化(4倍/9倍)。例2：伏安法内外接法选择判断、电路画图、误差来源(接触电阻/内阻/量程/温度/读数)。演示：调节参数模拟不同题型条件。",
+      "duration": 10,
+      "params": { "material": "copper", "length": 2.0, "crossSection": 0.5, "temperature": 20, "voltage": 5.0 }
+    },
+    {
+      "step": 7,
+      "title": "课堂小结与拓展",
+      "content": "核心：R=ρL/S，ρ 随 T 变化(金属 α>0，半导体 α<0)。伏安法内外接法选取。考点：公式计算(单位换算)、实验探究、伏安法选择/接线/误差、拉伸问题、热敏电阻应用。拓展：超导体(ρ=0)、拓扑绝缘体、石墨烯导电。布置：P89 习题 1-4。",
+      "duration": 5,
+      "params": { "material": "copper", "length": 1.0, "crossSection": 1.0, "temperature": 20, "voltage": 3.0 }
     }
   ]
 }
