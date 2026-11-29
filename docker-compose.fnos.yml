@@ -1,127 +1,6 @@
 version: '3.8'
 
 services:
-  gateway:
-    image: nginx:alpine
-    container_name: courseware-gateway
-    restart: unless-stopped
-    ports:
-      - "80:80"
-    command: >
-      /bin/sh -c '
-      cat > /etc/nginx/nginx.conf << "NGINXEOF"
-user nginx;
-worker_processes auto;
-error_log /var/log/nginx/error.log warn;
-pid /var/run/nginx.pid;
-
-events {
-    worker_connections 1024;
-}
-
-http {
-    include /etc/nginx/mime.types;
-    default_type application/octet-stream;
-
-    log_format main "$remote_addr - $remote_user [$time_local] \"$request\" "
-                    "$status $body_bytes_sent \"$http_referer\" "
-                    "\"$http_user_agent\" \"$http_x_forwarded_for\"";
-
-    access_log /var/log/nginx/access.log main;
-
-    sendfile on;
-    tcp_nopush on;
-    tcp_nodelay on;
-    keepalive_timeout 65;
-    gzip on;
-    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
-
-    upstream teacher_api {
-        server teacher-api:3001;
-    }
-
-    upstream console_ui {
-        server console-ui:80;
-    }
-
-    server {
-        listen 80;
-        server_name _;
-
-        client_max_body_size 50M;
-
-        location /api/ {
-            proxy_pass http://teacher_api;
-            proxy_http_version 1.1;
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-            proxy_read_timeout 60s;
-            proxy_send_timeout 60s;
-        }
-
-        location /admin/ {
-            proxy_pass http://teacher_api;
-            proxy_http_version 1.1;
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-        }
-
-        location /ws/ {
-            proxy_pass http://teacher_api;
-            proxy_http_version 1.1;
-            proxy_set_header Upgrade $http_upgrade;
-            proxy_set_header Connection "upgrade";
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-            proxy_read_timeout 86400;
-            proxy_send_timeout 86400;
-        }
-
-        location /webrtc/ {
-            proxy_pass http://teacher_api;
-            proxy_http_version 1.1;
-            proxy_set_header Upgrade $http_upgrade;
-            proxy_set_header Connection "upgrade";
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-            proxy_read_timeout 86400;
-            proxy_send_timeout 86400;
-        }
-
-        location / {
-            proxy_pass http://console_ui;
-            proxy_http_version 1.1;
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-            try_files $uri $uri/ /index.html;
-        }
-
-        location /health {
-            access_log off;
-            return 200 "healthy\n";
-            add_header Content-Type text/plain;
-        }
-    }
-}
-NGINXEOF
-      exec nginx -g "daemon off;"
-      '
-    depends_on:
-      - console-ui
-      - teacher-api
-    networks:
-      - courseware-net
-
   teacher-api:
     image: ghcr.io/je668/courseware-platform-teacher-api:latest
     container_name: courseware-teacher-api
@@ -132,8 +11,8 @@ NGINXEOF
       - JWT_SECRET=${JWT_SECRET}
       - JWT_EXPIRES_IN=7d
       - CORS_ORIGIN=https://${DOMAIN}
-      - RATE_LIMIT_WINDOW_MS=60000
-      - RATE_LIMIT_MAX_REQUESTS=100
+    ports:
+      - "3001:3001"
     depends_on:
       db:
         condition: service_healthy
@@ -150,6 +29,8 @@ NGINXEOF
     image: ghcr.io/je668/courseware-platform-console-ui:latest
     container_name: courseware-console-ui
     restart: unless-stopped
+    ports:
+      - "8080:80"
     networks:
       - courseware-net
 
@@ -168,23 +49,6 @@ NGINXEOF
       interval: 10s
       timeout: 5s
       retries: 5
-    networks:
-      - courseware-net
-
-  watchtower:
-    image: containrrr/watchtower:latest
-    container_name: courseware-watchtower
-    restart: unless-stopped
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - /root/.docker/config.json:/config.json
-    environment:
-      - WATCHTOWER_CLEANUP=true
-      - WATCHTOWER_POLL_INTERVAL=3600
-      - WATCHTOWER_LABEL_ENABLE=true
-      - WATCHTOWER_INCLUDE_RESTARTING=true
-    labels:
-      - "com.centurylinklabs.watchtower.enable=true"
     networks:
       - courseware-net
 
