@@ -24,6 +24,8 @@ services:
       start_period: 20s
     networks:
       - courseware-net
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
 
   console-ui:
     image: ghcr.io/je668/courseware-platform-console-ui:latest
@@ -33,6 +35,8 @@ services:
       - "8080:80"
     networks:
       - courseware-net
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
 
   db:
     image: postgres:16-alpine
@@ -49,6 +53,21 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - courseware-net
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    container_name: courseware-watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /root/.docker/config.json:/config.json
+    environment:
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_POLL_INTERVAL=3600
+      - WATCHTOWER_LABEL_ENABLE=true
+      - WATCHTOWER_INCLUDE_RESTARTING=true
     networks:
       - courseware-net
 
