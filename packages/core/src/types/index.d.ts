@@ -6,7 +6,7 @@
 export type Subject = 'physics' | 'chemistry' | 'biology' | 'geography';
 export type Grade = 10 | 11 | 12;
 export type Semester = 1 | 2;
-export type Publisher = '人教版' | '北师大版' | '苏教版' | '鲁教版' | '沪科版';
+export type Publisher = '人教版' | '北师大版' | '苏教版' | '鲁教版' | '沪科版' | "People's Education Press";
 export interface TextbookRef {
     publisher: Publisher;
     grade: Grade;
@@ -111,6 +111,8 @@ export interface SimEvent {
 export interface SimKernel {
     id: string;
     subject: Subject;
+    grade: Grade;
+    semester: Semester;
     title: string;
     description: string;
     paramSchema: SimParam[];

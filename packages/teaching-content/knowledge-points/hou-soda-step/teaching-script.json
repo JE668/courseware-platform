@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "step": 1,
+    "action": "intro",
+    "content": "介绍 侯氏制碱 · 3D 互动课件 核心概念",
+    "duration": 60
+  },
+  {
+    "step": 2,
+    "action": "demo",
+    "content": "演示默认参数下的仿真效果",
+    "duration": 120
+  },
+  {
+    "step": 3,
+    "action": "explore",
+    "content": "引导学生调整关键参数观察变化",
+    "duration": 180
+  },
+  {
+    "step": 4,
+    "action": "question",
+    "content": "抛出思考题",
+    "duration": 60
+  },
+  {
+    "step": 5,
+    "action": "summary",
+    "content": "总结知识点",
+    "duration": 60
+  }
+]

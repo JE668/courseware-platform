@@ -1,10 +1,13 @@
 {
-  "publisher": "人教版",
+  "publisher": "People's Education Press",
   "grade": 10,
+  "semester": 1,
   "subject": "geography",
-  "chapter": 1,
-  "section": 1,
-  "page": 1,
-  "figure": "Fig 1",
+  "chapter": "",
+  "chapterTitle": "",
+  "section": "",
+  "sectionTitle": "",
+  "page": 0,
+  "figure": "",
   "quote": ""
 }

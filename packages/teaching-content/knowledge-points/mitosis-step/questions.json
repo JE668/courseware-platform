@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": "mitosis-step-q1",
+    "type": "choice",
+    "stem": "观察根尖分生区组织细胞的有丝分裂 · 3D 互动课件 的核心原理是什么？",
+    "options": [
+      {
+        "key": "A",
+        "content": "选项A"
+      },
+      {
+        "key": "B",
+        "content": "选项B"
+      },
+      {
+        "key": "C",
+        "content": "选项C"
+      },
+      {
+        "key": "D",
+        "content": "选项D"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "待教研填充",
+    "difficulty": 2,
+    "tags": [
+      "biology",
+      "mitosis-step"
+    ]
+  },
+  {
+    "id": "mitosis-step-q2",
+    "type": "numeric",
+    "stem": "当参数X为Y时，观测量Z的理论值是多少？",
+    "correctAnswer": 0,
+    "tolerance": 0.01,
+    "unit": "",
+    "explanation": "待教研填充",
+    "difficulty": 3,
+    "tags": [
+      "biology",
+      "mitosis-step"
+    ]
+  }
+]

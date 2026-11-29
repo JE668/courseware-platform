@@ -8,35 +8,35 @@ export * from '@courseware/sim-kernels/biology';
 export * from '@courseware/sim-kernels/geography';
 export type { SimKernel } from '@courseware/core/types';
 
-// 所有内核统一注册表
-import { physicsKernelsById } from '@courseware/sim-kernels/physics';
-import { chemistryKernelsById } from '@courseware/sim-kernels/chemistry';
-import { biologyKernelsById } from '@courseware/sim-kernels/biology';
-import { geographyKernelsById } from '@courseware/sim-kernels/geography';
+// 所有内核统一注册表 - 从数组构建 Map
+import { physicsKernels } from '@courseware/sim-kernels/physics';
+import { chemistryKernels } from '@courseware/sim-kernels/chemistry';
+import { biologyKernels } from '@courseware/sim-kernels/biology';
+import { geographyKernels } from '@courseware/sim-kernels/geography';
+import type { SimKernel } from '@courseware/core/types';
 
-export const allKernelsById = new Map([
-  ...physicsKernelsById,
-  ...chemistryKernelsById,
-  ...biologyKernelsById,
-  ...geographyKernelsById,
-]);
+export const allKernelsById = new Map<string, SimKernel>();
+physicsKernels.forEach(k => allKernelsById.set(k.id, k));
+chemistryKernels.forEach(k => allKernelsById.set(k.id, k));
+biologyKernels.forEach(k => allKernelsById.set(k.id, k));
+geographyKernels.forEach(k => allKernelsById.set(k.id, k));
 
-export function getKernel(id: string) {
+export function getKernel(id: string): SimKernel | undefined {
   return allKernelsById.get(id);
 }
 
 export const createKernel = getKernel;
 
-export function listAllKernels() {
+export function listAllKernels(): SimKernel[] {
   return [...allKernelsById.values()];
 }
 
-export function listKernelsBySubject(subject: string) {
+export function listKernelsBySubject(subject: string): SimKernel[] {
   switch (subject) {
-    case 'physics': return [...physicsKernelsById.values()];
-    case 'chemistry': return [...chemistryKernelsById.values()];
-    case 'biology': return [...biologyKernelsById.values()];
-    case 'geography': return [...geographyKernelsById.values()];
+    case 'physics': return physicsKernels;
+    case 'chemistry': return chemistryKernels;
+    case 'biology': return biologyKernels;
+    case 'geography': return geographyKernels;
     default: return [];
   }
 }

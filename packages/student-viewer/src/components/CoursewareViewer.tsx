@@ -10,7 +10,7 @@ interface CoursewareViewerProps {
 
 export function CoursewareViewer({ unit }: CoursewareViewerProps) {
   const { scene } = useThree()
-  const kernelRef = useRef<ReturnType<typeof getKernel> | null>(null)
+  const kernelRef = useRef<SimKernel | null>(null)
   const objectsRef = useRef<Map<string, THREE.Object3D>>(new Map())
 
   // Initialize kernel and create 3D scene

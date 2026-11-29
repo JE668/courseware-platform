@@ -1,66 +1,56 @@
-/**
- * 化学学科仿真内核
- * 来源：铜匠实验室 model/chemistry
- */
+// Auto-generated subject index
 
-import { SimKernel } from '@courseware/core';
-import { kineticsKernel } from '@courseware/core/sim-core';
-import { ammonia_stepKernel } from './ammonia-step';
-import { ball_stick_stepKernel } from './ball-stick-step';
-import { blast_furnace_stepKernel } from './blast-furnace-step';
-import { bromine_stepKernel } from './bromine-step';
-import { cement_stepKernel } from './cement-step';
-import { chlor_alkali_stepKernel } from './chlor-alkali-step';
-import { chlorine_stepKernel } from './chlorine-step';
-import { coal_gas_stepKernel } from './coal-gas-step';
-import { conductivity_stepKernel } from './conductivity-step';
-import { corrosion_stepKernel } from './corrosion-step';
-import { electrolysis_stepKernel } from './electrolysis-step';
-import { equilibrium_stepKernel } from './equilibrium-step';
-import { flame_stepKernel } from './flame-step';
-import { galvanic_stepKernel } from './galvanic-step';
-import { haber_stepKernel } from './haber-step';
-import { hou_soda_stepKernel } from './hou-soda-step';
-import { hydrolysis_stepKernel } from './hydrolysis-step';
-import { iron_stepKernel } from './iron-step';
-import { nitric_lab_stepKernel } from './nitric-lab-step';
-import { sodium_stepKernel } from './sodium-step';
-import { sulfur_stepKernel } from './sulfur-step';
-import { sulfuric_stepKernel } from './sulfuric-step';
+import { ammoniastepKernel } from './ammonia-step/ammonia-step';
+import { ballstickstepKernel } from './ball-stick-step/ball-stick-step';
+import { blastfurnacestepKernel } from './blast-furnace-step/blast-furnace-step';
+import { brominestepKernel } from './bromine-step/bromine-step';
+import { cementstepKernel } from './cement-step/cement-step';
+import { chloralkalistepKernel } from './chlor-alkali-step/chlor-alkali-step';
+import { chlorinestepKernel } from './chlorine-step/chlorine-step';
+import { coalgasstepKernel } from './coal-gas-step/coal-gas-step';
+import { conductivitystepKernel } from './conductivity-step/conductivity-step';
+import { corrosionstepKernel } from './corrosion-step/corrosion-step';
+import { electrolysisstepKernel } from './electrolysis-step/electrolysis-step';
+import { equilibriumstepKernel } from './equilibrium-step/equilibrium-step';
+import { flamestepKernel } from './flame-step/flame-step';
+import { galvanicstepKernel } from './galvanic-step/galvanic-step';
+import { haberstepKernel } from './haber-step/haber-step';
+import { housodastepKernel } from './hou-soda-step/hou-soda-step';
+import { hydrolysisstepKernel } from './hydrolysis-step/hydrolysis-step';
+import { ironstepKernel } from './iron-step/iron-step';
+import { nitriclabstepKernel } from './nitric-lab-step/nitric-lab-step';
+import { ratestepKernel } from './rate-step/rate-step';
+import { smeltingstepKernel } from './smelting-step/smelting-step';
+import { sodiumstepKernel } from './sodium-step/sodium-step';
+import { sulfurstepKernel } from './sulfur-step/sulfur-step';
+import { sulfuricstepKernel } from './sulfuric-step/sulfuric-step';
+import { titrationstepKernel } from './titration-step/titration-step';
 
-// 化学内核注册表
-export const chemistryKernels: SimKernel[] = [
-  kineticsKernel,
-    ammonia_stepKernel,
-    ball_stick_stepKernel,
-    blast_furnace_stepKernel,
-    bromine_stepKernel,
-    cement_stepKernel,
-    chlor_alkali_stepKernel,
-    chlorine_stepKernel,
-    coal_gas_stepKernel,
-    conductivity_stepKernel,
-    corrosion_stepKernel,
-    electrolysis_stepKernel,
-    equilibrium_stepKernel,
-    flame_stepKernel,
-    galvanic_stepKernel,
-    haber_stepKernel,
-    hou_soda_stepKernel,
-    hydrolysis_stepKernel,
-    iron_stepKernel,
-    nitric_lab_stepKernel,
-    sodium_stepKernel,
-    sulfur_stepKernel,
-    sulfuric_stepKernel,
+export const chemistryKernels = [
+  ammoniastepKernel,
+  ballstickstepKernel,
+  blastfurnacestepKernel,
+  brominestepKernel,
+  cementstepKernel,
+  chloralkalistepKernel,
+  chlorinestepKernel,
+  coalgasstepKernel,
+  conductivitystepKernel,
+  corrosionstepKernel,
+  electrolysisstepKernel,
+  equilibriumstepKernel,
+  flamestepKernel,
+  galvanicstepKernel,
+  haberstepKernel,
+  housodastepKernel,
+  hydrolysisstepKernel,
+  ironstepKernel,
+  nitriclabstepKernel,
+  ratestepKernel,
+  smeltingstepKernel,
+  sodiumstepKernel,
+  sulfurstepKernel,
+  sulfuricstepKernel,
+  titrationstepKernel
 ];
 
-export const chemistryKernelsById = new Map(chemistryKernels.map(k => [k.id, k]));
-
-export function getChemistryKernel(id: string): SimKernel | undefined {
-  return chemistryKernelsById.get(id);
-}
-
-export function listChemistryKernels(): SimKernel[] {
-  return [...chemistryKernels];
-}

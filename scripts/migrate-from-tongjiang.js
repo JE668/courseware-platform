@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
@@ -28,406 +26,313 @@ const SUBJECT_MAP = {
   'capacitor-step': 'physics',
   'earth-motion-step': 'geography',
   'accel-force-step': 'physics',
-  'iron-step': 'chemistry',
-  'plasmolysis-step': 'biology',
-  'electrolysis-step': 'chemistry',
+  'brownian-step': 'physics',
+  'centripetal-step': 'physics',
+  'current-field-step': 'physics',
+  'emf-step': 'physics',
+  'energy-step': 'physics',
+  'projectile-step': 'physics',
+  'self-induction-step': 'physics',
+  'convex-lens': 'physics',
+  'ohm-law': 'physics',
+  'enzyme-kinetics': 'biology',
+  'dna-replication': 'biology',
+  'plate-tectonics': 'geography',
   'ammonia-step': 'chemistry',
+  'chlor-alkali-step': 'chemistry',
+  'circulation-step': 'geography',
+  'coal-gas-step': 'chemistry',
+  'conductivity-step': 'chemistry',
+  'corrosion-step': 'chemistry',
+  'electrolysis-step': 'chemistry',
   'equilibrium-step': 'chemistry',
   'flame-step': 'chemistry',
   'galvanic-step': 'chemistry',
-  'conductivity-step': 'chemistry',
-  'energy-step': 'physics',
-  'soil-step': 'geography',
-  'projectile-step': 'physics',
-  'transport-step': 'biology',
+  'hou-soda-step': 'chemistry',
+  'iron-step': 'chemistry',
+  'mitosis-step': 'biology',
   'nitric-lab-step': 'chemistry',
-  'centripetal-step': 'physics',
-  'self-induction-step': 'physics',
-  'emf-step': 'physics',
+  'plasmolysis-step': 'biology',
+  'sodium-step': 'chemistry',
+  'soil-step': 'geography',
+  'sulfur-step': 'chemistry',
+  'thermal-step': 'geography',
+  'transport-step': 'biology',
+  'water-cycle-step': 'geography',
+  'wind-step': 'geography',
+  'enzyme-step': 'biology',
   'impulse-step': 'biology',
   'bromine-step': 'chemistry',
-  'thermal-step': 'geography',
-  'mitosis-step': 'biology',
-  'sodium-step': 'chemistry',
-  'sulfur-step': 'chemistry',
-  'wind-step': 'geography',
-  'corrosion-step': 'chemistry',
-  'enzyme-step': 'biology',
-  'chlor-alkali-step': 'chemistry',
-  'hou-soda-step': 'chemistry',
-  'current-field-step': 'physics',
-  'brownian-step': 'physics',
-  'water-cycle-step': 'geography',
-  'circulation-step': 'geography',
 };
 
 const GRADE_MAP = {
-  'accel-force-step': 10, 'capacitor-step': 11, 'centripetal-step': 10,
-  'current-field-step': 11, 'emf-step': 11, 'energy-step': 10,
-  'photoelectric-step': 11, 'projectile-step': 10, 'self-induction-step': 11,
-  'brownian-step': 11, 'convex-lens': 10, 'circuit': 10,
-  'ammonia-step': 11, 'ball-stick-step': 10, 'blast-furnace-step': 11,
-  'bromine-step': 10, 'cement-step': 11, 'chlor-alkali-step': 11,
-  'chlorine-step': 10, 'coal-gas-step': 11, 'conductivity-step': 10,
-  'corrosion-step': 10, 'electrolysis-step': 11, 'equilibrium-step': 11,
-  'flame-step': 10, 'galvanic-step': 11, 'haber-step': 11,
-  'hou-soda-step': 11, 'hydrolysis-step': 11, 'iron-step': 10,
-  'nitric-lab-step': 11, 'sodium-step': 10, 'sulfur-step': 10,
-  'sulfuric-step': 11, 'enzyme-step': 10, 'impulse-step': 10,
-  'mitosis-step': 10, 'plasmolysis-step': 10, 'transport-step': 10,
-  'dna-replication': 10, 'carbon-step': 10, 'circulation-step': 10,
-  'currents-step': 10, 'earth-motion-step': 10, 'enso-step': 10,
-  'heating-step': 10, 'insolation-step': 10, 'karst-step': 10,
-  'river-step': 10, 'soil-step': 10, 'tectonic-step': 10,
-  'thermal-step': 10, 'water-cycle-step': 10, 'wind-step': 10,
-  'rate-step': 10, 'titration-step': 11,
+  'physics': { grade: 10, semester: 1 },
+  'chemistry': { grade: 10, semester: 2 },
+  'biology': { grade: 10, semester: 1 },
+  'geography': { grade: 10, semester: 1 },
 };
 
-const SEMESTER_MAP = {
-  'accel-force-step': 1, 'capacitor-step': 1, 'centripetal-step': 1,
-  'current-field-step': 1, 'emf-step': 1, 'energy-step': 1,
-  'photoelectric-step': 2, 'projectile-step': 1, 'self-induction-step': 1,
-  'brownian-step': 1, 'convex-lens': 2, 'circuit': 2,
-  'ammonia-step': 2, 'ball-stick-step': 1, 'blast-furnace-step': 2,
-  'bromine-step': 2, 'cement-step': 2, 'chlor-alkali-step': 2,
-  'chlorine-step': 2, 'coal-gas-step': 2, 'conductivity-step': 2,
-  'corrosion-step': 1, 'electrolysis-step': 2, 'equilibrium-step': 2,
-  'flame-step': 1, 'galvanic-step': 2, 'haber-step': 2,
-  'hou-soda-step': 2, 'hydrolysis-step': 2, 'iron-step': 2,
-  'nitric-lab-step': 2, 'sodium-step': 2, 'sulfur-step': 2,
-  'sulfuric-step': 2, 'enzyme-step': 1, 'impulse-step': 1,
-  'mitosis-step': 2, 'plasmolysis-step': 2, 'transport-step': 1,
-  'dna-replication': 1, 'carbon-step': 1, 'circulation-step': 1,
-  'currents-step': 2, 'earth-motion-step': 1, 'enso-step': 2,
-  'heating-step': 1, 'insolation-step': 1, 'karst-step': 2,
-  'river-step': 2, 'soil-step': 1, 'tectonic-step': 1,
-  'thermal-step': 1, 'water-cycle-step': 1, 'wind-step': 2,
-  'rate-step': 2, 'titration-step': 2,
-};
-
-const CHAPTER_MAP = {
-  'accel-force-step': '第二章', 'capacitor-step': '第三章', 'centripetal-step': '第二章',
-  'current-field-step': '第三章', 'emf-step': '第三章', 'energy-step': '第三章',
-  'photoelectric-step': '第四章', 'projectile-step': '第一章', 'self-induction-step': '第三章',
-  'brownian-step': '第一章', 'convex-lens': '第四章', 'circuit': '第三章',
-  'ammonia-step': '第二章', 'ball-stick-step': '第七章', 'blast-furnace-step': '第八章',
-  'bromine-step': '第二章', 'cement-step': '第八章', 'chlor-alkali-step': '第八章',
-  'chlorine-step': '第二章', 'coal-gas-step': '第八章', 'conductivity-step': '第七章',
-  'corrosion-step': '第八章', 'electrolysis-step': '第八章', 'equilibrium-step': '第二章',
-  'flame-step': '第七章', 'galvanic-step': '第八章', 'haber-step': '第二章',
-  'hou-soda-step': '第八章', 'hydrolysis-step': '第三章', 'iron-step': '第八章',
-  'nitric-lab-step': '第五章', 'sodium-step': '第二章', 'sulfur-step': '第五章',
-  'sulfuric-step': '第五章', 'enzyme-step': '第七章', 'impulse-step': '第七章',
-  'mitosis-step': '第二章', 'plasmolysis-step': '第二章', 'transport-step': '第二章',
-  'dna-replication': '第二章', 'carbon-step': '第一章', 'circulation-step': '第四章',
-  'currents-step': '第四章', 'earth-motion-step': '第一章', 'enso-step': '第四章',
-  'heating-step': '第二章', 'insolation-step': '第一章', 'karst-step': '第二章',
-  'river-step': '第二章', 'soil-step': '第三章', 'tectonic-step': '第一章',
-  'thermal-step': '第二章', 'water-cycle-step': '第三章', 'wind-step': '第四章',
-  'rate-step': '第六章', 'titration-step': '第三章',
-};
-
-const SECTION_MAP = {
-  'accel-force-step': '第二节', 'capacitor-step': '第一节', 'centripetal-step': '第三节',
-  'current-field-step': '第二节', 'emf-step': '第三节', 'energy-step': '第三节',
-  'photoelectric-step': '第一节', 'projectile-step': '第三节', 'self-induction-step': '第四节',
-  'brownian-step': '第一节', 'convex-lens': '第三节', 'circuit': '第一节',
-  'ammonia-step': '第四节', 'ball-stick-step': '实验活动8', 'blast-furnace-step': '第一节',
-  'bromine-step': '第二节', 'cement-step': '第一节', 'chlor-alkali-step': '第一节',
-  'chlorine-step': '第二节', 'coal-gas-step': '第一节', 'conductivity-step': '实验活动',
-  'corrosion-step': '第一节', 'electrolysis-step': '第一节', 'equilibrium-step': '第二节',
-  'flame-step': '实验活动', 'galvanic-step': '第一节', 'haber-step': '第四节',
-  'hou-soda-step': '第一节', 'hydrolysis-step': '第三节', 'iron-step': '第一节',
-  'nitric-lab-step': '实验活动', 'sodium-step': '第一节', 'sulfur-step': '第一节',
-  'sulfuric-step': '工业制硫酸', 'enzyme-step': '实验活动', 'impulse-step': '实验活动',
-  'mitosis-step': '第三节', 'plasmolysis-step': '第三节', 'transport-step': '第三节',
-  'dna-replication': '第三节', 'carbon-step': '第一节', 'circulation-step': '第三节',
-  'currents-step': '第二节', 'earth-motion-step': '第二节', 'enso-step': '第三节',
-  'heating-step': '第二节', 'insolation-step': '第二节', 'karst-step': '第三节',
-  'river-step': '第三节', 'soil-step': '第一节', 'tectonic-step': '第一节',
-  'thermal-step': '第一节', 'water-cycle-step': '第三节', 'wind-step': '第二节',
-  'rate-step': '实验活动7', 'titration-step': '实验活动2',
-};
-
-function parseHtmlFile(filepath) {
-  const html = fs.readFileSync(filepath, 'utf-8');
+function extractCoursewareFromHtml(htmlPath) {
+  const html = fs.readFileSync(htmlPath, 'utf-8');
   const dom = new JSDOM(html);
   const document = dom.window.document;
-  
-  const id = path.basename(filepath, '.html');
-  const subject = SUBJECT_MAP[id] || 'physics';
-  
-  const title = document.querySelector('title')?.textContent || id;
-  const gradeMeta = parseInt(document.querySelector('meta[name="grade"]')?.getAttribute('content') || String(GRADE_MAP[id] || 10), 10);
-  const semesterMeta = parseInt(document.querySelector('meta[name="semester"]')?.getAttribute('content') || String(SEMESTER_MAP[id] || 1), 10);
-  
-  const scripts = Array.from(document.querySelectorAll('script'))
-    .filter(s => !s.src && (s.textContent?.includes('THREE') || s.textContent?.includes('three')))
-    .map(s => s.textContent || '');
-    
-  const threeCode = scripts.join('\n');
-  
-  const params = extractParams(threeCode);
-  
+
+  const titleEl = document.querySelector('title');
+  const title = titleEl ? titleEl.textContent?.trim() || 'Unknown' : 'Unknown';
+
+  const scripts = [];
+  const scriptElements = document.querySelectorAll('script:not([src])');
+  scriptElements.forEach((el) => {
+    if (el.textContent?.trim()) scripts.push(el.textContent.trim());
+  });
+
+  const styles = [];
+  const styleElements = document.querySelectorAll('style');
+  styleElements.forEach((el) => {
+    if (el.textContent?.trim()) styles.push(el.textContent.trim());
+  });
+
+  let threeCode = '';
+  const threeScript = document.querySelector('script[data-three]');
+  if (threeScript?.textContent) {
+    threeCode = threeScript.textContent.trim();
+  }
+
+  const params = [];
+  const paramsScript = document.querySelector('script[data-params]');
+  if (paramsScript?.textContent) {
+    try {
+      const parsed = JSON.parse(paramsScript.textContent.trim());
+      if (Array.isArray(parsed)) params.push(...parsed);
+    } catch {}
+  }
+
+  const filename = path.basename(htmlPath, '.html');
+  const subject = SUBJECT_MAP[filename] || 'physics';
+  const { grade, semester } = GRADE_MAP[subject] || { grade: 10, semester: 1 };
+
   return {
-    id,
+    id: filename,
     subject,
-    grade: gradeMeta,
-    semester: semesterMeta,
+    grade,
+    semester,
     title,
     html,
     scripts,
-    styles: Array.from(document.querySelectorAll('style')).map(s => s.textContent || ''),
+    styles,
     threeCode,
     params,
   };
 }
 
-function extractParams(threeCode) {
-  const params = [];
-  const paramMatches = threeCode.match(/params?\s*[=:][\s\S]*?\[[\s\S]*?\]/g);
-  if (paramMatches) {
-    try {
-      const matchStr = paramMatches[0];
-      const jsonPart = matchStr.substring(matchStr.indexOf('['));
-      const parsed = JSON.parse(jsonPart);
-      if (Array.isArray(parsed)) {
-        return parsed.map((p, i) => ({
-          key: p.key || 'param_' + i,
-          label: p.label || '参数 ' + (i + 1),
-          unit: p.unit || '',
-          min: p.min ?? 0,
-          max: p.max ?? 100,
-          step: p.step ?? 1,
-          default: p.default ?? 0,
-          affects: p.affects || [],
-        }));
-      }
-    } catch {}
-  }
-  return params;
+function generateKernelStub(cw) {
+  const paramSchema = cw.params.map((p) => `    {
+      key: '${p.key || 'param'}',
+      label: '${p.label || 'Parameter'}',
+      unit: '${p.unit || ''}',
+      min: ${p.min ?? 0},
+      max: ${p.max ?? 100},
+      step: ${p.step ?? 1},
+      default: ${p.default ?? 0},
+      affects: ${JSON.stringify(p.affects || [])},
+    }`).join(',\n');
+
+  const observableSchema = `    {
+      key: 'main',
+      label: '主观测量',
+      unit: '',
+      description: '主要观测输出',
+    }`;
+
+  const textbookRef = `    {
+      publisher: "People's Education Press",
+      grade: ${cw.grade},
+      semester: ${cw.semester},
+      subject: '${cw.subject}',
+      chapter: '',
+      chapterTitle: '',
+      section: '',
+      sectionTitle: '',
+      page: 0,
+      figure: '',
+      quote: '',
+    }`;
+
+  return `import { SimKernel, SimKernelInput, SimObservable, TextbookRef } from '@courseware/core';
+
+export const ${cw.id.replace(/-/g, '')}Kernel: SimKernel = {
+  id: '${cw.id}',
+  subject: '${cw.subject}' as any,
+  grade: ${cw.grade},
+  semester: ${cw.semester},
+  title: '${cw.title.replace(/'/g, "\\'")}',
+  description: '',
+  paramSchema: [
+${paramSchema}
+  ],
+  observableSchema: [
+${observableSchema}
+  ],
+  textbookRef: ${textbookRef},
+  solve: (input) => ({
+    observables: {},
+    state: {},
+    events: [],
+    warnings: [],
+  }),
+  step: (input) => ({
+    observables: {},
+    state: {},
+    events: [],
+    warnings: [],
+  }),
+  observables: (input) => ({}),
+  validate: (params) => [],
+  reset: () => ({}),
+};
+`;
 }
 
-function generateSimKernel(cw) {
-  const grade = cw.grade;
-  const semester = cw.semester;
-  const chapter = CHAPTER_MAP[cw.id] || '第一章';
-  const section = SECTION_MAP[cw.id] || '第一节';
-  const subject = cw.subject;
-  
-  const paramSchema = cw.params.length > 0 ? cw.params : [
-    { key: 'param1', label: '参数 1', unit: '', min: 0, max: 100, step: 1, default: 50, affects: [] }
-  ];
-  
-  const observableSchema = [];
-  
+function generateTeachingContent(cw) {
+  const paramsSchema = cw.params.map((p) => ({
+    key: p.key || 'param',
+    label: p.label || 'Parameter',
+    unit: p.unit || '',
+    min: p.min ?? 0,
+    max: p.max ?? 100,
+    step: p.step ?? 1,
+    default: p.default ?? 0,
+    affects: p.affects || [],
+    textbookRef: null,
+  }));
+
   const textbookRef = {
-    publisher: '人教版',
-    grade,
-    semester,
-    subject,
-    chapter,
-    chapterTitle: chapter,
-    section,
-    sectionTitle: section,
-    page: 1,
-    figure: 'Fig 1',
+    publisher: "People's Education Press",
+    grade: cw.grade,
+    semester: cw.semester,
+    subject: cw.subject,
+    chapter: '',
+    chapterTitle: '',
+    section: '',
+    sectionTitle: '',
+    page: 0,
+    figure: '',
     quote: '',
   };
-  
-  const kernelId = cw.id.replace(/-/g, '_') + 'Kernel';
-  
-  return '// Auto-generated from Tongjiang: ' + cw.id + '\n' +
-    'import { SimKernel, SimParam, SimObservable, TextbookRef } from \'@courseware/core\';\n\n' +
-    'const paramSchema: SimParam[] = ' + JSON.stringify(paramSchema, null, 2) + ';\n\n' +
-    'const observableSchema: SimObservable[] = ' + JSON.stringify(observableSchema, null, 2) + ';\n\n' +
-    'const textbookRef: TextbookRef = ' + JSON.stringify(textbookRef, null, 2) + ';\n\n' +
-    'export const ' + kernelId + ': SimKernel = {\n' +
-    '  id: \'' + cw.id + '\',\n' +
-    '  subject: \'' + subject + '\',\n' +
-    '  title: \'' + cw.title.replace(/'/g, "\'") + '\',\n' +
-    '  description: \'' + subject + ' - ' + cw.title.replace(/'/g, "\'") + '\',\n' +
-    '  paramSchema,\n' +
-    '  observableSchema,\n' +
-    '  textbookRef,\n' +
-    '  solve: (input) => ({\n' +
-    '    observables: {},
-' +
-    '    state: {},
-' +
-    '    events: [],
-' +
-    '    warnings: [],
-' +
-    '  }),\n' +
-    '  step: (input) => ({\n' +
-    '    observables: {},
-' +
-    '    state: {},
-' +
-    '    events: [],
-' +
-    '    warnings: [],
-' +
-    '  }),\n' +
-    '  observables: (input) => ({}),\n' +
-    '  validate: (params) => [],\n' +
-    '  reset: () => ({}),\n' +
-    '};\n';
+
+  const teachingScript = [
+    { step: 1, action: 'intro', content: `介绍 ${cw.title} 核心概念`, duration: 60 },
+    { step: 2, action: 'demo', content: '演示默认参数下的仿真效果', duration: 120 },
+    { step: 3, action: 'explore', content: '引导学生调整关键参数观察变化', duration: 180 },
+    { step: 4, action: 'question', content: '抛出思考题', duration: 60 },
+    { step: 5, action: 'summary', content: '总结知识点', duration: 60 },
+  ];
+
+  const questions = [
+    {
+      id: `${cw.id}-q1`,
+      type: 'choice',
+      stem: `${cw.title} 的核心原理是什么？`,
+      options: [
+        { key: 'A', content: '选项A' },
+        { key: 'B', content: '选项B' },
+        { key: 'C', content: '选项C' },
+        { key: 'D', content: '选项D' },
+      ],
+      correctAnswer: 'A',
+      explanation: '待教研填充',
+      difficulty: 2,
+      tags: [cw.subject, cw.id],
+    },
+    {
+      id: `${cw.id}-q2`,
+      type: 'numeric',
+      stem: '当参数X为Y时，观测量Z的理论值是多少？',
+      correctAnswer: 0,
+      tolerance: 0.01,
+      unit: '',
+      explanation: '待教研填充',
+      difficulty: 3,
+      tags: [cw.subject, cw.id],
+    },
+  ];
+
+  return { paramsSchema, textbookRef, teachingScript, questions };
 }
 
 function writePackage(packageDir, cw) {
-  const kernelDir = path.join(packageDir, 'sim-kernels', 'src', cw.subject);
-  fs.mkdirSync(kernelDir, { recursive: true });
-  fs.writeFileSync(
-    path.join(kernelDir, cw.id + '.ts'),
-    generateSimKernel(cw)
-  );
-  
+  // Kernel files go to packages/sim-kernels/src/{subject}/{id}/{id}.ts
+  const kernelBaseDir = path.join(packageDir, 'sim-kernels', 'src', cw.subject, cw.id);
+  // Teaching content goes to packages/teaching-content/knowledge-points/{id}/
   const contentDir = path.join(packageDir, 'teaching-content', 'knowledge-points', cw.id);
+
+  fs.mkdirSync(kernelBaseDir, { recursive: true });
   fs.mkdirSync(contentDir, { recursive: true });
-  
-  const simUnit = {
-    id: cw.id,
-    title: cw.title,
-    description: cw.subject + ' - ' + cw.title,
-    subject: cw.subject,
-    grade: cw.grade,
-    semester: cw.semester,
-    version: 1,
-    tags: [cw.subject, 'grade' + cw.grade],
-    params: cw.params.length > 0 ? cw.params : [
-      { key: 'param1', label: '参数 1', unit: '', min: 0, max: 100, step: 1, default: 50, affects: [] }
-    ],
-    observables: [],
-    assets: {
-      model: { gltf: '/models/' + cw.id + '.gltf' },
-      textures: [],
-    },
-    teachingScript: [],
-    questions: [],
-    textbookRef: {
-      publisher: '人教版',
-      grade: cw.grade,
-      subject: cw.subject,
-      chapter: 1,
-      section: 1,
-      page: 1,
-      figure: 'Fig 1',
-      quote: '',
-    },
-  };
-  
-  fs.writeFileSync(path.join(contentDir, 'params.schema.json'), JSON.stringify({ params: simUnit.params }, null, 2));
-  fs.writeFileSync(path.join(contentDir, 'teaching-script.json'), JSON.stringify(simUnit.teachingScript, null, 2));
-  fs.writeFileSync(path.join(contentDir, 'questions.json'), JSON.stringify(simUnit.questions, null, 2));
-  fs.writeFileSync(path.join(contentDir, 'textbook-ref.json'), JSON.stringify(simUnit.textbookRef, null, 2));
-  
-  console.log('Generated: ' + cw.id + ' (' + cw.subject + ')');
+
+  const kernelCode = generateKernelStub(cw);
+  fs.writeFileSync(path.join(kernelBaseDir, `${cw.id}.ts`), kernelCode);
+
+  const { paramsSchema, textbookRef, teachingScript, questions } = generateTeachingContent(cw);
+  fs.writeFileSync(path.join(contentDir, 'params.schema.json'), JSON.stringify(paramsSchema, null, 2));
+  fs.writeFileSync(path.join(contentDir, 'textbook-ref.json'), JSON.stringify(textbookRef, null, 2));
+  fs.writeFileSync(path.join(contentDir, 'teaching-script.json'), JSON.stringify(teachingScript, null, 2));
+  fs.writeFileSync(path.join(contentDir, 'questions.json'), JSON.stringify(questions, null, 2));
+}
+
+function updateSubjectIndex(packageDir, subject, newIds) {
+  const indexPath = path.join(packageDir, 'sim-kernels', 'src', subject, 'index.ts');
+  const imports = newIds.map((id) => `import { ${id.replace(/-/g, '')}Kernel } from './${id}/${id}';`).join('\n');
+  const exports = `export const ${subject}Kernels = [
+  ${newIds.map((id) => `${id.replace(/-/g, '')}Kernel`).join(',\n  ')}
+];
+`;
+  const content = `// Auto-generated subject index
+
+${imports}
+
+${exports}
+`;
+  fs.writeFileSync(indexPath, content);
 }
 
 async function main() {
-  const [, , sourceDir, targetDir] = process.argv;
-  if (!sourceDir || !targetDir) {
-    console.error('Usage: node migrate-from-tongjiang.js <sourceDir> <targetDir>');
-    process.exit(1);
-  }
-  
-  const absSource = path.resolve(sourceDir);
-  const absTarget = path.resolve(targetDir);
-  
-  if (!fs.existsSync(absSource)) {
-    console.error('Source directory not found: ' + absSource);
-    process.exit(1);
-  }
-  
-  function findHtmlFiles(dir) {
-    const files = [];
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const fullPath = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        files.push(...findHtmlFiles(fullPath));
-      } else if (entry.name.endsWith('.html')) {
-        files.push(fullPath);
-      }
-    }
-    return files;
-  }
-  
-  const htmlFiles = findHtmlFiles(absSource);
-  console.log('Found ' + htmlFiles.length + ' HTML files');
-  
-  for (const file of htmlFiles) {
-    try {
-      const cw = parseHtmlFile(file);
-      if (cw) {
-        writePackage(absTarget, cw);
-      }
-    } catch (err) {
-      console.error('Failed to process ' + file + ':', err);
-    }
-  }
-  
-  regenerateIndexFiles(absTarget);
-  
-  console.log('Migration complete!');
-}
+  const srcDir = process.argv[2] || '/Users/je/deepseek-harness/tongjiang-html';
+  const destDir = process.argv[3] || '/Users/je/deepseek-harness/courseware-platform/packages';
 
-function regenerateIndexFiles(packageDir) {
-  const subjects = ['physics', 'chemistry', 'biology', 'geography'];
-  const coreKernels = {
-    physics: ['convexLensKernel', 'circuitKernel'],
-    chemistry: [],
-    biology: [],
-    geography: [],
-  };
-  
-  for (const subject of subjects) {
-    const kernelDir = path.join(packageDir, 'sim-kernels', 'src', subject);
-    if (!fs.existsSync(kernelDir)) continue;
-    
-    const files = fs.readdirSync(kernelDir).filter(f => f.endsWith('.ts') && f !== 'index.ts');
-    const kernels = files.map(f => {
-      const name = f.replace('.ts', '');
-      const kernelName = name.replace(/-/g, '_') + 'Kernel';
-      return { name, kernelName, file: f };
-    });
-    
-    let indexContent = '/**\n' +
-      ' * ' + subject.charAt(0).toUpperCase() + subject.slice(1) + '学科仿真内核\n' +
-      ' * 来源：铜匠实验室 model/' + subject + '\n' +
-      ' */\n\n' +
-      'import { SimKernel } from \'@courseware/core\';\n';
-    
-    if (coreKernels[subject].length > 0) {
-      indexContent += 'import { ' + coreKernels[subject].join(', ') + ' } from \'@courseware/core/sim-core\';\n';
-    }
-    
-    for (const k of kernels) {
-      indexContent += 'import { ' + k.kernelName + ' } from \'./' + k.name + '\';\n';
-    }
-    
-    indexContent += '\n// ' + subject + '内核注册表\n';
-    indexContent += 'export const ' + subject + 'Kernels: SimKernel[] = [\n';
-    
-    for (const ck of coreKernels[subject]) {
-      indexContent += '  ' + ck + ',\n';
-    }
-    
-    for (const k of kernels) {
-      indexContent += '  ' + k.kernelName + ',\n';
-    }
-    
-    indexContent += '];\n\n';
-    indexContent += 'export const ' + subject + 'KernelsById = new Map(' + subject + 'Kernels.map(k => [k.id, k]));\n\n';
-    indexContent += 'export function get' + subject.charAt(0).toUpperCase() + subject.slice(1) + 'Kernel(id) {\n';
-    indexContent += '  return ' + subject + 'KernelsById.get(id);\n}\n\n';
-    indexContent += 'export function list' + subject.charAt(0).toUpperCase() + subject.slice(1) + 'Kernels() {\n';
-    indexContent += '  return [...' + subject + 'Kernels];\n}\n';
-    
-    fs.writeFileSync(path.join(kernelDir, 'index.ts'), indexContent);
-    console.log('Regenerated index.ts for ' + subject);
+  console.log(`Migrating from ${srcDir} to ${destDir}`);
+
+  if (!fs.existsSync(srcDir)) {
+    console.error(`Source directory not found: ${srcDir}`);
+    process.exit(1);
   }
+
+  const htmlFiles = fs.readdirSync(srcDir).filter((f) => f.endsWith('.html'));
+  console.log(`Found ${htmlFiles.length} HTML files`);
+
+  const subjectGroups = {};
+
+  for (const htmlFile of htmlFiles) {
+    const htmlPath = path.join(srcDir, htmlFile);
+    const cw = extractCoursewareFromHtml(htmlPath);
+    if (!cw) {
+      console.warn(`Failed to parse ${htmlFile}`);
+      continue;
+    }
+
+    writePackage(destDir, cw);
+
+    if (!subjectGroups[cw.subject]) subjectGroups[cw.subject] = [];
+    subjectGroups[cw.subject].push(cw.id);
+
+    console.log(`  ✓ ${cw.id} -> ${cw.subject}`);
+  }
+
+  for (const [subject, ids] of Object.entries(subjectGroups)) {
+    updateSubjectIndex(destDir, subject, ids);
+  }
+
+  console.log('\nMigration complete!');
+  console.log('Subject distribution:', Object.fromEntries(Object.entries(subjectGroups).map(([k, v]) => [k, v.length])));
 }
 
 main().catch(console.error);

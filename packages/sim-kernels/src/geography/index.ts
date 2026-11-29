@@ -1,50 +1,34 @@
-/**
- * 地理学科仿真内核
- * 来源：铜匠实验室 model/geography
- */
+// Auto-generated subject index
 
-import { SimKernel } from '@courseware/core';
-import { plateTectonicsKernel } from '@courseware/core/sim-core';
-import { carbon_stepKernel } from './carbon-step';
-import { circulation_stepKernel } from './circulation-step';
-import { currents_stepKernel } from './currents-step';
-import { earth_motion_stepKernel } from './earth-motion-step';
-import { enso_stepKernel } from './enso-step';
-import { heating_stepKernel } from './heating-step';
-import { karst_stepKernel } from './karst-step';
-import { insolation_stepKernel } from './insolation-step';
-import { river_stepKernel } from './river-step';
-import { soil_stepKernel } from './soil-step';
-import { tectonic_stepKernel } from './tectonic-step';
-import { thermal_stepKernel } from './thermal-step';
-import { water_cycle_stepKernel } from './water-cycle-step';
-import { wind_stepKernel } from './wind-step';
+import { carbonstepKernel } from './carbon-step/carbon-step';
+import { circulationstepKernel } from './circulation-step/circulation-step';
+import { currentsstepKernel } from './currents-step/currents-step';
+import { earthmotionstepKernel } from './earth-motion-step/earth-motion-step';
+import { ensostepKernel } from './enso-step/enso-step';
+import { heatingstepKernel } from './heating-step/heating-step';
+import { insolationstepKernel } from './insolation-step/insolation-step';
+import { karststepKernel } from './karst-step/karst-step';
+import { riverstepKernel } from './river-step/river-step';
+import { soilstepKernel } from './soil-step/soil-step';
+import { tectonicstepKernel } from './tectonic-step/tectonic-step';
+import { thermalstepKernel } from './thermal-step/thermal-step';
+import { watercyclestepKernel } from './water-cycle-step/water-cycle-step';
+import { windstepKernel } from './wind-step/wind-step';
 
-// 地理内核注册表
-export const geographyKernels: SimKernel[] = [
-  plateTectonicsKernel,
-    carbon_stepKernel,
-    circulation_stepKernel,
-    currents_stepKernel,
-    earth_motion_stepKernel,
-    enso_stepKernel,
-    heating_stepKernel,
-    karst_stepKernel,
-    insolation_stepKernel,
-    river_stepKernel,
-    soil_stepKernel,
-    tectonic_stepKernel,
-    thermal_stepKernel,
-    water_cycle_stepKernel,
-    wind_stepKernel,
+export const geographyKernels = [
+  carbonstepKernel,
+  circulationstepKernel,
+  currentsstepKernel,
+  earthmotionstepKernel,
+  ensostepKernel,
+  heatingstepKernel,
+  insolationstepKernel,
+  karststepKernel,
+  riverstepKernel,
+  soilstepKernel,
+  tectonicstepKernel,
+  thermalstepKernel,
+  watercyclestepKernel,
+  windstepKernel
 ];
 
-export const geographyKernelsById = new Map(geographyKernels.map(k => [k.id, k]));
-
-export function getGeographyKernel(id: string): SimKernel | undefined {
-  return geographyKernelsById.get(id);
-}
-
-export function listGeographyKernels(): SimKernel[] {
-  return [...geographyKernels];
-}

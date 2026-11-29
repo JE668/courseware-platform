@@ -76,6 +76,8 @@ const makeObservable = (
 export const convexLensKernel: SimKernel = {
   id: 'convex-lens',
   subject: 'physics',
+  grade: 10,
+  semester: 1,
   title: '凸透镜成像',
   description: '薄透镜成像公式与放大率计算，支持实像/虚像动态切换',
   paramSchema: [
@@ -115,6 +117,8 @@ export const convexLensKernel: SimKernel = {
 export const circuitKernel: SimKernel = {
   id: 'circuit',
   subject: 'physics',
+  grade: 10,
+  semester: 1,
   title: '串并联电路/欧姆定律',
   description: '串并联电路总电阻、电流、电压分布计算',
   paramSchema: [
@@ -162,6 +166,8 @@ export const circuitKernel: SimKernel = {
 export const kineticsKernel: SimKernel = {
   id: 'kinetics',
   subject: 'chemistry',
+  grade: 10,
+  semester: 2,
   title: '一级反应动力学/阿伦尼乌斯方程',
   description: '一级反应浓度随时间变化，温度对速率常数的影响',
   paramSchema: [
@@ -205,6 +211,8 @@ export const kineticsKernel: SimKernel = {
 export const dnaReplicationKernel: SimKernel = {
   id: 'dna-replication',
   subject: 'biology',
+  grade: 10,
+  semester: 1,
   title: 'DNA 复制/碱基配对状态机',
   description: '半保留复制机制，碱基配对规则（A-T, G-C），复制叉动态',
   paramSchema: [
@@ -243,6 +251,8 @@ export const dnaReplicationKernel: SimKernel = {
 export const plateTectonicsKernel: SimKernel = {
   id: 'plate-tectonics',
   subject: 'geography',
+  grade: 10,
+  semester: 1,
   title: '板块边界欧拉极旋转/地貌生成',
   description: '板块运动欧拉极计算，汇聚/张裂/转换边界地貌演化',
   paramSchema: [

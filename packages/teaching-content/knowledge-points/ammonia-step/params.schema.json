@@ -1,15 +1,1 @@
-{
-  "params": [
-    {
-      "key": "param1",
-      "label": "参数 1",
-      "unit": "",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [],
-      "textbookRef": null
-    }
-  ]
-}
+[]
