@@ -1,4 +1,4 @@
-# Console UI - Multi-stage build (Nginx + Vite)
+# Console UI - Optimized Multi-stage Build (Nginx + Vite)
 FROM node:20-alpine AS base
 
 # Install dependencies only when needed
@@ -14,17 +14,17 @@ COPY packages/three-world/package.json ./packages/three-world/
 COPY packages/console-ui/package.json ./packages/console-ui/
 COPY tsconfig.base.json ./
 
-# Install ALL dependencies (not filtered) so all packages can be built
+# Install ALL dependencies
 RUN corepack enable pnpm && pnpm install --frozen-lockfile
 
-# Build the application
+# Build stage
 FROM base AS builder
 WORKDIR /app
 RUN corepack enable pnpm
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Build core packages first
+# Build core packages first (cached layer if deps unchanged)
 RUN cd packages/core && pnpm build
 RUN cd packages/sim-kernels && pnpm build
 RUN cd packages/three-world && pnpm build
