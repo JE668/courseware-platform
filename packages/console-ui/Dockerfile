@@ -41,20 +41,17 @@ FROM nginx:alpine AS runner
 # Install dumb-init for signal handling
 RUN apk add --no-cache dumb-init
 
-# Create non-root user
-RUN addgroup --system --gid 1001 nginx && adduser --system --uid 1001 -G nginx nginx
-
 # Copy nginx config
 COPY packages/console-ui/nginx.conf /etc/nginx/conf.d/default.conf
 
-# Copy built assets
-COPY --from=builder --chown=nginx:nginx /app/packages/console-ui/dist /usr/share/nginx/html
+# Copy built assets (nginx user already exists in nginx:alpine)
+COPY --from=builder /app/packages/console-ui/dist /usr/share/nginx/html
 
 # Copy models (empty dir if none exist)
-COPY --from=builder --chown=nginx:nginx /app/packages/console-ui/public/models /usr/share/nginx/html/models
+COPY --from=builder /app/packages/console-ui/public/models /usr/share/nginx/html/models
 
-# Create cache directories
-RUN mkdir -p /var/cache/nginx /var/log/nginx /tmp/nginx && chown -R nginx:nginx /var/cache/nginx /var/log/nginx /tmp/nginx
+# Create cache directories with proper permissions
+RUN mkdir -p /var/cache/nginx /var/log/nginx /tmp/nginx && chown -R nginx:nginx /var/cache/nginx /var/log/nginx /tmp/nginx /usr/share/nginx/html
 
 USER nginx
 
