@@ -1,7 +1,6 @@
 {
   "name": "@courseware/teacher-api",
   "version": "1.0.0",
-  "type": "module",
   "main": "dist/main.js",
   "scripts": {
     "build": "nest build",
@@ -57,5 +56,6 @@
     "ts-jest": "^29.1.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.0"
-  }
+  },
+  "type": "module"
 }

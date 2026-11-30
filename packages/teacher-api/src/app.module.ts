@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { PrismaModule } from './prisma/prisma.module';
-import { AuthModule } from './auth/auth.module';
-import { CoursewareModule } from './courseware/courseware.module';
-import { RoomModule } from './room/room.module';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { CoursewareModule } from './courseware/courseware.module.js';
+import { RoomModule } from './room/room.module.js';
 
 @Module({
   imports: [

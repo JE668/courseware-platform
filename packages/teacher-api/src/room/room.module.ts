@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { RoomController } from './room.controller';
-import { RoomService } from './room.service';
+import { RoomController } from './room.controller.js';
+import { RoomService } from './room.service.js';
 
 @Module({
   controllers: [RoomController],

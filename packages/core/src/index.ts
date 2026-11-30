@@ -18,10 +18,9 @@ export * from '@courseware/core/anti-scrape';
 // 仿真内核实现
 export * from '@courseware/core/sim-core';
 
+// Zod Schema 验证
+export * from '@courseware/core/zod';
+
 // 版本信息
 export const VERSION = '1.0.0';
 export const PLATFORM_NAME = 'courseware-platform';
-
-export * from './zod';
-
-// Zod Schema 验证 - 单独从 @courseware/core/zod 导入

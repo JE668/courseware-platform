@@ -4,26 +4,8 @@
  */
 
 import { z } from 'zod';
-import type {
-  Subject,
-  Grade,
-  Semester,
-  Publisher,
-  TextbookRef,
-  SimParam,
-  SimObservable,
-  SimUnit,
-  SimKernelInput,
-  SimKernelOutput,
-  CameraState,
-  Annotation,
-  SyncMessage,
-  RoomState,
-  Question,
-  TeachingScript,
-  CoursewareMeta,
-  OfflineBundle,
-} from '@courseware/core/types';
+import type { SimKernelInput, SimKernelOutput } from '@courseware/core/types';
+
 
 // ============================================================================
 // 基础类型 Schema
@@ -114,7 +96,6 @@ export const SimUnitSchema = z.object({
   return new Set(keys).size === keys.length;
 }, { message: 'observable keys must be unique', path: ['observables'] }).refine((data) => {
   // 验证affects引用的参数存在
-  const paramKeys = new Set(data.params.map(p => p.key));
   for (const param of data.params) {
     for (const affected of param.affects) {
       if (!data.observables.some(o => o.key === affected)) {
