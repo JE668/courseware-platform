@@ -207,12 +207,12 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
       }
     });
 
-    newSocket.on('disconnect', (reason) => {
+    newSocket.on('disconnect', (reason: string) => {
       console.log('[Console Sync] Disconnected:', reason);
       set({ connectionState: 'disconnected' });
     });
 
-    newSocket.on('connect_error', (error) => {
+    newSocket.on('connect_error', (error: Error) => {
       console.error('[Console Sync] Connection error:', error);
       set({ connectionState: 'disconnected' });
     });
@@ -265,7 +265,7 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
       console.log('[Console Sync] User left:', data);
     });
 
-    newSocket.on('error', (error: any) => {
+    newSocket.on('error', (error: Error) => {
       console.error('[Console Sync] Error:', error);
     });
 
