@@ -41,7 +41,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 
 # Install security updates and dumb-init only
-RUN apk add --no-cache --upgrade dumb-init
+RUN apk add --no-cache --upgrade dumb-init && which dumb-init
 
 # Create non-root user
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs
