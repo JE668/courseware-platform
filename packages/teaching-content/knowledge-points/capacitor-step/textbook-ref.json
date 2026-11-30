@@ -1,5 +1,5 @@
 {
-  "publisher": "People's Education Press",
+  "publisher": "People Education Press",
   "grade": 11,
   "semester": 2,
   "subject": "physics",
@@ -9,5 +9,28 @@
   "figure": "fig3.2",
   "quote": "电容器充电过程中，两极板上的电荷量随时间变化规律：q = Q(1-e^(-t/RC))，放电过程：q = Qe^(-t/RC)",
   "chapterTitle": "第四章 电磁场与电磁波",
-  "sectionTitle": "第三节 电容器及其应用"
+  "sectionTitle": "第三节 电容器及其应用",
+  "formulas": [
+    "C = ε₀εᵣS/d",
+    "q = Q(1-e^(-t/RC))",
+    "q = Qe^(-t/RC)",
+    "U = Q/C",
+    "W = ½CU²"
+  ],
+  "experiments": [
+    "电容器充放电实验",
+    "介电常数测定实验",
+    "电容器击穿实验"
+  ],
+  "commonMistakes": [
+    "混淆充放电时间常数公式",
+    "忽略介质对电容量的影响",
+    "单位换算错误（μF ↔ F）"
+  ],
+  "examPoints": [
+    "RC电路时间常数",
+    "电容器储能计算",
+    "介质极化机制",
+    "串并联电容等效电容"
+  ]
 }

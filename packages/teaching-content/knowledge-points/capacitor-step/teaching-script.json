@@ -48,6 +48,27 @@
       "content": "梳理核心公式：q=Q(1-e^(-t/τ))、U=U₀(1-e^(-t/τ))、I=I₀e^(-t/τ)、τ=RC、W=½CU²。强调：τ 只与 R、C 有关，与 U₀ 无关。布置课后练习。",
       "duration": 5,
       "params": { "mode": 0, "voltage": 6, "capacitance": 100, "resistance": 10 }
+    },
+    {
+      "step": 8,
+      "title": "介质影响实验",
+      "content": "更换不同介电常数介质，观察电容量变化",
+      "duration": 5,
+      "params": { "capacitance": 100, "resistance": 10, "voltage": 6, "mode": 0, "dielectricConstant": 5, "plateArea": 100, "plateDistance": 1 }
+    },
+    {
+      "step": 9,
+      "title": "极板距离实验",
+      "content": "调整极板间距，验证电容量与距离成反比",
+      "duration": 5,
+      "params": { "capacitance": 100, "resistance": 10, "voltage": 6, "mode": 0, "dielectricConstant": 3.5, "plateArea": 100, "plateDistance": 2 }
+    },
+    {
+      "step": 10,
+      "title": "击穿电压测试",
+      "content": "逐渐升高电压直到击穿，记录击穿场强",
+      "duration": 5,
+      "params": { "capacitance": 100, "resistance": 10, "voltage": 20, "mode": 0, "dielectricConstant": 3.5, "plateArea": 100, "plateDistance": 0.5 }
     }
   ]
 }

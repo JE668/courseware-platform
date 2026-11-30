@@ -42,5 +42,38 @@
     "default": 1,
     "affects": ["rate", "halfLife", "concentrationProfile"],
     "textbookRef": "p41-fig2.4"
+  },
+  {
+    "key": "catalystType",
+    "label": "催化剂种类",
+    "unit": "",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": ["rateConstant", "activationEnergy"],
+    "textbookRef": "p112-fig5.8"
+  },
+  {
+    "key": "concentrationB",
+    "label": "反应物B浓度",
+    "unit": "mol/L",
+    "min": 0.1,
+    "max": 5,
+    "step": 0.1,
+    "default": 1,
+    "affects": ["rate"],
+    "textbookRef": "p110-fig5.6"
+  },
+  {
+    "key": "pressure",
+    "label": "压强",
+    "unit": "atm",
+    "min": 0.5,
+    "max": 10,
+    "step": 0.5,
+    "default": 1,
+    "affects": ["rateConstant"],
+    "textbookRef": "p111-fig5.7"
   }
 ]

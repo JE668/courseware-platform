@@ -44,5 +44,23 @@
     "difficulty": 3,
     "knowledgePoint": "电容器充放电实验",
     "id": "capacitor-step-q4"
+  },
+  {
+    "type": "calculation",
+    "stem": "某平行板电容器极板面积 200cm²，间距 2mm，真空中电容量为多少？",
+    "options": [],
+    "answer": "C = ε₀S/d = 8.85×10⁻¹² × 0.02 / 0.002 = 88.5pF",
+    "difficulty": "medium",
+    "knowledgePoint": "电容器电容量计算",
+    "id": "capacitor-step-q5"
+  },
+  {
+    "type": "experiment",
+    "stem": "设计实验测定电容器介电常数，画出实验电路图",
+    "options": [],
+    "answer": "用已知电容并联法或谐振法测量，电路含信号发生器、示波器、已知电容、待测电容",
+    "difficulty": "hard",
+    "knowledgePoint": "介电常数测定实验",
+    "id": "capacitor-step-q6"
   }
 ]
