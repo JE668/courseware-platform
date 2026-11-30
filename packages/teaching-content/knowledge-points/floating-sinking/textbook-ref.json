@@ -1,0 +1,36 @@
+{
+  "publisher": "人教版",
+  "grade": 8,
+  "semester": 2,
+  "subject": "物理",
+  "chapter": "浮力",
+  "chapterTitle": "浮力",
+  "section": "浮沉条件",
+  "sectionTitle": "浮沉条件",
+  "page": 35,
+  "figure": "fig7.3",
+  "quote": "教材8年级第2册 浮力 第浮沉条件节：浮沉条件与应用核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "F=ma",
+    "P=W/t",
+    "V=IR",
+    "P=UI"
+  ],
+  "experiments": [
+    "相关物理实验1",
+    "相关物理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

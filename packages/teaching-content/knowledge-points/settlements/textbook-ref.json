@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 7,
+  "semester": 2,
+  "subject": "地理",
+  "chapter": "人口与聚落",
+  "chapterTitle": "人口与聚落",
+  "section": "聚落",
+  "sectionTitle": "聚落",
+  "page": 37,
+  "figure": "fig8.1",
+  "quote": "教材7年级第2册 人口与聚落 第聚落节：聚落分布核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "日照角",
+    "时差",
+    "等高线"
+  ],
+  "experiments": [
+    "相关地理实验1",
+    "相关地理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

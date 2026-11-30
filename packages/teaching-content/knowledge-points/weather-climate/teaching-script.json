@@ -1,0 +1,73 @@
+{
+  "simUnitId": "weather-climate",
+  "version": 1,
+  "steps": [
+    {
+      "step": 1,
+      "title": "情境导入",
+      "description": "创设天气与气候相关的生活情境",
+      "targetParams": {},
+      "duration": 3,
+      "narration": "同学们，你们观察过天气与气候相关的现象吗？"
+    },
+    {
+      "step": 2,
+      "title": "探究实验",
+      "description": "通过实验/观察发现规律",
+      "targetParams": {
+        "viewMode": 1
+      },
+      "duration": 10,
+      "narration": "让我们通过实验来探究这个问题。"
+    },
+    {
+      "step": 3,
+      "title": "模型构建",
+      "description": "建立概念模型，理解本质",
+      "targetParams": {
+        "viewMode": 2
+      },
+      "duration": 8,
+      "narration": "用模型帮助我们理解微观/宏观过程。"
+    },
+    {
+      "step": 4,
+      "title": "规律归纳",
+      "description": "总结核心规律/公式/原理",
+      "targetParams": {
+        "viewMode": 3
+      },
+      "duration": 5,
+      "narration": "从实验现象中归纳出基本规律。"
+    },
+    {
+      "step": 5,
+      "title": "应用拓展",
+      "description": "联系生活/生产实际",
+      "targetParams": {
+        "viewMode": 0
+      },
+      "duration": 5,
+      "narration": "这个知识在生活中怎么用？"
+    },
+    {
+      "step": 6,
+      "title": "易错辨析",
+      "description": "辨析易混淆概念",
+      "targetParams": {},
+      "duration": 4,
+      "narration": "注意区分这些相似概念。"
+    },
+    {
+      "step": 7,
+      "title": "课堂总结",
+      "description": "知识梳理与作业布置",
+      "targetParams": {},
+      "duration": 2,
+      "narration": "本节课重点回顾..."
+    }
+  ],
+  "totalEstimatedMinutes": 37,
+  "createdAt": "2026-11-30T08:00:33.607Z",
+  "updatedAt": "2026-11-30T08:00:33.607Z"
+}

@@ -1,0 +1,36 @@
+{
+  "publisher": "人教版",
+  "grade": 9,
+  "semester": 1,
+  "subject": "物理",
+  "chapter": "内能及其利用",
+  "chapterTitle": "内能及其利用",
+  "section": "比热容",
+  "sectionTitle": "比热容",
+  "page": 23,
+  "figure": "fig3.1",
+  "quote": "教材9年级第1册 内能及其利用 第比热容节：比热容核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "F=ma",
+    "P=W/t",
+    "V=IR",
+    "P=UI"
+  ],
+  "experiments": [
+    "相关物理实验1",
+    "相关物理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

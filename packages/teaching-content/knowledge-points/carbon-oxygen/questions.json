@@ -1,0 +1,67 @@
+[
+  {
+    "type": "single",
+    "stem": "关于碳氧化合物，下列说法正确的是？",
+    "options": [
+      {
+        "key": "A",
+        "content": "正确描述核心概念"
+      },
+      {
+        "key": "B",
+        "content": "常见误区1"
+      },
+      {
+        "key": "C",
+        "content": "常见误区2"
+      },
+      {
+        "key": "D",
+        "content": "常见误区3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "核心概念解析",
+    "difficulty": 1,
+    "tags": [
+      "carbon-oxygen"
+    ],
+    "timeLimit": 60
+  },
+  {
+    "type": "calculation",
+    "stem": "计算题：碳氧化合物相关计算",
+    "answer": "计算过程与结果",
+    "explanation": "公式推导与代入",
+    "difficulty": 2,
+    "tags": [
+      "carbon-oxygen",
+      "calculation"
+    ],
+    "timeLimit": 120
+  },
+  {
+    "type": "experiment",
+    "stem": "实验题：设计实验探究碳氧化合物",
+    "answer": "实验方案",
+    "explanation": "实验设计思路",
+    "difficulty": 3,
+    "tags": [
+      "carbon-oxygen",
+      "experiment"
+    ],
+    "timeLimit": 180
+  },
+  {
+    "type": "comprehensive",
+    "stem": "综合题：碳氧化合物在实际中的应用",
+    "answer": "综合分析",
+    "explanation": "多知识点关联",
+    "difficulty": 3,
+    "tags": [
+      "carbon-oxygen",
+      "comprehensive"
+    ],
+    "timeLimit": 240
+  }
+]

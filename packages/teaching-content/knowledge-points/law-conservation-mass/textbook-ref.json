@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 9,
+  "semester": 1,
+  "subject": "化学",
+  "chapter": "化学方程式",
+  "chapterTitle": "化学方程式",
+  "section": "质量守恒定律",
+  "sectionTitle": "质量守恒定律",
+  "page": 37,
+  "figure": "fig2.2",
+  "quote": "教材9年级第1册 化学方程式 第质量守恒定律节：质量守恒定律核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "n=m/M",
+    "c=n/V",
+    "PV=nRT"
+  ],
+  "experiments": [
+    "相关化学实验1",
+    "相关化学实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

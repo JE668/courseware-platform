@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 8,
+  "semester": 1,
+  "subject": "地理",
+  "chapter": "中国地理",
+  "chapterTitle": "中国地理",
+  "section": "农业",
+  "sectionTitle": "农业",
+  "page": 35,
+  "figure": "fig2.2",
+  "quote": "教材8年级第1册 中国地理 第农业节：中国农业核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "日照角",
+    "时差",
+    "等高线"
+  ],
+  "experiments": [
+    "相关地理实验1",
+    "相关地理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

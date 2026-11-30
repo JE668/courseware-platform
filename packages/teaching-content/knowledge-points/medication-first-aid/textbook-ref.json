@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 8,
+  "semester": 2,
+  "subject": "生物",
+  "chapter": "健康生活",
+  "chapterTitle": "健康生活",
+  "section": "用药与急救",
+  "sectionTitle": "用药与急救",
+  "page": 36,
+  "figure": "fig7.3",
+  "quote": "教材8年级第2册 健康生活 第用药与急救节：用药与急救核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "光合作用",
+    "呼吸作用",
+    "遗传定律"
+  ],
+  "experiments": [
+    "相关生物实验1",
+    "相关生物实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

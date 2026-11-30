@@ -1,0 +1,71 @@
+[
+  {
+    "key": "timeScale",
+    "label": "时间尺度",
+    "unit": "×",
+    "min": 0.1,
+    "max": 100,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "animationSpeed"
+    ],
+    "description": "控制动画播放速度"
+  },
+  {
+    "key": "viewMode",
+    "label": "视图模式",
+    "unit": "",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "camera",
+      "visibility"
+    ],
+    "description": "0=全局 1=微观 2=剖面 3=数据"
+  },
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "℃",
+    "min": -20,
+    "max": 300,
+    "step": 1,
+    "default": 25,
+    "affects": [
+      "rate",
+      "solubility"
+    ],
+    "textbookRef": "p110-fig5.6"
+  },
+  {
+    "key": "concentration",
+    "label": "浓度",
+    "unit": "mol/L",
+    "min": 0.01,
+    "max": 10,
+    "step": 0.01,
+    "default": 1,
+    "affects": [
+      "rate",
+      "ph"
+    ],
+    "textbookRef": "p111-fig5.7"
+  },
+  {
+    "key": "amount",
+    "label": "物质的量",
+    "unit": "mol",
+    "min": 0.01,
+    "max": 10,
+    "step": 0.01,
+    "default": 1,
+    "affects": [
+      "mass",
+      "volume"
+    ],
+    "textbookRef": "p51-fig2.4"
+  }
+]

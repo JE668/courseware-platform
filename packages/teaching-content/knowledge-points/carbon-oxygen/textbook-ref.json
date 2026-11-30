@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 9,
+  "semester": 2,
+  "subject": "化学",
+  "chapter": "碳及其化合物",
+  "chapterTitle": "碳及其化合物",
+  "section": "二氧化碳和一氧化碳",
+  "sectionTitle": "二氧化碳和一氧化碳",
+  "page": 44,
+  "figure": "fig7.3",
+  "quote": "教材9年级第2册 碳及其化合物 第二氧化碳和一氧化碳节：碳氧化合物核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "n=m/M",
+    "c=n/V",
+    "PV=nRT"
+  ],
+  "experiments": [
+    "相关化学实验1",
+    "相关化学实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

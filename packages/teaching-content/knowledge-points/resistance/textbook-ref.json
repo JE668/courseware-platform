@@ -1,0 +1,36 @@
+{
+  "publisher": "人教版",
+  "grade": 9,
+  "semester": 2,
+  "subject": "物理",
+  "chapter": "电流与电路",
+  "chapterTitle": "电流与电路",
+  "section": "电阻",
+  "sectionTitle": "电阻",
+  "page": 40,
+  "figure": "fig1.4",
+  "quote": "教材9年级第2册 电流与电路 第电阻节：电阻与变阻器核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "F=ma",
+    "P=W/t",
+    "V=IR",
+    "P=UI"
+  ],
+  "experiments": [
+    "相关物理实验1",
+    "相关物理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

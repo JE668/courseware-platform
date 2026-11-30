@@ -1,0 +1,36 @@
+{
+  "publisher": "人教版",
+  "grade": 9,
+  "semester": 2,
+  "subject": "物理",
+  "chapter": "电功率",
+  "chapterTitle": "电功率",
+  "section": "家庭电路",
+  "sectionTitle": "家庭电路",
+  "page": 42,
+  "figure": "fig8.5",
+  "quote": "教材9年级第2册 电功率 第家庭电路节：家庭电路核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "F=ma",
+    "P=W/t",
+    "V=IR",
+    "P=UI"
+  ],
+  "experiments": [
+    "相关物理实验1",
+    "相关物理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

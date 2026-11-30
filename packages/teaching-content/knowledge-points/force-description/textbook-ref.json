@@ -1,0 +1,36 @@
+{
+  "publisher": "人教版",
+  "grade": 8,
+  "semester": 2,
+  "subject": "物理",
+  "chapter": "力与运动",
+  "chapterTitle": "力与运动",
+  "section": "力",
+  "sectionTitle": "力",
+  "page": 21,
+  "figure": "fig8.5",
+  "quote": "教材8年级第2册 力与运动 第力节：力的描述与测量核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "F=ma",
+    "P=W/t",
+    "V=IR",
+    "P=UI"
+  ],
+  "experiments": [
+    "相关物理实验1",
+    "相关物理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

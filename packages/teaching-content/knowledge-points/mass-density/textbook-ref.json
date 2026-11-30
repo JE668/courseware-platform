@@ -1,0 +1,36 @@
+{
+  "publisher": "人教版",
+  "grade": 8,
+  "semester": 1,
+  "subject": "物理",
+  "chapter": "物质的性质",
+  "chapterTitle": "物质的性质",
+  "section": "质量与密度",
+  "sectionTitle": "质量与密度",
+  "page": 23,
+  "figure": "fig5.3",
+  "quote": "教材8年级第1册 物质的性质 第质量与密度节：质量与密度核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "F=ma",
+    "P=W/t",
+    "V=IR",
+    "P=UI"
+  ],
+  "experiments": [
+    "相关物理实验1",
+    "相关物理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 8,
+  "semester": 2,
+  "subject": "地理",
+  "chapter": "世界地理分区",
+  "chapterTitle": "世界地理分区",
+  "section": "南美洲",
+  "sectionTitle": "南美洲",
+  "page": 49,
+  "figure": "fig2.5",
+  "quote": "教材8年级第2册 世界地理分区 第南美洲节：南美洲核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "日照角",
+    "时差",
+    "等高线"
+  ],
+  "experiments": [
+    "相关地理实验1",
+    "相关地理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}

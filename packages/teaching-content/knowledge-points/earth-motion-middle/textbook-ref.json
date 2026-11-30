@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 7,
+  "semester": 1,
+  "subject": "地理",
+  "chapter": "地球与地图",
+  "chapterTitle": "地球与地图",
+  "section": "地球的运动",
+  "sectionTitle": "地球的运动",
+  "page": 32,
+  "figure": "fig1.2",
+  "quote": "教材7年级第1册 地球与地图 第地球的运动节：地球的运动核心内容",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2022版",
+  "formulas": [
+    "日照角",
+    "时差",
+    "等高线"
+  ],
+  "experiments": [
+    "相关地理实验1",
+    "相关地理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算"
+  ],
+  "examPoints": [
+    "考点1：基础概念",
+    "考点2：实验探究",
+    "考点3：计算应用",
+    "考点4：综合分析"
+  ]
+}
