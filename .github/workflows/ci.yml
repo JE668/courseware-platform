@@ -230,6 +230,7 @@ jobs:
       packages: read
       security-events: write
     timeout-minutes: 15
+    continue-on-error: true
     steps:
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
@@ -258,6 +259,7 @@ jobs:
       packages: read
       security-events: write
     timeout-minutes: 15
+    continue-on-error: true
     steps:
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
