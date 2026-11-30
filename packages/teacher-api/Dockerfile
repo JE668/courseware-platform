@@ -40,6 +40,9 @@ FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
+# Install dumb-init for proper signal handling
+RUN apk add --no-cache dumb-init
+
 # Create non-root user
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs
 
