@@ -6,7 +6,7 @@ interface ParamPanelProps {
 }
 
 export function ParamPanel({ courseware }: ParamPanelProps) {
-  const { params, saveRoomParams, roomId, viewMode, setParams } = useConsoleStore();
+  const { params, saveRoomParams, roomId, viewMode, setParams, broadcastParams } = useConsoleStore();
   const isEditable = viewMode === 'teaching';
   const paramSchema = courseware.params || [];
 
@@ -21,6 +21,13 @@ export function ParamPanel({ courseware }: ParamPanelProps) {
   const handleChange = (key: string, value: number) => {
     const newParams = { ...params, [key]: value };
     setParams(newParams);
+    
+    // Real-time sync via WebSocket
+    if (roomId) {
+      broadcastParams(newParams);
+    }
+    
+    // Also persist via HTTP for durability
     if (roomId) {
       saveRoomParams(roomId, newParams);
     }

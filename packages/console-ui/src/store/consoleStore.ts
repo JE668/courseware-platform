@@ -1,8 +1,10 @@
 import { create } from 'zustand';
-import { SimUnit } from '@courseware/core';
+import { SimUnit, SyncMessage, CameraState, Annotation } from '@courseware/core';
 import axios from 'axios';
+import { io, Socket } from 'socket.io-client';
 
 type ViewMode = 'teaching' | 'student';
+type ConnectionState = 'disconnected' | 'connecting' | 'connected' | 'reconnecting';
 
 interface ConsoleState {
   token: string | null;
@@ -13,15 +15,20 @@ interface ConsoleState {
   currentRoom: { id: string; coursewareId: string } | null;
   roomId: string | null;
   params: Record<string, number>;
-  camera: { position: [number, number, number]; target: [number, number, number] } | null;
-  annotations: any[];
-  replayBuffer: any[];
+  camera: CameraState | null;
+  annotations: Annotation[];
+  replayBuffer: SyncMessage[];
   isReplaying: boolean;
   replaySpeed: number;
   loading: boolean;
   viewMode: ViewMode;
   sidebarOpen: boolean;
   activeTab: 'params' | 'flow' | 'tools' | 'replay';
+  // Sync state
+  connectionState: ConnectionState;
+  socket: Socket | null;
+  cameraSync: boolean;
+  // Actions
   setAuth: (token: string, user: any) => void;
   logout: () => void;
   login: (email: string, password: string) => Promise<void>;
@@ -33,12 +40,12 @@ interface ConsoleState {
   setRoomId: (id: string) => void;
   setParams: (params: Record<string, number>) => void;
   updateParam: (key: string, value: number) => void;
-  setCamera: (camera: any) => void;
-  addAnnotation: (annotation: any) => void;
-  setAnnotations: (annotations: any[]) => void;
+  setCamera: (camera: CameraState) => void;
+  addAnnotation: (annotation: Annotation) => void;
+  setAnnotations: (annotations: Annotation[]) => void;
   clearAnnotations: () => void;
-  setReplayBuffer: (buffer: any[]) => void;
-  addToReplayBuffer: (message: any) => void;
+  setReplayBuffer: (buffer: SyncMessage[]) => void;
+  addToReplayBuffer: (message: SyncMessage) => void;
   setIsReplaying: (playing: boolean) => void;
   setReplaySpeed: (speed: number) => void;
   seekReplay: (timestamp: number) => void;
@@ -47,13 +54,28 @@ interface ConsoleState {
   toggleSidebar: () => void;
   setActiveTab: (tab: 'params' | 'flow' | 'tools' | 'replay') => void;
   setLoading: (loading: boolean) => void;
+  // Real-time sync actions
+  connectSocket: () => void;
+  disconnectSocket: () => void;
+  joinSyncRoom: (roomId: string) => void;
+  leaveSyncRoom: () => void;
+  broadcastParams: (params: Record<string, number>) => void;
+  broadcastCamera: (camera: CameraState) => void;
+  broadcastAnnotation: (annotation: Annotation) => void;
+  broadcastMode: (mode: 'follow' | 'free') => void;
+  requestSync: () => void;
+  onSyncMessage: (handler: (message: SyncMessage) => void) => () => void;
+  setCameraSync: (enabled: boolean) => void;
   saveRoomParams: (roomId: string, params: Record<string, number>) => Promise<void>;
-  saveCamera: (roomId: string, camera: any) => Promise<void>;
-  saveAnnotation: (roomId: string, annotation: any) => Promise<void>;
-  getReplay: (roomId: string) => Promise<any[]>;
+  saveCamera: (roomId: string, camera: CameraState) => Promise<void>;
+  saveAnnotation: (roomId: string, annotation: Annotation) => Promise<void>;
+  getReplay: (roomId: string) => Promise<SyncMessage[]>;
 }
 
 const API_BASE = (import.meta as any).env?.VITE_API_BASE || '/api';
+const WS_BASE = (import.meta as any).env?.VITE_WS_BASE || window.location.origin;
+
+const messageHandlers = new Set<(message: SyncMessage) => void>();
 
 export const useConsoleStore = create<ConsoleState>((set, get) => ({
   token: null,
@@ -73,17 +95,38 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
   viewMode: 'teaching',
   sidebarOpen: true,
   activeTab: 'params',
+  // Sync state
+  connectionState: 'disconnected',
+  socket: null,
+  cameraSync: true,
+
   setAuth: (token, user) => {
     localStorage.setItem('token', token);
     localStorage.setItem('user', JSON.stringify(user));
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
     set({ token, user, isAuthenticated: true });
+    get().connectSocket();
   },
   logout: () => {
+    get().disconnectSocket();
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     delete axios.defaults.headers.common['Authorization'];
-    set({ token: null, user: null, isAuthenticated: false, currentCourseware: null, currentRoom: null, roomId: null, params: {}, camera: null, annotations: [], replayBuffer: [], isReplaying: false });
+    set({ 
+      token: null, 
+      user: null, 
+      isAuthenticated: false, 
+      currentCourseware: null, 
+      currentRoom: null, 
+      roomId: null, 
+      params: {}, 
+      camera: null, 
+      annotations: [], 
+      replayBuffer: [], 
+      isReplaying: false,
+      connectionState: 'disconnected',
+      socket: null,
+    });
   },
   login: async (email, password) => {
     set({ loading: true });
@@ -103,8 +146,14 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
       set({ loading: false });
     }
   },
-  setCurrentCourseware: (courseware) => set({ currentCourseware: courseware, params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {} }),
-  setCourseware: (courseware) => set({ currentCourseware: courseware, params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {} }),
+  setCurrentCourseware: (courseware) => set({ 
+    currentCourseware: courseware, 
+    params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {} 
+  }),
+  setCourseware: (courseware) => set({ 
+    currentCourseware: courseware, 
+    params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {} 
+  }),
   createRoom: async (coursewareId) => {
     const res = await axios.post(`${API_BASE}/rooms`, { coursewareId });
     const room = { id: res.data.id, coursewareId };
@@ -129,6 +178,207 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
   toggleSidebar: () => set(state => ({ sidebarOpen: !state.sidebarOpen })),
   setActiveTab: (activeTab) => set({ activeTab }),
   setLoading: (loading) => set({ loading }),
+
+  // Real-time sync actions
+  connectSocket: () => {
+    const { socket, token } = get();
+    if (socket?.connected) return;
+
+    set({ connectionState: 'connecting' });
+
+    const newSocket = io(`${WS_BASE}/ws`, {
+      transports: ['websocket', 'polling'],
+      reconnection: true,
+      reconnectionAttempts: 10,
+      reconnectionDelay: 1000,
+      auth: { token },
+    });
+
+    newSocket.on('connect', () => {
+      console.log('[Console Sync] Connected to server');
+      set({ connectionState: 'connected', socket: newSocket });
+      
+      const { roomId } = get();
+      if (roomId) {
+        const { user } = get();
+        if (user) {
+          newSocket.emit('join-room', { roomId, role: 'teacher', userId: user.id });
+        }
+      }
+    });
+
+    newSocket.on('disconnect', (reason) => {
+      console.log('[Console Sync] Disconnected:', reason);
+      set({ connectionState: 'disconnected' });
+    });
+
+    newSocket.on('connect_error', (error) => {
+      console.error('[Console Sync] Connection error:', error);
+      set({ connectionState: 'disconnected' });
+    });
+
+    newSocket.on('reconnect_attempt', () => {
+      set({ connectionState: 'reconnecting' });
+    });
+
+    newSocket.on('reconnect', () => {
+      set({ connectionState: 'connected' });
+      const { roomId, user } = get();
+      if (roomId && user) {
+        newSocket.emit('join-room', { roomId, role: 'teacher', userId: user.id });
+      }
+    });
+
+    newSocket.on('sync-message', (message: SyncMessage) => {
+      const { type, payload } = message;
+      const p = payload as Record<string, unknown>;
+      
+      if (type === 'params' && p.params) {
+        set({ params: p.params as Record<string, number> });
+      } else if (type === 'camera' && p.camera) {
+        set({ camera: p.camera as CameraState });
+      } else if (type === 'annotation' && p.annotation) {
+        set(state => ({ annotations: [...state.annotations, p.annotation as Annotation] }));
+      } else if (type === 'mode' && p.mode) {
+        // Handle mode change if needed
+      }
+      
+      get().addToReplayBuffer(message);
+      messageHandlers.forEach(handler => handler(message));
+    });
+
+    newSocket.on('room-state', (state: any) => {
+      if (state) {
+        set({ 
+          params: state.currentParams || {}, 
+          camera: state.cameraState || null, 
+          annotations: state.annotations || [] 
+        });
+      }
+    });
+
+    newSocket.on('user-joined', (data: any) => {
+      console.log('[Console Sync] User joined:', data);
+    });
+
+    newSocket.on('user-left', (data: any) => {
+      console.log('[Console Sync] User left:', data);
+    });
+
+    newSocket.on('error', (error: any) => {
+      console.error('[Console Sync] Error:', error);
+    });
+
+    set({ socket: newSocket });
+  },
+
+  disconnectSocket: () => {
+    const { socket } = get();
+    if (socket) {
+      socket.disconnect();
+      set({ socket: null, connectionState: 'disconnected', roomId: null });
+    }
+  },
+
+  joinSyncRoom: (roomId: string) => {
+    const { socket, user } = get();
+    if (!socket?.connected || !user) {
+      console.warn('[Console Sync] Cannot join room: not connected or no user');
+      return;
+    }
+    
+    socket.emit('join-room', { roomId, role: 'teacher', userId: user.id });
+    set({ roomId });
+  },
+
+  leaveSyncRoom: () => {
+    const { socket, roomId } = get();
+    if (socket?.connected && roomId) {
+      socket.emit('leave-room', { roomId });
+    }
+    set({ roomId: null });
+  },
+
+  broadcastParams: (params: Record<string, number>) => {
+    const { socket, roomId } = get();
+    if (socket?.connected && roomId) {
+      const message: SyncMessage = {
+        type: 'params',
+        payload: { params },
+        timestamp: Date.now(),
+        sequence: get().replayBuffer.length,
+        senderId: get().user?.id || '',
+        roomId,
+      };
+      socket.emit('sync-message', message);
+      get().saveRoomParams(roomId, params);
+    }
+  },
+
+  broadcastCamera: (camera: CameraState) => {
+    const { socket, roomId } = get();
+    if (socket?.connected && roomId) {
+      const message: SyncMessage = {
+        type: 'camera',
+        payload: { camera },
+        timestamp: Date.now(),
+        sequence: get().replayBuffer.length,
+        senderId: get().user?.id || '',
+        roomId,
+      };
+      socket.emit('sync-message', message);
+      get().saveCamera(roomId, camera);
+    }
+  },
+
+  broadcastAnnotation: (annotation: Annotation) => {
+    const { socket, roomId } = get();
+    if (socket?.connected && roomId) {
+      const message: SyncMessage = {
+        type: 'annotation',
+        payload: { annotation },
+        timestamp: Date.now(),
+        sequence: get().replayBuffer.length,
+        senderId: get().user?.id || '',
+        roomId,
+      };
+      socket.emit('sync-message', message);
+      get().saveAnnotation(roomId, annotation);
+    }
+  },
+
+  broadcastMode: (mode: 'follow' | 'free') => {
+    const { socket, roomId } = get();
+    if (socket?.connected && roomId) {
+      const message: SyncMessage = {
+        type: 'mode',
+        payload: { mode },
+        timestamp: Date.now(),
+        sequence: get().replayBuffer.length,
+        senderId: get().user?.id || '',
+        roomId,
+      };
+      socket.emit('sync-message', message);
+    }
+  },
+
+  requestSync: () => {
+    const { socket, roomId } = get();
+    if (socket?.connected && roomId) {
+      socket.emit('request-sync', { roomId });
+    }
+  },
+
+  setCameraSync: (enabled: boolean) => {
+    set({ cameraSync: enabled });
+  },
+
+  onSyncMessage: (handler: (message: SyncMessage) => void) => {
+    messageHandlers.add(handler);
+    return () => messageHandlers.delete(handler);
+  },
+
+  // HTTP fallback for persistence
   saveRoomParams: async (roomId, params) => {
     await axios.put(`${API_BASE}/rooms/${roomId}/params`, { params });
   },

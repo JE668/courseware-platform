@@ -60,7 +60,7 @@ export function TeacherToolsPanel() {
         <div style={{ maxHeight: 150, overflowY: 'auto', fontSize: 11, color: 'var(--color-text-muted)' }}>
           {annotations.slice(-10).map((ann, i) => (
             <div key={i} style={{ padding: '4px 0' }}>
-              {new Date(ann.timestamp).toLocaleTimeString()} - {ann.type || 'annotation'}
+              {new Date(ann.createdAt).toLocaleTimeString()} - {ann.type || 'annotation'}
             </div>
           ))}
           {annotations.length === 0 && <div style={{ color: 'var(--color-text-muted)', textAlign: 'center', padding: 16 }}>暂无标注</div>}

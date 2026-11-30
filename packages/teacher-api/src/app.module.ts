@@ -4,6 +4,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { CoursewareModule } from './courseware/courseware.module.js';
 import { RoomModule } from './room/room.module.js';
+import { SyncModule } from './sync/sync.module.js';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { RoomModule } from './room/room.module.js';
     AuthModule,
     CoursewareModule,
     RoomModule,
+    SyncModule,
   ],
 })
 export class AppModule {}

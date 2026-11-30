@@ -18,7 +18,7 @@ export function Header({ courseware }: HeaderProps) {
         <h1 style={{ fontSize: 18, fontWeight: 600 }}>{courseware?.title || '课件平台'}</h1>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <SyncToggle isConnected={true} onToggle={() => {}} />
+        <SyncToggle />
         <ViewModeToggle viewMode={viewMode} onChange={setViewMode} />
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 13, color: 'var(--color-text-muted)' }}>
           <span>{user?.name}</span>

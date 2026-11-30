@@ -1,17 +1,28 @@
 import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { SimUnit } from '@courseware/core/types'
+import { SimUnit, SyncMessage, CameraState, Annotation } from '@courseware/core'
 import { getKernel, type SimKernel } from '@courseware/sim-kernels'
+import { useSyncStore } from '../stores/syncStore'
 
 interface CoursewareViewerProps {
   unit: SimUnit
 }
 
 export function CoursewareViewer({ unit }: CoursewareViewerProps) {
-  const { scene } = useThree()
+  const { scene, camera: threeCamera } = useThree()
   const kernelRef = useRef<SimKernel | null>(null)
   const objectsRef = useRef<Map<string, THREE.Object3D>>(new Map())
+  const {
+    connectionState,
+    socket,
+    cameraSync,
+    roomId,
+    joinRoom,
+    leaveRoom,
+    onMessage,
+    sendMessage,
+  } = useSyncStore()
 
   // Initialize kernel and create 3D scene
   useEffect(() => {
@@ -22,7 +33,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     }
     kernelRef.current = kernel
 
-    // Create initial scene based on kernel type
     createScene(kernel, unit)
     
     return () => {
@@ -47,11 +57,30 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     updateScene(kernelRef.current, unit)
   }, [unit.params])
 
+  // Sync: Join room on mount
+  useEffect(() => {
+    if (roomId) {
+      joinRoom(roomId, 'student')
+    }
+    return () => {
+      if (roomId) {
+        leaveRoom()
+      }
+    }
+  }, [roomId])
+
+  // Sync: Handle incoming messages
+  useEffect(() => {
+    const unsubscribe = onMessage((message: SyncMessage) => {
+      handleSyncMessage(message)
+    })
+    return unsubscribe
+  }, [onMessage])
+
   // Animation loop
   useFrame((_state, delta) => {
     const kernel = kernelRef.current
     if (kernel && kernel.step && unit.kernelId === 'dna-replication') {
-      // Animate DNA replication
       const paramValues: Record<string, number> = {}
       unit.params.forEach(p => { paramValues[p.key] = p.default })
       kernel.step({ params: paramValues, dt: delta * 0.5 })
@@ -59,12 +88,66 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     }
   })
 
-  function createScene(kernel: ReturnType<typeof getKernel>, unit: SimUnit) {
-    // Clear existing objects
+  function handleSyncMessage(message: SyncMessage) {
+    const { type, payload } = message
+    const p = payload as Record<string, unknown>
+    
+    if (type === 'params' && p.params) {
+      console.log('[Student] Received params:', p.params)
+      if (kernelRef.current) {
+        updateScene(kernelRef.current, unit)
+      }
+    } else if (type === 'camera' && p.camera && cameraSync) {
+      const cam = p.camera as CameraState
+      threeCamera.position.set(...cam.position)
+      threeCamera.lookAt(...cam.target)
+      threeCamera.zoom = cam.zoom
+      threeCamera.updateProjectionMatrix()
+    } else if (type === 'annotation' && p.annotation) {
+      addAnnotationToScene(p.annotation as Annotation)
+    } else if (type === 'mode' && p.mode) {
+      console.log('[Student] Mode changed:', p.mode)
+    }
+  }
+
+  function addAnnotationToScene(annotation: Annotation) {
+    const { type, position, content, style } = annotation
+    
+    if (type === 'point') {
+      const geometry = new THREE.SphereGeometry(style.size || 0.2, 16, 16)
+      const material = new THREE.MeshBasicMaterial({ 
+        color: style.color || '#3b82f6',
+        transparent: true,
+        opacity: style.opacity || 1,
+      })
+      const point = new THREE.Mesh(geometry, material)
+      point.position.fromArray(position)
+      scene.add(point)
+      objectsRef.current.set(`annotation-${annotation.id}`, point)
+    } else if (type === 'text' && content) {
+      const canvas = document.createElement('canvas')
+      const ctx = canvas.getContext('2d')!
+      canvas.width = 512
+      canvas.height = 256
+      ctx.font = 'bold 48px sans-serif'
+      ctx.fillStyle = style.color || '#3b82f6'
+      ctx.textAlign = 'center'
+      ctx.fillText(content, 256, 128)
+      
+      const texture = new THREE.CanvasTexture(canvas)
+      const spriteMaterial = new THREE.SpriteMaterial({ map: texture, transparent: true })
+      const sprite = new THREE.Sprite(spriteMaterial)
+      sprite.position.fromArray(position)
+      sprite.scale.set(5, 2.5, 1)
+      scene.add(sprite)
+      objectsRef.current.set(`annotation-${annotation.id}`, sprite)
+    }
+  }
+
+  function createScene(kernel: SimKernel, unit: SimUnit) {
     objectsRef.current.forEach(obj => scene.remove(obj))
     objectsRef.current.clear()
 
-    // Create scene based on kernel type
     switch (unit.kernelId) {
       case 'convex-lens':
         createConvexLensScene(kernel, unit)
@@ -84,18 +167,16 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     }
   }
 
-  function updateScene(kernel: ReturnType<typeof getKernel>, unit: SimUnit) {
+  function updateScene(kernel: SimKernel, unit: SimUnit) {
     if (!kernel) return
-    // Get current param values from store
+    
     const paramValues: Record<string, number> = {}
     unit.params.forEach(p => {
-      paramValues[p.key] = p.default // In real app, get from store
+      paramValues[p.key] = p.default
     })
 
-    // Solve with current parameters
     const result = kernel.solve({ params: paramValues })
 
-    // Update 3D objects based on results
     switch (unit.kernelId) {
       case 'convex-lens':
         updateConvexLensScene(result, unit)
@@ -118,7 +199,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
   function createConvexLensScene(kernel: any, unit: SimUnit) {
     const group = new THREE.Group()
     
-    // Principal axis
     const axisGeometry = new THREE.BufferGeometry()
     const axisPoints = [
       new THREE.Vector3(-30, 0, 0),
@@ -133,7 +213,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     group.add(axisLine)
     objectsRef.current.set('axis', axisLine)
 
-    // Lens
     const lensGeometry = new THREE.CylinderGeometry(0.05, 0.05, 6, 32, 1, true)
     const lensMaterial = new THREE.MeshPhysicalMaterial({
       color: 0x3b82f6,
@@ -151,7 +230,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     group.add(lens)
     objectsRef.current.set('lens', lens)
 
-    // Focal points markers
     const focalGeometry = new THREE.SphereGeometry(0.2, 16, 16)
     const focalMaterial = new THREE.MeshBasicMaterial({ color: 0xf59e0b })
     
@@ -165,7 +243,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     group.add(focal2)
     objectsRef.current.set('focal2', focal2)
 
-    // 2F points
     const twoFMaterial = new THREE.MeshBasicMaterial({ color: 0x22c55e })
     const twoF1 = new THREE.Mesh(focalGeometry, twoFMaterial)
     twoF1.position.set(-20, 0, 0)
@@ -177,7 +254,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     group.add(twoF2)
     objectsRef.current.set('twoF2', twoF2)
 
-    // Object arrow
     const objectGeometry = new THREE.ConeGeometry(0.3, 3, 8)
     const objectMaterial = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1e3a5f })
     const objectArrow = new THREE.Mesh(objectGeometry, objectMaterial)
@@ -186,7 +262,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     group.add(objectArrow)
     objectsRef.current.set('objectArrow', objectArrow)
 
-    // Image arrow
     const imageGeometry = new THREE.ConeGeometry(0.3, 3, 8)
     const imageMaterial = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x3f1e1e })
     const imageArrow = new THREE.Mesh(imageGeometry, imageMaterial)
@@ -195,7 +270,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     group.add(imageArrow)
     objectsRef.current.set('imageArrow', imageArrow)
 
-    // Light rays
     createRays(group, -20, 3, 10)
 
     scene.add(group)
@@ -205,7 +279,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
   function createRays(group: THREE.Group, objectX: number, objectHeight: number, focalLength: number) {
     const rayMaterial = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.6 })
     
-    // Ray 1: Parallel to axis -> through focal point
     const ray1Points = [
       new THREE.Vector3(objectX, objectHeight, 0),
       new THREE.Vector3(0, objectHeight, 0),
@@ -216,7 +289,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     group.add(ray1)
     objectsRef.current.set('ray1', ray1)
 
-    // Ray 2: Through optical center
     const ray2Points = [
       new THREE.Vector3(objectX, objectHeight, 0),
       new THREE.Vector3(0, 0, 0),
@@ -227,7 +299,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     group.add(ray2)
     objectsRef.current.set('ray2', ray2)
 
-    // Ray 3: Through focal point -> parallel to axis
     const ray3Points = [
       new THREE.Vector3(objectX, objectHeight, 0),
       new THREE.Vector3(-focalLength, 0, 0),
@@ -245,7 +316,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     const focalLength = unit.params.find(p => p.key === 'focalLength')?.default || 10
     const objectDistance = unit.params.find(p => p.key === 'objectDistance')?.default || 20
 
-    // Update focal point markers
     const focal1 = objectsRef.current.get('focal1')
     const focal2 = objectsRef.current.get('focal2')
     if (focal1) focal1.position.x = -focalLength
@@ -256,13 +326,11 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     if (twoF1) twoF1.position.x = -2 * focalLength
     if (twoF2) twoF2.position.x = 2 * focalLength
 
-    // Update object arrow
     const objectArrow = objectsRef.current.get('objectArrow')
     if (objectArrow) {
       objectArrow.position.x = -objectDistance
     }
 
-    // Update image arrow
     const imageArrow = objectsRef.current.get('imageArrow')
     if (imageArrow) {
       const imgDist = typeof imageDistance === 'number' ? imageDistance : focalLength * objectDistance / (objectDistance - focalLength)
@@ -272,15 +340,13 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
       imageArrow.position.y = Math.abs(mag) * 3 * (mag > 0 ? 1 : -1)
       imageArrow.scale.y = Math.abs(mag)
       
-      // Flip for real vs virtual image
       if (imgDist < 0) {
-        imageArrow.rotation.x = Math.PI / 2 // Virtual: upright
+        imageArrow.rotation.x = Math.PI / 2
       } else {
-        imageArrow.rotation.x = -Math.PI / 2 // Real: inverted
+        imageArrow.rotation.x = -Math.PI / 2
       }
     }
 
-    // Update rays
     updateRays(objectDistance, 3, focalLength, result)
   }
 
@@ -289,7 +355,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     const magnification = result.magnification || -imageDistance / objectX
     const imageHeight = objectHeight * magnification
 
-    // Ray 1: Parallel -> through focal point
     const ray1 = objectsRef.current.get('ray1') as THREE.Line
     if (ray1) {
       const points = [
@@ -300,7 +365,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
       ray1.geometry.setFromPoints(points)
     }
 
-    // Ray 2: Through optical center
     const ray2 = objectsRef.current.get('ray2') as THREE.Line
     if (ray2) {
       const points = [
@@ -311,7 +375,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
       ray2.geometry.setFromPoints(points)
     }
 
-    // Ray 3: Through focal point -> parallel
     const ray3 = objectsRef.current.get('ray3') as THREE.Line
     if (ray3) {
       const points = [
@@ -324,7 +387,6 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
     }
   }
 
-  // Stub implementations for other kernels
   function createCircuitScene(_kernel: any, _unit: SimUnit) {}
   function updateCircuitScene(_result: any, _unit: SimUnit) {}
   function createKineticsScene(_kernel: any, _unit: SimUnit) {}
@@ -334,5 +396,5 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
   function createPlateTectonicsScene(_kernel: any, _unit: SimUnit) {}
   function updatePlateTectonicsScene(_result: any, _unit: SimUnit) {}
 
-  return null // Rendering is done via useFrame and direct THREE manipulation
+  return null
 }
