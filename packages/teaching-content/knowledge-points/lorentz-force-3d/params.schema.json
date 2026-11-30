@@ -1,0 +1,71 @@
+[
+  {
+    "key": "timeScale",
+    "label": "时间尺度",
+    "unit": "×",
+    "min": 0.1,
+    "max": 100,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "animationSpeed"
+    ],
+    "description": "控制动画播放速度"
+  },
+  {
+    "key": "viewMode",
+    "label": "视图模式",
+    "unit": "",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "camera",
+      "visibility"
+    ],
+    "description": "0=全局 1=微观 2=剖面 3=数据"
+  },
+  {
+    "key": "fieldStrength",
+    "label": "场强",
+    "unit": "T/V/m",
+    "min": 0,
+    "max": 10,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "force",
+      "energy"
+    ],
+    "textbookRef": "p44-fig2.7"
+  },
+  {
+    "key": "particleCharge",
+    "label": "粒子电荷",
+    "unit": "e",
+    "min": -3,
+    "max": 3,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "force",
+      "trajectory"
+    ],
+    "textbookRef": "p45-fig2.8"
+  },
+  {
+    "key": "particleMass",
+    "label": "粒子质量",
+    "unit": "mₑ",
+    "min": 0.001,
+    "max": 1000,
+    "step": 0.001,
+    "default": 1,
+    "affects": [
+      "trajectory",
+      "radius"
+    ],
+    "textbookRef": "p45-fig2.8"
+  }
+]

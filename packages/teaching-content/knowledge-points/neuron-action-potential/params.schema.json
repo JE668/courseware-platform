@@ -1,0 +1,70 @@
+[
+  {
+    "key": "timeScale",
+    "label": "时间尺度",
+    "unit": "×",
+    "min": 0.1,
+    "max": 100,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "animationSpeed"
+    ],
+    "description": "控制动画播放速度"
+  },
+  {
+    "key": "viewMode",
+    "label": "视图模式",
+    "unit": "",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "camera",
+      "visibility"
+    ],
+    "description": "0=全局 1=微观 2=剖面 3=数据"
+  },
+  {
+    "key": "magnification",
+    "label": "放大倍数",
+    "unit": "×",
+    "min": 100,
+    "max": 100000,
+    "step": 100,
+    "default": 1000,
+    "affects": [
+      "detailLevel"
+    ],
+    "textbookRef": "p156-fig7.3"
+  },
+  {
+    "key": "moleculeCount",
+    "label": "分子数量",
+    "unit": "",
+    "min": 10,
+    "max": 10000,
+    "step": 10,
+    "default": 100,
+    "affects": [
+      "density",
+      "stochasticity"
+    ],
+    "textbookRef": "p157-fig7.4"
+  },
+  {
+    "key": "atpLevel",
+    "label": "ATP水平",
+    "unit": "%",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "default": 100,
+    "affects": [
+      "reactionRate",
+      "conformationalChange"
+    ],
+    "textbookRef": "p158-fig7.5"
+  }
+]

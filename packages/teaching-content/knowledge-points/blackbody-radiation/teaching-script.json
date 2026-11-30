@@ -1,0 +1,74 @@
+{
+  "simUnitId": "blackbody-radiation",
+  "version": 1,
+  "steps": [
+    {
+      "step": 1,
+      "title": "概念引入",
+      "description": "介绍黑体辐射规律的基本概念和核心原理",
+      "targetParams": {},
+      "duration": 5,
+      "narration": "让我们来了解黑体辐射规律。这是一个重要的物理概念。"
+    },
+    {
+      "step": 2,
+      "title": "模型建立",
+      "description": "建立物理/化学/生物/地理模型，展示关键变量关系",
+      "targetParams": {
+        "viewMode": 1
+      },
+      "duration": 8,
+      "narration": "通过3D模型，我们可以直观地看到内部结构和变量关系。"
+    },
+    {
+      "step": 3,
+      "title": "参数探究",
+      "description": "调整关键参数，观察系统响应变化",
+      "targetParams": {
+        "viewMode": 2,
+        "timeScale": 10
+      },
+      "duration": 10,
+      "narration": "让我们改变参数，看看系统会有什么反应。"
+    },
+    {
+      "step": 4,
+      "title": "规律总结",
+      "description": "归纳核心规律，建立数学/物理/化学/地理模型",
+      "targetParams": {
+        "viewMode": 3
+      },
+      "duration": 5,
+      "narration": "从观察到的现象中，我们可以总结出基本规律。"
+    },
+    {
+      "step": 5,
+      "title": "实际应用",
+      "description": "联系实际工程/生产/生活中的应用案例",
+      "targetParams": {
+        "viewMode": 0
+      },
+      "duration": 5,
+      "narration": "这个原理在实际中有广泛的应用。"
+    },
+    {
+      "step": 6,
+      "title": "易错点辨析",
+      "description": "分析典型误区，强化正确理解",
+      "targetParams": {},
+      "duration": 5,
+      "narration": "注意避免这些常见的理解误区。"
+    },
+    {
+      "step": 7,
+      "title": "课堂小结",
+      "description": "回顾知识点，布置课后思考题",
+      "targetParams": {},
+      "duration": 2,
+      "narration": "本节课我们学习了... 课后请思考..."
+    }
+  ],
+  "totalEstimatedMinutes": 40,
+  "createdAt": "2026-11-30T07:01:46.448Z",
+  "updatedAt": "2026-11-30T07:01:46.448Z"
+}

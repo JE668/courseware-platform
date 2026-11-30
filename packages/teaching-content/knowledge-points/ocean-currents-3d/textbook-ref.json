@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 10,
+  "semester": 1,
+  "subject": "geography",
+  "chapter": "海水运动",
+  "chapterTitle": "海水运动",
+  "section": "洋流",
+  "sectionTitle": "洋流",
+  "page": 54,
+  "figure": "fig9.3",
+  "quote": "教材第海水运动章第洋流节：洋流系统与气候影响相关核心内容描述",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2019版",
+  "formulas": [
+    "水平衡方程",
+    "地质年代公式",
+    "气候指数公式"
+  ],
+  "experiments": [
+    "相关地理实验1",
+    "相关地理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算错误"
+  ],
+  "examPoints": [
+    "考点1：核心概念理解",
+    "考点2：计算应用",
+    "考点3：实验设计",
+    "考点4：综合分析"
+  ]
+}

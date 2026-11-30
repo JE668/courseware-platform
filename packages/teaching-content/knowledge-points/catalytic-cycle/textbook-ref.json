@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 11,
+  "semester": 2,
+  "subject": "chemistry",
+  "chapter": "化学反应速率与化学平衡",
+  "chapterTitle": "化学反应速率与化学平衡",
+  "section": "催化剂",
+  "sectionTitle": "催化剂",
+  "page": 67,
+  "figure": "fig5.1",
+  "quote": "教材第化学反应速率与化学平衡章第催化剂节：催化循环机理相关核心内容描述",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2019版",
+  "formulas": [
+    "PV=nRT",
+    "ΔG=ΔH-TΔS",
+    "k=Ae^(-Ea/RT)"
+  ],
+  "experiments": [
+    "相关化学实验1",
+    "相关化学实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算错误"
+  ],
+  "examPoints": [
+    "考点1：核心概念理解",
+    "考点2：计算应用",
+    "考点3：实验设计",
+    "考点4：综合分析"
+  ]
+}

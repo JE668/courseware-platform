@@ -1,0 +1,67 @@
+[
+  {
+    "type": "single",
+    "stem": "关于催化循环机理，下列说法正确的是？",
+    "options": [
+      {
+        "key": "A",
+        "content": "正确描述核心概念"
+      },
+      {
+        "key": "B",
+        "content": "常见误区1"
+      },
+      {
+        "key": "C",
+        "content": "常见误区2"
+      },
+      {
+        "key": "D",
+        "content": "常见误区3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "核心概念解析",
+    "difficulty": 2,
+    "tags": [
+      "catalytic-cycle"
+    ],
+    "timeLimit": 60
+  },
+  {
+    "type": "calculation",
+    "stem": "计算题：给定条件下，求催化循环机理相关物理量",
+    "answer": "计算过程与结果",
+    "explanation": "公式推导与代入",
+    "difficulty": 3,
+    "tags": [
+      "catalytic-cycle",
+      "calculation"
+    ],
+    "timeLimit": 180
+  },
+  {
+    "type": "experiment",
+    "stem": "实验题：设计实验验证催化循环机理中的关键规律",
+    "answer": "实验方案：器材、步骤、数据处理、结论",
+    "explanation": "实验设计思路",
+    "difficulty": 4,
+    "tags": [
+      "catalytic-cycle",
+      "experiment"
+    ],
+    "timeLimit": 240
+  },
+  {
+    "type": "comprehensive",
+    "stem": "综合题：结合实际场景分析催化循环机理的应用",
+    "answer": "综合分析答案",
+    "explanation": "多知识点关联分析",
+    "difficulty": 4,
+    "tags": [
+      "catalytic-cycle",
+      "comprehensive"
+    ],
+    "timeLimit": 300
+  }
+]

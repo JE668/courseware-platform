@@ -10,7 +10,11 @@
     "lint": "eslint . --ext .ts",
     "test": "echo 'teaching-content: no tests'"
   },
-  "keywords": ["courseware", "teaching-content", "knowledge-points"],
+  "keywords": [
+    "courseware",
+    "teaching-content",
+    "knowledge-points"
+  ],
   "author": "",
   "license": "CC-BY-NC-4.0",
   "publishConfig": {

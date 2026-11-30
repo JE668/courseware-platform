@@ -10,9 +10,15 @@
     "generate:chemistry": "blender --background --python scripts/generate_chemistry.py",
     "generate:biology": "blender --background --python scripts/generate_biology.py",
     "generate:geography": "blender --background --python scripts/generate_geography.py",
-    "export:all": "npm run generate:physics && npm run generate:chemistry && npm run generate:biology && npm run generate:geography"
+    "export:all": "npm run generate:physics && npm run generate:chemistry && npm run generate:biology && npm run generate:geography",
+    "test": "echo blender-pipeline: no tests"
   },
   "devDependencies": {},
-  "keywords": ["blender", "3d", "procedural", "courseware"],
+  "keywords": [
+    "blender",
+    "3d",
+    "procedural",
+    "courseware"
+  ],
   "license": "CC-BY-NC-4.0"
 }

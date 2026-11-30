@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 10,
+  "semester": 2,
+  "subject": "biology",
+  "chapter": "生物化学",
+  "chapterTitle": "生物化学",
+  "section": "细胞呼吸",
+  "sectionTitle": "细胞呼吸",
+  "page": 63,
+  "figure": "fig3.2",
+  "quote": "教材第生物化学章第细胞呼吸节：细胞呼吸与ATP合成相关核心内容描述",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2019版",
+  "formulas": [
+    "光合作用方程式",
+    "呼吸作用方程式",
+    "哈迪-温伯格定律"
+  ],
+  "experiments": [
+    "相关生物实验1",
+    "相关生物实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算错误"
+  ],
+  "examPoints": [
+    "考点1：核心概念理解",
+    "考点2：计算应用",
+    "考点3：实验设计",
+    "考点4：综合分析"
+  ]
+}

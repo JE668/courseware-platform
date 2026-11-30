@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 11,
+  "semester": 2,
+  "subject": "physics",
+  "chapter": "交流电路",
+  "chapterTitle": "交流电路",
+  "section": "变压器与电能传输",
+  "sectionTitle": "变压器与电能传输",
+  "page": 98,
+  "figure": "fig4.4",
+  "quote": "教材第交流电路章第变压器与电能传输节：变压器原理相关核心内容描述",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2019版",
+  "formulas": [
+    "F=ma",
+    "E=mc²",
+    "v=fλ"
+  ],
+  "experiments": [
+    "相关物理实验1",
+    "相关物理实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算错误"
+  ],
+  "examPoints": [
+    "考点1：核心概念理解",
+    "考点2：计算应用",
+    "考点3：实验设计",
+    "考点4：综合分析"
+  ]
+}

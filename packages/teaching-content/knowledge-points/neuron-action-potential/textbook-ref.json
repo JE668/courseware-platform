@@ -1,0 +1,35 @@
+{
+  "publisher": "人教版",
+  "grade": 11,
+  "semester": 2,
+  "subject": "biology",
+  "chapter": "稳态与调节",
+  "chapterTitle": "稳态与调节",
+  "section": "神经调节",
+  "sectionTitle": "神经调节",
+  "page": 74,
+  "figure": "fig6.5",
+  "quote": "教材第稳态与调节章第神经调节节：神经冲动产生与传导相关核心内容描述",
+  "isbn": "978-7-107-XXXXXX-X",
+  "edition": "2019版",
+  "formulas": [
+    "光合作用方程式",
+    "呼吸作用方程式",
+    "哈迪-温伯格定律"
+  ],
+  "experiments": [
+    "相关生物实验1",
+    "相关生物实验2"
+  ],
+  "commonMistakes": [
+    "易错点1：概念混淆",
+    "易错点2：公式误用",
+    "易错点3：单位换算错误"
+  ],
+  "examPoints": [
+    "考点1：核心概念理解",
+    "考点2：计算应用",
+    "考点3：实验设计",
+    "考点4：综合分析"
+  ]
+}
