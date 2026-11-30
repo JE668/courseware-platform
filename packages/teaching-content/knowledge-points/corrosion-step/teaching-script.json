@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "金属腐蚀电化学原理现象演示，提出核心问题",
+      "content": "展示：生锈桥梁/管道/船舶、经济损失(占 GDP 3-5%)、自由女神像修复。核心问题：金属为什么腐蚀？如何有效防护？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "metalType": 0,
+        "electrolyte": 0,
+        "oxygenLevel": 8,
+        "protectionMethod": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立金属腐蚀电化学原理核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "电化学腐蚀原理",
+      "content": "原电池原理：阳极 Fe-2e⁻→Fe²⁺(氧化)；阴极 O₂+2H₂O+4e⁻→4OH⁻(氧消极)或 2H⁺+2e⁻→H₂↑(氢消极)。整体：2Fe+O₂+2H₂O→2Fe(OH)₂ → 4Fe(OH)₃(铁锈)。",
+      "duration": 12,
+      "params": {
+        "metalType": 0,
+        "electrolyte": 0,
+        "oxygenLevel": 8,
+        "protectionMethod": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
-      "duration": 12,
-      "params": {}
+      "title": "化学腐蚀与局部腐蚀",
+      "content": "化学腐蚀：高温干燥气体氧化(Fe+O₂→Fe₃O₄)。局部：点蚀(Cl⁻破坏钝化膜)、隙蚀、晶间腐蚀、应力腐蚀开裂(SCC)。",
+      "duration": 10,
+      "params": {
+        "metalType": 1,
+        "electrolyte": 2,
+        "oxygenLevel": 2,
+        "protectionMethod": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "影响因素与速率规律",
+      "content": "金属性质(电极电位/钝化膜)、介质(pH/温度/离子/流速/溶氧)、应力/结构/缺陷。腐蚀速率：线性/抛物线/对数律。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "metalType": 0,
+        "electrolyte": 1,
+        "oxygenLevel": 8,
+        "protectionMethod": 0
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "防护技术体系",
+      "content": "改善金属(合金/钝化)；隔绝介质(涂层/镀层/衬里)；阴极保护(牺牲阳极/外加电流)；阳极保护(钝化金属)；环境控制(除氧/缓蚀剂/pH调节)。",
+      "duration": 12,
+      "params": {
+        "metalType": 0,
+        "electrolyte": 0,
+        "oxygenLevel": 8,
+        "protectionMethod": 2
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：原电池腐蚀机理、三大腐蚀类型、影响因素、五大防护类别、选型经济性。经典题：腐蚀原电池书写、阴极保护计算、缓蚀剂选型。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "metalType": 0,
+        "electrolyte": 0,
+        "oxygenLevel": 8,
+        "protectionMethod": 0
+      }
     }
   ]
 }

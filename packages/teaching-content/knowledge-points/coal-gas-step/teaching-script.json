@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "煤气化与合成现象演示，提出核心问题",
+      "content": "展示：焦炉煤气、水煤气、半水煤气、合成气、城镇燃气演进。核心问题：煤如何转化为气体燃料？不同工艺优劣？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "temperature": 1000,
+        "coalType": 1,
+        "steamRatio": 0.5,
+        "pressure": 0.1
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立煤气化与合成核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "煤干馏(焦化)",
+      "content": "隔绝空气高温(950-1050℃) → 焦炭(主产品)+ 焦油+ 焦炉煤气(CO/H₂/CH₄/N₂)+ 粗苯/硫铵。焦炭用炼铁、煤气回收利用。",
+      "duration": 12,
+      "params": {
+        "temperature": 1000,
+        "coalType": 1,
+        "steamRatio": 0,
+        "pressure": 0.1
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "煤气化生成合成气",
+      "content": "C + H₂O ⇌ CO + H₂(吸热)；C + CO₂ ⇌ 2CO(吸热)；C + 2H₂ ⇌ CH₄(放热)。水煤气/半水煤气/加压气化 → 合成气(H₂/CO 比调节)。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "temperature": 1200,
+        "coalType": 1,
+        "steamRatio": 1,
+        "pressure": 0.1
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "合成气化工利用",
+      "content": "费托合成 → 液体燃料/蜡；甲醇合成 → 甲醇/烯烃/芳烃；合成氨 → 氮肥；氢气分离 → 燃料电池/炼油加氢。CO 转化：CO + H₂O ⇌ CO₂ + H₂(水煤气变换)。",
+      "duration": 12,
+      "params": {
+        "temperature": 1000,
+        "coalType": 1,
+        "steamRatio": 0.5,
+        "pressure": 3
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "环保与清洁利用",
+      "content": "脱硫(湿法/干法)、脱氰、脱氨、粉尘除尘、CO₂ 捕集封存(CCUS)、煤基耦合可再生能源制氢/制醇。",
+      "duration": 8,
+      "params": {
+        "temperature": 1000,
+        "coalType": 1,
+        "steamRatio": 0.5,
+        "pressure": 0.1
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：干馏 vs 气化、合成气组成调控、主要反应平衡、化工利用路径、清洁高效利用。经典题：气化反应方程、合成气比调节、热力学分析。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "temperature": 1000,
+        "coalType": 1,
+        "steamRatio": 0.5,
+        "pressure": 0.1
+      }
     }
   ]
 }

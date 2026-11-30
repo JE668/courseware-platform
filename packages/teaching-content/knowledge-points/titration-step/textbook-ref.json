@@ -1,41 +1,44 @@
 {
-  "knowledgePointId": "titration-step",
-  "subject": "chemistry",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 11,
   "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第1章 物质的量",
-  "section": "1.4 滴定分析",
-  "pages": "0-0",
-  "figures": [
-    "图: 酸碱滴定实验操作相关图示"
+  "subject": "chemistry",
+  "chapter": "物质的量浓度与滴定分析",
+  "section": "滴定分析",
+  "page": 102,
+  "figure": "fig4.6",
+  "quote": "滴定分析是用浓度已知的标准溶液(滴定剂)去滴定被测物质溶液，根据反应化学计量关系，由消耗的滴定剂体积计算被测物质的量或浓度的方法。滴定分析要求反应完全、迅速、有明显终点指示、副反应可忽略。",
+  "chapterTitle": "第四章 物质的量浓度与滴定分析",
+  "sectionTitle": "第三节 滴定分析",
+  "formulas": [
+    "c₁V₁/n₁ = c₂V₂/n₂ (滴定计算基本公式)",
+    "当量点: 化学计量完全反应",
+    "终点: 指示剂变色",
+    "滴定误差 = V_终点 - V_当量点",
+    "酸碱: H⁺ + OH⁻ → H₂O",
+    "氧化还原: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+    "沉淀: Ag⁺ + Cl⁻ → AgCl↓",
+    "络合: Mⁿ⁺ + Y⁴⁻ → MY⁽ⁿ⁻⁴⁾⁻"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 滴定管/锥形瓶使用、指示剂选择(酚酞/甲基橙)、终点判断、误差分析",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "酸碱滴定(标定/定量)",
+    "高锰酸钾滴定过氧化氢/草酸",
+    "碘量法测铜/维生素C",
+    "EDTA 络合滴定水硬度",
+    "沉淀滴定氯化银/氯离子"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "当量点与终点混淆",
+    "指示剂选择理由说不清(pH跃度范围)",
+    "移液管/滴定管洗涤漂洗顺序反",
+    "读数视线不平/半刻度估读",
+    "空白实验概念不清"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "滴定分析基本原理",
+    "四大滴定类型原理与指示剂",
+    "滴定曲线分析",
+    "操作规范与误差控制",
+    "滴定计算与有效数字"
   ]
 }

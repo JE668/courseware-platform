@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "光电效应与光子说现象演示，提出核心问题",
+      "content": "展示：光电管/太阳能电池/光电倍增管/夜视仪/光电传感器/光伏发电。核心问题：光如何把电子从金属打出来？爱因斯坦如何解释？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "frequency": 750000000000000,
+        "intensity": 100,
+        "voltage": 0,
+        "material": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立光电效应与光子说核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "光电效应实验规律",
+      "content": "阈值频率 ν₀：ν<ν₀ 不发射(与光强无关)；饱和电流 I_sat ∝ 光强；阻止电压 U_stop 与光强无关、与频率线性相关；发射瞬时(无滞后)。波动说无法解释。",
+      "duration": 12,
+      "params": {
+        "frequency": 750000000000000,
+        "intensity": 100,
+        "voltage": 0,
+        "material": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "爱因斯坦光电效应方程",
+      "content": "hν = W + Ek_max = W + eU_stop。光子能量 = 逸出功 + 电子最大动能。W = hν₀。诺贝尔奖 1921。光量子假说：光以光子形式传播、能量 E=hν、动量 p=h/λ。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "frequency": 750000000000000,
+        "intensity": 100,
+        "voltage": 1,
+        "material": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "光电效应应用器件",
+      "content": "真空光电管/气体光电管(放大)；光电倍增管(PMT、倍增因子 10⁶-10⁷)；光导管/太阳能电池(PN结内部光电效应)；CCD/CMOS 图像传感器；光电耦合器/光栅/光幕。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "frequency": 750000000000000,
+        "intensity": 500,
+        "voltage": 0,
+        "material": 2
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "波粒二象性与物质波",
+      "content": "光：波动性(干涉/衍射/偏振) + 粒子性(光电效应/康普顿效应)。德布罗意物质波：λ = h/p = h/mv。电子衍射验证。量子力学基石。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "frequency": 750000000000000,
+        "intensity": 100,
+        "voltage": 0,
+        "material": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：实验规律、爱因斯坦方程、逸出功/阈值频率、光子概念、器件应用、波粒二象性。经典题：阻止电压计算、逸出功求解、饱和电流与光强、波动说失败原因。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "frequency": 750000000000000,
+        "intensity": 100,
+        "voltage": 0,
+        "material": 0
+      }
     }
   ]
 }

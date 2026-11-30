@@ -1,105 +1,60 @@
-{
-  "id": "plasmolysis-step",
-  "subject": "biology",
-  "grade": 1,
-  "semester": 1,
-  "chapter": "第2章 细胞的结构",
-  "section": "2.3 细胞膜",
-  "name": "质壁分离与恢复",
-  "description": "原生层/细胞壁、渗透压差异、质壁分离过程/恢复条件、细胞膜流动性",
-  "parameters": [
-    {
-      "key": "param1",
-      "label": "参数1",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output1"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "biology",
-        "semester": 1,
-        "chapter": "第2章 细胞的结构",
-        "section": "2.3 细胞膜",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param2",
-      "label": "参数2",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output2"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "biology",
-        "semester": 1,
-        "chapter": "第2章 细胞的结构",
-        "section": "2.3 细胞膜",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param3",
-      "label": "参数3",
-      "unit": "单位",
-      "type": "select",
-      "options": [
-        {
-          "value": "opt1",
-          "label": "选项1"
-        },
-        {
-          "value": "opt2",
-          "label": "选项2"
-        }
-      ],
-      "default": "opt1",
-      "affects": [
-        "mode"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "biology",
-        "semester": 1,
-        "chapter": "第2章 细胞的结构",
-        "section": "2.3 细胞膜",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "sucroseConc",
+    "label": "蔗糖浓度",
+    "unit": "mol/L",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "default": 0.3,
+    "affects": [
+      "waterPotential",
+      "plasmolysisDegree",
+      "recoveryTime"
+    ],
+    "textbookRef": "p32-fig2.8"
+  },
+  {
+    "key": "cellType",
+    "label": "细胞类型",
+    "unit": "",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "vacuoleSize",
+      "wallRigidity",
+      "responseSpeed"
+    ],
+    "textbookRef": "p33-fig2.9"
+  },
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 10,
+    "max": 35,
+    "step": 1,
+    "default": 25,
+    "affects": [
+      "waterPermeability",
+      "diffusionRate"
+    ],
+    "textbookRef": "p33-fig2.9"
+  },
+  {
+    "key": "duration",
+    "label": "处理时长",
+    "unit": "min",
+    "min": 1,
+    "max": 30,
+    "step": 1,
+    "default": 5,
+    "affects": [
+      "equilibriumReached",
+      "protoplastRetraction"
+    ],
+    "textbookRef": "p34-fig2.10"
+  }
+]

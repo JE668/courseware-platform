@@ -1,105 +1,59 @@
-{
-  "id": "heating-step",
-  "subject": "chemistry",
-  "grade": 1,
-  "semester": 1,
-  "chapter": "第1章 物质的量",
-  "section": "1.3 物质的量浓度",
-  "name": "加热曲线与相变",
-  "description": "加热曲线平台期识别熔沸点、摩尔焓计算、相图读图",
-  "parameters": [
-    {
-      "key": "param1",
-      "label": "参数1",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output1"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 1,
-        "chapter": "第1章 物质的量",
-        "section": "1.3 物质的量浓度",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param2",
-      "label": "参数2",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output2"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 1,
-        "chapter": "第1章 物质的量",
-        "section": "1.3 物质的量浓度",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param3",
-      "label": "参数3",
-      "unit": "单位",
-      "type": "select",
-      "options": [
-        {
-          "value": "opt1",
-          "label": "选项1"
-        },
-        {
-          "value": "opt2",
-          "label": "选项2"
-        }
-      ],
-      "default": "opt1",
-      "affects": [
-        "mode"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 1,
-        "chapter": "第1章 物质的量",
-        "section": "1.3 物质的量浓度",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "material",
+    "label": "材料类型",
+    "unit": "",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "specificHeat",
+      "conductivity",
+      "phaseChange"
+    ],
+    "textbookRef": "p28-fig1.8"
+  },
+  {
+    "key": "mass",
+    "label": "质量",
+    "unit": "kg",
+    "min": 0.1,
+    "max": 10,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "heatCapacity",
+      "temperatureRise"
+    ],
+    "textbookRef": "p29-fig1.9"
+  },
+  {
+    "key": "power",
+    "label": "加热功率",
+    "unit": "W",
+    "min": 10,
+    "max": 2000,
+    "step": 10,
+    "default": 100,
+    "affects": [
+      "heatingRate",
+      "steadyTemp"
+    ],
+    "textbookRef": "p29-fig1.9"
+  },
+  {
+    "key": "ambientTemp",
+    "label": "环境温度",
+    "unit": "°C",
+    "min": -20,
+    "max": 50,
+    "step": 1,
+    "default": 20,
+    "affects": [
+      "heatLoss",
+      "finalTemp"
+    ],
+    "textbookRef": "p30-fig1.10"
+  }
+]

@@ -1,41 +1,37 @@
 {
-  "knowledgePointId": "coal-gas-step",
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 2,
   "subject": "chemistry",
-  "grade": 2,
-  "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第3章 有机化合物基础",
-  "section": "3.2 烃的衍生物",
-  "pages": "0-0",
-  "figures": [
-    "图: 煤气化与合成相关图示"
+  "chapter": "煤的综合利用",
+  "section": "煤的干馏与气化",
+  "page": 140,
+  "figure": "fig7.2",
+  "quote": "煤是重要的化石能源和化工原料。煤干馏主要得焦炭，副产焦油、焦炉煤气；煤气化可生成合成气，进而合成甲醇、合成氨、液体燃料等。",
+  "chapterTitle": "第七章 化石能源综合利用",
+  "sectionTitle": "第一节 煤的综合利用",
+  "formulas": [
+    "C + H₂O ⇌ CO + H₂ (ΔH>0)",
+    "C + CO₂ ⇌ 2CO (ΔH>0)",
+    "C + 2H₂ ⇌ CH₄ (ΔH<0)",
+    "CO + H₂O ⇌ CO₂ + H₂ (ΔH<0)",
+    "nCO + (2n+1)H₂ → CnH2n+2 + nH₂O (费托合成)"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 煤气化合成气、费托合成油品、甲醇合成、合成气调比调节",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "煤干馏实验",
+    "水煤气制备",
+    "合成气组成分析",
+    "甲醇合成演示"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "干馏与气化产物混淆",
+    "气化反应吸放热判断错误",
+    "合成气比例调节方向反"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "煤干馏产物与用途",
+    "煤气化原理与反应",
+    "合成气化工利用",
+    "清洁煤技术"
   ]
 }

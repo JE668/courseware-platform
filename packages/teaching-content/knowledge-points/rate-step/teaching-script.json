@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "展示：食物腐败快慢、冰箱保鲜、催化剂工业生产氨气。核心问题：什么决定反应快慢？如何控制反应速率？",
+      "content": "展示：食物变质/燃烧爆炸/酶催化/工业合成氨/汽车催化转化器/药物代谢。核心问题：反应快慢由什么决定？如何控制速率？",
       "duration": 3,
-      "params": { "concentration": 0.5, "temperature": 298, "catalyst": 0.1, "order": 1 }
+      "params": {
+        "temperature": 25,
+        "concentrationA": 0.1,
+        "concentrationB": 0.1,
+        "catalyst": 0
+      }
     },
     {
       "step": 2,
       "title": "反应速率定义与测定",
-      "content": "演示：浓度-时间曲线，切线斜率为瞬时速率。对比平均速率与瞬时速率。引入速率公式 v = -1/ν × d[c]/dt。演示分光光度法测速原理。",
-      "duration": 8,
-      "params": { "concentration": 0.5, "temperature": 298, "catalyst": 0.1, "order": 1 }
+      "content": "v = Δc/Δt (平均) 或 v = dc/dt (瞬时)。浓度-时间曲线切线斜率。气体体积/压强/颜色/电导/滴定法监测。速率常用单位 mol/(L·s)。",
+      "duration": 10,
+      "params": {
+        "temperature": 25,
+        "concentrationA": 0.1,
+        "concentrationB": 0.1,
+        "catalyst": 0
+      }
     },
     {
       "step": 3,
-      "title": "浓度对速率的影响（速率方程）",
-      "content": "固定 T、催化剂，改变初始浓度，测初始速率。演示：零级/一级/二级反应的浓度-时间曲线差异。引导确定反应级数 x、y，写出 v = k[A]^x[B]^y。",
+      "title": "影响速率因素与速率方程",
+      "content": "浓度 v = k[A]^x[B]^y(级数 x+y)；温度阿伦尼乌斯 k = Ae^(-Ea/RT)；催化剂降低 Ea；固体表面积/光/压强(气体)。半衰期：一级 t½=ln2/k、二级 t½=1/(k[A]₀)。",
       "duration": 12,
-      "params": { "concentration": 0.5, "temperature": 298, "catalyst": 0.1, "order": 1 }
+      "params": {
+        "temperature": 25,
+        "concentrationA": 0.1,
+        "concentrationB": 0.1,
+        "catalyst": 0
+      }
     },
     {
       "step": 4,
-      "title": "温度对速率的影响（阿伦尼乌斯方程）",
-      "content": "固定浓度，改变 T（273-400K），观察 k 随 T 变化。拟合 ln k - 1/T 图，斜率得 Ea，截距得 A。验证：升高 10℃，k 增 2-4 倍。演示催化剂降低 Ea 效果。",
-      "duration": 10,
-      "params": { "concentration": 0.5, "temperature": 298, "catalyst": 0.1, "order": 1 }
+      "title": "温度影响与阿伦尼乌斯方程",
+      "content": "升温 10℃ 速率约增 2-4 倍。ln k = ln A - Ea/RT 斜率求 Ea。A 为指前因子(碰撞频率×取向因子)。催化剂改变反应路径、降低 Ea、不改变 ΔH/平衡。",
+      "duration": 12,
+      "params": {
+        "temperature": 35,
+        "concentrationA": 0.1,
+        "concentrationB": 0.1,
+        "catalyst": 1
+      }
     },
     {
       "step": 5,
-      "title": "催化剂作用机理",
-      "content": "对比有/无催化剂的能垒图。展示：催化剂不改变 ΔH，不改变平衡常数，只降低 Ea，加快正逆反应同等倍数。演示酶催化的专一性、最适温度/ph。",
-      "duration": 8,
-      "params": { "concentration": 0.5, "temperature": 298, "catalyst": 0.1, "order": 1 }
+      "title": "反应机理与速控步骤",
+      "content": "元反应分子数=级数。多步反应：速控步骤决定总速率方程。稳态近似/速控步骤近似。链反应：引发/增长/终止/抑制。酶催化：Michaelis-Menten v = Vmax[S]/(Km+[S])。",
+      "duration": 12,
+      "params": {
+        "temperature": 37,
+        "concentrationA": 0.01,
+        "concentrationB": 0.01,
+        "catalyst": 2
+      }
     },
     {
       "step": 6,
-      "title": "综合应用：工业合成氨优化",
-      "content": "哈伯法 N₂+3H₂⇌2NH₃：高压、中温(400-500℃)、Fe催化剂、循环流程。调节参数模拟：升压→速率↑、平衡右移；升温→速率↑但平衡左移。权衡最优条件。",
-      "duration": 10,
-      "params": { "concentration": 1.0, "temperature": 673, "catalyst": 0.5, "order": 1 }
-    },
-    {
-      "step": 7,
       "title": "课堂小结",
-      "content": "核心公式：v=k[A]^x[B]^y、k=Ae^(-Ea/RT)、t½(一级)=ln2/k。影响因素：浓度(改变v不改变k)、温度(改变k)、催化剂(降Ea)、压强(气体反应)。布置课后题。",
+      "content": "核心：速率定义、浓度/温度/催化剂影响、阿伦尼乌斯方程、半衰期、机理推导。经典题：级数判断、Ea 计算、速率方程写出、机理与速率方程一致性验证。",
       "duration": 5,
-      "params": { "concentration": 0.5, "temperature": 298, "catalyst": 0.1, "order": 1 }
+      "params": {
+        "temperature": 25,
+        "concentrationA": 0.1,
+        "concentrationB": 0.1,
+        "catalyst": 0
+      }
     }
   ]
 }

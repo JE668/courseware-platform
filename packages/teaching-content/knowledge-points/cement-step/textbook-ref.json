@@ -1,41 +1,35 @@
 {
-  "knowledgePointId": "cement-step",
-  "subject": "chemistry",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 11,
   "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.2 硅化合物",
-  "pages": "0-0",
-  "figures": [
-    "图: 水泥生产化学相关图示"
+  "subject": "chemistry",
+  "chapter": "硅酸盐工业",
+  "section": "水泥",
+  "page": 132,
+  "figure": "fig6.8",
+  "quote": "水泥是以石灰石和粘土为主要原料，经配料、烧成、粉磨制成的水硬性胶凝材料。熟料主要矿物：C₃S、C₂S、C₃A、C₄AF。",
+  "chapterTitle": "第六章 硅酸盐工业",
+  "sectionTitle": "第二节 水泥",
+  "formulas": [
+    "KH = CaO/(2.8SiO₂+1.18Al₂O₃+0.65Fe₂O₃)",
+    "SM = SiO₂/(Al₂O₃+Fe₂O₃)",
+    "IM = Al₂O₃/Fe₂O₃",
+    "C₃S + H₂O → C-S-H + Ca(OH)₂"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 硅酸盐水泥原料/烧成/水化反应、凝结硬化机理、矿渣/粉煤灰掺合",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "水泥凝结时间测定",
+    "水化热测量",
+    "胶砂强度试验"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "四大矿物性质记混",
+    "石膏作用理解反",
+    "配料三率公式记错"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "熟料矿物生成与性质",
+    "水化反应机理",
+    "石膏调节凝结",
+    "水泥品种选用"
   ]
 }

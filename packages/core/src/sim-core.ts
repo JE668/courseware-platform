@@ -101,6 +101,7 @@ const createValidate = (paramSchema: SimParam[]) => {
   };
 };
 
+// Convex Lens Kernel (凸透镜成像) - Physics Grade 10 Semester 1
 export const convexLensKernel: SimKernel = {
   id: 'convex-lens',
   subject: 'physics',
@@ -163,6 +164,7 @@ export const convexLensKernel: SimKernel = {
   textbookRef: makeTextbookRef('人教版', 11, 'physics', '光学', '光学', '透镜成像', '透镜成像', 45, 'Fig.3.12', '1/f = 1/u + 1/v'),
 };
 
+// Circuit Kernel (串并联电路/欧姆定律) - Physics Grade 10 Semester 1
 export const circuitKernel: SimKernel = {
   id: 'circuit',
   subject: 'physics',
@@ -239,10 +241,11 @@ export const circuitKernel: SimKernel = {
   textbookRef: makeTextbookRef('人教版', 11, 'physics', '电学', '电学', '欧姆定律', '欧姆定律', 78, 'Fig.4.5', 'I = U/R'),
 };
 
+// Kinetics Kernel (一级反应动力学/阿伦尼乌斯方程) - Chemistry Grade 11 Semester 2
 export const kineticsKernel: SimKernel = {
   id: 'kinetics',
   subject: 'chemistry',
-  grade: 10,
+  grade: 11,
   semester: 2,
   title: '一级反应动力学/阿伦尼乌斯方程',
   description: '一级反应浓度随时间变化，温度对速率常数的影响',
@@ -311,10 +314,11 @@ export const kineticsKernel: SimKernel = {
   textbookRef: makeTextbookRef('人教版', 11, 'chemistry', '化学反应速率', '化学反应速率', '阿伦尼乌斯方程', '阿伦尼乌斯方程', 112, 'Fig.5.8', 'k = A·e^(-Ea/RT)'),
 };
 
+// DNA Replication Kernel (DNA 复制/碱基配对状态机) - Biology Grade 11 Semester 1
 export const dnaReplicationKernel: SimKernel = {
   id: 'dna-replication',
   subject: 'biology',
-  grade: 10,
+  grade: 11,
   semester: 1,
   title: 'DNA 复制/碱基配对状态机',
   description: '半保留复制机制，碱基配对规则（A-T, G-C），复制叉动态',
@@ -371,10 +375,11 @@ export const dnaReplicationKernel: SimKernel = {
   textbookRef: makeTextbookRef('人教版', 11, 'biology', '分子生物学基础', '分子生物学基础', 'DNA复制', 'DNA复制', 156, 'Fig.7.3', '半保留复制，A-T G-C配对'),
 };
 
+// Plate Tectonics Kernel (板块边界欧拉极旋转/地貌生成) - Geography Grade 11 Semester 1
 export const plateTectonicsKernel: SimKernel = {
   id: 'plate-tectonics',
   subject: 'geography',
-  grade: 10,
+  grade: 11,
   semester: 1,
   title: '板块边界欧拉极旋转/地貌生成',
   description: '板块运动欧拉极计算，汇聚/张裂/转换边界地貌演化',
@@ -398,9 +403,16 @@ export const plateTectonicsKernel: SimKernel = {
     const cosDelta = Math.sin(poleLatRad) * Math.sin(pointLatRad) + Math.cos(poleLatRad) * Math.cos(pointLatRad) * Math.cos(dLon);
     const delta = Math.acos(Math.max(-1, Math.min(1, cosDelta)));
     const linearVelocity = angularSpeed * delta * 111.32;
+    
+    // Determine boundary type based on relative motion direction
+    // Convergent: plates moving toward each other (same sign of velocity relative to pole)
+    // Divergent: plates moving away from each other (opposite signs)
+    // Transform: lateral motion
     let boundaryType = '转换边界';
-    if (poleLat > 0 && pointLat > 0) boundaryType = '汇聚边界';
-    else if (poleLat < 0 && pointLat < 0) boundaryType = '张裂边界';
+    const polePointProduct = poleLat * pointLat;
+    if (polePointProduct > 0) boundaryType = '汇聚边界';      // Same hemisphere -> convergent
+    else if (polePointProduct < 0) boundaryType = '张裂边界'; // Opposite hemisphere -> divergent
+    
     return {
       observables: {
         angularVelocityLat: poleLat,
@@ -420,9 +432,12 @@ export const plateTectonicsKernel: SimKernel = {
     const cosDelta = Math.sin(poleLatRad) * Math.sin(pointLatRad) + Math.cos(poleLatRad) * Math.cos(pointLatRad) * Math.cos(dLon);
     const delta = Math.acos(Math.max(-1, Math.min(1, cosDelta)));
     const linearVelocity = angularSpeed * delta * 111.32;
+    
     let boundaryType = '转换边界';
-    if (poleLat > 0 && pointLat > 0) boundaryType = '汇聚边界';
-    else if (poleLat < 0 && pointLat < 0) boundaryType = '张裂边界';
+    const polePointProduct = poleLat * pointLat;
+    if (polePointProduct > 0) boundaryType = '汇聚边界';
+    else if (polePointProduct < 0) boundaryType = '张裂边界';
+    
     return {
       observables: {
         angularVelocityLat: poleLat,

@@ -1,13 +1,34 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 2,
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 1,
   "subject": "biology",
-  "chapter": "细胞的物质输入和输出",
-  "section": "酶降低反应活化能",
-  "page": 34,
-  "figure": "fig3.1",
-  "quote": "酶是生物催化剂，绝大多数是蛋白质，少数是 RNA。酶具有高效性、专一性、在适宜条件下活性最高。米氏方程：v = Vmax[S]/(Km+[S])。竞争性抑制：Km↑、Vmax 不变；非竞争性抑制：Km 不变、Vmax↓",
-  "chapterTitle": "第三章 细胞的代谢",
-  "sectionTitle": "第一节 酶降低反应活化能"
+  "chapter": "酶与ATP",
+  "section": "酶的催化作用与调节",
+  "page": 158,
+  "figure": "fig7.4",
+  "quote": "酶是生物催化剂，具有高效性、专一性、在温和条件下工作。酶活性受温度、pH、底物浓度、抑制剂等因素影响。",
+  "chapterTitle": "第七章 生命活动的物质基础",
+  "sectionTitle": "第四节 酶的催化作用与调节",
+  "formulas": [
+    "v = Vmax[S]/(Km+[S])",
+    "1/v = (Km/Vmax)(1/[S]) + 1/Vmax",
+    "竞争性: Km↑ Vmax→; 非竞争性: Km→ Vmax↓"
+  ],
+  "experiments": [
+    "过氧化氢酶分解 H₂O₂",
+    "淀粉酶水解淀粉",
+    "抑制剂类型判断实验"
+  ],
+  "commonMistakes": [
+    "混淆 Km 与底物浓度",
+    "Lineweaver-Burk 图截距记反",
+    "忽略酶浓度对 Vmax 影响"
+  ],
+  "examPoints": [
+    "米氏方程应用",
+    "酶抑制分类",
+    "别构调节",
+    "酶工程应用"
+  ]
 }

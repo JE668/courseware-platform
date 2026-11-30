@@ -1,5 +1,5 @@
 {
-  "publisher": "People's Education Press",
+  "publisher": "People Education Press",
   "grade": 11,
   "semester": 2,
   "subject": "chemistry",
@@ -7,7 +7,28 @@
   "section": "化学平衡",
   "page": 50,
   "figure": "fig2.3",
-  "quote": "可逆反应在一定条件下，正逆反应速率相等，各组分浓度不再变化，达到化学平衡。平衡常数 Kc = [C]^c[D]^d/[A]^a[B]^b(仅与温度有关)。勒夏特列原理：改变条件，平衡向减弱变化方向移动",
+  "quote": "可逆反应在一定条件下，正逆反应速率相等，各组分浓度不再变化，达到化学平衡。平衡常数 Kc = [C]ᶜ[D]ᵈ/[A]ᵃ[B]ᵇ(仅与温度有关)。勒夏特列原理：改变条件，平衡向减弱变化方向移动",
   "chapterTitle": "第二章 化学反应速率与化学平衡",
-  "sectionTitle": "第二节 化学平衡"
+  "sectionTitle": "第二节 化学平衡",
+  "formulas": [
+    "Kc = [C]ᶜ[D]ᵈ/[A]ᵃ[B]ᵇ",
+    "Kp = Kc(RT)^Δn",
+    "Qc 判断平衡移动方向"
+  ],
+  "experiments": [
+    "氢碘酸分解平衡实验",
+    "铁离子与硫氰酸根平衡移动",
+    "氨合成工业条件优化"
+  ],
+  "commonMistakes": [
+    "混淆 Kc 与 Kp",
+    "忽略纯固体纯液体不写入 K 表达式",
+    "勒夏特列原理机械套用"
+  ],
+  "examPoints": [
+    "平衡常数计算",
+    "平衡移动判断",
+    "工业合成优化",
+    "电离平衡/水解平衡"
+  ]
 }

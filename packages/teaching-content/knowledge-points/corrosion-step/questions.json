@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "corrosion-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于金属腐蚀电化学原理，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "金属腐蚀电化学原理相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "金属腐蚀电化学原理实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "金属腐蚀电化学原理综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "铁在潮湿空气中生锈的阴极反应是？",
+    "options": [
+      "A. Fe-2e⁻→Fe²⁺",
+      "B. O₂+2H₂O+4e⁻→4OH⁻",
+      "C. 2H⁺+2e⁻→H₂",
+      "D. Fe²⁺+2e⁻→Fe"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "氧消极式腐蚀阴极反应",
+    "id": "corrosion-step-q1"
+  },
+  {
+    "type": "calculation",
+    "stem": "牺牲阳极法保护钢结构，用 Zn 阳极(η=90%)，电流 2A 持续 1 年，消耗 Zn 质量？",
+    "options": [],
+    "answer": "Q=2×3600×24×365=6.31×10⁷C, n(e⁻)=6.31e7/96500≈654mol, n(Zn)=327mol, m=327×65.4/0.9≈23.8kg",
+    "difficulty": "hard",
+    "knowledgePoint": "阴极保护计算",
+    "id": "corrosion-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么不锈钢在含 Cl⁻ 环境易发生点蚀？",
+    "options": [],
+    "answer": "Cl⁻ 吸附破坏 Cr₂O₃ 钝化膜，局部成为阳极，形成自催化点蚀坑",
+    "difficulty": "medium",
+    "knowledgePoint": "点蚀机理",
+    "id": "corrosion-step-q3"
+  }
+]

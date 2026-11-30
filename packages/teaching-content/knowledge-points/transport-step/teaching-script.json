@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "跨膜运输方式现象演示，提出核心问题",
+      "content": "展示：神经冲动/肌肉收缩/肾重吸收/植物根系吸收/药物跨膜/离子通道病。核心问题：物质如何跨膜？主动/被动如何区分？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "membraneType": 0,
+        "concentrationGradient": 0.1,
+        "energySource": 0,
+        "proteinType": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立跨膜运输方式核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "被动运输：自由扩散/易化扩散",
+      "content": "自由扩散：小非极性分子(O₂/CO₂/N₂/甾体激素)顺梯度、无蛋白、不饱和；易化扩散：载体蛋白/通道蛋白、顺梯度、特异性/饱和性/竞争性抑制(葡萄糖/氨基酸/离子通道)。",
+      "duration": 12,
+      "params": {
+        "membraneType": 0,
+        "concentrationGradient": 0.1,
+        "energySource": 0,
+        "proteinType": 1
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "主动运输：原发性/继发性",
+      "content": "原发性：直接消耗 ATP(Na⁺/K⁺-ATP酶、H⁺-ATP酶、Ca²⁺-ATP酶)；继发性：利用电化学梯度(Na⁺-葡萄糖同向/Na⁺-H⁺反向/Na⁺-Ca²⁺交换)。耦合运输：同向/反向。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "membraneType": 0,
+        "concentrationGradient": 0.05,
+        "energySource": 1,
+        "proteinType": 2
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "囊泡运输与大分子",
+      "content": "内吞(胞饮/胞吞/受体介导)；外吐(分泌/膜蛋白更新)；跨细胞转运(母乳抗体/胰岛素跨血脑屏障)。溶酶体/高尔基体/内质网膜流。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "membraneType": 1,
+        "concentrationGradient": 0.1,
+        "energySource": 1,
+        "proteinType": 0
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "离子通道与膜电位",
+      "content": "电压门控/配体门控/机械门控 K⁺/Na⁺/Ca²⁺/Cl⁻ 通道。静息电位 -70mV(K⁺外泄主导)；动作电位：去极化(Na⁺内流)→复极化(K⁺外流)→超极化→恢复。跳跃传导/突触传递。",
+      "duration": 12,
+      "params": {
+        "membraneType": 0,
+        "concentrationGradient": 0.1,
+        "energySource": 2,
+        "proteinType": 3
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：被动/主动/囊泡三大类、能量来源判断、转运蛋白分类与动力学、膜电位产生与传导、通道病致病机制。经典题：运输类型判断、饱和曲线分析、Na⁺/K⁺泵循环、动作电位相位离子流向。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "membraneType": 0,
+        "concentrationGradient": 0.1,
+        "energySource": 0,
+        "proteinType": 0
+      }
     }
   ]
 }

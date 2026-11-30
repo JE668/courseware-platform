@@ -1,13 +1,40 @@
 {
-  "publisher": "People's Education Press",
+  "publisher": "People Education Press",
   "grade": 11,
   "semester": 2,
   "subject": "chemistry",
   "chapter": "化学反应速率与化学平衡",
   "section": "化学反应速率",
-  "page": 41,
-  "figure": "fig2.4",
-  "quote": "化学反应速率 v = -1/ν_A × d[A]/dt = k[A]^x[B]^y；阿伦尼乌斯方程：k = Ae^(-Ea/RT)；升高 10℃ 反应速率约增 2-4 倍",
-  "chapterTitle": "第二章 化学反应速率与化学平衡",
-  "sectionTitle": "第一节 化学反应速率"
+  "page": 108,
+  "figure": "fig4.10",
+  "quote": "化学反应速率是指单位时间内反应物浓度的减少量或生成物浓度的增加量。反应速率受反应物浓度、温度、催化剂、压强(气体)、固体表面积等因素影响。阿伦尼乌斯方程描述了速率常数与温度的关系。",
+  "chapterTitle": "第四章 化学反应速率与化学平衡",
+  "sectionTitle": "第一节 化学反应速率",
+  "formulas": [
+    "v = Δc/Δt (平均速率)",
+    "v = k[A]^x[B]^y (速率方程)",
+    "k = Ae^(-Ea/RT) (阿伦尼乌斯方程)",
+    "ln k = ln A - Ea/RT",
+    "t½ = ln2/k (一级半衰期)",
+    "t½ = 1/(k[A]₀) (二级半衰期)"
+  ],
+  "experiments": [
+    "过氧化氢分解测速率(气体体积法)",
+    "碘钟反应定级数",
+    "温度影响速率测定(Ea测定)",
+    "催化剂对过氧化氢分解影响"
+  ],
+  "commonMistakes": [
+    "平均/瞬时速率混淆",
+    "反应级数与化学计量数混淆",
+    "阿伦尼乌斯方程 T 必须用绝对温度",
+    "催化剂改变平衡常数(误)"
+  ],
+  "examPoints": [
+    "反应速率定义与测定",
+    "影响速率因素",
+    "速率方程与反应级数",
+    "阿伦尼乌斯方程应用",
+    "反应机理与速控步骤"
+  ]
 }

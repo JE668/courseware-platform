@@ -1,41 +1,41 @@
 {
-  "knowledgePointId": "energy-step",
-  "subject": "physics",
-  "grade": 2,
+  "publisher": "People Education Press",
+  "grade": 10,
   "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 物理 选修必修 第三册",
-  "chapter": "第3章 电场与电路",
-  "section": "3.5 能量转换",
-  "pages": "0-0",
-  "figures": [
-    "图: 电路能量转换与功率相关图示"
+  "subject": "physics",
+  "chapter": "功与能",
+  "section": "机械能守恒定律",
+  "page": 32,
+  "figure": "fig1.12",
+  "quote": "功是能量转化的度量。动能定理：合外力做功等于动能增量。仅重力和弹力做功时，动能和势能之和即机械能守恒。能量既不能创造也不能消灭，只能从一种形式转化为另一种形式或从一个物体传递给另一个物体。",
+  "chapterTitle": "第一章 功与能",
+  "sectionTitle": "第三节 机械能守恒定律",
+  "formulas": [
+    "W = F·s·cosθ",
+    "Ek = ½mv²",
+    "Ep_g = mgh",
+    "Ep_e = ½kx²",
+    "W_net = ΔEk",
+    "Ek + Ep = const (机械能守恒)",
+    "ΔE = W_nc (非保守力做功)"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 电功率 P=UI、焦耳定律 Q=I²Rt、电能转化效率、最大功率传输",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "滑块滑下斜面验证机械能守恒",
+    "钟摆周期与能量转化",
+    "弹簧振子能量演示",
+    "碰撞动能损失测量"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "零面选择不一致",
+    "忽略摩擦/阻力做功",
+    "动能定理与机械能守恒适用条件混淆",
+    "矢量/标量区分"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "功与动能定理",
+    "重力/弹性势能",
+    "机械能守恒应用",
+    "功能原理与效率",
+    "能量守恒综合题"
   ]
 }

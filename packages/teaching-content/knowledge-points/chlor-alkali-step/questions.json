@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "chlor-alkali-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于氯碱工业电解，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "氯碱工业电解相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "氯碱工业电解实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "氯碱工业电解综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "离子膜法烧碱生产中，阳离子交换膜的作用是？",
+    "options": [
+      "A. 允许 Cl⁻ 通过",
+      "B. 允许 Na⁺ 通过阻止 OH⁻/Cl⁻",
+      "C. 允许 OH⁻ 通过",
+      "D. 完全阻隔"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "离子膜选择透过性",
+    "id": "chlor-alkali-step-q1"
+  },
+  {
+    "type": "calculation",
+    "stem": "电解槽电流 100kA，电流效率 96%，24h 生产氯气多少吨？(标况)",
+    "options": [],
+    "answer": "n(e⁻)=100000×86400/96500≈89533mol, n(Cl₂)=0.96×89533/2≈42976mol, m=42976×71/1000≈3.05t",
+    "difficulty": "hard",
+    "knowledgePoint": "法拉第定律工业计算",
+    "id": "chlor-alkali-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么汞法烧碱已被淘汰？",
+    "options": [],
+    "answer": "汞剧毒、生物富集、致小仓病、环境污染严重、《水俣公约》限制汞使用",
+    "difficulty": "medium",
+    "knowledgePoint": "汞法淘汰原因",
+    "id": "chlor-alkali-step-q3"
+  }
+]

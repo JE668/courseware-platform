@@ -1,41 +1,40 @@
 {
-  "knowledgePointId": "sulfur-step",
-  "subject": "chemistry",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 11,
   "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.6 硫及其化合物",
-  "pages": "0-0",
-  "figures": [
-    "图: 硫单质与二氧化硫相关图示"
+  "subject": "chemistry",
+  "chapter": "硫及其化合物",
+  "section": "硫与二氧化硫",
+  "page": 114,
+  "figure": "fig4.14",
+  "quote": "硫是重要的化工原料。硫的同素异形体主要有斜方硫、单斜硫和塑性硫。二氧化硫是硫酸工业的主要原料，具有还原性和漂白性。工业上采用接触法生产硫酸。",
+  "chapterTitle": "第四章 硫及其化合物",
+  "sectionTitle": "第一节 硫与二氧化硫",
+  "formulas": [
+    "S + O₂ → SO₂",
+    "2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450℃)",
+    "SO₃ + H₂O → H₂SO₄",
+    "SO₂ + H₂O → H₂SO₃",
+    "SO₂ + Cl₂ + 2H₂O → H₂SO₄ + 2HCl",
+    "2H₂S + SO₂ → 3S↓ + 2H₂O"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 硫同素异形体、SO₂制备/性质/漂白/酸性氧化物、接触法制硫酸",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "硫燃烧观察蓝焰",
+    "SO₂ 还原性/漂白性实验",
+    "接触法模拟(催化氧化)",
+    "酸雨模拟/石灰石脱硫"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "斜方/单斜硫转化温度记反",
+    "SO₂ 漂白与 HClO 漂白机理混淆",
+    "接触法催化剂/温度/压强条件记错",
+    "SO₃ 吸收用水(误,用98%H₂SO₄)"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "硫同素异形体与物理性质",
+    "SO₂ 化学性质(还原/漂白/酸性)",
+    "SO₃ 与硫酸性质",
+    "接触法工艺流程",
+    "酸雨成因与防治"
   ]
 }

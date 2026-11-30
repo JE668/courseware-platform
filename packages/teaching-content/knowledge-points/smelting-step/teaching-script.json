@@ -2,33 +2,75 @@
   "steps": [
     {
       "step": 1,
-      "title": "引入现象",
-      "content": "演示实验现象，提出核心问题",
-      "duration": 5
+      "title": "情境引入",
+      "content": "展示：铜/铝/锌/铅冶炼流程、火法/湿法/电解精炼、金属回收循环经济。核心问题：矿石如何变成纯金属？不同金属冶炼有何异同？",
+      "duration": 3,
+      "params": {
+        "oreGrade": 30,
+        "temperature": 1300,
+        "reducingAgent": 0,
+        "fluxBasicity": 1.2
+      }
     },
     {
       "step": 2,
-      "title": "参数探究",
-      "content": "调节参数，观察物理量变化",
-      "duration": 15
+      "title": "选矿与富集",
+      "content": "破碎/磨矿 → 浮选/重选/磁选/电选 → 精矿/尾矿。浮选：捕收剂/起泡剂/调整剂。品位富集倍数 = 精矿品位/原矿品位。回收率 = 精矿金属量/原矿金属量。",
+      "duration": 12,
+      "params": {
+        "oreGrade": 30,
+        "temperature": 1300,
+        "reducingAgent": 0,
+        "fluxBasicity": 1.2
+      }
     },
     {
       "step": 3,
-      "title": "规律归纳",
-      "content": "总结物理规律，推导公式",
-      "duration": 10
+      "title": "火法冶炼原理",
+      "content": "高温还原：氧化物/硫化物 + 还原剂(C/H₂/CO/金属) → 金属 + 炉渣/气体。熔剂 CaO/SiO₂/Al₂O₃ 调节渣碱度、流动性、脱硫/脱磷。粗金属 → 转炉/电解精炼。",
+      "duration": 12,
+      "params": {
+        "oreGrade": 30,
+        "temperature": 1300,
+        "reducingAgent": 0,
+        "fluxBasicity": 1.2
+      }
     },
     {
       "step": 4,
-      "title": "例题演练",
-      "content": "典型例题讲解，强化应用",
-      "duration": 10
+      "title": "湿法冶金与电解精炼",
+      "content": "浸出(酸/碱/氨/氰化/细菌) → 溶液净化(置换/萃取/离子交换/沉淀) → 电积/电解精炼。铜电解：粗铜阳极、纯铜阴极、CuSO₄/H₂SO₄ 电解质。",
+      "duration": 12,
+      "params": {
+        "oreGrade": 30,
+        "temperature": 50,
+        "reducingAgent": 2,
+        "fluxBasicity": 0
+      }
     },
     {
       "step": 5,
+      "title": "稀贵金属/新工艺",
+      "content": "稀土分离(萃取分离/离子交换)；贵金属氰化/王水溶解/电解；生物浸出/超临界流体萃取/等离子体冶金/氢冶金(绿色低碳)。",
+      "duration": 8,
+      "params": {
+        "oreGrade": 10,
+        "temperature": 800,
+        "reducingAgent": 3,
+        "fluxBasicity": 1
+      }
+    },
+    {
+      "step": 6,
       "title": "课堂小结",
-      "content": "知识点梳理，布置课后作业",
-      "duration": 5
+      "content": "核心：选矿富集、火法/湿法/电解三大体系、渣系设计、精炼提纯、循环回收。经典题：浮选药剂选择、还原反应方程式、电解精炼原理、渣碱度计算、新工艺优势。",
+      "duration": 5,
+      "params": {
+        "oreGrade": 30,
+        "temperature": 1300,
+        "reducingAgent": 0,
+        "fluxBasicity": 1.2
+      }
     }
   ]
 }

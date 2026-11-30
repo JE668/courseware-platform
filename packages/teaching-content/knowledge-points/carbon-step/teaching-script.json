@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "碳单质同素异形体现象演示，提出核心问题",
+      "content": "展示：金刚石硬度/导热、石墨润滑/导电、C₆₀足球烯、碳纳米管/石墨烯新材料。核心问题：同素异形体性质差异根源？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "allotrope": 0,
+        "temperature": 25,
+        "pressure": 0,
+        "oxidant": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立碳单质同素异形体核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "金刚石与石墨结构对比",
+      "content": "金刚石：sp³、四面体、三维网络、硬度最高、绝缘、导热极强。石墨：sp²、层状、层间范德华力、润滑、导电、层间易剥离。",
+      "duration": 12,
+      "params": {
+        "allotrope": 0,
+        "temperature": 25,
+        "pressure": 0,
+        "oxidant": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "新型碳材料",
+      "content": "C₆₀：足球形、分子晶体、超导掺杂。碳纳米管：卷曲石墨烯、金属/半导体、极高强度。石墨烯：单层、二维、电子迁移率极高、透明导电。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "allotrope": 2,
+        "temperature": 25,
+        "pressure": 0,
+        "oxidant": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "碳氧化还原化学",
+      "content": "C + O₂ → CO₂(充氧)；2C + O₂ → 2CO(缺氧)；C + CO₂ → 2CO(高温还原剂)；C + 2H₂SO₄(浓) → CO₂ + 2SO₂ + 2H₂O(强氧化)。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "allotrope": 1,
+        "temperature": 1000,
+        "pressure": 0,
+        "oxidant": 1
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "工业制备与应用",
+      "content": "金刚石高温高压/ CVD 法合成；石墨烯机械剥离/ CVD 外延生长。应用：切削工具、电极、复合材料、电子器件、储能、传感器。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "allotrope": 0,
+        "temperature": 1500,
+        "pressure": 5,
+        "oxidant": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：sp³/sp² 杂化决定结构性质、同素异形体转化条件、氧化还原反应、新材料前沿。经典题：结构推导、性质比较、反应方程式。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "allotrope": 1,
+        "temperature": 25,
+        "pressure": 0,
+        "oxidant": 0
+      }
     }
   ]
 }

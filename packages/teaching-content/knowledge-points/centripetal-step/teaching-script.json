@@ -3,51 +3,122 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "展示：汽车过弯倾侧、卫星绕地球、回旋加速器、甩干机。核心问题：物体为何能绕圈运动？是什么力让它不飞出去？",
+      "content": "展示：甩水甩干、过山车翻转、卫星绕地、离心机分离。核心问题：圆周运动为什么需要向心力？向心力由什么提供？",
       "duration": 3,
-      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 1 }
+      "params": {
+        "mass": 0.5,
+        "radius": 1,
+        "angularVelocity": 5,
+        "friction": 0
+      }
     },
     {
       "step": 2,
-      "title": "向心加速度与向心力",
-      "content": "推导：Δv 指向圆心，a = v²/r = ω²r。牛顿二定律：F = ma = mv²/r = mω²r。演示：改变 ω、r、m，观察 F 变化。验证三公式等价：F = mω²r = mv²/r = mr(2π/T)²。",
-      "duration": 10,
-      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 1 }
+      "title": "向心力与向心加速度",
+      "content": "推导：a = v²/r = ω²r，F = ma = mω²r。演示：改变 r、ω、m，观察 F 变化。向心力不是新力种，是合力径向分量。",
+      "duration": 12,
+      "params": {
+        "mass": 0.5,
+        "radius": 1,
+        "angularVelocity": 5,
+        "friction": 0
+      }
     },
     {
       "step": 3,
-      "title": "水平面圆周运动：锥形摆/转盘",
-      "content": "场景 1：绳长 L、夹角 θ，求 ω、T。受力：Tcosθ=mg，Tsinθ=mω²Lsinθ → ω=√(g/Lcosθ)。场景 2：转盘上物体临界滑动：f_max=μmg=mω²r。调节参数观察临界条件。",
+      "title": "水平面匀速圆周运动",
+      "content": "锥摆、小球绕竖直轴转动、汽车过弯。分力：张力/摩擦/法向力提供向心力。临界条件：摩擦力最大值 μmg。",
       "duration": 10,
-      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 1 }
+      "params": {
+        "mass": 0.5,
+        "radius": 1,
+        "angularVelocity": 5,
+        "friction": 2
+      }
     },
     {
       "step": 4,
-      "title": "竖直平面圆周运动：临界条件",
-      "content": "场景 3/4：绳/杆模型。受力：最高点 T+mg=mv²/L(绳) 或 N+mg=mv²/L(杆)。临界：绳 T=0 → v_min=√(gL)；杆 N=0 → v_min=√(gL)。能量守恒联立最低点：v_bottom²=v_top²+4gL。演示：绳最低点 T=6mg，杆最低点 N=6mg。",
-      "duration": 12,
-      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 3 }
+      "title": "竖直平面圆周运动",
+      "content": "绳子甩小球、过山车翻转。最低点 T = mg + mv²/r 最大；最高点 T + mg = mv²/r，临界 v ≥ √(gr)。",
+      "duration": 10,
+      "params": {
+        "mass": 0.5,
+        "radius": 1,
+        "angularVelocity": 8,
+        "friction": 0
+      }
     },
     {
       "step": 5,
-      "title": "实际应用：汽车过弯/倾斜铁路/卫星",
-      "content": "汽车平路过弯：f=mgμ ≥ mv²/R → R_min=v²/μg。倾斜路面：tanθ=v²/Rg(无侧向摩擦)。卫星环绕：GMm/R²=mv²/R → v=√(GM/R)。演示：调节倾斜角 θ，观察不依靠摩擦过弯的临界速度。",
-      "duration": 8,
-      "params": { "mass": 1000, "radius": 50, "angularVelocity": 0.5, "scenario": 4 }
+      "title": "天体运动与万有引力",
+      "content": "开普勒三定律 → 牛顿万有引力定律。GMm/r² = mv²/r → T² ∝ r³。同步卫星、地球同步轨道计算。",
+      "duration": 10,
+      "params": {
+        "mass": 0.5,
+        "radius": 1,
+        "angularVelocity": 5,
+        "friction": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型题型归类",
-      "content": "三大模型：(1) 水平面(锥形摆/转盘/圆管)；(2) 竖直面(绳/杆/光滑球面/碗)；(3) 临界/临界(刚好绷直/刚好脱离/刚好压紧)。解题套路：选物体→画受力→合外力指向圆心=向心力→联立运动学/能量/动量。",
-      "duration": 10,
-      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 2 }
+      "title": "角动量守恒应用",
+      "content": "冰上运动员收臂转速变快、行星近日点快远日点慢。无外力矩时 L = mvr 恒定。",
+      "duration": 8,
+      "params": {
+        "mass": 0.5,
+        "radius": 1,
+        "angularVelocity": 5,
+        "friction": 0
+      }
     },
     {
       "step": 7,
       "title": "课堂小结",
-      "content": "核心公式：a=ω²r=v²/r，F=mω²r。两大关键：(1) 向心力是合外力的作用效果，不是独立的力；(2) 竖直面运动必须结合能量守恒。考点：受力分析、临界条件、多过程运动。布置课后练习。",
+      "content": "核心公式：F=mω²r、v=ωr、T=2π/ω、GMm/r²=mv²/r。受力分析画径向合力。临界条件、极值问题。布置课后题。",
       "duration": 5,
-      "params": { "mass": 1, "radius": 1, "angularVelocity": 3, "scenario": 1 }
+      "params": {
+        "mass": 0.5,
+        "radius": 1,
+        "angularVelocity": 5,
+        "friction": 0
+      }
+    },
+    {
+      "step": 8,
+      "title": "变半径匀速圆周运动",
+      "content": "拉绳改变半径，观察角速度变化（角动量守恒）",
+      "duration": 5,
+      "params": {
+        "mass": 0.5,
+        "radius": 0.5,
+        "angularVelocity": 10,
+        "friction": 0
+      }
+    },
+    {
+      "step": 9,
+      "title": "锥摆运动分析",
+      "content": "绳子与竖直夹角变化，分力求向心力",
+      "duration": 5,
+      "params": {
+        "mass": 0.5,
+        "radius": 1,
+        "angularVelocity": 5,
+        "friction": 0
+      }
+    },
+    {
+      "step": 10,
+      "title": "竖直平面圆周运动",
+      "content": "重力做功，速度变化，最低点张力最大",
+      "duration": 5,
+      "params": {
+        "mass": 0.5,
+        "radius": 1,
+        "angularVelocity": 8,
+        "friction": 0
+      }
     }
   ]
 }

@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "实验室制硝酸现象演示，提出核心问题",
+      "content": "展示：实验室制 NO₂/工业奥斯特法/硝酸工业/光化学烟雾/酸雨。核心问题：铜与浓稀硝酸反应差异？NO₂ 如何转化为硝酸？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "temperature": 80,
+        "copperMass": 1,
+        "acidConc": 8,
+        "collectionMethod": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立实验室制硝酸核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "铜与硝酸反应差异",
+      "content": "浓硝酸(>6mol/L)：Cu + 4HNO₃(浓) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O(红棕色)。稀硝酸(<2mol/L)：3Cu + 8HNO₃(稀) → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O(无色→空气氧化变红棕)。",
+      "duration": 12,
+      "params": {
+        "temperature": 80,
+        "copperMass": 1,
+        "acidConc": 12,
+        "collectionMethod": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "NO₂ 性质与歧化",
+      "content": "红棕色气体、有毒、易液化(11.2℃)、N₂O₄ ⇌ 2NO₂(棕↔无色)。碱性歧化：2NO₂ + 2OH⁻ → NO₂⁻ + NO₃⁻ + H₂O。水中歧化：2NO₂ + H₂O → HNO₂ + HNO₃。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "temperature": 25,
+        "copperMass": 1,
+        "acidConc": 8,
+        "collectionMethod": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "工业硝酸制取奥斯特法",
+      "content": "NH₃ + 2O₂ → HNO₃ + H₂O(铂铑网催化、900℃、氧化→吸收)。尾气处理：吸收塔/延长吸收/减压吸收/催化还原。副产 N₂O 温室气体处理。",
+      "duration": 12,
+      "params": {
+        "temperature": 900,
+        "copperMass": 0,
+        "acidConc": 0,
+        "collectionMethod": 0
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "硝酸性质与用途",
+      "content": "强酸/强氧化/挥发性/不稳定(光分解 4HNO₃→4NO₂+O₂+2H₂O)。钝化作用(浓 HNO₃ 使 Fe/Al 表面形成致密氧化膜)。制肥料/炸药/有机合成/金属蚀刻/火箭氧化剂。",
+      "duration": 8,
+      "params": {
+        "temperature": 25,
+        "copperMass": 0,
+        "acidConc": 16,
+        "collectionMethod": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：浓稀硝酸氧化性差异、NO₂ 歧化、奥斯特法流程、钝化现象、硝酸性质。经典题：反应方程式配平、气体收集选择、氧化还原配平、工艺流程分析。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "temperature": 80,
+        "copperMass": 1,
+        "acidConc": 8,
+        "collectionMethod": 0
+      }
     }
   ]
 }

@@ -1,41 +1,38 @@
 {
-  "knowledgePointId": "electrolysis-step",
-  "subject": "physics",
-  "grade": 2,
+  "publisher": "People Education Press",
+  "grade": 11,
   "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 物理 选修必修 第三册",
-  "chapter": "第3章 电场与电路",
-  "section": "3.4 电解定律",
-  "pages": "0-0",
-  "figures": [
-    "图: 电解定律与应用相关图示"
+  "subject": "chemistry",
+  "chapter": "电解原理与应用",
+  "section": "电解规律",
+  "page": 112,
+  "figure": "fig5.2",
+  "quote": "电解是指在直流电通过电解质溶液或熔融电解质时，发生氧化还原反应的过程。电解遵循法拉第电解定律。电解产物取决于电解质种类、电极材料、电压、浓度等条件。",
+  "chapterTitle": "第五章 电化学",
+  "sectionTitle": "第一节 电解原理",
+  "formulas": [
+    "m = (M/nF) × I × t (法拉第第一定律)",
+    "m₁/m₂ = (M₁/n₁) / (M₂/n₂) (第二定律)",
+    "阳极: 2Cl⁻ - 2e⁻ → Cl₂↑",
+    "阴极: Cu²⁺ + 2e⁻ → Cu",
+    "总反应: CuCl₂ → Cu + Cl₂↑"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 法拉第电解定律、电解池原理、电镀/电解精炼计算",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "电解水实验",
+    "电解 CuCl₂/CuSO₄ 对比",
+    "电镀铜实验",
+    "法拉第定律定量验证"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "熔融/溶液电解产物混淆",
+    "阴阳极反应写反",
+    "电流效率概念不清",
+    "放电序列记忆错误"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "电解规律与产物预测",
+    "法拉第定律计算",
+    "工业电解应用",
+    "电解装置识别与分析"
   ]
 }

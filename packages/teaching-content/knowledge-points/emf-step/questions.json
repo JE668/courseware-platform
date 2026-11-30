@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "emf-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于电动势与内阻，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "电动势与内阻相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "电动势与内阻实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "电动势与内阻综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "电源对外电路输出功率最大的条件是？",
+    "options": [
+      "A. R = 0",
+      "B. R = r",
+      "C. R = ∞",
+      "D. R = 2r"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "最大功率输出条件",
+    "id": "emf-step-q1"
+  },
+  {
+    "type": "calculation",
+    "stem": "ε=6V, r=0.5Ω 电池外接 R=2Ω，求电流、端电压、效率？",
+    "options": [],
+    "answer": "I=6/2.5=2.4A, U=6-2.4×0.5=4.8V, η=2/2.5=80%",
+    "difficulty": "easy",
+    "knowledgePoint": "闭合电路欧姆定律计算",
+    "id": "emf-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么短路电流大但输出功率为零？",
+    "options": [],
+    "answer": "R=0 时 I=ε/r 最大，但负载功率 P=I²R=0，所有能量内耗 P_r=I²r=ε²/r",
+    "difficulty": "medium",
+    "knowledgePoint": "短路与功率关系",
+    "id": "emf-step-q3"
+  }
+]

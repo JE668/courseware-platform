@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "氯碱工业电解现象演示，提出核心问题",
+      "content": "展示：烧碱/氯气/氢气三大产品、汞法/隔膜法/离子膜法演进、氯碱化工园区。核心问题：食盐水电解如何高效生产三产品？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "processType": 0,
+        "currentDensity": 4000,
+        "brineConcentration": 300,
+        "temperature": 85
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立氯碱工业电解核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "电解原理与电极反应",
+      "content": "总反应：2NaCl+2H₂O → 2NaOH+Cl₂↑+H₂↑。阳极：2Cl⁻-2e⁻→Cl₂；阴极：2H₂O+2e⁻→H₂+2OH⁻。阴阳极室分离防止副反应。",
+      "duration": 12,
+      "params": {
+        "processType": 0,
+        "currentDensity": 4000,
+        "brineConcentration": 300,
+        "temperature": 85
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "三代工艺演进对比",
+      "content": "汞法：阴极汞、Na/Hg 齐合物、能耗高、汞污染(淘汰)；隔膜法：石棉隔膜、NaOH 稀(10-12%)、能耗中；离子膜法：阳离子交换膜、NaOH 浓(30-35%)、能耗低、环保、主流。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "processType": 2,
+        "currentDensity": 4000,
+        "brineConcentration": 300,
+        "temperature": 85
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "关键技术指标控制",
+      "content": "电流效率 >95%、电压 <3.5V、NaOH 浓度 32%、氯气纯度 >99.5%、膜寿命 >3 年。盐水精制除 Ca²⁺/Mg²⁺/SO₄²⁻/重金属。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "processType": 2,
+        "currentDensity": 4000,
+        "brineConcentration": 300,
+        "temperature": 85
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "产品分离与综合利用",
+      "content": "NaOH 浓缩蒸发、Cl₂ 干燥压缩/液化、H₂ 纯化/合成氨/合成盐酸/氢化。氯气余量平衡：HCl/次氯酸钠/聚氯乙烯/溶剂。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "processType": 2,
+        "currentDensity": 4000,
+        "brineConcentration": 300,
+        "temperature": 85
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：电解总反应、三代工艺优劣、离子膜法优势、关键指标、产业链延伸。经典题：电极反应书写、能耗计算、环保对比。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "processType": 2,
+        "currentDensity": 4000,
+        "brineConcentration": 300,
+        "temperature": 85
+      }
     }
   ]
 }

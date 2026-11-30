@@ -1,41 +1,38 @@
 {
-  "knowledgePointId": "emf-step",
+  "publisher": "People Education Press",
+  "grade": 10,
+  "semester": 2,
   "subject": "physics",
-  "grade": 2,
-  "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 物理 选修必修 第三册",
-  "chapter": "第3章 电场与电路",
-  "section": "3.2 电源与电流",
-  "pages": "0-0",
-  "figures": [
-    "图: 电动势与内阻相关图示"
+  "chapter": "恒定电流",
+  "section": "电动势与内阻",
+  "page": 54,
+  "figure": "fig2.18",
+  "quote": "电源两极间非静电力对单位正电荷做功叫电动势。电源内部也有电阻，叫内阻。闭合电路欧姆定律：I = ε/(R+r)。电源输出功率 P = I²R，效率 η = R/(R+r)。",
+  "chapterTitle": "第二章 恒定电流",
+  "sectionTitle": "第四节 电动势与内阻",
+  "formulas": [
+    "I = ε/(R+r) (闭合电路欧姆定律)",
+    "U = ε - Ir (端电压)",
+    "P = εI = I²(R+r) (总功率)",
+    "P_R = I²R = ε²R/(R+r)² (负载功率)",
+    "η = R/(R+r) (效率)",
+    "P_max = ε²/4r (R=r 时最大功率)"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 电源电动势、内阻、闭合电路欧姆定律 U=E-Ir、测量实验",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "测定电池电动势和内阻(伏安法)",
+    "电池串并联特性测试",
+    "最大功率输出验证"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "ε 与 U 混淆",
+    "内阻视为恒定忽略温度/电流依赖",
+    "串并联内阻计算错误",
+    "最大功率≠最大效率"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "闭合电路欧姆定律",
+    "功率与效率分析",
+    "电池组合等效",
+    "测定 ε 与 r 方法"
   ]
 }

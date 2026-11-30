@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "sulfuric-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于接触法制硫酸工艺，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "接触法制硫酸工艺相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "接触法制硫酸工艺实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "接触法制硫酸工艺综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "浓硫酸与铜反应需满足条件是？",
+    "options": [
+      "A. 常温",
+      "B. 稀硫酸",
+      "C. 热浓",
+      "D. 光照"
+    ],
+    "answer": "C",
+    "difficulty": 2,
+    "knowledgePoint": "浓硫酸氧化铜条件",
+    "id": "sulfuric-step-q1"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么浓硫酸能制取 HCl/HNO₃ 而稀硫酸不能？",
+    "options": [],
+    "answer": "浓硫酸低挥发(沸点 337℃)、强酸置换弱酸(挥发性酸)；稀硫酸水多、HCl/HNO₃ 不易挥发分离",
+    "difficulty": "medium",
+    "knowledgePoint": "强酸制弱酸原理",
+    "id": "sulfuric-step-q2"
+  },
+  {
+    "type": "calculation",
+    "stem": "98% H₂SO₄ 密度 1.84g/mL，摩尔浓度约？",
+    "options": [],
+    "answer": "1000mL 质量 1840g, H₂SO₄ 质量 1803.2g, n=18.4mol, c≈18.4mol/L",
+    "difficulty": "easy",
+    "knowledgePoint": "浓硫酸摩尔浓度",
+    "id": "sulfuric-step-q3"
+  }
+]

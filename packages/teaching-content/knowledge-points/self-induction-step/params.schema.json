@@ -1,136 +1,60 @@
-{
-  "id": "self-induction-step",
-  "subject": "physics",
-  "grade": 2,
-  "semester": 2,
-  "chapter": "第5章 电磁感应",
-  "section": "5.2 法拉第电磁感应定律",
-  "name": "自感现象与电感线圈",
-  "description": "自感电动势、电感 L、能量存储 W=½LI²、RL电路暂态过程",
-  "parameters": [
-    {
-      "key": "inductance",
-      "label": "电感 L",
-      "unit": "H",
-      "type": "number",
-      "min": 0.001,
-      "max": 1,
-      "step": 0.001,
-      "default": 0.01,
-      "affects": [
-        "timeConstant",
-        "energy"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第5章 电磁感应",
-        "section": "5.2 法拉第电磁感应定律",
-        "page": 117,
-        "figure": "图5.2-1 自感现象",
-        "quote": "自感现象：电流变化产生感应电动势阻碍电流变化。"
-      }
-    },
-    {
-      "key": "resistance",
-      "label": "电路电阻 R",
-      "unit": "Ω",
-      "type": "number",
-      "min": 1,
-      "max": 1000,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "timeConstant",
-        "current_max"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第5章 电磁感应",
-        "section": "5.2 法拉第电磁感应定律",
-        "page": 118,
-        "figure": "图5.2-2 RL电路",
-        "quote": "时间常数 τ = L/R，电流 i = I₀(1-e^(-t/τ))。"
-      }
-    },
-    {
-      "key": "voltage",
-      "label": "电源电压 U",
-      "unit": "V",
-      "type": "number",
-      "min": 1,
-      "max": 24,
-      "step": 1,
-      "default": 12,
-      "affects": [
-        "current_max",
-        "energy"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第5章 电磁感应",
-        "section": "5.2 法拉第电磁感应定律",
-        "page": 118,
-        "figure": "",
-        "quote": "稳态电流 I₀ = U/R，储能 W = ½LI₀²。"
-      }
-    },
-    {
-      "key": "mode",
-      "label": "演示模式",
-      "unit": "",
-      "type": "select",
-      "options": [
-        {
-          "value": "charging",
-          "label": "通电建立电流"
-        },
-        {
-          "value": "discharging",
-          "label": "断电衰减电流"
-        },
-        {
-          "value": "energy",
-          "label": "磁场能量"
-        }
-      ],
-      "default": "charging",
-      "affects": [
-        "demo"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第5章 电磁感应",
-        "section": "5.2 法拉第电磁感应定律",
-        "page": 119,
-        "figure": "图5.2-3 自感电动势",
-        "quote": "自感电动势 E_L = -L(di/dt)，方向阻碍电流变化。"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "inductance",
+    "label": "自感系数",
+    "unit": "H",
+    "min": 0.001,
+    "max": 10,
+    "step": 0.01,
+    "default": 0.1,
+    "affects": [
+      "backEMF",
+      "timeConstant",
+      "energyStorage"
+    ],
+    "textbookRef": "p82-fig3.18"
+  },
+  {
+    "key": "currentChangeRate",
+    "label": "电流变化率",
+    "unit": "A/s",
+    "min": 1,
+    "max": 10000,
+    "step": 100,
+    "default": 100,
+    "affects": [
+      "backEMF",
+      "sparkRisk"
+    ],
+    "textbookRef": "p83-fig3.19"
+  },
+  {
+    "key": "resistance",
+    "label": "电路电阻",
+    "unit": "Ω",
+    "min": 0.1,
+    "max": 100,
+    "step": 0.1,
+    "default": 10,
+    "affects": [
+      "timeConstant",
+      "steadyCurrent",
+      "energyDissipation"
+    ],
+    "textbookRef": "p83-fig3.19"
+  },
+  {
+    "key": "voltage",
+    "label": "电源电压",
+    "unit": "V",
+    "min": 1,
+    "max": 220,
+    "step": 1,
+    "default": 12,
+    "affects": [
+      "steadyCurrent",
+      "energyStored"
+    ],
+    "textbookRef": "p84-fig3.20"
+  }
+]

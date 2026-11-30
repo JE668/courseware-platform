@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "bromine-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于溴水性质与鉴别，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "溴水性质与鉴别相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "溴水性质与鉴别实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "溴水性质与鉴别综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "溴水能迅速褪色且不生成沉淀的物质是？",
+    "options": [
+      "A. 乙烯",
+      "B. 苯酚",
+      "C. 苯",
+      "D. 乙烷"
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "knowledgePoint": "溴水鉴别",
+    "id": "bromine-step-q1"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么苯酚与溴水反应生成白色沉淀而乙烯不生成？",
+    "options": [],
+    "answer": "苯酚羟基活化苯环，三溴取代生成难溶三溴苯酚；乙烯加成生成二溴乙烷可溶",
+    "difficulty": "medium",
+    "knowledgePoint": "苯酚溴化特性",
+    "id": "bromine-step-q2"
+  },
+  {
+    "type": "calculation",
+    "stem": "0.1mol/L 溴水 50mL 加入过量乙烯，消耗溴水多少 mol？",
+    "options": [],
+    "answer": "n(Br₂) = 0.1 × 0.05 = 0.005mol (1:1 加成)",
+    "difficulty": "easy",
+    "knowledgePoint": "加成反应计量",
+    "id": "bromine-step-q3"
+  }
+]

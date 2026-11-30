@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "self-induction-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于自感现象与电感线圈，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "自感现象与电感线圈相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "自感现象与电感线圈实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "自感现象与电感线圈综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "RL 串联电路接通瞬间，电感两端电压为？",
+    "options": [
+      "A. 0",
+      "B. 电源电压",
+      "C. 无穷大",
+      "D. 不定"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "RL电路接通瞬间",
+    "id": "self-induction-step-q1"
+  },
+  {
+    "type": "calculation",
+    "stem": "L=0.5H, R=10Ω 电路断开，电流从 2A 降到 0.1A 需时？",
+    "options": [],
+    "answer": "τ=L/R=0.05s, I=I₀e^(-t/τ) → t=τ ln(I₀/I)=0.05×ln(20)≈0.15s",
+    "difficulty": "medium",
+    "knowledgePoint": "RL电路断路时间",
+    "id": "self-induction-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么断开含电感电路时火花比接通时大？",
+    "options": [],
+    "answer": "断路瞬间 dI/dt 极大(电流强行归零)，自感电动势 ε_L=-L(dI/dt) 极高击穿空气；接通时 dI/dt 受电源内阻限制",
+    "difficulty": "medium",
+    "knowledgePoint": "断路火花机理",
+    "id": "self-induction-step-q3"
+  }
+]

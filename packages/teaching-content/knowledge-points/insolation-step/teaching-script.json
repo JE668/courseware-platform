@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "光合作用光反应暗反应现象演示，提出核心问题",
+      "content": "展示：太阳高度角/日照时数/太阳辐射分布图/光伏电站选址/建筑遮阳设计。核心问题：地球表面获得多少太阳能？如何计算？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "latitude": 35,
+        "dayOfYear": 172,
+        "atmosphere": 0.7,
+        "surfaceType": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立光合作用光反应暗反应核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "太阳高度角与方位角",
+      "content": "太阳高度角 h：sin h = sin φ sin δ + cos φ cos δ cos ω。赤纬 δ = 23.44° sin(360°(284+n)/365)。时角 ω = 15°(t-12)。日出/日落时角 ω₀ = arccos(-tan φ tan δ)。",
+      "duration": 12,
+      "params": {
+        "latitude": 35,
+        "dayOfYear": 172,
+        "atmosphere": 0.7,
+        "surfaceType": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "日照时数与太阳恒常量",
+      "content": "日照时数 N = 2ω₀/15°。太阳恒常量 S₀ ≈ 1361 W/m²。大气消减：直接辐射 S = S₀ τ^m (m=1/sin h 大气质量)、散射辐射 D。水平面总辐射 = S sin h + D。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "latitude": 35,
+        "dayOfYear": 172,
+        "atmosphere": 0.7,
+        "surfaceType": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "地表反照率与有效辐射",
+      "content": "反照率 α：新雪 0.8-0.9、沙漠 0.3、森林 0.1-0.2、海洋 0.05-0.1。吸收辐射 = (1-α)×总辐射。有效辐射 = 地面长波辐射 - 大气反辐射。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "latitude": 35,
+        "dayOfYear": 172,
+        "atmosphere": 0.7,
+        "surfaceType": 1
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "应用：光伏/建筑/农业",
+      "content": "光伏倾角优化：β ≈ φ ± 10°(冬/夏)。建筑遮阳：夏至正午高度角决定挑檐深度。农业：光温制宜、光合有效辐射(PAR 400-700nm)。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "latitude": 35,
+        "dayOfYear": 172,
+        "atmosphere": 0.7,
+        "surfaceType": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：太阳高度角公式、日照时数计算、大气消减、反照率、水平面/倾斜面辐射计算。经典题：特定日/地点日照计算、光伏倾角优化、建筑遮阳设计。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "latitude": 35,
+        "dayOfYear": 172,
+        "atmosphere": 0.7,
+        "surfaceType": 0
+      }
     }
   ]
 }

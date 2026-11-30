@@ -1,41 +1,34 @@
 {
-  "knowledgePointId": "ammonia-step",
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 2,
   "subject": "chemistry",
-  "grade": 2,
-  "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第2章 化学反应速率与化学平衡",
-  "section": "2.3 合成氨工业",
-  "pages": "0-0",
-  "figures": [
-    "图: 合成氨工业优化相关图示"
+  "chapter": "化学反应速率与化学平衡",
+  "section": "合成氨工业",
+  "page": 124,
+  "figure": "fig6.1",
+  "quote": "合成氨工业是化学平衡原理在工业生产中的典型应用。N₂+3H₂⇌2NH₃ ΔH<0，工业上采用高压、中温、催化剂、循环流程。",
+  "chapterTitle": "第二章 化学反应速率与化学平衡",
+  "sectionTitle": "第三节 合成氨工业",
+  "formulas": [
+    "N₂ + 3H₂ ⇌ 2NH₃  ΔH = -92 kJ/mol",
+    "Kp = p(NH₃)²/(p(N₂)·p(H₂)³)",
+    "单程转化率 vs 总转化率"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 哈伯法合成氨、压强/温度/催化剂/循环流程对平衡转化率影响",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "合成氨模拟实验",
+    "催化剂活性测试",
+    "循环流程模拟"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "单程转化率与总转化率混淆",
+    "忽略催化剂不改变平衡",
+    "压强单位换算错误"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "勒夏特列原理综合应用",
+    "工业条件优化权衡",
+    "催化剂作用与中毒",
+    "流程循环提高转化率"
   ]
 }

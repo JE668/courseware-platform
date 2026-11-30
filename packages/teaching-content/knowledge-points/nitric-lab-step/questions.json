@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "nitric-lab-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于实验室制硝酸，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "实验室制硝酸相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "实验室制硝酸实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "实验室制硝酸综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "铜与稀硝酸反应生成的气体是？",
+    "options": [
+      "A. NO₂",
+      "B. NO",
+      "C. N₂O",
+      "D. N₂"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "铜稀硝酸反应产物",
+    "id": "nitric-lab-step-q1"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么浓硝酸能使铁钝化而稀硝酸不能？",
+    "options": [],
+    "answer": "浓硝酸强氧化性在铁表面生成致密 Fe₃O₄/γ-Fe₂O₃ 薄膜阻止继续反应；稀硝酸氧化性不足、薄膜不致密",
+    "difficulty": "medium",
+    "knowledgePoint": "钝化现象机理",
+    "id": "nitric-lab-step-q2"
+  },
+  {
+    "type": "calculation",
+    "stem": "3.2g 铜与过量浓硝酸反应，标况下生成 NO₂ 多少 L？",
+    "options": [],
+    "answer": "n(Cu)=0.05mol, Cu+4HNO₃→Cu(NO₃)₂+2NO₂+2H₂O, n(NO₂)=0.1mol, V=2.24L",
+    "difficulty": "easy",
+    "knowledgePoint": "气体产量计量计算",
+    "id": "nitric-lab-step-q3"
+  }
+]

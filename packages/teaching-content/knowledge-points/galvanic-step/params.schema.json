@@ -1,148 +1,58 @@
-{
-  "id": "galvanic-step",
-  "subject": "physics",
-  "grade": 2,
-  "semester": 2,
-  "chapter": "第5章 电磁感应",
-  "section": "5.3 发电机",
-  "name": "交流发电机原理",
-  "description": "线圈在磁场中转动切割磁感线、感应电动势波形、频率、有效值",
-  "parameters": [
-    {
-      "key": "B",
-      "label": "磁感应强度 B",
-      "unit": "T",
-      "type": "number",
-      "min": 0.01,
-      "max": 1,
-      "step": 0.01,
-      "default": 0.2,
-      "affects": [
-        "emf_peak"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第5章 电磁感应",
-        "section": "5.3 发电机",
-        "page": 120,
-        "figure": "图5.3-1 交流发电机",
-        "quote": "交流发电机：线圈在磁场中匀速转动，感应电动势呈正弦变化。"
-      }
-    },
-    {
-      "key": "area",
-      "label": "线圈面积 S",
-      "unit": "m²",
-      "type": "number",
-      "min": 0.01,
-      "max": 1,
-      "step": 0.01,
-      "default": 0.1,
-      "affects": [
-        "emf_peak"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第5章 电磁感应",
-        "section": "5.3 发电机",
-        "page": 120,
-        "figure": "",
-        "quote": "最大感应电动势 E_m = nBSω。"
-      }
-    },
-    {
-      "key": "turns",
-      "label": "线圈匝数 n",
-      "unit": "匝",
-      "type": "number",
-      "min": 10,
-      "max": 1000,
-      "step": 10,
-      "default": 100,
-      "affects": [
-        "emf_peak"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第5章 电磁感应",
-        "section": "5.3 发电机",
-        "page": 120,
-        "figure": "",
-        "quote": "匝数越多，感应电动势越大。"
-      }
-    },
-    {
-      "key": "angularV",
-      "label": "角速度 ω",
-      "unit": "rad/s",
-      "type": "number",
-      "min": 10,
-      "max": 500,
-      "step": 10,
-      "default": 100,
-      "affects": [
-        "emf_peak",
-        "frequency"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第5章 电磁感应",
-        "section": "5.3 发电机",
-        "page": 121,
-        "figure": "图5.3-2 电动势波形",
-        "quote": "频率 f = ω/(2π)，周期 T = 2π/ω。"
-      }
-    },
-    {
-      "key": "loadR",
-      "label": "负载电阻 R",
-      "unit": "Ω",
-      "type": "number",
-      "min": 1,
-      "max": 1000,
-      "step": 10,
-      "default": 50,
-      "affects": [
-        "current_rms",
-        "power"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第5章 电磁感应",
-        "section": "5.3 发电机",
-        "page": 121,
-        "figure": "",
-        "quote": "有效值 I_rms = I_m/√2，输出功率 P = I_rms²R。"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "anodeMetal",
+    "label": "负极金属",
+    "unit": "",
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "cellPotential",
+      "anodeReaction"
+    ],
+    "textbookRef": "p106-fig4.18"
+  },
+  {
+    "key": "cathodeMetal",
+    "label": "正极金属",
+    "unit": "",
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "default": 2,
+    "affects": [
+      "cellPotential",
+      "cathodeReaction"
+    ],
+    "textbookRef": "p106-fig4.18"
+  },
+  {
+    "key": "electrolyteConc",
+    "label": "电解质浓度",
+    "unit": "mol/L",
+    "min": 0.01,
+    "max": 2,
+    "step": 0.01,
+    "default": 1,
+    "affects": [
+      "cellPotential",
+      "current"
+    ],
+    "textbookRef": "p107-fig4.19"
+  },
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 0,
+    "max": 80,
+    "step": 5,
+    "default": 25,
+    "affects": [
+      "cellPotential",
+      "kinetics"
+    ],
+    "textbookRef": "p108-fig4.20"
+  }
+]

@@ -1,36 +1,48 @@
 [
   {
-    "key": "initialVelocity",
+    "key": "velocity",
     "label": "初速度",
     "unit": "m/s",
     "min": 5,
     "max": 50,
     "step": 1,
     "default": 20,
-    "affects": ["range", "maxHeight", "timeOfFlight"],
-    "textbookRef": "p15-fig1.4"
+    "affects": [
+      "range",
+      "maxHeight",
+      "timeOfFlight"
+    ],
+    "textbookRef": "p18-fig1.6"
   },
   {
-    "key": "launchAngle",
-    "label": "发射角",
+    "key": "angle",
+    "label": "抛射角度",
     "unit": "°",
-    "min": 10,
-    "max": 80,
+    "min": 0,
+    "max": 90,
     "step": 1,
     "default": 45,
-    "affects": ["range", "maxHeight", "timeOfFlight", "trajectory"],
-    "textbookRef": "p15-fig1.4"
+    "affects": [
+      "range",
+      "maxHeight",
+      "timeOfFlight"
+    ],
+    "textbookRef": "p19-fig1.7"
   },
   {
-    "key": "initialHeight",
+    "key": "height",
     "label": "初始高度",
     "unit": "m",
     "min": 0,
     "max": 50,
     "step": 1,
     "default": 0,
-    "affects": ["range", "timeOfFlight", "impactVelocity"],
-    "textbookRef": "p16-fig1.5"
+    "affects": [
+      "range",
+      "timeOfFlight",
+      "impactVelocity"
+    ],
+    "textbookRef": "p19-fig1.7"
   },
   {
     "key": "airResistance",
@@ -40,18 +52,11 @@
     "max": 0.1,
     "step": 0.01,
     "default": 0,
-    "affects": ["trajectory", "range", "maxHeight", "terminalVelocity"],
-    "textbookRef": "p17-fig1.6"
-  },
-  {
-    "key": "showComponents",
-    "label": "显示速度分量",
-    "unit": "",
-    "min": 0,
-    "max": 1,
-    "step": 1,
-    "default": 1,
-    "affects": ["velocityVectors"],
-    "textbookRef": ""
+    "affects": [
+      "trajectory",
+      "range",
+      "maxHeight"
+    ],
+    "textbookRef": "p20-fig1.8"
   }
 ]

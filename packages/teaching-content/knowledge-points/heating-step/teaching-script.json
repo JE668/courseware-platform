@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "加热曲线与相变现象演示，提出核心问题",
+      "content": "展示：电热水壶/电饭煲/暖气片/工业炉/卫星热控。核心问题：加热过程温度如何变化？热平衡条件？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "material": 0,
+        "mass": 1,
+        "power": 100,
+        "ambientTemp": 20
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立加热曲线与相变核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "热容与比热容",
+      "content": "热容 C = Q/ΔT、比热容 c = Q/(mΔT)。水 c=4.2 kJ/(kg·°C) 最大常见物质。量热方程：放热 = 吸热(忽略散热)。",
+      "duration": 10,
+      "params": {
+        "material": 0,
+        "mass": 1,
+        "power": 100,
+        "ambientTemp": 20
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
-      "duration": 12,
-      "params": {}
+      "title": "相变与潜热",
+      "content": "熔化/凝固/汽化/液化/升华/凝华。潜热 L = Q/m。恒温相变：冰水 0℃、沸水 100℃。过冷/过热现象。",
+      "duration": 10,
+      "params": {
+        "material": 1,
+        "mass": 1,
+        "power": 100,
+        "ambientTemp": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "热传递三方式",
+      "content": "传导(固体/分子碰撞/傅里叶定律 q=-k∇T)；对流(流体宏观运动/牛顿冷却定律 q=hΔT)；辐射(电磁波/斯特藩-玻尔兹曼定律 P=εσAT⁴)。",
+      "duration": 12,
+      "params": {
+        "material": 2,
+        "mass": 1,
+        "power": 500,
+        "ambientTemp": 20
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "加热曲线与热平衡",
+      "content": "升温段：P_in = P_loss + mc(dT/dt)；平衡段：P_in = P_loss = hA(T-T₀)+εσA(T⁴-T₀⁴)。牛顿冷却定律近似：dT/dt = -k(T-T₀)。",
+      "duration": 12,
+      "params": {
+        "material": 0,
+        "mass": 1,
+        "power": 200,
+        "ambientTemp": 20
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：比热容/潜热、热传递三机制、加热/冷却曲线分析、热平衡方程。经典题：量热计算、相变图分析、牛顿冷却拟合、绝热/等温过程。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "material": 0,
+        "mass": 1,
+        "power": 100,
+        "ambientTemp": 20
+      }
     }
   ]
 }

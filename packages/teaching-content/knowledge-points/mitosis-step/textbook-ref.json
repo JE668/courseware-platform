@@ -1,13 +1,38 @@
 {
-  "publisher": "People's Education Press",
+  "publisher": "People Education Press",
   "grade": 10,
   "semester": 2,
   "subject": "biology",
-  "chapter": "细胞的分裂",
-  "section": "有丝分裂的过程",
-  "page": 28,
-  "figure": "fig2.1",
-  "quote": "有丝分裂连续进行，为叙述方便分为前、中、后、末四期。间期 DNA 复制，染色体数目加倍；分裂期染色体均等分配至两子细胞，染色体数目、性状稳定遗传",
-  "chapterTitle": "第四章 细胞的生命历程",
-  "sectionTitle": "第二节 细胞的分裂"
+  "chapter": "细胞的增殖",
+  "section": "有丝分裂",
+  "page": 56,
+  "figure": "fig3.8",
+  "quote": "有丝分裂是真核生物体细胞分裂的主要方式，一个母细胞分裂产生两个遗传物质相同的子细胞。有丝分裂连续进行，为描述方便分为前期、中期、后期、末期四个时期，随后进行胞质分裂。",
+  "chapterTitle": "第三章 细胞的增殖与分化",
+  "sectionTitle": "第一节 有丝分裂",
+  "formulas": [
+    "细胞周期: G1 → S → G2 → M",
+    "DNA复制: 半保留复制",
+    "染色体数: 二倍体 2n → 复制后 4C DNA → 分离后 2n",
+    "CDK-周期素: Cyclin B-CDK1 驱动 G2/M 转换"
+  ],
+  "experiments": [
+    "洋葱根尖有丝分裂观察(乙酸洋红/福辛染色)",
+    "白鱼胚细胞分裂活体观察",
+    "抗微管药物处理观察分裂阻滞",
+    "流式细胞术 DNA 含量分析"
+  ],
+  "commonMistakes": [
+    "间期不是休息期(DNA复制在S期)",
+    "染色单体/染色体数概念混淆",
+    "动物/植物胞质分裂机制记反",
+    "纺锤体检查点在中期而非前期"
+  ],
+  "examPoints": [
+    "有丝分裂四期标志事件",
+    "细胞周期与检查点",
+    "DNA/染色体数变化",
+    "动植物胞质分裂差异",
+    "细胞周期调控与癌症"
+  ]
 }

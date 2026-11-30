@@ -1,41 +1,41 @@
 {
-  "knowledgePointId": "transport-step",
+  "publisher": "People Education Press",
+  "grade": 10,
+  "semester": 2,
   "subject": "biology",
-  "grade": 1,
-  "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 生物学 必修 1",
-  "chapter": "第2章 细胞的结构",
-  "section": "2.4 细胞核",
-  "pages": "0-0",
-  "figures": [
-    "图: 跨膜运输方式相关图示"
+  "chapter": "细胞的物质输入和输出",
+  "section": "跨膜运输",
+  "page": 28,
+  "figure": "fig2.4",
+  "quote": "物质跨膜运输是指物质进出细胞的过程。根据是否消耗能量，分为被动运输(自由扩散、易化扩散)和主动运输(原发性主动运输、继发性主动运输)。大分子物质通过囊泡运输(内吞、外吐)跨膜。",
+  "chapterTitle": "第二章 细胞的物质输入和输出",
+  "sectionTitle": "第一节 跨膜运输",
+  "formulas": [
+    "被动运输: 顺浓度/电化学梯度、不耗能",
+    "易化扩散: 载体/通道、特异性/饱和性/竞争性",
+    "原发性主动: 直接耗 ATP(Na⁺/K⁺-ATP酶)",
+    "继发性主动: 利用电化学梯度(同向/反向)",
+    "Nernst: E = (RT/zF) ln([out]/[in])",
+    "动作电位: 去极化→复极化→超极化"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 自由/易化/主动运输、内吞/胞吐、载体蛋白特异性/饱和性、Na⁺-K⁺泵",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "红细胞溶血/皱缩观察渗透",
+    "人工膜易化扩散载体实验",
+    "神经元动作电位记录(膜片钳)",
+    "荧光标记囊泡运输活体成像"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "易化扩散/主动运输判断标准(能量来源)",
+    "同向/反向转运底物方向记反",
+    "静息电位/动作电位离子流向记混",
+    "内吞/外吐属于主动运输但非转运蛋白"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "跨膜运输分类与特征",
+    "易化扩散载体/通道特性",
+    "Na⁺/K⁺-ATP酶机制",
+    "继发性主动运输耦合",
+    "离子通道与动作电位",
+    "囊泡运输类型"
   ]
 }

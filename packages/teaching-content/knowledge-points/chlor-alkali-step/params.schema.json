@@ -1,105 +1,60 @@
-{
-  "id": "chlor-alkali-step",
-  "subject": "chemistry",
-  "grade": 1,
-  "semester": 2,
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.3 卤素",
-  "name": "氯碱工业电解",
-  "description": "饱和食盐水电解、膜法/汞法/隔膜法、产物分离、氢氧化钠用途",
-  "parameters": [
-    {
-      "key": "param1",
-      "label": "参数1",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output1"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 2,
-        "chapter": "第3章 非金属及其化合物",
-        "section": "3.3 卤素",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param2",
-      "label": "参数2",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output2"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 2,
-        "chapter": "第3章 非金属及其化合物",
-        "section": "3.3 卤素",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param3",
-      "label": "参数3",
-      "unit": "单位",
-      "type": "select",
-      "options": [
-        {
-          "value": "opt1",
-          "label": "选项1"
-        },
-        {
-          "value": "opt2",
-          "label": "选项2"
-        }
-      ],
-      "default": "opt1",
-      "affects": [
-        "mode"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 2,
-        "chapter": "第3章 非金属及其化合物",
-        "section": "3.3 卤素",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "processType",
+    "label": "工艺类型",
+    "unit": "",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "energyConsumption",
+      "productPurity",
+      "investment"
+    ],
+    "textbookRef": "p130-fig6.5"
+  },
+  {
+    "key": "currentDensity",
+    "label": "电流密度",
+    "unit": "A/m²",
+    "min": 2000,
+    "max": 6000,
+    "step": 100,
+    "default": 4000,
+    "affects": [
+      "cellVoltage",
+      "Cl2_purity",
+      "NaOH_concentration"
+    ],
+    "textbookRef": "p131-fig6.6"
+  },
+  {
+    "key": "brineConcentration",
+    "label": "盐水浓度",
+    "unit": "g/L",
+    "min": 250,
+    "max": 320,
+    "step": 5,
+    "default": 300,
+    "affects": [
+      "currentEfficiency",
+      "NaOH_output"
+    ],
+    "textbookRef": "p131-fig6.6"
+  },
+  {
+    "key": "temperature",
+    "label": "电解温度",
+    "unit": "°C",
+    "min": 70,
+    "max": 100,
+    "step": 1,
+    "default": 85,
+    "affects": [
+      "energyConsumption",
+      "membraneLife"
+    ],
+    "textbookRef": "p132-fig6.7"
+  }
+]

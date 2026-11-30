@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "electrolysis-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于电解定律与应用，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "电解定律与应用相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "电解定律与应用实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "电解定律与应用综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "用惰性电极电解 CuSO₄ 溶液，阴极生成？",
+    "options": [
+      "A. Cu",
+      "B. H₂",
+      "C. O₂",
+      "D. Cu₂O"
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "knowledgePoint": "溶液电解阴极产物",
+    "id": "electrolysis-step-q1"
+  },
+  {
+    "type": "calculation",
+    "stem": "电解熔融 Al₂O₃ 生成 270kg Al，需电量多少 F？",
+    "options": [],
+    "answer": "n(Al)=1×10⁴mol, Al³⁺+3e⁻→Al, n(e⁻)=3×10⁴mol = 3×10⁴F",
+    "difficulty": "medium",
+    "knowledgePoint": "法拉第定律工业计算",
+    "id": "electrolysis-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么电解 CuCl₂ 溶液阳极生成 Cl₂ 而电解 CuSO₄ 阳极生成 O₂？",
+    "options": [],
+    "answer": "Cl⁻ 易失电子(Cl⁻→Cl₂)优于水(OH⁻→O₂)；SO₄²⁻ 极难失电子，水优先放电生成 O₂",
+    "difficulty": "medium",
+    "knowledgePoint": "阳极放电序列竞争",
+    "id": "electrolysis-step-q3"
+  }
+]

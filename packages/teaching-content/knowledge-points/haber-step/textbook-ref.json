@@ -1,41 +1,35 @@
 {
-  "knowledgePointId": "haber-step",
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 2,
   "subject": "chemistry",
-  "grade": 2,
-  "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第2章 化学反应速率与化学平衡",
-  "section": "2.3 合成氨工业",
-  "pages": "0-0",
-  "figures": [
-    "图: 哈伯法合成氨动力学相关图示"
+  "chapter": "化学反应速率与化学平衡",
+  "section": "合成氨工业",
+  "page": 116,
+  "figure": "fig4.28",
+  "quote": "合成氨工业是人类将氮气固定为氨的重要途径，解决了氮肥生产问题。反应 N₂ + 3H₂ ⇌ 2NH₃ 为放热、气体摩尔数减少的可逆反应。工业上采用高压、中温、催化剂、循环工艺。",
+  "chapterTitle": "第四章 化学反应速率与化学平衡",
+  "sectionTitle": "第四节 化学平衡在工业上的应用",
+  "formulas": [
+    "N₂ + 3H₂ ⇌ 2NH₃  ΔH = -92.4 kJ/mol",
+    "K = c²(NH₃) / [c(N₂) × c³(H₂)]",
+    "单程转化率 = 生成 NH₃ 摩尔数 / 进料 N₂ 摩尔数",
+    "总转化率 = 1 - (循环气中 N₂ / 进料 N₂)"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: N₂+3H₂⇌2NH₃ 速率方程、铁催化剂机理、工业条件优化(高压/中温/循环)",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "合成氨平衡移动演示",
+    "催化剂活性比较",
+    "工艺流程图识别"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "催化剂改变平衡常数",
+    "单程/总转化率混淆",
+    "高压设备成本与转化率权衡理解不足"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "勒夏特列原理指导生产条件",
+    "催化剂作用与选择",
+    "循环工艺流程分析",
+    "转化率计算"
   ]
 }

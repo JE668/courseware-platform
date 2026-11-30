@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "电场强度与电场线现象演示，提出核心问题",
+      "content": "展示：电磁铁起重、电磁继电器、电感线圈、变压器铁芯。核心问题：电流如何产生磁场？磁场分布规律？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "current": 5,
+        "wireShape": 0,
+        "distance": 5,
+        "coreMaterial": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立电场强度与电场线核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "安培定则与毕奥-萨伐尔定律",
+      "content": "右手螺旋定则：直导线磁场同心圆、环形线圈轴向、螺线管内部均匀。B = μ₀I/2πr(直导线)、B = μ₀NI/2R(圆环中心)、B = μ₀nI(长螺线管)。",
+      "duration": 12,
+      "params": {
+        "current": 5,
+        "wireShape": 0,
+        "distance": 5,
+        "coreMaterial": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "不同形状导线磁场分布",
+      "content": "直导线：同心圆、随距离衰减；圆环：轴线上 B=μ₀IR²/2(R²+x²)^(3/2)；螺线管：内部均匀 B=μ₀nI、末端减半；矩形线圈：叠加计算。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "current": 5,
+        "wireShape": 1,
+        "distance": 5,
+        "coreMaterial": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "电磁铁与铁芯增强",
+      "content": "软铁芯：高导磁率、低矫顽力、通电磁化、断电消磁。B_total = B₀ + B_M = μ₀nI + μ₀M。磁化强度 M = χH。磁滞回线、剩磁/矫顽力。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "current": 5,
+        "wireShape": 2,
+        "distance": 2,
+        "coreMaterial": 1
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "安培力与实际应用",
+      "content": "F = BILsinθ(左手定则)。电动机/扬声器/继电器/磁悬浮。线圈力矩 M = NIS B sinα。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "current": 10,
+        "wireShape": 2,
+        "distance": 2,
+        "coreMaterial": 1
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：安培定则、毕奥-萨伐尔定律、各类导线磁场、铁芯磁化、安培力应用。经典题：磁场叠加、电磁铁设计、力矩计算。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "current": 5,
+        "wireShape": 0,
+        "distance": 5,
+        "coreMaterial": 0
+      }
     }
   ]
 }

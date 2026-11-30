@@ -1,105 +1,59 @@
-{
-  "id": "nitric-lab-step",
-  "subject": "chemistry",
-  "grade": 1,
-  "semester": 2,
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.5 氮及其化合物",
-  "name": "实验室制硝酸",
-  "description": "浓硝酸分馏制备、硝酸氧化性/挥发性/不稳定性、铜浓稀硝酸反应差异",
-  "parameters": [
-    {
-      "key": "param1",
-      "label": "参数1",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output1"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 2,
-        "chapter": "第3章 非金属及其化合物",
-        "section": "3.5 氮及其化合物",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param2",
-      "label": "参数2",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output2"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 2,
-        "chapter": "第3章 非金属及其化合物",
-        "section": "3.5 氮及其化合物",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param3",
-      "label": "参数3",
-      "unit": "单位",
-      "type": "select",
-      "options": [
-        {
-          "value": "opt1",
-          "label": "选项1"
-        },
-        {
-          "value": "opt2",
-          "label": "选项2"
-        }
-      ],
-      "default": "opt1",
-      "affects": [
-        "mode"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 2,
-        "chapter": "第3章 非金属及其化合物",
-        "section": "3.5 氮及其化合物",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "temperature",
+    "label": "反应温度",
+    "unit": "°C",
+    "min": 50,
+    "max": 200,
+    "step": 10,
+    "default": 80,
+    "affects": [
+      "reactionRate",
+      "NO2_yield",
+      "HNO3_concentration"
+    ],
+    "textbookRef": "p120-fig5.8"
+  },
+  {
+    "key": "copperMass",
+    "label": "铜用量",
+    "unit": "g",
+    "min": 0.5,
+    "max": 5,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "NO2_volume",
+      "reactionTime"
+    ],
+    "textbookRef": "p121-fig5.9"
+  },
+  {
+    "key": "acidConc",
+    "label": "硝酸浓度",
+    "unit": "mol/L",
+    "min": 4,
+    "max": 16,
+    "step": 1,
+    "default": 8,
+    "affects": [
+      "oxidizingPower",
+      "reactionViolence"
+    ],
+    "textbookRef": "p121-fig5.9"
+  },
+  {
+    "key": "collectionMethod",
+    "label": "气体收集法",
+    "unit": "",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "purity",
+      "yield"
+    ],
+    "textbookRef": "p122-fig5.10"
+  }
+]

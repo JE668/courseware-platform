@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "水泥生产化学现象演示，提出核心问题",
+      "content": "展示：水泥厂全景、熟料窑、混凝土浇筑、高楼大坝。核心问题：石灰石粘土如何变成水泥？关键矿物是什么？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "limestoneRatio": 78,
+        "clayRatio": 18,
+        "calcinationTemp": 1450,
+        "gypsumAmount": 3.5
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立水泥生产化学核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "原料配料与预均化",
+      "content": "石灰石(CaO)、粘土(SiO₂/Al₂O₃/Fe₂O₃)、校正原料(砂岩/铁粉/氧化铝)。饱和比 KH=CaO/(2.8SiO₂+1.18Al₂O₃+0.65Fe₂O₃) 0.9-1.0。",
+      "duration": 12,
+      "params": {
+        "limestoneRatio": 78,
+        "clayRatio": 18,
+        "calcinationTemp": 1450,
+        "gypsumAmount": 3.5
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "熟料烧成矿物生成",
+      "content": "1450℃：CaO+SiO₂→C₃S(硅酸三钙,主矿物,早期强度)、C₂S(硅酸二钙,后期强度)、C₃A(铝酸三钙,水化快,放热大)、C₄AF(铁铝酸四钙,助熟、色泽)。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "limestoneRatio": 78,
+        "clayRatio": 18,
+        "calcinationTemp": 1450,
+        "gypsumAmount": 3.5
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "水泥水化与凝结硬化",
+      "content": "C₃S/C₂S 水化生成 C-S-H 凝胶+Ca(OH)₂(胶结体)；C₃A 快速水化需石膏调节生成 Ettringite(硫铝酸钙)延缓凝结；C₄AF 较慢。",
+      "duration": 12,
+      "params": {
+        "limestoneRatio": 78,
+        "clayRatio": 18,
+        "calcinationTemp": 1450,
+        "gypsumAmount": 3.5
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "水泥品种与应用",
+      "content": "硅酸盐水泥(P·I/P·II)、普通硅酸盐水泥、矿渣/火山灰/粉煤灰/复合硅酸盐水泥。特种：油井/快硬/低热/膨胀/白水泥。",
+      "duration": 8,
+      "params": {
+        "limestoneRatio": 78,
+        "clayRatio": 18,
+        "calcinationTemp": 1450,
+        "gypsumAmount": 3.5
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：配料计算 KH/SM/IM、四大熟料矿物特性、水化反应、石膏作用、品种选用。经典题：游离 CaO 危害、凝结时间调节、水化热计算。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "limestoneRatio": 78,
+        "clayRatio": 18,
+        "calcinationTemp": 1450,
+        "gypsumAmount": 3.5
+      }
     }
   ]
 }

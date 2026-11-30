@@ -2,33 +2,75 @@
   "steps": [
     {
       "step": 1,
-      "title": "引入现象",
-      "content": "演示实验现象，提出核心问题",
-      "duration": 5
+      "title": "情境引入",
+      "content": "展示：汽车安全气囊/缓冲包装/棒球击球/火箭发射/跳远沙坑。核心问题：力作用时间如何影响动量改变？冲量定理如何指导安全设计？",
+      "duration": 3,
+      "params": {
+        "mass": 1,
+        "force": 50,
+        "duration": 0.1,
+        "initialVelocity": 0
+      }
     },
     {
       "step": 2,
-      "title": "参数探究",
-      "content": "调节参数，观察物理量变化",
-      "duration": 15
+      "title": "动量与冲量定义",
+      "content": "动量 p = mv(矢量)；冲量 I = Ft(定力)或 I = ∫F dt(变力) = Δp。冲量定理：物体动量改变量等于受到的冲量。",
+      "duration": 10,
+      "params": {
+        "mass": 1,
+        "force": 50,
+        "duration": 0.1,
+        "initialVelocity": 0
+      }
     },
     {
       "step": 3,
-      "title": "规律归纳",
-      "content": "总结物理规律，推导公式",
-      "duration": 10
+      "title": "冲量定理推广与应用",
+      "content": "多物体系统：内力冲量抵消、外力冲量 = 系统总动量改变。变力冲量 = F-t 图面积。平均力 F_avg = I/Δt。",
+      "duration": 12,
+      "params": {
+        "mass": 1,
+        "force": 100,
+        "duration": 0.05,
+        "initialVelocity": 10
+      }
     },
     {
       "step": 4,
-      "title": "例题演练",
-      "content": "典型例题讲解，强化应用",
-      "duration": 10
+      "title": "动量守恒定律",
+      "content": "无外力/外力合为零系统：总动量守恒。反冲运动/爆炸/碰撞(完全弹性/非弹性/完全非弹性)。动能损失 ΔEk = ½μv_rel²(1-e²)。",
+      "duration": 12,
+      "params": {
+        "mass": 2,
+        "force": 0,
+        "duration": 0,
+        "initialVelocity": 5
+      }
     },
     {
       "step": 5,
+      "title": "安全工程中的冲量应用",
+      "content": "延长作用时间减小平均力：安全气囊(0.05s→0.15s)、缓冲区/沙坑/缓冲包装/头盔/汽车溃缩区。F_avg = Δp/Δt。",
+      "duration": 10,
+      "params": {
+        "mass": 70,
+        "force": 5000,
+        "duration": 0.1,
+        "initialVelocity": 20
+      }
+    },
+    {
+      "step": 6,
       "title": "课堂小结",
-      "content": "知识点梳理，布置课后作业",
-      "duration": 5
+      "content": "核心：动量矢量性、冲量定理、动量守恒条件、碰撞分类与复原系数、工程减震设计。经典题：变力冲量计算、多体碰撞、反冲速度、安全设计量化。",
+      "duration": 5,
+      "params": {
+        "mass": 1,
+        "force": 50,
+        "duration": 0.1,
+        "initialVelocity": 0
+      }
     }
   ]
 }

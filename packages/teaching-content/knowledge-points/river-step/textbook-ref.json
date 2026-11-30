@@ -1,41 +1,38 @@
 {
-  "knowledgePointId": "river-step",
-  "subject": "geography",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 10,
   "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 地理 必修 1",
-  "chapter": "第3章 地表形态",
-  "section": "3.2 河流地貌",
-  "pages": "0-0",
-  "figures": [
-    "图: 河流侵蚀搬运沉积相关图示"
+  "subject": "geography",
+  "chapter": "地表形态的形成",
+  "section": "河流地貌",
+  "page": 28,
+  "figure": "fig1.12",
+  "quote": "河流是地表最普遍的外力作用因素，通过侵蚀、搬运、沉积作用塑造地表形态。河流水文特征、河道形态、河流地貌类型受气候、地质、地形、人类活动等多因素控制。",
+  "chapterTitle": "第二章 地表形态的形成",
+  "sectionTitle": "第一节 河流地貌",
+  "formulas": [
+    "Q = A × v (流量 = 断面积 × 平均流速)",
+    "径流模数 = 年径流量/流域面积",
+    "临界流速: 启动颗粒最小流速",
+    "沉降流速: 颗粒沉降终止流速"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 纵向剖面凹陷、河谷/冲积扇/三角洲、流速/含沙量/河床演变、分级河床",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "河流断面流速测定(流速仪/ADCP)",
+    "含沙量采样分析",
+    "河道形态野外识别",
+    "水库淤积率计算"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "侵蚀/搬运/沉积三作用同时存在界限模糊",
+    "河道形态分类记混(直/弯/辫/网)",
+    "黄河/长江水文特征对比不清",
+    "三角洲发育条件判断错误"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "河流水文要素",
+    "搬运沉积作用",
+    "河道形态与演变",
+    "河流地貌(三角洲/冲积扇/河阶)",
+    "流域综合治理"
   ]
 }

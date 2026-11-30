@@ -1,41 +1,37 @@
 {
-  "knowledgePointId": "chlorine-step",
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 1,
   "subject": "chemistry",
-  "grade": 1,
-  "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.3 卤素",
-  "pages": "0-0",
-  "figures": [
-    "图: 氯气性质与制备相关图示"
+  "chapter": "氯及其化合物",
+  "section": "氯气",
+  "page": 124,
+  "figure": "fig5.12",
+  "quote": "氯气是一种黄绿色、有毒的气体，具有强氧化性。氯气溶于水生成氯水，氯水中存在 Cl₂、HCl、HClO 等物质，HClO 具有强氧化性和漂白性。",
+  "chapterTitle": "第五章 卤素及其化合物",
+  "sectionTitle": "第一节 氯气",
+  "formulas": [
+    "Cl₂ + H₂O ⇌ HCl + HClO",
+    "Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O",
+    "Cl₂ + H₂S → 2HCl + S↓",
+    "Cl₂ + 2Fe²⁺ → 2Fe³⁺ + 2Cl⁻",
+    "Cl₂ + 2Br⁻ → Br₂ + 2Cl⁻"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 氯气实验室制备(MnO₂+HCl)、氧化性/漂白性、与水/碱/氢反应",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "实验室制取氯气",
+    "氯水漂白实验",
+    "氯气氧化性比较",
+    "氯气通入碱溶液歧化"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "氯水组成记不全",
+    "歧化反应条件判断错误",
+    "漂白机理混淆氧化/还原"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "氯气性质与制取",
+    "氯水组成与平衡",
+    "歧化反应",
+    "漂白原理与应用"
   ]
 }

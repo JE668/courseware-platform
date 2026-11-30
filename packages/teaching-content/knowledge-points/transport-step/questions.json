@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "transport-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于跨膜运输方式，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "跨膜运输方式相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "跨膜运输方式实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "跨膜运输方式综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "Na⁺/K⁺-ATP酶每水解 1 个 ATP 转运离子数？",
+    "options": [
+      "A. 3Na⁺出/2K⁺入",
+      "B. 2Na⁺出/3K⁺入",
+      "C. 3Na⁺出/3K⁺入",
+      "D. 2Na⁺出/2K⁺入"
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "knowledgePoint": "钠钾泵化学计量",
+    "id": "transport-step-q1"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么葡萄糖肠上皮细胞吸收是继发性主动运输？",
+    "options": [],
+    "answer": "Na⁺/K⁺-ATP酶建立 Na⁺ 电化学梯度，SGLT1 利用 Na⁺ 顺梯度内流驱动葡萄糖逆梯度同向转运",
+    "difficulty": "medium",
+    "knowledgePoint": "葡萄糖同向转运",
+    "id": "transport-step-q2"
+  },
+  {
+    "type": "calculation",
+    "stem": "静息电位 -70mV，[K⁺]in=150mM, [K⁺]out=5mM，Nernst 方程验证？",
+    "options": [],
+    "answer": "E_K = 59lg(5/150) ≈ -89mV, 接近静息电位(Na⁺/Cl⁻ 微透性修正)",
+    "difficulty": "medium",
+    "knowledgePoint": "能斯特方程应用",
+    "id": "transport-step-q3"
+  }
+]

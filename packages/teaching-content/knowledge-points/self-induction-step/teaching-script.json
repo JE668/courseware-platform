@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "自感现象与电感线圈现象演示，提出核心问题",
+      "content": "展示：荧光灯启动/汽车点火线圈/开关火花/变压器/电感滤波/无线充电。核心问题：线圈为何阻碍电流变化？自感电动势从何而来？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "inductance": 0.1,
+        "currentChangeRate": 100,
+        "resistance": 10,
+        "voltage": 12
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立自感现象与电感线圈核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "自感现象与楞次定律",
+      "content": "电流变化 → 磁通变化 → 感应电动势 → 阻碍电流变化(楞次定律)。自感电动势 ε_L = -L(dI/dt)。L 只与线圈几何/介质有关、与电流无关。",
+      "duration": 12,
+      "params": {
+        "inductance": 0.1,
+        "currentChangeRate": 100,
+        "resistance": 10,
+        "voltage": 12
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "RL 电路暂态过程",
+      "content": "接通：I = I₀(1-e^(-t/τ))，τ = L/R；断路：I = I₀e^(-t/τ)。τ 越大、建立/消失越慢。自感电动势在断路瞬间极高(火花/击穿/损坏元件)。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "inductance": 0.1,
+        "currentChangeRate": 500,
+        "resistance": 10,
+        "voltage": 12
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "电感储能与互感",
+      "content": "磁场能量 W = ½LI²。互感：M = N₂Φ₂₁/I₁ = N₁Φ₁₂/I₂。变压器：U₁/U₂ = N₁/N₂ = √(L₁/L₂)(理想)。耦合系数 k = M/√(L₁L₂)。",
+      "duration": 12,
+      "params": {
+        "inductance": 0.1,
+        "currentChangeRate": 100,
+        "resistance": 10,
+        "voltage": 220
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "实际应用与防护",
+      "content": "续流二极管/吸收电阻/变阻器/火花塞/点火线圈/无线充电谐振/共模电感/EMI 滤波。高压包/点火线圈利用断路高压。",
+      "duration": 8,
+      "params": {
+        "inductance": 0.01,
+        "currentChangeRate": 10000,
+        "resistance": 1,
+        "voltage": 12
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：自感定义、楞次定律判向、RL 暂态分析、电感储能、互感变压器、高压防护。经典题：自感电动势大小方向、时间常数计算、灯泡亮灭顺序、火花产生条件。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "inductance": 0.1,
+        "currentChangeRate": 100,
+        "resistance": 10,
+        "voltage": 12
+      }
     }
   ]
 }

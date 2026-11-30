@@ -1,41 +1,40 @@
 {
-  "knowledgePointId": "galvanic-step",
-  "subject": "physics",
-  "grade": 2,
-  "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 物理 选修必修 第三册",
-  "chapter": "第5章 电磁感应",
-  "section": "5.3 发电机",
-  "pages": "0-0",
-  "figures": [
-    "图: 交流发电机原理相关图示"
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 1,
+  "subject": "chemistry",
+  "chapter": "电化学",
+  "section": "化学电源",
+  "page": 106,
+  "figure": "fig4.18",
+  "quote": "将化学能直接转化为电能的装置叫化学电源，也叫电池。原电池是自发氧化还原反应转化为电能的装置。原电池两电极反应分别进行，通过外电路连接形成电流。",
+  "chapterTitle": "第四章 电化学",
+  "sectionTitle": "第三节 化学电源",
+  "formulas": [
+    "E°_cell = E°_cathode - E°_anode",
+    "E = E° - RT/nF ln Q (Nernst方程)",
+    "Zn-Cu: (-)Zn|Zn²⁺||Cu²⁺|Cu(+)",
+    "Zn-2e⁻→Zn²⁺ (负极)",
+    "Cu²⁺+2e⁻→Cu (正极)",
+    "总反应: Zn + Cu²⁺ → Zn²⁺ + Cu"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 线圈在磁场中转动切割磁感线、感应电动势波形、频率、有效值",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "简易原电池制作(水果电池/Zn-Cu)",
+    "丹尼尔电池测电动势",
+    "果汁/盐水电池对比",
+    "锂电池拆解观察(演示)"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "正负极与阴阳极混淆(原电池负极=阳极)",
+    "电池符号书写顺序错误",
+    "Nernst 方程 Q 表达式写反",
+    "可充电/不可充电原理区别不清"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "原电池工作原理",
+    "电极电位与电动势计算",
+    "Nernst 方程应用",
+    "主流化学电源原理对比",
+    "电池性能指标"
   ]
 }

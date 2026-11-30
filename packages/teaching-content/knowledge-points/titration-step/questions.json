@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "titration-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于酸碱滴定实验操作，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "酸碱滴定实验操作相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "酸碱滴定实验操作实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "酸碱滴定实验操作综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "弱酸强碱滴定选用指示剂是？",
+    "options": [
+      "A. 甲基橙",
+      "B. 酚酞",
+      "C. 淀粉",
+      "D. 黑色素T"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "指示剂选择",
+    "id": "titration-step-q1"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么高锰酸钾滴定不需外加指示剂？",
+    "options": [],
+    "answer": "KMnO₄ 自带紫色，过量一滴即显紫色，自身作指示剂(自指示)",
+    "difficulty": "medium",
+    "knowledgePoint": "高锰酸钾自指示",
+    "id": "titration-step-q2"
+  },
+  {
+    "type": "calculation",
+    "stem": "25.00mL 未知浓度 HCl 用 0.1000mol/L NaOH 滴定消耗 22.35mL，HCl 浓度？",
+    "options": [],
+    "answer": "c(HCl) = 0.1000×22.35/25.00 = 0.08940mol/L",
+    "difficulty": "easy",
+    "knowledgePoint": "酸碱滴定计算",
+    "id": "titration-step-q3"
+  }
+]

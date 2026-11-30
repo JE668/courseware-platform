@@ -1,13 +1,34 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
+  "publisher": "People Education Press",
+  "grade": 11,
   "semester": 1,
   "subject": "geography",
   "chapter": "地球的运动",
-  "section": "板块构造理论",
-  "page": 55,
-  "figure": "fig3.5",
-  "quote": "板块在软流圈上运动，边界分离、汇聚、转换三类。欧拉极定理：球面上刚体运动等效于绕某轴旋转。v = ωRsinΔ，扩张脊生成新地壳，俯冲带消减旧地壳",
-  "chapterTitle": "第一章 地球的宇宙环境与运动",
-  "sectionTitle": "第四节 板块构造理论"
+  "section": "板块构造学说",
+  "page": 203,
+  "figure": "fig9.1",
+  "quote": "板块构造学说认为地球岩石圈被分割成若干板块，板块之间存在相对运动，运动边界上发生火山、地震等地质作用。",
+  "chapterTitle": "第九章 地球的运动",
+  "sectionTitle": "第一节 板块构造",
+  "formulas": [
+    "v = ωRsinΔ",
+    "洋壳年龄 = 距离/扩张速率",
+    "热流密度 ∝ 1/√年龄"
+  ],
+  "experiments": [
+    "板块运动模拟实验",
+    "地震波层析成像",
+    "海底磁条纹测量"
+  ],
+  "commonMistakes": [
+    "混淆全扩张与半扩张速率",
+    "忽略欧拉极确定的非唯一性",
+    "转换断层与张裂边界混淆"
+  ],
+  "examPoints": [
+    "板块边界三类识别",
+    "欧拉极计算",
+    "海底扩张证据",
+    "威尔逊循环"
+  ]
 }

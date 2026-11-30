@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "河流侵蚀搬运沉积现象演示，提出核心问题",
+      "content": "展示：长江黄河/三角洲/冲积扇/河口沙洲/水库淤积/防洪堤/生态修复。核心问题：河流如何搬运沉积物塑造地貌？人类如何治理？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "discharge": 500,
+        "gradient": 0.5,
+        "sedimentLoad": 2,
+        "channelPattern": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立河流侵蚀搬运沉积核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "河流水文要素",
+      "content": "流量/水位/流速/水温/含沙量/冰情。流量 = 断面积 × 平均流速。径流模数/径流深度/年内分配(汛期/枯水期)。水文站观测/遥感反演。",
+      "duration": 10,
+      "params": {
+        "discharge": 500,
+        "gradient": 0.5,
+        "sedimentLoad": 2,
+        "channelPattern": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "搬运作用与沉积",
+      "content": "侵蚀/搬运/沉积。临界流速/启动流速/沉降流速。床沙/悬沙/洗沙。黄河高含沙、长江低含沙。三角洲前伸/河口沙洲/水库淤积寿命。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "discharge": 2000,
+        "gradient": 0.3,
+        "sedimentLoad": 30,
+        "channelPattern": 1
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "河道形态演变",
+      "content": "直流/弯曲/辫状/网状河。弯曲河：切岸/滑移岸、牛轭湖截弯取直。辫状河：中洲分流、含沙大/比降大/流量变化大。河道调节：护岸/导流/疏浚/截弯取直。",
+      "duration": 12,
+      "params": {
+        "discharge": 500,
+        "gradient": 0.5,
+        "sedimentLoad": 2,
+        "channelPattern": 2
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "河流开发与治理",
+      "content": "水电/航运/灌溉/供水/防洪/生态流量。三峡工程/南水北调/黄河治理/长江大保护。洪水预警/堤防/分洪区/蓄滞洪区/海绵城市。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "discharge": 50000,
+        "gradient": 0.1,
+        "sedimentLoad": 5,
+        "channelPattern": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：水文要素、搬运沉积规律、河道形态分类与成因、流域综合治理。经典题：流量计算、含沙量分析、河道演变判断、工程效益与生态权衡。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "discharge": 500,
+        "gradient": 0.5,
+        "sedimentLoad": 2,
+        "channelPattern": 0
+      }
     }
   ]
 }

@@ -1,41 +1,38 @@
 {
-  "knowledgePointId": "flame-step",
-  "subject": "physics",
-  "grade": 2,
-  "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 物理 选修必修 第三册",
-  "chapter": "第5章 电磁感应",
-  "section": "5.1 电磁感应现象",
-  "pages": "0-0",
-  "figures": [
-    "图: 电磁感应现象与楞次定律相关图示"
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 1,
+  "subject": "chemistry",
+  "chapter": "化学反应与能量",
+  "section": "燃烧热与火焰",
+  "page": 122,
+  "figure": "fig5.10",
+  "quote": "燃烧是发光发热的剧烈氧化还原反应。火焰是燃烧时发光的气体区域，分为内焰芯、内焰、外焰三层，外焰温度最高。焰色反应是某些元素或其化合物在火焰中呈现特定颜色的现象。",
+  "chapterTitle": "第五章 化学反应与能量",
+  "sectionTitle": "第三节 燃烧与火焰",
+  "formulas": [
+    "CH₄ + 2O₂ → CO₂ + 2H₂O",
+    "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
+    "2H₂ + O₂ → 2H₂O",
+    "α = V_actual / V₀",
+    "Q = m × q (燃烧热)"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 磁通量、感应电动势、楞次定律判断方向、自感/互感现象",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "本生灯火焰结构观察",
+    "焰色反应演示",
+    "燃烧热测定(简易热量计)",
+    "爆炸极限演示"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "火焰三层温度次序记反",
+    "理论空气量计算忘折算 O₂ 体积分数",
+    "焰色反应干扰元素未排除",
+    "完全/不完全燃烧方程式配平错误"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "火焰结构与温度",
+    "燃烧化学计量",
+    "焰色反应应用",
+    "燃烧爆炸安全"
   ]
 }

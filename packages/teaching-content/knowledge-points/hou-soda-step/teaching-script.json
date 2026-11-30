@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "侯氏制碱工艺现象演示，提出核心问题",
+      "content": "展示：侯德榜先生生平、联碱法/侯氏制碱法对比、纯碱工业支柱地位。核心问题：如何利用共沉淀原理低温制纯碱？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "temperature": 20,
+        "nh3Concentration": 8,
+        "naclConcentration": 5,
+        "co2Pressure": 2
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立侯氏制碱工艺核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "侯氏制碱原理",
+      "content": "NH₃ + CO₂ + H₂O → NH₄HCO₃(溶)；NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl(溶)。低温(10-20℃)NaHCO₃ 溶解度小沉淀、NH₄Cl 溶解度大留液 → 分离。",
+      "duration": 12,
+      "params": {
+        "temperature": 10,
+        "nh3Concentration": 8,
+        "naclConcentration": 5,
+        "co2Pressure": 2
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "联碱法 vs 侯氏法对比",
+      "content": "联碱法(Solvay)：高温煅烧石灰石 CaCO₃→CaO+CO₂、CaO+Ca(OH)₂蒸发 NH₄Cl 回收 NH₃、副产 CaCl₂ 难利用。侯氏法：无石灰石、低温、副产 NH₄Cl 农肥、资源利用率高。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "temperature": 20,
+        "nh3Concentration": 8,
+        "naclConcentration": 5,
+        "co2Pressure": 2
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "工艺流程关键控制",
+      "content": "饱和器/碳化塔/母液循环/离心分离/煅烧分解(2NaHCO₃→Na₂CO₃+CO₂↑+H₂O)。CO₂ 回收循环、NH₃ 平衡控制、杂质除去(重金属/硫酸盐/钙镁)。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "temperature": 20,
+        "nh3Concentration": 8,
+        "naclConcentration": 5,
+        "co2Pressure": 2
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "纯碱用途与下游",
+      "content": "玻璃/洗涤剂/造纸/纺织/冶金/石油/化工/食品。轻纯碱/重纯碱(密度/流动性区别)。碱制品：NaOH/Na₂SiO₃/Na₃PO₄/Na₂S₂O₃。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "temperature": 20,
+        "nh3Concentration": 8,
+        "naclConcentration": 5,
+        "co2Pressure": 2
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：共沉淀分离原理、低温优势、流程简化、副产品综合利用、侯德榜爱国情怀。经典题：反应方程式、流程图填空、与联碱法对比、NH₄Cl 回收原理。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "temperature": 20,
+        "nh3Concentration": 8,
+        "naclConcentration": 5,
+        "co2Pressure": 2
+      }
     }
   ]
 }

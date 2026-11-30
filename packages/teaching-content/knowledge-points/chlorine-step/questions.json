@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "chlorine-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于氯气性质与制备，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "氯气性质与制备相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "氯气性质与制备实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "氯气性质与制备综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "氯气通入 NaOH 溶液中发生歧化反应，生成物是？",
+    "options": [
+      "A. NaCl + NaClO",
+      "B. NaCl + NaClO₃",
+      "C. NaClO + NaClO₃",
+      "D. NaCl + NaClO₂"
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "knowledgePoint": "氯气碱性歧化",
+    "id": "chlorine-step-q1"
+  },
+  {
+    "type": "calculation",
+    "stem": "2.24L 氯气(标况)通入足量 NaOH 溶液，生成 NaClO 多少 mol？",
+    "options": [],
+    "answer": "n(Cl₂)=0.1mol, Cl₂+2NaOH→NaCl+NaClO+H₂O, n(NaClO)=0.1mol",
+    "difficulty": "easy",
+    "knowledgePoint": "歧化计量计算",
+    "id": "chlorine-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么氯水漂白是氧化漂白而 SO₂ 漂白是还原漂白？",
+    "options": [],
+    "answer": "HClO 强氧化剂破坏色素共轭体系不可逆；SO₂ 生成 H₂SO₃ 还原色素可逆(受热/光复色)",
+    "difficulty": "medium",
+    "knowledgePoint": "漂白机理区别",
+    "id": "chlorine-step-q3"
+  }
+]

@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "cement-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于水泥生产化学，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "水泥生产化学相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "水泥生产化学实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "水泥生产化学综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "水泥熟料中提供早期强度的主要矿物是？",
+    "options": [
+      "A. C₂S",
+      "B. C₃S",
+      "C. C₃A",
+      "D. C₄AF"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "熟料矿物性质",
+    "id": "cement-step-q1"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么水泥中要掺入石膏？",
+    "options": [],
+    "answer": "调节 C₃A 水化速度，防止闪凝，生成 Ettringite 延缓凝结",
+    "difficulty": "medium",
+    "knowledgePoint": "石膏调节作用",
+    "id": "cement-step-q2"
+  },
+  {
+    "type": "calculation",
+    "stem": "某生料 KH=0.95, SM=2.4, IM=1.6，属于什么烧成制？",
+    "options": [],
+    "answer": "KH<1 易烧、SM>2.3 难烧、IM<2.0 液相少 → 属易烧制但液相偏少，需调整",
+    "difficulty": "medium",
+    "knowledgePoint": "配料参数判断",
+    "id": "cement-step-q3"
+  }
+]

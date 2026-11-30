@@ -1,79 +1,60 @@
 [
   {
-    "key": "concentration",
-    "label": "反应物浓度",
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "default": 25,
+    "affects": [
+      "rateConstant",
+      "halfLife",
+      "activationEnergy"
+    ],
+    "textbookRef": "p108-fig4.10"
+  },
+  {
+    "key": "concentrationA",
+    "label": "反应物A浓度",
     "unit": "mol/L",
     "min": 0.01,
     "max": 2,
     "step": 0.01,
-    "default": 0.5,
-    "affects": ["rate", "halfLife"],
-    "textbookRef": "p42-fig3.1"
-  },
-  {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "K",
-    "min": 273,
-    "max": 400,
-    "step": 1,
-    "default": 298,
-    "affects": ["rateConstant", "halfLife"],
-    "textbookRef": "p43-fig3.2"
-  },
-  {
-    "key": "catalyst",
-    "label": "催化剂量",
-    "unit": "g",
-    "min": 0,
-    "max": 1,
-    "step": 0.01,
     "default": 0.1,
-    "affects": ["rate", "activationEnergy"],
-    "textbookRef": "p43-fig3.3"
-  },
-  {
-    "key": "order",
-    "label": "反应级数",
-    "unit": "",
-    "min": 0,
-    "max": 2,
-    "step": 1,
-    "default": 1,
-    "affects": ["rate", "halfLife", "concentrationProfile"],
-    "textbookRef": "p41-fig2.4"
-  },
-  {
-    "key": "catalystType",
-    "label": "催化剂种类",
-    "unit": "",
-    "min": 0,
-    "max": 3,
-    "step": 1,
-    "default": 0,
-    "affects": ["rateConstant", "activationEnergy"],
-    "textbookRef": "p112-fig5.8"
+    "affects": [
+      "initialRate",
+      "reactionOrder"
+    ],
+    "textbookRef": "p109-fig4.11"
   },
   {
     "key": "concentrationB",
     "label": "反应物B浓度",
     "unit": "mol/L",
-    "min": 0.1,
-    "max": 5,
-    "step": 0.1,
-    "default": 1,
-    "affects": ["rate"],
-    "textbookRef": "p110-fig5.6"
+    "min": 0.01,
+    "max": 2,
+    "step": 0.01,
+    "default": 0.1,
+    "affects": [
+      "initialRate",
+      "reactionOrder"
+    ],
+    "textbookRef": "p109-fig4.11"
   },
   {
-    "key": "pressure",
-    "label": "压强",
-    "unit": "atm",
-    "min": 0.5,
-    "max": 10,
-    "step": 0.5,
-    "default": 1,
-    "affects": ["rateConstant"],
-    "textbookRef": "p111-fig5.7"
+    "key": "catalyst",
+    "label": "催化剂",
+    "unit": "",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "rateConstant",
+      "activationEnergy",
+      "pathway"
+    ],
+    "textbookRef": "p110-fig4.12"
   }
 ]

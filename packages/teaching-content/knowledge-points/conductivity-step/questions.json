@@ -1,52 +1,34 @@
-{
-  "knowledgePointId": "conductivity-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于电阻率 ρ，下列说法正确的是（ ）",
-      "options": [
-        "A. 电阻率与导线长度成正比",
-        "B. 电阻率与导线横截面积成反比",
-        "C. 电阻率是导体材料本身的特性，只与材料和温度有关",
-        "D. 电阻率单位是 Ω"
-      ],
-      "answer": "C",
-      "explanation": "电阻率 ρ 是材料本身特性，与长度、横截面积无关，只与材料和温度有关；单位是 Ω·m。电阻 R 与长度成正比、与横截面积成反比。",
-      "difficulty": 1,
-      "tags": ["概念理解", "电阻率定义"]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "一根长 2m、直径 0.5mm 的铜导线(ρ=1.68×10⁻⁸ Ω·m)，求其电阻。",
-      "answer": "0.34 Ω",
-      "explanation": "S = π(d/2)² = π×(0.25×10⁻³)² = 1.96×10⁻⁷ m²；R = ρL/S = 1.68×10⁻⁸ × 2 / 1.96×10⁻⁷ ≈ 0.34 Ω。",
-      "difficulty": 2,
-      "tags": ["公式计算", "单位换算"],
-      "steps": [
-        "直径 d=0.5mm=0.5×10⁻³m，半径 r=0.25×10⁻³m",
-        "横截面积 S = πr² = π×(0.25×10⁻³)² ≈ 1.96×10⁻⁷ m²",
-        "R = ρL/S = 1.68×10⁻⁸ × 2 / 1.96×10⁻⁷ ≈ 0.34 Ω"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "伏安法测小电阻 Rx(约 1Ω)，电压表内阻 Rv=10kΩ，电流表内阻 Ra=0.5Ω。应选择内接法还是外接法？为什么？",
-      "answer": "内接法",
-      "explanation": "Rx≈1Ω，Ra=0.5Ω，Rx≫Ra 不成立，但 Rx≪Rv(1≪10000) 成立，选内接法。内接法电压表测 Rx+Ra 电压，Rx = U/I - Ra；外接法电流表测 Rx+Rv 电流，误差大。",
-      "difficulty": 3,
-      "tags": ["伏安法选择", "内外接法", "误差分析"]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "某金属导线在 20℃ 时电阻 R₀=10Ω，温度系数 α=4.0×10⁻³/℃。求：(1) 100℃ 时电阻；(2) 若导线拉长为原来 2 倍(体积不变)，20℃ 时电阻变为多少？",
-      "answer": "(1) 13.2 Ω (2) 40 Ω",
-      "explanation": "(1) R = R₀[1+α(t-t₀)] = 10×[1+4×10⁻³×(100-20)] = 13.2 Ω；(2) 体积不变 L→2L, S→S/2，R=ρL/S → R'=ρ(2L)/(S/2)=4R₀=40 Ω。",
-      "difficulty": 3,
-      "tags": ["温度特性", "几何变化", "综合应用"]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "某铜导线长 10m，截面 2mm²，20℃ 时电阻多少？ρ=0.017 Ω·mm²/m",
+    "options": [
+      "A. 0.085Ω",
+      "B. 0.17Ω",
+      "C. 0.34Ω",
+      "D. 0.85Ω"
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "knowledgePoint": "电阻计算",
+    "id": "conductivity-step-q1"
+  },
+  {
+    "type": "calculation",
+    "stem": "导线拉长至 2 倍，截面积变为原来的 1/2，电阻变为原来的多少倍？",
+    "options": [],
+    "answer": "R' = ρ(2L)/(S/2) = 4ρL/S = 4R，即 4 倍",
+    "difficulty": "medium",
+    "knowledgePoint": "电阻随几何尺寸变化",
+    "id": "conductivity-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么金属导线升温电阻增大，而热敏电阻升温电阻减小？",
+    "options": [],
+    "answer": "金属：晶格振动加剧阻碍电子；半导体：热激发载流子浓度指数增加",
+    "difficulty": "medium",
+    "knowledgePoint": "温度系数符号差异",
+    "id": "conductivity-step-q3"
+  }
+]

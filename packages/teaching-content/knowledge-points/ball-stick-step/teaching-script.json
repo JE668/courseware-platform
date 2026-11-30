@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "DNA球棍模型结构现象演示，提出核心问题",
+      "content": "展示：球棍模型(CH₄/NH₃/H₂O/CO₂/SF₆)、VSEPR理论预测分子几何。核心问题：分子形状由什么决定？如何预测？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "centralAtom": 0,
+        "ligandCount": 4,
+        "lonePairs": 0,
+        "electronegativityDiff": 1
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立DNA球棍模型结构核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "VSEPR理论核心",
+      "content": "价层电子对互斥：孤对-孤对 > 孤对-键对 > 键对-键对。电子对几何 vs 分子几何。AXₙEₘ 标记法。",
+      "duration": 12,
+      "params": {
+        "centralAtom": 0,
+        "ligandCount": 4,
+        "lonePairs": 0,
+        "electronegativityDiff": 1
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "常见分子几何",
+      "content": "AX₂ 线性(180°)、AX₃ 三角平面(120°)、AX₄ 正四面体(109.5°)、AX₃E 三角锥(107°)、AX₂E₂ 弯曲(104.5°)、AX₅ 三角双锥、AX₆ 八面体。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "centralAtom": 0,
+        "ligandCount": 4,
+        "lonePairs": 0,
+        "electronegativityDiff": 1
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "杂化轨道与键角",
+      "content": "sp(180°)、sp²(120°)、sp³(109.5°)、sp³d(90°/120°)、sp³d²(90°)。孤对电子占据更多空间 → 键角压缩。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "centralAtom": 0,
+        "ligandCount": 4,
+        "lonePairs": 1,
+        "electronegativityDiff": 1
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "分子极性与偶极矩",
+      "content": "极性键 + 几何不对称 = 极性分子。CO₂ 线性无极性、H₂O 弯曲有极性。偶极矩 μ = q×d。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "centralAtom": 0,
+        "ligandCount": 2,
+        "lonePairs": 0,
+        "electronegativityDiff": 1.5
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：VSEPR预测步骤、AXₙEₘ对应几何、杂化判断、极性判定。经典题：新分子预测、键角大小比较、顺反异构极性。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "centralAtom": 0,
+        "ligandCount": 4,
+        "lonePairs": 0,
+        "electronegativityDiff": 1
+      }
     }
   ]
 }

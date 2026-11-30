@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "thermal-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于细胞呼吸三阶段，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "细胞呼吸三阶段相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "细胞呼吸三阶段实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "细胞呼吸三阶段综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "水在 0-4℃ 之间受热体积如何变化？",
+    "options": [
+      "A. 膨胀",
+      "B. 收缩",
+      "C. 不变",
+      "D. 先膨胀后收缩"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "水异常膨胀",
+    "id": "thermal-step-q1"
+  },
+  {
+    "type": "calculation",
+    "stem": "钢轨 L=20m, α=1.2×10⁻⁵/℃, 温差 40℃, 预留缝隙？",
+    "options": [],
+    "answer": "ΔL = LαΔT = 20×1.2e-5×40 = 0.0096m = 9.6mm, 通常预留 5-10mm",
+    "difficulty": "easy",
+    "knowledgePoint": "线膨胀计算",
+    "id": "thermal-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么双金属片加热向膨胀系数小的一面弯曲？",
+    "options": [],
+    "answer": "α大一侧膨胀更多、α小一侧少，整体向α小一侧弯曲使两侧应变兼容",
+    "difficulty": "medium",
+    "knowledgePoint": "双金属片弯曲方向",
+    "id": "thermal-step-q3"
+  }
+]

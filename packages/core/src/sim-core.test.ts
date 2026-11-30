@@ -125,7 +125,7 @@ describe('SimCore Kernels', () => {
     it('should have correct metadata', () => {
       expect(kineticsKernel.id).toBe('kinetics');
       expect(kineticsKernel.subject).toBe('chemistry');
-      expect(kineticsKernel.grade).toBe(10);
+      expect(kineticsKernel.grade).toBe(11);
       expect(kineticsKernel.semester).toBe(2);
     });
 
@@ -169,7 +169,7 @@ describe('SimCore Kernels', () => {
     it('should have correct metadata', () => {
       expect(dnaReplicationKernel.id).toBe('dna-replication');
       expect(dnaReplicationKernel.subject).toBe('biology');
-      expect(dnaReplicationKernel.grade).toBe(10);
+      expect(dnaReplicationKernel.grade).toBe(11);
       expect(dnaReplicationKernel.semester).toBe(1);
     });
 
@@ -210,7 +210,7 @@ describe('SimCore Kernels', () => {
     it('should have correct metadata', () => {
       expect(plateTectonicsKernel.id).toBe('plate-tectonics');
       expect(plateTectonicsKernel.subject).toBe('geography');
-      expect(plateTectonicsKernel.grade).toBe(10);
+      expect(plateTectonicsKernel.grade).toBe(11);
       expect(plateTectonicsKernel.semester).toBe(1);
     });
 

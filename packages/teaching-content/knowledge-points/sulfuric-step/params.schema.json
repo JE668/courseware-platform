@@ -1,105 +1,63 @@
-{
-  "id": "sulfuric-step",
-  "subject": "chemistry",
-  "grade": 1,
-  "semester": 2,
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.6 硫及其化合物",
-  "name": "接触法制硫酸工艺",
-  "description": "SO₂→SO₃催化氧化(V₂O₅)、吸收塔设计、浓硫酸性质(吸水/脱水/氧化/非挥发)",
-  "parameters": [
-    {
-      "key": "param1",
-      "label": "参数1",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output1"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 2,
-        "chapter": "第3章 非金属及其化合物",
-        "section": "3.6 硫及其化合物",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param2",
-      "label": "参数2",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output2"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 2,
-        "chapter": "第3章 非金属及其化合物",
-        "section": "3.6 硫及其化合物",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param3",
-      "label": "参数3",
-      "unit": "单位",
-      "type": "select",
-      "options": [
-        {
-          "value": "opt1",
-          "label": "选项1"
-        },
-        {
-          "value": "opt2",
-          "label": "选项2"
-        }
-      ],
-      "default": "opt1",
-      "affects": [
-        "mode"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "chemistry",
-        "semester": 2,
-        "chapter": "第3章 非金属及其化合物",
-        "section": "3.6 硫及其化合物",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "concentration",
+    "label": "硫酸浓度",
+    "unit": "%",
+    "min": 10,
+    "max": 98,
+    "step": 1,
+    "default": 98,
+    "affects": [
+      "oxidizingPower",
+      "dehydration",
+      "volatility",
+      "density"
+    ],
+    "textbookRef": "p118-fig4.18"
+  },
+  {
+    "key": "temperature",
+    "label": "反应温度",
+    "unit": "°C",
+    "min": 20,
+    "max": 300,
+    "step": 10,
+    "default": 20,
+    "affects": [
+      "reactionRate",
+      "volatility",
+      "oxidizingAbility"
+    ],
+    "textbookRef": "p119-fig4.19"
+  },
+  {
+    "key": "reactant",
+    "label": "反应物类型",
+    "unit": "",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "reactionType",
+      "products",
+      "gasEvolution"
+    ],
+    "textbookRef": "p120-fig4.20"
+  },
+  {
+    "key": "metal",
+    "label": "金属类型",
+    "unit": "",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "reactivity",
+      "products",
+      "passivation"
+    ],
+    "textbookRef": "p121-fig4.21"
+  }
+]

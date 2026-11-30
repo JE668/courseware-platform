@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "氯气性质与制备现象演示，提出核心问题",
+      "content": "展示：氯气黄绿色、毒性、消毒漂白、氯碱工业核心产品。核心问题：氯气氧化性随条件如何变化？水溶液中发生什么？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "temperature": 25,
+        "concentration": 1,
+        "reductant": 0,
+        "pH": 7
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立氯气性质与制备核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "氯气物理性质与溶解",
+      "content": "黄绿色气体、刺激性气味、比空气重、易液化(高压/低温)、溶水生成 Cl₂·8H₂O 绿色结晶。水溶液 = Cl₂ + HCl + HClO(次氯酸,强氧化、不稳定)。",
+      "duration": 10,
+      "params": {
+        "temperature": 25,
+        "concentration": 1,
+        "reductant": 0,
+        "pH": 7
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "氯气氧化性展示",
+      "content": "与 H₂S/Fe²⁺/SO₂/Br⁻/I⁻/H₂S₂O₃²⁻ 等还原剂反应、显示氧化还原电位(Cl₂/Cl⁻ +1.36V)。酸性强、中性次之、碱性歧化。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "temperature": 25,
+        "concentration": 1,
+        "reductant": 0,
+        "pH": 2
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "氯水歧化与漂白原理",
+      "content": "Cl₂ + H₂O ⇌ HCl + HClO(平衡)。HClO 强氧化 → 漂白(氧化色素)、杀菌(氧化菌体蛋白)。碱性中：Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O(生成次氯酸盐)。",
+      "duration": 12,
+      "params": {
+        "temperature": 25,
+        "concentration": 1,
+        "reductant": 0,
+        "pH": 12
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "实验室制取与工业分离",
+      "content": "实验室：MnO₂ + 4HCl(浓) → MnCl₂ + Cl₂↑ + 2H₂O(加热)。工业：氯碱电解、氯气干燥(浓硫酸)、压缩液化。",
+      "duration": 8,
+      "params": {
+        "temperature": 100,
+        "concentration": 5,
+        "reductant": 0,
+        "pH": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：氧化性随 pH 变化、歧化平衡、漂白机理、制取分离、安全防护。经典题：氧化还原方程式配平、歧化反应判断、漂白与氧化区别。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "temperature": 25,
+        "concentration": 1,
+        "reductant": 0,
+        "pH": 7
+      }
     }
   ]
 }

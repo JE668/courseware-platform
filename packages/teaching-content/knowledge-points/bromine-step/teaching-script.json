@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "溴水性质与鉴别现象演示，提出核心问题",
+      "content": "展示：溴水褪色实验、烯烃/苯酚加成、烷烃取代、有机合成中间体。核心问题：溴水如何检验不饱和度？取代反应条件？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "temperature": 50,
+        "concentration": 0.1,
+        "organicType": 0,
+        "lightIntensity": 50
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立溴水性质与鉴别核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "溴水性质与显色",
+      "content": "Br₂ 橙红色、Br⁻ 无色。溴水 = Br₂+Br⁻+HBrO。加成反应 Br₂ 加成 → 褪色；氧化反应 HBrO 氧化 → 褪色。",
+      "duration": 10,
+      "params": {
+        "temperature": 50,
+        "concentration": 0.1,
+        "organicType": 0,
+        "lightIntensity": 50
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "加成反应：烯烃/炔烃",
+      "content": "CH₂=CH₂ + Br₂ → CH₂Br-CH₂Br(常温、无催化剂、迅速褪色)。炔烃可加 2mol Br₂。环加成立体专一性(反式加成)。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "temperature": 50,
+        "concentration": 0.1,
+        "organicType": 0,
+        "lightIntensity": 50
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "取代反应：烷烃/苯环",
+      "content": "烷烃：光照/高温、自由基取代、生成 HBr。苯酚/苯胺：活化苯环、三溴化物白色沉淀(无需催化剂、常温)。",
+      "duration": 12,
+      "params": {
+        "temperature": 80,
+        "concentration": 0.1,
+        "organicType": 1,
+        "lightIntensity": 80
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "溴水鉴别实验",
+      "content": "烯烃/炔烃/苯酚/苯胺 → 迅速褪色；烷烃/苯/醇/酸 → 不褪色(需光照/加热)。苯酚额外生成 2,4,6-三溴苯酚沉淀。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "temperature": 25,
+        "concentration": 0.1,
+        "organicType": 2,
+        "lightIntensity": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：加成vs取代条件、溴水褪色机理、鉴别步骤、立体化学。经典题：同分异构体鉴别、反应机理书写、产物预测。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "temperature": 25,
+        "concentration": 0.1,
+        "organicType": 0,
+        "lightIntensity": 0
+      }
     }
   ]
 }

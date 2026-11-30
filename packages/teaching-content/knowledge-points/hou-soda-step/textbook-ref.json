@@ -1,41 +1,35 @@
 {
-  "knowledgePointId": "hou-soda-step",
-  "subject": "chemistry",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 11,
   "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.4 钠及其化合物",
-  "pages": "0-0",
-  "figures": [
-    "图: 侯氏制碱工艺相关图示"
+  "subject": "chemistry",
+  "chapter": "硅酸盐工业",
+  "section": "侯氏制碱法",
+  "page": 134,
+  "figure": "fig6.11",
+  "quote": "侯德榜先生创立的联合制碱法，利用 NaHCO₃ 与 NH₄Cl 溶解度随温度变化规律不同的特点，在低温下使 NaHCO₃ 结晶析出，母液中 NH₄Cl 作为农用氮肥综合利用，简化了工艺流程，实现了原料的综合利用。",
+  "chapterTitle": "第六章 硅酸盐工业",
+  "sectionTitle": "第三节 纯碱工业",
+  "formulas": [
+    "NH₃ + CO₂ + H₂O → NH₄HCO₃",
+    "NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl",
+    "2NaHCO₃ → Na₂CO₃ + CO₂↑ + H₂O",
+    "联碱法: CaCO₃ → CaO + CO₂; CaO + 2NH₄Cl → CaCl₂ + 2NH₃↑ + H₂O"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: NH₃+CO₂+NaCl 制 NaHCO₃、母液循环利用、与梭氏法对比",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "侯氏制碱模拟实验",
+    "NaHCO₃/NH₄Cl 溶解度曲线绘制",
+    "纯碱鉴别(碳酸根检验)"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "两法流程步骤记混",
+    "副产物用途对不上(联碱副产 CaCl₂、侯氏副产 NH₄Cl)",
+    "煅烧方程式系数错误"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "侯氏制碱原理与流程",
+    "与联碱法对比",
+    "溶解度曲线分离应用",
+    "原料综合利用"
   ]
 }

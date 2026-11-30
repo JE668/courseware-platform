@@ -1,41 +1,40 @@
 {
-  "knowledgePointId": "nitric-lab-step",
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 1,
   "subject": "chemistry",
-  "grade": 1,
-  "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.5 氮及其化合物",
-  "pages": "0-0",
-  "figures": [
-    "图: 实验室制硝酸相关图示"
+  "chapter": "氮及其化合物",
+  "section": "硝酸与硝酸盐",
+  "page": 120,
+  "figure": "fig5.8",
+  "quote": "硝酸是一元强酸，具有强氧化性和挥发性。铜与浓、稀硝酸反应生成不同氧化产物(NO₂/NO)。工业上采用奥斯特法制取硝酸：氨氧化制 NO、NO 氧化制 NO₂、NO₂ 吸收制 HNO₃。",
+  "chapterTitle": "第五章 氮及其化合物",
+  "sectionTitle": "第三节 硝酸与硝酸盐",
+  "formulas": [
+    "Cu + 4HNO₃(浓) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O",
+    "3Cu + 8HNO₃(稀) → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O",
+    "2NO₂ + H₂O → HNO₂ + HNO₃",
+    "4NH₃ + 5O₂ → 4NO + 6H₂O (催化氧化)",
+    "2NO + O₂ → 2NO₂",
+    "3NO₂ + H₂O → 2HNO₃ + NO"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 浓硝酸分馏制备、硝酸氧化性/挥发性/不稳定性、铜浓稀硝酸反应差异",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "铜与浓/稀硝酸反应对比",
+    "NO₂ 歧化制硝酸",
+    "钝化现象演示(铁钉浓/稀硝酸)",
+    "硝酸光分解变色"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "浓稀硝酸反应方程式记混",
+    "NO 收集选排水法(难溶)、NO₂ 排水/向上排气(易溶)",
+    "奥斯特法三步反应条件记错",
+    "钝化条件(浓硝酸/常温)记不清"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "铜与硝酸反应差异",
+    "NO₂ 性质与歧化",
+    "奥斯特法工艺流程",
+    "硝酸性质与钝化",
+    "氮氧化物环境化学"
   ]
 }

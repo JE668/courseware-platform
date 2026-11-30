@@ -3,51 +3,134 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "演示：同一小车，推得越用力跑得越快；同一力推，轻小车跑得快、重小车跑得慢。核心问题：加速度究竟由什么决定？如何用实验定量探究？",
+      "content": "展示：汽车启动/刹车、火箭发射、传送带运行、电梯超重失重。核心问题：力如何改变运动状态？如何定量分析？",
       "duration": 3,
-      "params": { "force": 2.0, "mass": 0.5, "friction": 0.05, "mode": "force-var" }
+      "params": {
+        "force": 10,
+        "mass": 2,
+        "friction": 0,
+        "angle": 0
+      }
     },
     {
       "step": 2,
-      "title": "实验设计与装置搭建",
-      "content": "目标：探究 a 与 F、m 的关系。方法：控制变量法。装置：小车、长木板、滑轮、砝码、纸带、点时计(或光栅传感器)。关键预处理：调节木板倾角，使小车无动力匀速滑行(平衡摩擦力)。",
-      "duration": 8,
-      "params": { "force": 2.0, "mass": 0.5, "friction": 0.05, "mode": "force-var" }
+      "title": "牛顿第二定律",
+      "content": "F=ma 矢量方程。合力方向 = 加速度方向。单位制：1N = 1kg·m/s²。多力作用：合力 = ΣF = ma。",
+      "duration": 10,
+      "params": {
+        "force": 10,
+        "mass": 2,
+        "friction": 0,
+        "angle": 0
+      }
     },
     {
       "step": 3,
-      "title": "定质量变拉力：a 与 F 的关系",
-      "content": "固定 m=0.5kg，改变挂钩砝码(0.5N, 1.0N, 1.5N, 2.0N, 2.5N)。每次测量纸带计算加速度 a。观察：拉力越大，加速度越大。绘制 a-F 图像，得过原点直线，a ∝ F。",
-      "duration": 10,
-      "params": { "force": 1.0, "mass": 0.5, "friction": 0.05, "mode": "force-var" }
+      "title": "受力分析与自由体图",
+      "content": "规范画图：①物体 ②受力(重力/法向/摩擦/拉力/推力) ③分解 ④列式。常见力：G=mg、f=μN、T、F。",
+      "duration": 12,
+      "params": {
+        "force": 10,
+        "mass": 2,
+        "friction": 2,
+        "angle": 0
+      }
     },
     {
       "step": 4,
-      "title": "定拉力变质量：a 与 m 的关系",
-      "content": "固定 F=2.0N，在小车上叠加砝码(0.5kg, 0.7kg, 0.9kg, 1.1kg, 1.3kg)。每次测量加速度 a。观察：质量越大，加速度越小。绘制 a-1/m 图像，得过原点直线，a ∝ 1/m。",
-      "duration": 10,
-      "params": { "force": 2.0, "mass": 0.5, "friction": 0.05, "mode": "mass-var" }
+      "title": "水平面/斜面运动",
+      "content": "水平面：F-f=ma；斜面：重力分解 Gₓ=mg sinθ、Gᵧ=mg cosθ，N=Gᵧ，f=μN。上滑/下滑/静止临界。",
+      "duration": 12,
+      "params": {
+        "force": 0,
+        "mass": 2,
+        "friction": 2,
+        "angle": 30
+      }
     },
     {
       "step": 5,
-      "title": "综合得出牛顿第二定律",
-      "content": "综合两步：a ∝ F，a ∝ 1/m → a = k·F/m。实验测定比例常数 k≈1(在SI单位制下)。得定律：a = F/m，即 F = ma。强调：瞬时性、矢量性、合外力。单位：1N = 1kg·m/s²。",
-      "duration": 8,
-      "params": { "force": 2.0, "mass": 0.5, "friction": 0.05, "mode": "combined" }
+      "title": "连接体与传送带",
+      "content": "系统法 vs 单体法。传送带：静摩擦带动、动摩擦相对滑动、功率 P=Fv。相对运动、摩擦做功、能量转化。",
+      "duration": 10,
+      "params": {
+        "force": 10,
+        "mass": 1,
+        "friction": 3,
+        "angle": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "例1：小车水平受力含摩擦 → 受力分析 → F_net = F - f → a = F_net/m。例2：斜面滑块 → 分解重力 → 合外力 = mg sinθ - f。易错：(1)忽略摩擦直接用拉力；(2)混淆作用力与反作用力；(3)矢量性忽略方向。演示：调节 friction 参数观察 a 变化。",
-      "duration": 12,
-      "params": { "force": 3.0, "mass": 0.5, "friction": 0.15, "mode": "combined" }
+      "title": "超重与失重",
+      "content": "电梯加速上升：N = m(g+a) > mg(超重)；加速下降：N = m(g-a) < mg(失重)；自由落体：N=0(完全失重)。",
+      "duration": 8,
+      "params": {
+        "force": 15,
+        "mass": 2,
+        "friction": 0,
+        "angle": 90
+      }
     },
     {
       "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "核心：牛顿第二定律 a=F/m，瞬时/矢量/合外力。实验：控制变量法、平衡摩擦、纸带分析。考点：定律理解、纸带求加速度、连接体/斜面/传送带建模、超重失重。拓展：变质量系统(火箭)、相对论修正(高速)。布置：课后习题 P82 第1-3题。",
-      "duration": 7,
-      "params": { "force": 2.0, "mass": 0.5, "friction": 0.05, "mode": "force-var" }
+      "title": "课堂小结",
+      "content": "核心：F=ma、受力分析规范、摩擦力专题、传送带/连接体/超重失重模型。经典题：块条模型、板块模型、临界问题。",
+      "duration": 5,
+      "params": {
+        "force": 10,
+        "mass": 2,
+        "friction": 0,
+        "angle": 0
+      }
+    },
+    {
+      "step": 8,
+      "title": "摩擦力影响下的运动",
+      "content": "克服静摩擦后滑动，动摩擦恒定",
+      "duration": 5,
+      "params": {
+        "force": 20,
+        "mass": 2,
+        "friction": 5,
+        "angle": 0
+      }
+    },
+    {
+      "step": 9,
+      "title": "斜面运动分析",
+      "content": "重力分解，法向力变化，摩擦力随法向力变化",
+      "duration": 5,
+      "params": {
+        "force": 0,
+        "mass": 2,
+        "friction": 2,
+        "angle": 30
+      }
+    },
+    {
+      "step": 10,
+      "title": "传送带问题",
+      "content": "相对运动、摩擦做功、能量转化",
+      "duration": 5,
+      "params": {
+        "force": 10,
+        "mass": 1,
+        "friction": 3,
+        "angle": 0
+      }
+    },
+    {
+      "step": 11,
+      "title": "超重与失重",
+      "content": "电梯加速上升/下降时视重变化",
+      "duration": 5,
+      "params": {
+        "force": 15,
+        "mass": 2,
+        "friction": 0,
+        "angle": 90
+      }
     }
   ]
 }

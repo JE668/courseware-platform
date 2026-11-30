@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "硫单质与二氧化硫现象演示，提出核心问题",
+      "content": "展示：硫磺矿/火山/硫酸工业/硫化橡胶/农药/火药/酸雨/脱硫环保。核心问题：硫同素异形体差异？硫氧化物如何转化？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "allotrope": 0,
+        "temperature": 120,
+        "oxidant": 0,
+        "catalyst": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立硫单质与二氧化硫核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "硫同素异形体与物理性质",
+      "content": "斜方硫(α-S,常温稳定、菱形晶体)、单斜硫(β-S,95.6℃以上稳定、针状晶体)、塑性硫(沸腾硫急冷、暗红胶状、非晶)。熔融硫：119℃熔化→流动→160℃聚合粘稠→300℃降粘→445℃沸腾。",
+      "duration": 12,
+      "params": {
+        "allotrope": 0,
+        "temperature": 120,
+        "oxidant": 0,
+        "catalyst": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "硫化学性质与氧化还原",
+      "content": "S + O₂ → SO₂(蓝焰)；S + 2O₂ → SO₃(催化/V₂O₅)；S + 2H₂ → H₂S；S + 金属 → 硫化物(FeS/CuS/ZnS)；S + 热浓酸/碱 → 高价硫酸盐/硫代硫酸盐。氧化态：-2, 0, +2, +4, +6。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "allotrope": 0,
+        "temperature": 300,
+        "oxidant": 1,
+        "catalyst": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "二氧化硫与三氧化硫性质",
+      "content": "SO₂: 无色刺激性气体、易液化、溶水成亚硫酸(弱酸/还原性)、漂白(还原性/可逆)、还原剂(Cl₂/KMnO₄/K₂Cr₂O₇)。SO₃: 白色固体、强吸水、剧烈放热生成硫酸、酸性氧化物极强。",
+      "duration": 12,
+      "params": {
+        "allotrope": 0,
+        "temperature": 450,
+        "oxidant": 2,
+        "catalyst": 1
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "硫酸工业接触法与环保",
+      "content": "S/FeS₂/天然气脱硫 → SO₂ → V₂O₅ 催化 450℃ → SO₃ → 98% H₂SO₄ 吸收(稀酸吸收塔)。尾气脱硫/脱氮/除尘。酸雨成因 SO₂/NOₓ → H₂SO₄/HNO₃。石灰石-石膏法湿法脱硫。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "allotrope": 0,
+        "temperature": 450,
+        "oxidant": 2,
+        "catalyst": 1
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：同素异形体转化、熔融硫粘度变化、氧化态变化、SO₂/SO₃/H₂SO₄ 性质联系、接触法流程、酸雨脱硫。经典题：硫氧化物转化图、漂白机理区别、催化剂选择、尾气处理。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "allotrope": 0,
+        "temperature": 120,
+        "oxidant": 0,
+        "catalyst": 0
+      }
     }
   ]
 }

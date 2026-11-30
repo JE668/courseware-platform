@@ -1,41 +1,38 @@
 {
-  "knowledgePointId": "plasmolysis-step",
+  "publisher": "People Education Press",
+  "grade": 10,
+  "semester": 2,
   "subject": "biology",
-  "grade": 1,
-  "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 生物学 必修 1",
-  "chapter": "第2章 细胞的结构",
-  "section": "2.3 细胞膜",
-  "pages": "0-0",
-  "figures": [
-    "图: 质壁分离与恢复相关图示"
+  "chapter": "细胞的物质输入和输出",
+  "section": "渗透作用与质壁分离",
+  "page": 32,
+  "figure": "fig2.8",
+  "quote": "渗透作用是指溶剂分子通过半透膜由水势高的一方向水势低的一方扩散的过程。植物细胞失水时，原生质层脱离细胞壁收缩，叫质壁分离。将发生质壁分离的细胞放入水中，原生质层可恢复贴紧细胞壁，叫质壁分离恢复。",
+  "chapterTitle": "第二章 细胞的物质输入和输出",
+  "sectionTitle": "第二节 渗透作用与质壁分离",
+  "formulas": [
+    "Ψ = Ψs + Ψp (水势)",
+    "Ψs = -iCRT (溶质势)",
+    "Ψp = 膨压 (压力势)",
+    "膨压 + 壁压 = 0 (平衡)",
+    "渗透压 π = iCRT"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 原生层/细胞壁、渗透压差异、质壁分离过程/恢复条件、细胞膜流动性",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "洋葱鳞片叶表皮细胞质壁分离/恢复观察",
+    "紫菜/菠菜叶细胞渗透观察",
+    "红细胞溶血/皱缩实验",
+    "不同浓度蔗糖溶液水势测定"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "水势大小与水流向判断反",
+    "质壁分离/恢复图像识别错误",
+    "膨压/壁压/原生质层三者关系混淆",
+    "渗透作用与自由扩散界限不清"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "水势概念与计算",
+    "质壁分离现象与机理",
+    "动植物细胞渗透行为差异",
+    "渗透调节在生产生活中的应用"
   ]
 }

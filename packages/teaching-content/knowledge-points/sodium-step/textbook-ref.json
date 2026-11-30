@@ -1,13 +1,38 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 31,
-  "figure": "fig10.1",
-  "quote": "教材P32图6.3：Sodium Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 2,
+  "subject": "chemistry",
+  "chapter": "钠及其化合物",
+  "section": "金属钠",
+  "page": 144,
+  "figure": "fig7.10",
+  "quote": "钠是典型的碱金属元素，化学性质极其活泼，必须保存在煤油中。钠与水剧烈反应生成氢氧化钠和氢气。工业上采用唐斯法电解熔融氯化钠制取金属钠。",
+  "chapterTitle": "第七章 钠及其化合物",
+  "sectionTitle": "第一节 金属钠",
+  "formulas": [
+    "2Na + 2H₂O → 2NaOH + H₂↑",
+    "2Na + O₂ → Na₂O₂ (过量)",
+    "4Na + O₂ → 2Na₂O (限氧)",
+    "Na + HCl → NaCl + ½H₂↑",
+    "唐斯法: 阳极 2Cl⁻-2e⁻→Cl₂, 阴极 Na⁺+e⁻→Na"
+  ],
+  "experiments": [
+    "金属钠切割观察",
+    "钠水反应演示(极少量)",
+    "钠燃烧生成过氧化物",
+    "钠盐溶液鉴别(焰色反应黄)"
+  ],
+  "commonMistakes": [
+    "钠燃烧产物 Na₂O/Na₂O₂ 条件记反",
+    "唐斯法加 CaCl₂ 作用(降熔点)遗漏",
+    "钠保存用酒精/水(误)",
+    "钠水反应现象描述不全(熔球/游动/声/色)"
+  ],
+  "examPoints": [
+    "钠的物化性质与保存",
+    "钠与水/氧/酸反应",
+    "重要钠化合物性质用途",
+    "唐斯电解法原理"
+  ]
 }

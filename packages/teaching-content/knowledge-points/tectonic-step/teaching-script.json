@@ -3,51 +3,162 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "展示：大陆漂移证据(大陆拼合、古生物、古气候、地质构造)→ 魏格纳假说 → 海底扩张证据(磁条带、热流、地震带) → 板块构造理论诞生。核心问题：地壳如何运动？地表地貌如何形成？",
-      "duration": 5,
-      "params": { "boundaryType": 1, "spreadingRate": 3, "convergenceAngle": 90, "timeMyr": 0, "eulerPoleLat": 0, "eulerPoleLon": 0, "angularVelocity": 0.5 }
+      "content": "展示：大陆漂移证据（生物地理、古气候、地质构造）、海底磁条纹、环太平洋火山地震带。核心问题：板块怎么动？边界上发生什么？",
+      "duration": 3,
+      "params": {
+        "poleLat": 30,
+        "poleLon": 120,
+        "angularSpeed": 1,
+        "pointLat": 0,
+        "pointLon": 0,
+        "plateAge": 50,
+        "spreadingRate": 5,
+        "subductionAngle": 45
+      }
     },
     {
       "step": 2,
-      "title": "欧拉极定理与板块运动学",
-      "content": "演示：球面刚体运动 = 绕欧拉极旋转。交互调整欧拉极位置(纬度/经度)和角速度，观察全球速度场矢量分布。验证：v = ωRsinΔ，速度随距欧拉极角距离 Δ 变化，Δ=90° 处最大。引入板块相对运动矢量。",
+      "title": "欧拉极与板块运动",
+      "content": "演示：欧拉极定理、角速度矢量、线速度 v=ωRsinΔ。拖动欧拉极位置，观察不同纬度点线速度变化。验证：赤道线速度最大，极点为零。",
       "duration": 12,
-      "params": { "boundaryType": 1, "spreadingRate": 3, "convergenceAngle": 90, "timeMyr": 0, "eulerPoleLat": 0, "eulerPoleLon": 0, "angularVelocity": 0.5 }
+      "params": {
+        "poleLat": 30,
+        "poleLon": 120,
+        "angularSpeed": 1,
+        "pointLat": 0,
+        "pointLon": 0,
+        "plateAge": 50,
+        "spreadingRate": 5,
+        "subductionAngle": 45
+      }
     },
     {
       "step": 3,
-      "title": "分离边界：海底扩张与洋中脊",
-      "content": "切换到分离边界模式。调节扩张速率(1-15 cm/yr)，观察：慢速脊(≤3 cm/yr)→中央裂谷、地形崎岖；快速脊(≥8 cm/yr)→轴向隆起、平坦。演示：新地壳生成、磁条带对称分布、热流异常、浅源地震。大西洋中脊、东太平洋隆起对比。",
-      "duration": 10,
-      "params": { "boundaryType": 1, "spreadingRate": 3, "convergenceAngle": 90, "timeMyr": 50, "eulerPoleLat": 0, "eulerPoleLon": 0, "angularVelocity": 0.5 }
+      "title": "三类板块边界识别",
+      "content": "汇聚：造山带、海沟、岛弧、深源地震；张裂：洋中脊、裂谷、浅源地震、玄武岩；转换：转换断层、浅源地震、无火山。拖动参数分类边界。",
+      "duration": 12,
+      "params": {
+        "poleLat": 30,
+        "poleLon": 120,
+        "angularSpeed": 1,
+        "pointLat": 0,
+        "pointLon": 0,
+        "plateAge": 50,
+        "spreadingRate": 5,
+        "subductionAngle": 45
+      }
     },
     {
       "step": 4,
-      "title": "汇聚边界：俯冲与造山",
-      "content": "切换到汇聚边界。调节汇聚角度(0-90°)，观察：正交汇聚→安山岩质火山弧、深浅地震带(贝尼奥夫带)；斜向汇聚→走滑分量、前弧盆地。大陆-大陆碰撞(喜马拉雅)vs 海洋-大陆俯冲(安第斯)。调节演化时间，看造山带增厚、高原隆升。",
-      "duration": 12,
-      "params": { "boundaryType": 2, "spreadingRate": 3, "convergenceAngle": 90, "timeMyr": 50, "eulerPoleLat": 0, "eulerPoleLon": 0, "angularVelocity": 0.5 }
+      "title": "海底扩张与洋中脊形态",
+      "content": "快扩张（>9cm/yr）：轴向隆起、平坦；慢扩张（<4cm/yr）：轴向谷、崎岖。磁条纹对称性验证扩张。",
+      "duration": 8,
+      "params": {
+        "poleLat": 30,
+        "poleLon": 120,
+        "angularSpeed": 1,
+        "pointLat": 0,
+        "pointLon": 0,
+        "plateAge": 10,
+        "spreadingRate": 15,
+        "subductionAngle": 45
+      }
     },
     {
       "step": 5,
-      "title": "转换边界：走滑断层",
-      "content": "切换到转换边界。演示：板块沿转换断层水平滑动，无地壳生成/消减。圣安德烈亚斯断层案例：右行走滑、浅源地震、线性地貌(断层谷、错动河道)。转换断层连接分离边界段，调节欧拉极位置观察转换断层几何变化。",
-      "duration": 8,
-      "params": { "boundaryType": 3, "spreadingRate": 3, "convergenceAngle": 90, "timeMyr": 50, "eulerPoleLat": 0, "eulerPoleLon": 0, "angularVelocity": 0.5 }
+      "title": "俯冲带与火山弧",
+      "content": "俯冲角度决定火山弧距海沟距离、地震带倾斜深度。贝尼奥夫带显示板块俯冲轨迹。安山岩质火山岩特征。",
+      "duration": 10,
+      "params": {
+        "poleLat": 30,
+        "poleLon": 120,
+        "angularSpeed": 1,
+        "pointLat": 0,
+        "pointLon": 0,
+        "plateAge": 100,
+        "spreadingRate": 5,
+        "subductionAngle": 60
+      }
     },
     {
       "step": 6,
-      "title": "板块演化重构：从盘古大陆到现今",
-      "content": "时间滑块 0→200 Myr：演示大陆裂解、洋盆开启/闭合、造山带形成。关键节点：2亿年前盘古大陆→大西洋开启(1.8亿年)→印度板块北撞(5000万年)→现今格局。强调：板块运动是地质作用的动力源，控制火山、地震、矿产、油气分布。",
-      "duration": 10,
-      "params": { "boundaryType": 1, "spreadingRate": 3, "convergenceAngle": 90, "timeMyr": 200, "eulerPoleLat": 0, "eulerPoleLon": 0, "angularVelocity": 0.5 }
+      "title": "转换断层与热点",
+      "content": "圣安德烈亚斯断层：右旋水平位移。热点火山链（夏威夷）记录板块绝对运动方向、速率。",
+      "duration": 8,
+      "params": {
+        "poleLat": 30,
+        "poleLon": 120,
+        "angularSpeed": 1,
+        "pointLat": 0,
+        "pointLon": 0,
+        "plateAge": 50,
+        "spreadingRate": 5,
+        "subductionAngle": 30
+      }
     },
     {
       "step": 7,
       "title": "课堂小结",
-      "content": "核心模型：欧拉极定理(v=ωRsinΔ)、三类边界特征、威尔逊循环。考点：边界识别、地貌成因、地震火山带分布、GPS 反演原理。布置：绘制板块运动示意图，标注欧拉极、相对运动矢量、三类边界典型地貌。",
+      "content": "核心：欧拉极定理、三类边界特征、海底扩张证据、威尔逊循环。板块运动驱动力：地幔对流、板片拉力、洋脊推力。",
       "duration": 5,
-      "params": { "boundaryType": 1, "spreadingRate": 3, "convergenceAngle": 90, "timeMyr": 0, "eulerPoleLat": 0, "eulerPoleLon": 0, "angularVelocity": 0.5 }
+      "params": {
+        "poleLat": 30,
+        "poleLon": 120,
+        "angularSpeed": 1,
+        "pointLat": 0,
+        "pointLon": 0,
+        "plateAge": 50,
+        "spreadingRate": 5,
+        "subductionAngle": 45
+      }
+    },
+    {
+      "step": 8,
+      "title": "洋中脊形态演化",
+      "content": "快慢扩张脊形态差异（轴向谷 vs 轴向隆起）",
+      "duration": 5,
+      "params": {
+        "poleLat": 30,
+        "poleLon": 120,
+        "angularSpeed": 1,
+        "pointLat": 0,
+        "pointLon": 0,
+        "plateAge": 10,
+        "spreadingRate": 15,
+        "subductionAngle": 45
+      }
+    },
+    {
+      "step": 9,
+      "title": "俯冲带火山弧位置",
+      "content": "俯冲角度决定火山弧距海沟距离",
+      "duration": 5,
+      "params": {
+        "poleLat": 30,
+        "poleLon": 120,
+        "angularSpeed": 1,
+        "pointLat": 0,
+        "pointLon": 0,
+        "plateAge": 100,
+        "spreadingRate": 5,
+        "subductionAngle": 60
+      }
+    },
+    {
+      "step": 10,
+      "title": "转换断层地震分布",
+      "content": "转换断层浅源地震分布特征",
+      "duration": 5,
+      "params": {
+        "poleLat": 30,
+        "poleLon": 120,
+        "angularSpeed": 1,
+        "pointLat": 0,
+        "pointLon": 0,
+        "plateAge": 50,
+        "spreadingRate": 5,
+        "subductionAngle": 30
+      }
     }
   ]
 }

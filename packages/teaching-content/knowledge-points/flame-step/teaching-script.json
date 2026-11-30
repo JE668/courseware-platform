@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "电磁感应现象与楞次定律现象演示，提出核心问题",
+      "content": "展示：本生灯/焰色反应/火焰喷枪/内燃机燃烧/火箭发动机。核心问题：火焰颜色/温度/结构成因？完全/不完全燃烧判断？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "fuelType": 0,
+        "airRatio": 1,
+        "pressure": 1,
+        "additive": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立电磁感应现象与楞次定律核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "火焰结构与温度分布",
+      "content": "内焰芯(未燃混合气、最低温) → 内焰(不完全燃烧、C 微粒发光黄) → 外焰(完全燃烧、最高温、淡蓝) → 焰外层。本生灯开风门 → 外焰增强。",
+      "duration": 10,
+      "params": {
+        "fuelType": 0,
+        "airRatio": 1,
+        "pressure": 1,
+        "additive": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "燃烧化学计量与断热温度",
+      "content": "理论空气量 V₀、过量系数 α = V_actual/V₀。α<1 不完全(生成 CO/C)；α=1 完全；α>1 过量空气降温。断热火焰温度：碳氢燃料 ~2000-2300K、氢 ~2400K。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "fuelType": 1,
+        "airRatio": 0.8,
+        "pressure": 1,
+        "additive": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "焰色反应与元素鉴定",
+      "content": "原子蒸发激发 → 跃迁发光特征谱线。Na 黄、K 紫(蓝钴玻璃观察)、Ca 砖红、Ba 黄绿、Cu 绿、Li 紫红、Sr 洋红。定性/半定量分析。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "fuelType": 0,
+        "airRatio": 1,
+        "pressure": 1,
+        "additive": 1
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "燃烧爆炸与安全",
+      "content": "燃烧三要素：可燃物/氧化剂/着火源。爆炸极限(上限/下限)、粉尘爆炸、气体爆炸、防爆措施(惰性气体/抑制剂/通风/防静电)。",
+      "duration": 12,
+      "params": {
+        "fuelType": 2,
+        "airRatio": 1.2,
+        "pressure": 1,
+        "additive": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：火焰三层结构、化学计量/过量系数、断热温度、焰色反应原理、燃烧爆炸防范。经典题：燃烧方程式配平、空气量计算、焰色反应鉴别、爆炸极限应用。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "fuelType": 0,
+        "airRatio": 1,
+        "pressure": 1,
+        "additive": 0
+      }
     }
   ]
 }

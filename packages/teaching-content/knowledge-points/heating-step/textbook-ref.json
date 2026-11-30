@@ -1,41 +1,38 @@
 {
-  "knowledgePointId": "heating-step",
-  "subject": "chemistry",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 10,
   "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第1章 物质的量",
-  "section": "1.3 物质的量浓度",
-  "pages": "0-0",
-  "figures": [
-    "图: 加热曲线与相变相关图示"
+  "subject": "physics",
+  "chapter": "热学基础",
+  "section": "热传递与加热过程",
+  "page": 28,
+  "figure": "fig1.8",
+  "quote": "比热容是表征物质热惯性的物理量。热传递有传导、对流、辐射三种方式。物体加热时温度升高，同时向环境散热，当加热功率等于散热功率时达到热平衡。",
+  "chapterTitle": "第一章 热学基础",
+  "sectionTitle": "第三节 热传递与热平衡",
+  "formulas": [
+    "Q = cmΔT (比热容公式)",
+    "Q = mL (相变潜热)",
+    "q = -kA(dT/dx) (傅里叶传导定律)",
+    "q = hA(T_s - T_f) (牛顿冷却定律)",
+    "P = εσA(T⁴ - T₀⁴) (辐射热功率)"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 加热曲线平台期识别熔沸点、摩尔焓计算、相图读图",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "比热容测量(混合法)",
+    "冰水混合物熔化曲线",
+    "牛顿冷却定律验证",
+    "不同材料导热对比"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "比热容与热容混淆",
+    "相变过程温度不变误认为无热量吸收",
+    "三种传热方式界限不清",
+    "牛顿冷却定律适用条件忽略(小温差、强制对流)"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "比热容与潜热计算",
+    "热传递机制识别",
+    "加热冷却曲线分析",
+    "热平衡方程建立"
   ]
 }

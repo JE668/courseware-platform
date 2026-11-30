@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "plasmolysis-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于质壁分离与恢复，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "质壁分离与恢复相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "质壁分离与恢复实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "质壁分离与恢复综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "植物细胞发生质壁分离的条件是？",
+    "options": [
+      "A. 细胞内水势 < 外界水势",
+      "B. 细胞内水势 > 外界水势",
+      "C. 细胞内水势 = 外界水势",
+      "D. 细胞内溶质浓度 < 外界"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "质壁分离水势条件",
+    "id": "plasmolysis-step-q1"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么成熟植物细胞吸水不破裂而动物细胞会？",
+    "options": [],
+    "answer": "植物细胞有细胞壁提供壁压阻抗膨胀，建立膨压平衡；动物细胞无细胞壁",
+    "difficulty": "medium",
+    "knowledgePoint": "动植物渗透差异",
+    "id": "plasmolysis-step-q2"
+  },
+  {
+    "type": "calculation",
+    "stem": "0.3mol/L 蔗糖溶液(25℃)水势约？(Ψs=-iCRT, i=1, R=0.00831, T=298)",
+    "options": [],
+    "answer": "Ψs = -1×0.3×0.00831×298 ≈ -0.74MPa",
+    "difficulty": "easy",
+    "knowledgePoint": "溶质势计算",
+    "id": "plasmolysis-step-q3"
+  }
+]

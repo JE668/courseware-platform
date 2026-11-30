@@ -1,79 +1,110 @@
 [
   {
-    "key": "boundaryType",
-    "label": "板块边界类型",
-    "unit": "",
-    "min": 1,
-    "max": 3,
-    "step": 1,
-    "default": 1,
-    "affects": ["motionVector", "landform", "seismicity", "volcanism"],
-    "textbookRef": "p56-fig4.1"
-  },
-  {
-    "key": "spreadingRate",
-    "label": "张裂/扩张速率",
-    "unit": "cm/yr",
-    "min": 1,
-    "max": 15,
-    "step": 0.5,
-    "default": 3,
-    "affects": ["ridgeMorphology", "crustalThickness", "heatFlow"],
-    "textbookRef": "p57-fig4.2"
-  },
-  {
-    "key": "convergenceAngle",
-    "label": "汇聚角度",
-    "unit": "°",
-    "min": 0,
-    "max": 90,
-    "step": 5,
-    "default": 90,
-    "affects": ["subductionStyle", "orogenyType", "arcVolcanism"],
-    "textbookRef": "p58-fig4.3"
-  },
-  {
-    "key": "timeMyr",
-    "label": "演化时间",
-    "unit": "Myr",
-    "min": 0,
-    "max": 200,
-    "step": 1,
-    "default": 50,
-    "affects": ["platePosition", "oceanBasinWidth", "mountainHeight"],
-    "textbookRef": "p59-fig4.4"
-  },
-  {
-    "key": "eulerPoleLat",
+    "key": "poleLat",
     "label": "欧拉极纬度",
     "unit": "°",
     "min": -90,
     "max": 90,
     "step": 1,
-    "default": 0,
-    "affects": ["rotationAxis", "velocityField"],
-    "textbookRef": "p55-fig3.5"
+    "default": 30,
+    "affects": [
+      "angularVelocity",
+      "boundaryType"
+    ],
+    "textbookRef": "p203-fig9.1"
   },
   {
-    "key": "eulerPoleLon",
+    "key": "poleLon",
     "label": "欧拉极经度",
     "unit": "°",
     "min": -180,
     "max": 180,
     "step": 1,
-    "default": 0,
-    "affects": ["rotationAxis", "velocityField"],
-    "textbookRef": "p55-fig3.5"
+    "default": 120,
+    "affects": [
+      "angularVelocity"
+    ],
+    "textbookRef": "p203-fig9.1"
   },
   {
-    "key": "angularVelocity",
+    "key": "angularSpeed",
     "label": "角速度",
-    "unit": "°/Myr",
+    "unit": "°/Ma",
     "min": 0.1,
-    "max": 2,
+    "max": 5,
     "step": 0.1,
-    "default": 0.5,
-    "affects": ["linearVelocity", "boundaryType"],
-    "textbookRef": "p55-fig3.5"
+    "default": 1,
+    "affects": [
+      "linearVelocity"
+    ],
+    "textbookRef": "p204-fig9.2"
+  },
+  {
+    "key": "pointLat",
+    "label": "观测点纬度",
+    "unit": "°",
+    "min": -90,
+    "max": 90,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "linearVelocity"
+    ],
+    "textbookRef": "p204-fig9.2"
+  },
+  {
+    "key": "pointLon",
+    "label": "观测点经度",
+    "unit": "°",
+    "min": -180,
+    "max": 180,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "linearVelocity"
+    ],
+    "textbookRef": "p204-fig9.2"
+  },
+  {
+    "key": "plateAge",
+    "label": "板块年龄",
+    "unit": "Ma",
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "default": 50,
+    "affects": [
+      "thickness",
+      "heatFlow"
+    ],
+    "textbookRef": "p203-fig9.1"
+  },
+  {
+    "key": "spreadingRate",
+    "label": "扩张速率",
+    "unit": "cm/yr",
+    "min": 1,
+    "max": 20,
+    "step": 0.5,
+    "default": 5,
+    "affects": [
+      "ridgeTopography",
+      "magmaticActivity"
+    ],
+    "textbookRef": "p204-fig9.2"
+  },
+  {
+    "key": "subductionAngle",
+    "label": "俯冲角度",
+    "unit": "°",
+    "min": 20,
+    "max": 90,
+    "step": 5,
+    "default": 45,
+    "affects": [
+      "arcDistance",
+      "earthquakeDepth"
+    ],
+    "textbookRef": "p205-fig9.3"
   }
 ]

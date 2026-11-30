@@ -26,6 +26,10 @@
       "types": "./dist/zod/index.d.ts",
       "import": "./dist/zod/index.js"
     },
+    "./sim-core": {
+      "types": "./dist/sim-core/index.d.ts",
+      "import": "./dist/sim-core/index.js"
+    },
     "./types": {
       "types": "./dist/types/index.d.ts",
       "import": "./dist/types/index.js"

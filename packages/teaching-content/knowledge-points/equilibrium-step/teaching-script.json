@@ -3,51 +3,156 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "展示：工业合成氨、硫酸接触法、可乐瓶开盖气体逸出、血液氧合血红蛋白。核心问题：反应能否完全进行？什么条件下反应"停下"？如何让生成物更多？",
+      "content": "展示：工业合成氨、硫酸接触法、可逆反应动态平衡。核心问题：反应到底进行到什么程度？如何让生成物更多？",
       "duration": 3,
-      "params": { "temperature": 298, "pressure": 1, "initialConcA": 2, "initialConcB": 0, "deltaH": -92, "stoichA": 1, "stoichB": 1, "stoichC": 2 }
+      "params": {
+        "temperature": 298,
+        "pressure": 1,
+        "initialA": 2,
+        "initialB": 1,
+        "volume": 1,
+        "inertGas": 0
+      }
     },
     {
       "step": 2,
-      "title": "可逆反应与化学平衡建立",
-      "content": "演示：正逆反应速率变化曲线，v正↓、v逆↑，直至 v正=v逆。特征：宏观性质不变、微观不停止、正逆速率相等、需可逆反应、特定条件下。对比：不可逆反应(生成沉淀/气体/水/弱电解质) vs 可逆反应。",
-      "duration": 10,
-      "params": { "temperature": 298, "pressure": 1, "initialConcA": 2, "initialConcB": 0, "deltaH": -92, "stoichA": 1, "stoichB": 1, "stoichC": 2 }
+      "title": "化学平衡状态判断",
+      "content": "正逆反应速率相等 v(正)=v(逆)；浓度/压强/颜色不再变化；ΔG=0。宏观不变、微观激烈。",
+      "duration": 8,
+      "params": {
+        "temperature": 298,
+        "pressure": 1,
+        "initialA": 2,
+        "initialB": 1,
+        "volume": 1,
+        "inertGas": 0
+      }
     },
     {
       "step": 3,
-      "title": "平衡常数 Kc/Kp 与反应商 Qc",
-      "content": "推导：Kc = [C]^c[D]^d/[A]^a[B]^b(纯液/固体不写)。Kp = Kc(RT)^Δn(g)。性质：仅与温度有关、与初始浓度/压强/催化剂无关。引入 Qc：Qc<Kc→正移，Qc>Kc→逆移，Qc=Kc→平衡。演示：改变初始浓度，观察 Qc→Kc 过程。",
+      "title": "平衡常数 Kc、Kp",
+      "content": "仅与温度有关！Kc = [C]ᶜ[D]ᵈ/[A]ᵃ[B]ᵇ，纯固液不写。Kp = Kc(RT)^Δn。反应商 Q 判断方向。",
       "duration": 12,
-      "params": { "temperature": 298, "pressure": 1, "initialConcA": 2, "initialConcB": 0, "deltaH": -92, "stoichA": 1, "stoichB": 1, "stoichC": 2 }
+      "params": {
+        "temperature": 298,
+        "pressure": 1,
+        "initialA": 2,
+        "initialB": 1,
+        "volume": 1,
+        "inertGas": 0
+      }
     },
     {
       "step": 4,
-      "title": "勒夏特列原理：条件改变与平衡移动",
-      "content": "四因素：(1) 浓度：增大反应物→正移，增大生成物→逆移(Kc不变)；(2) 温度：升温→吸热方向移动(Kc改变)，放热逆移、吸热正移；(3) 压强(气体)：增压→气体摩尔数少方向移动(Kc不变)；(4) 催化剂：正逆同加快，不移动、缩短达时。交互演示所有因素。",
-      "duration": 15,
-      "params": { "temperature": 298, "pressure": 1, "initialConcA": 2, "initialConcB": 0, "deltaH": -92, "stoichA": 1, "stoichB": 1, "stoichC": 2 }
+      "title": "勒夏特列原理——浓度/压强/体积",
+      "content": "加反应物→正向；增压/减容→气体摩尔数少方向；定容加惰性气体→不移动；定压加惰性气体→气体摩尔数多方向。",
+      "duration": 12,
+      "params": {
+        "temperature": 298,
+        "pressure": 1,
+        "initialA": 3,
+        "initialB": 1,
+        "volume": 1,
+        "inertGas": 0
+      }
     },
     {
       "step": 5,
-      "title": "工业合成氨：条件优化权衡",
-      "content": "N₂+3H₂⇌2NH₃ ΔH=-92kJ/mol。低温有利平衡(放热)但速率慢→适中温度 400-500℃；增压有利平衡(4→2 摩尔)但设备贵→15-25 MPa；Fe催化剂加速达平衡；循环流程回收未反应原料。演示：调节 T、p，观察转化率与速率的权衡。",
+      "title": "温度对平衡的影响",
+      "content": "吸热反应 ΔH>0：升温 K 增大、正向；放热反应 ΔH<0：升温 K 减小、逆向。工业合成氨：中温折中（速率与平衡）。",
       "duration": 10,
-      "params": { "temperature": 673, "pressure": 200, "initialConcA": 2, "initialConcB": 0, "deltaH": -92, "stoichA": 1, "stoichB": 3, "stoichC": 2 }
+      "params": {
+        "temperature": 400,
+        "pressure": 1,
+        "initialA": 2,
+        "initialB": 1,
+        "volume": 1,
+        "inertGas": 0
+      }
     },
     {
       "step": 6,
-      "title": "同类平衡转化率比较与图像判读",
-      "content": "同类平衡：温度相同、物质量之比相同。比较转化率：定压比初始总物质量、定容比初始浓度。图像判读：浓度-时间图(水平=平衡)、转化率-T/p图、K-T图(斜率定ΔH符号)。演示：读图判断正逆反应热效应。",
+      "title": "催化剂作用",
+      "content": "同等降低 Ea，加快达平衡速度，不改变 K、平衡组成。工业：Fe(合成氨)、V₂O₅(接触法)。",
       "duration": 8,
-      "params": { "temperature": 298, "pressure": 1, "initialConcA": 2, "initialConcB": 0, "deltaH": -92, "stoichA": 1, "stoichB": 1, "stoichC": 2 }
+      "params": {
+        "temperature": 298,
+        "pressure": 1,
+        "initialA": 2,
+        "initialB": 1,
+        "volume": 1,
+        "inertGas": 0
+      }
     },
     {
       "step": 7,
-      "title": "课堂小结",
-      "content": "核心：平衡是动态的、可控的。三大工具：Kc 定量、Qc 定向、勒夏特列定性。考点：平衡判断、常数计算、移动预测、图像分析、工业优化。布置：对比合成氨/硫酸/甲醇合成条件异同。",
+      "title": "综合应用：氨合成/硫酸工业优化",
+      "content": "N₂+3H₂⇌2NH₃：高压、中温(400-500℃)、Fe催化剂、过量 N₂、循环流程。2SO₂+O₂⇌2SO₃：V₂O₅、适温、过量 O₂、多级吸收。",
+      "duration": 12,
+      "params": {
+        "temperature": 673,
+        "pressure": 10,
+        "initialA": 1,
+        "initialB": 3,
+        "volume": 0.5,
+        "inertGas": 0
+      }
+    },
+    {
+      "step": 8,
+      "title": "改变浓度对平衡影响",
+      "content": "增加反应物浓度，平衡正向移动",
       "duration": 5,
-      "params": { "temperature": 298, "pressure": 1, "initialConcA": 2, "initialConcB": 0, "deltaH": -92, "stoichA": 1, "stoichB": 1, "stoichC": 2 }
+      "params": {
+        "temperature": 298,
+        "pressure": 1,
+        "initialA": 3,
+        "initialB": 1,
+        "volume": 1,
+        "inertGas": 0
+      }
+    },
+    {
+      "step": 9,
+      "title": "改变压强/体积影响",
+      "content": "气相反应减小体积，平衡向气体摩尔数少方向移动",
+      "duration": 5,
+      "params": {
+        "temperature": 298,
+        "pressure": 5,
+        "initialA": 2,
+        "initialB": 1,
+        "volume": 0.5,
+        "inertGas": 0
+      }
+    },
+    {
+      "step": 10,
+      "title": "惰性气体作用对比",
+      "content": "定压加惰性气体 vs 定容加惰性气体",
+      "duration": 5,
+      "params": {
+        "temperature": 298,
+        "pressure": 1,
+        "initialA": 2,
+        "initialB": 1,
+        "volume": 1,
+        "inertGas": 2
+      }
+    },
+    {
+      "step": 11,
+      "title": "温度对平衡常数影响",
+      "content": "吸热反应升温 K 增大，放热反应升温 K 减小",
+      "duration": 5,
+      "params": {
+        "temperature": 400,
+        "pressure": 1,
+        "initialA": 2,
+        "initialB": 1,
+        "volume": 1,
+        "inertGas": 0
+      }
     }
   ]
 }

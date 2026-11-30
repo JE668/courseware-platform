@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "哈伯法合成氨动力学现象演示，提出核心问题",
+      "content": "展示：合成氨工艺流程、粮食产量与氮肥关系、哈伯获诺贝尔奖、全球年产 1.5 亿吨。核心问题：N₂ 如何在温和条件下固定？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "temperature": 500,
+        "pressure": 20,
+        "catalyst": 0,
+        "h2n2Ratio": 3
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立哈伯法合成氨动力学核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "反应热力学与平衡",
+      "content": "N₂ + 3H₂ ⇌ 2NH₃ ΔH = -92.4 kJ/mol(放热)。低温有利平衡、高压有利平衡(气体摩尔数减少)。工业折中：500℃、20-30MPa、Fe 催化剂。",
+      "duration": 12,
+      "params": {
+        "temperature": 500,
+        "pressure": 20,
+        "catalyst": 0,
+        "h2n2Ratio": 3
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
-      "duration": 12,
-      "params": {}
+      "title": "催化剂与反应动力学",
+      "content": "Fe 基催化剂(Al₂O₃/K₂O/CaO 促进剂) → 降低活化能、提高速率。Ru 基新催化剂 → 更低温压。催化剂不改变平衡、只加速达成。",
+      "duration": 10,
+      "params": {
+        "temperature": 450,
+        "pressure": 20,
+        "catalyst": 1,
+        "h2n2Ratio": 3
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "工艺流程与循环",
+      "content": "合成气制备(天然气转化/变换/脱硫/脱碳/甲烷化) → 压缩 → 合成塔 → 冷凝分离 NH₃ → 未反应气循环 → 再压缩。单程转化率 15-25%，靠循环提高总转化。",
+      "duration": 12,
+      "params": {
+        "temperature": 500,
+        "pressure": 25,
+        "catalyst": 0,
+        "h2n2Ratio": 3
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "副产与环保",
+      "content": "CO₂ 制尿素/干冰/碳酸饮料；废水氨氮回收；尾气脱硝；节能降耗(余热回收/工艺强化/新催化剂)。绿色氨：电解水制 H₂ + 空气分离 N₂。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "temperature": 500,
+        "pressure": 20,
+        "catalyst": 0,
+        "h2n2Ratio": 3
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：勒夏特列原理指导条件选择、催化剂作用、循环流程设计、氮肥工业意义、绿色化趋势。经典题：平衡移动判断、转化率计算、流程图分析。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "temperature": 500,
+        "pressure": 20,
+        "catalyst": 0,
+        "h2n2Ratio": 3
+      }
     }
   ]
 }

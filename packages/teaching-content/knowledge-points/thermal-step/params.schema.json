@@ -1,105 +1,60 @@
-{
-  "id": "thermal-step",
-  "subject": "biology",
-  "grade": 2,
-  "semester": 1,
-  "chapter": "第4章 生物体内能量转换",
-  "section": "4.2 细胞呼吸",
-  "name": "细胞呼吸三阶段",
-  "description": "糖酵解/丙酮酸氧化/三羧酸循环/氧化磷酸化、ATP产量核算、呼吸商",
-  "parameters": [
-    {
-      "key": "param1",
-      "label": "参数1",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output1"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "biology",
-        "semester": 1,
-        "chapter": "第4章 生物体内能量转换",
-        "section": "4.2 细胞呼吸",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param2",
-      "label": "参数2",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output2"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "biology",
-        "semester": 1,
-        "chapter": "第4章 生物体内能量转换",
-        "section": "4.2 细胞呼吸",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param3",
-      "label": "参数3",
-      "unit": "单位",
-      "type": "select",
-      "options": [
-        {
-          "value": "opt1",
-          "label": "选项1"
-        },
-        {
-          "value": "opt2",
-          "label": "选项2"
-        }
-      ],
-      "default": "opt1",
-      "affects": [
-        "mode"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "biology",
-        "semester": 1,
-        "chapter": "第4章 生物体内能量转换",
-        "section": "4.2 细胞呼吸",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "temperature",
+    "label": "温度",
+    "unit": "°C",
+    "min": -50,
+    "max": 200,
+    "step": 1,
+    "default": 20,
+    "affects": [
+      "expansion",
+      "conductivity",
+      "phaseState"
+    ],
+    "textbookRef": "p24-fig1.6"
+  },
+  {
+    "key": "material",
+    "label": "材料类型",
+    "unit": "",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "thermalExpansion",
+      "specificHeat",
+      "conductivity"
+    ],
+    "textbookRef": "p25-fig1.7"
+  },
+  {
+    "key": "heatInput",
+    "label": "热输入",
+    "unit": "J",
+    "min": 100,
+    "max": 100000,
+    "step": 100,
+    "default": 5000,
+    "affects": [
+      "temperatureRise",
+      "phaseChange"
+    ],
+    "textbookRef": "p25-fig1.7"
+  },
+  {
+    "key": "constraint",
+    "label": "约束条件",
+    "unit": "",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "thermalStress",
+      "deformation"
+    ],
+    "textbookRef": "p26-fig1.8"
+  }
+]

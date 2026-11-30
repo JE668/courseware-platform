@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "soil-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于土壤形成与肥力，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "土壤形成与肥力相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "土壤形成与肥力实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "土壤形成与肥力综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "土壤剖面中淀积层是？",
+    "options": [
+      "A. O层",
+      "B. A层",
+      "C. B层",
+      "D. C层"
+    ],
+    "answer": "C",
+    "difficulty": 2,
+    "knowledgePoint": "土壤剖面层状结构",
+    "id": "soil-step-q1"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么红壤贫瘠需施石灰？",
+    "options": [],
+    "answer": "湿热强淋溶、酸性强(pH<5)、Al/Fe 氧化物富集、P 固定严重、CEC 低，施石灰调 pH、沉淀 Al³⁺、改善结构",
+    "difficulty": "medium",
+    "knowledgePoint": "红壤性质与改良",
+    "id": "soil-step-q2"
+  },
+  {
+    "type": "calculation",
+    "stem": "某土壤 CEC=20 cmol/kg，Ca²⁺ 占 60%，Mg²⁺ 占 20%，K⁺ 占 5%，H⁺ 占多少？",
+    "options": [],
+    "answer": "H⁺ = 100% - 60% - 20% - 5% = 15% → 饱和度 85%",
+    "difficulty": "easy",
+    "knowledgePoint": "碱性饱和度计算",
+    "id": "soil-step-q3"
+  }
+]

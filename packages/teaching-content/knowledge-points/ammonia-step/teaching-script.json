@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "合成氨工业优化现象演示，提出核心问题",
+      "content": "展示：合成氨工业流程、化肥生产、诺贝尔奖哈伯-博施法。核心问题：如何让可逆反应产物最大化？工业如何平衡？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "temperature": 450,
+        "pressure": 200,
+        "ratio": 3,
+        "catalyst": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立合成氨工业优化核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "反应原理与热力学",
+      "content": "N₂+3H₂⇌2NH₃ ΔH=-92kJ/mol。放热、体积缩小。勒夏特列：低温、高压、过量原料、移走产物。",
+      "duration": 12,
+      "params": {
+        "temperature": 450,
+        "pressure": 200,
+        "ratio": 3,
+        "catalyst": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "动力学与催化剂",
+      "content": "三键难断，需催化剂。Fe基催化剂(K₂O/Al₂O₃助剂)降 Ea。Ru基更高效但贵。催化剂寿命、中毒(S/P/As/Cl)防治。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "temperature": 450,
+        "pressure": 200,
+        "ratio": 3,
+        "catalyst": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "工艺条件优化",
+      "content": "温度：400-500℃(速率与平衡折中)；压力：150-300atm(设备成本)；氮氢比 3:1(理论)实为 3.5-4:1；循环流程提高转化率。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "temperature": 450,
+        "pressure": 200,
+        "ratio": 3.5,
+        "catalyst": 0
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "净化与分离",
+      "content": "原料气脱硫、脱碳、变换、甲烷化。产物 NH₃ 冷凝分离，尾气循环。能量集成：反应热产蒸汽驱动压缩机。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "temperature": 450,
+        "pressure": 200,
+        "ratio": 3,
+        "catalyst": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：勒夏特列综合应用、工业妥协条件、流程循环、催化剂作用。经典题：转化率计算、条件优化、催化剂中毒。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "temperature": 450,
+        "pressure": 200,
+        "ratio": 3,
+        "catalyst": 0
+      }
     }
   ]
 }

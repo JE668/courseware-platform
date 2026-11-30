@@ -1,105 +1,61 @@
-{
-  "id": "haber-step",
-  "subject": "chemistry",
-  "grade": 2,
-  "semester": 1,
-  "chapter": "第2章 化学反应速率与化学平衡",
-  "section": "2.3 合成氨工业",
-  "name": "哈伯法合成氨动力学",
-  "description": "N₂+3H₂⇌2NH₃ 速率方程、铁催化剂机理、工业条件优化(高压/中温/循环)",
-  "parameters": [
-    {
-      "key": "param1",
-      "label": "参数1",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output1"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "chemistry",
-        "semester": 1,
-        "chapter": "第2章 化学反应速率与化学平衡",
-        "section": "2.3 合成氨工业",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param2",
-      "label": "参数2",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output2"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "chemistry",
-        "semester": 1,
-        "chapter": "第2章 化学反应速率与化学平衡",
-        "section": "2.3 合成氨工业",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param3",
-      "label": "参数3",
-      "unit": "单位",
-      "type": "select",
-      "options": [
-        {
-          "value": "opt1",
-          "label": "选项1"
-        },
-        {
-          "value": "opt2",
-          "label": "选项2"
-        }
-      ],
-      "default": "opt1",
-      "affects": [
-        "mode"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "chemistry",
-        "semester": 1,
-        "chapter": "第2章 化学反应速率与化学平衡",
-        "section": "2.3 合成氨工业",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "temperature",
+    "label": "反应温度",
+    "unit": "°C",
+    "min": 300,
+    "max": 600,
+    "step": 10,
+    "default": 500,
+    "affects": [
+      "equilibrium",
+      "rate",
+      "conversion"
+    ],
+    "textbookRef": "p116-fig4.28"
+  },
+  {
+    "key": "pressure",
+    "label": "反应压力",
+    "unit": "MPa",
+    "min": 5,
+    "max": 30,
+    "step": 1,
+    "default": 20,
+    "affects": [
+      "equilibrium",
+      "conversion",
+      "equipmentCost"
+    ],
+    "textbookRef": "p117-fig4.29"
+  },
+  {
+    "key": "catalyst",
+    "label": "催化剂类型",
+    "unit": "",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "rate",
+      "selectivity",
+      "lifetime"
+    ],
+    "textbookRef": "p117-fig4.29"
+  },
+  {
+    "key": "h2n2Ratio",
+    "label": "H₂:N₂ 摩尔比",
+    "unit": "",
+    "min": 2,
+    "max": 4,
+    "step": 0.1,
+    "default": 3,
+    "affects": [
+      "conversion",
+      "unreactedRecycle"
+    ],
+    "textbookRef": "p118-fig4.30"
+  }
+]

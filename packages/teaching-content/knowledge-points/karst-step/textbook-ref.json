@@ -1,41 +1,38 @@
 {
-  "knowledgePointId": "karst-step",
-  "subject": "geography",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 10,
   "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 地理 必修 1",
-  "chapter": "第3章 地表形态",
-  "section": "3.1 喀斯特地貌",
-  "pages": "0-0",
-  "figures": [
-    "图: 喀斯特地貌发育相关图示"
+  "subject": "geography",
+  "chapter": "地表形态的形成",
+  "section": "喀斯特地貌",
+  "page": 38,
+  "figure": "fig2.4",
+  "quote": "喀斯特地貌是指以石灰岩、白云岩等可溶性岩石为主，在水的溶蚀和侵蚀作用下形成的地貌。岩溶作用是喀斯特地貌形成的内动力，流水侵蚀是外动力。",
+  "chapterTitle": "第二章 地表形态的形成",
+  "sectionTitle": "第二节 喀斯特地貌",
+  "formulas": [
+    "CaCO₃ + H₂O + CO₂ ⇌ Ca²⁺ + 2HCO₃⁻ (溶解)",
+    "Ca²⁺ + 2HCO₃⁻ → CaCO₃↓ + H₂O + CO₂↑ (沉淀)",
+    "渗透深度 = 降水 - 蒸发 - 径流",
+    "喀斯特水位波动大、水质硬度高"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 石灰岩溶蚀/CO₂+H₂O碳酸化、峰林/峰丛/漏斗/石笋、地下河/溶洞系统",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "石灰岩溶蚀实验(通 CO₂/加热)",
+    "钟乳石生长模拟",
+    "喀斯特地貌模型制作",
+    "地下水水质硬度测定"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "溶解/沉淀条件判断反向",
+    "地上地下地貌对应关系不清",
+    "喀斯特与风化/冰蚀地貌混淆",
+    "石漠化成因单一归因"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "岩溶作用化学原理",
+    "地面/地下喀斯特地貌类型",
+    "喀斯特水文特征",
+    "岩石溶蚀塌陷与石漠化",
+    "喀斯特资源利用"
   ]
 }

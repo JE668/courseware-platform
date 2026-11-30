@@ -3,88 +3,82 @@
     "key": "temperature",
     "label": "温度",
     "unit": "K",
-    "min": 273,
-    "max": 800,
-    "step": 10,
+    "min": 200,
+    "max": 600,
+    "step": 1,
     "default": 298,
-    "affects": ["Kc", "Kp", "conversion", "direction"],
-    "textbookRef": "p52-fig3.1"
+    "affects": [
+      "Kc",
+      "rate"
+    ],
+    "textbookRef": "p50-fig2.3"
   },
   {
     "key": "pressure",
     "label": "压强",
     "unit": "atm",
     "min": 0.1,
-    "max": 100,
+    "max": 10,
     "step": 0.1,
     "default": 1,
-    "affects": ["Kp", "conversion", "partialPressure"],
-    "textbookRef": "p53-fig3.2"
-  },
-  {
-    "key": "initialConcA",
-    "label": "A 初始浓度",
-    "unit": "mol/L",
-    "min": 0.1,
-    "max": 5,
-    "step": 0.1,
-    "default": 2,
-    "affects": ["equilibriumConc", "conversion", "Qc"],
+    "affects": [
+      "concentrations",
+      "Kp"
+    ],
     "textbookRef": "p51-fig2.4"
   },
   {
-    "key": "initialConcB",
-    "label": "B 初始浓度",
+    "key": "initialA",
+    "label": "A初始浓度",
     "unit": "mol/L",
+    "min": 0.1,
+    "max": 10,
+    "step": 0.1,
+    "default": 2,
+    "affects": [
+      "equilibriumA",
+      "equilibriumB"
+    ],
+    "textbookRef": "p50-fig2.3"
+  },
+  {
+    "key": "initialB",
+    "label": "B初始浓度",
+    "unit": "mol/L",
+    "min": 0.1,
+    "max": 10,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "equilibriumA",
+      "equilibriumB"
+    ],
+    "textbookRef": "p50-fig2.3"
+  },
+  {
+    "key": "volume",
+    "label": "容器体积",
+    "unit": "L",
+    "min": 0.1,
+    "max": 10,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "equilibriumConcentrations"
+    ],
+    "textbookRef": "p51-fig2.4"
+  },
+  {
+    "key": "inertGas",
+    "label": "惰性气体分压",
+    "unit": "atm",
     "min": 0,
     "max": 5,
     "step": 0.1,
     "default": 0,
-    "affects": ["equilibriumConc", "conversion", "Qc"],
-    "textbookRef": "p51-fig2.4"
-  },
-  {
-    "key": "deltaH",
-    "label": "反应焓 ΔH",
-    "unit": "kJ/mol",
-    "min": -200,
-    "max": 200,
-    "step": 10,
-    "default": -92,
-    "affects": ["Kc_T_dependence", "LeChatelier_T"],
-    "textbookRef": "p54-fig3.3"
-  },
-  {
-    "key": "stoichA",
-    "label": "A 化学计量数",
-    "unit": "",
-    "min": 1,
-    "max": 3,
-    "step": 1,
-    "default": 1,
-    "affects": ["Kc_expression", "conversion_definition"],
-    "textbookRef": "p50-fig2.3"
-  },
-  {
-    "key": "stoichB",
-    "label": "B 化学计量数",
-    "unit": "",
-    "min": 1,
-    "max": 3,
-    "step": 1,
-    "default": 1,
-    "affects": ["Kc_expression", "conversion_definition"],
-    "textbookRef": "p50-fig2.3"
-  },
-  {
-    "key": "stoichC",
-    "label": "C 化学计量数",
-    "unit": "",
-    "min": 1,
-    "max": 3,
-    "step": 1,
-    "default": 1,
-    "affects": ["Kc_expression", "conversion_definition"],
-    "textbookRef": "p50-fig2.3"
+    "affects": [
+      "equilibriumShift"
+    ],
+    "textbookRef": "p52-fig2.5"
   }
 ]

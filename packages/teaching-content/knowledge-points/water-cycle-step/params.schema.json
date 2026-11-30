@@ -1,57 +1,62 @@
 [
   {
-    "key": "evaporationRate",
-    "label": "蒸发速率",
-    "unit": "mm/d",
-    "min": 0,
-    "max": 20,
-    "step": 0.5,
-    "default": 5,
-    "affects": ["waterVapor", "latentHeat", "humidity"],
-    "textbookRef": "p68-fig5.1"
+    "key": "evaporation",
+    "label": "蒸发量",
+    "unit": "mm/yr",
+    "min": 200,
+    "max": 2000,
+    "step": 50,
+    "default": 1000,
+    "affects": [
+      "waterVapor",
+      "latentHeat",
+      "cooling"
+    ],
+    "textbookRef": "p32-fig2.2"
   },
   {
-    "key": "precipitationRate",
-    "label": "降水速率",
-    "unit": "mm/d",
-    "min": 0,
-    "max": 50,
-    "step": 1,
-    "default": 5,
-    "affects": ["runoff", "infiltration", "soilMoisture"],
-    "textbookRef": "p69-fig5.2"
+    "key": "precipitation",
+    "label": "降水量",
+    "unit": "mm/yr",
+    "min": 100,
+    "max": 3000,
+    "step": 50,
+    "default": 1000,
+    "affects": [
+      "runoff",
+      "recharge",
+      "floodRisk"
+    ],
+    "textbookRef": "p33-fig2.3"
   },
   {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": -20,
-    "max": 40,
-    "step": 1,
-    "default": 20,
-    "affects": ["evaporationRate", "saturationVaporPressure", "phaseChange"],
-    "textbookRef": "p68-fig5.1"
-  },
-  {
-    "key": "landCover",
-    "label": "下垫面类型",
+    "key": "runoffCoeff",
+    "label": "径流系数",
     "unit": "",
-    "min": 1,
-    "max": 5,
-    "step": 1,
-    "default": 1,
-    "affects": ["infiltration", "runoff", "evapotranspiration"],
-    "textbookRef": "p70-fig5.3"
+    "min": 0.1,
+    "max": 0.9,
+    "step": 0.05,
+    "default": 0.3,
+    "affects": [
+      "surfaceRunoff",
+      "groundwaterRecharge",
+      "soilErosion"
+    ],
+    "textbookRef": "p34-fig2.4"
   },
   {
-    "key": "timeDays",
-    "label": "模拟天数",
-    "unit": "d",
-    "min": 1,
-    "max": 365,
+    "key": "landUse",
+    "label": "土地利用类型",
+    "unit": "",
+    "min": 0,
+    "max": 4,
     "step": 1,
-    "default": 30,
-    "affects": ["waterStorage", "cumulativeFlux"],
-    "textbookRef": ""
+    "default": 0,
+    "affects": [
+      "infiltration",
+      "evapotranspiration",
+      "waterQuality"
+    ],
+    "textbookRef": "p35-fig2.5"
   }
 ]

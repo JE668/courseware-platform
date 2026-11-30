@@ -1,52 +1,52 @@
-{
-  "knowledgePointId": "accel-force-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于牛顿第二定律，下列说法正确的是（ ）",
-      "options": [
-        "A. 牛顿第二定律只适用于匀加速直线运动",
-        "B. 物体的加速度方向与受到的合外力方向相反",
-        "C. 牛顿第二定律是瞬时定律，适用于合外力变化的情况",
-        "D. 质量一定时，加速度与合外力成反比"
-      ],
-      "answer": "C",
-      "explanation": "牛顿第二定律是瞬时定律，适用于合外力恒定或变化的情况；加速度方向与合外力方向相同；质量一定时，加速度与合外力成正比。",
-      "difficulty": 1,
-      "tags": ["概念理解", "定律适用条件"]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "一质量为 2kg 的小车在水平面上受到水平拉力 10N，摩擦力为 2N，求小车的加速度大小。",
-      "answer": "4 m/s²",
-      "explanation": "合外力 F_net = 10N - 2N = 8N，由牛顿第二定律 a = F_net/m = 8N/2kg = 4 m/s²。",
-      "difficulty": 2,
-      "tags": ["基础计算", "合外力分析"],
-      "steps": [
-        "受力分析：水平向受拉力 F=10N、摩擦力 f=2N",
-        "合外力：F_net = F - f = 8N",
-        "牛顿第二定律：a = F_net/m = 8/2 = 4 m/s²"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "探究加速度与力的关系实验中，为何要先调节木板倾角使小车做匀速运动？",
-      "answer": "平衡摩擦力，使小车在后续实验中仅受拉力作用(或使摩擦力恒定)，实现控制变量法。",
-      "explanation": "调节倾角使重力沿斜面分力等于摩擦力，小车匀速运动。随后水平拉力作用时，合外力仅为水平拉力，排除摩擦力干扰。这是控制变量法的关键步骤。",
-      "difficulty": 2,
-      "tags": ["实验设计", "控制变量法", "摩擦力处理"]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "如图，质量为 m=1kg 的小车在光滑水平面上，受水平恒力 F=5N 作用从静止开始运动。求：(1) 小车的加速度；(2) t=3s 时的速度；(3) 前3s 的位移。",
-      "answer": "(1) 5 m/s² (2) 15 m/s (3) 22.5 m",
-      "explanation": "(1) a = F/m = 5/1 = 5 m/s²；(2) v = at = 5×3 = 15 m/s；(3) x = 1/2 at² = 0.5×5×9 = 22.5 m。本题考查牛顿第二定律与运动学公式的结合应用。",
-      "difficulty": 3,
-      "tags": ["综合应用", "运动学结合", "基础建模"]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "物体在水平面上受水平拉力 F，若 F 大于最大静摩擦力，物体将？",
+    "options": [
+      "A. 保持静止",
+      "B. 匀速运动",
+      "C. 加速运动",
+      "D. 减速运动"
+    ],
+    "answer": "C",
+    "difficulty": 2,
+    "knowledgePoint": "静摩擦与动摩擦",
+    "id": "accel-force-step-q1"
+  },
+  {
+    "type": "calculation",
+    "stem": "5kg 物体受 30N 水平拉力，动摩擦因数 0.2，求加速度",
+    "options": [],
+    "answer": "f = μmg = 0.2×5×10 = 10N, a = (30-10)/5 = 4m/s²",
+    "difficulty": "medium",
+    "knowledgePoint": "牛二定律计算",
+    "id": "accel-force-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么说摩擦力既阻碍运动又产生运动？",
+    "options": [],
+    "answer": "阻碍相对运动趋势；汽车靠静摩擦力前进、传送带靠摩擦带动物体",
+    "difficulty": "medium",
+    "knowledgePoint": "摩擦力双重性",
+    "id": "accel-force-step-q3"
+  },
+  {
+    "type": "calculation",
+    "stem": "质量 m 物体放在倾角 θ 斜面上，静摩擦因数 μ，物体刚好不滑动，求 μ 与 θ 关系",
+    "options": [],
+    "answer": "μ = tanθ",
+    "difficulty": "medium",
+    "knowledgePoint": "斜面临界条件",
+    "id": "accel-force-step-q4"
+  },
+  {
+    "type": "comprehensive",
+    "stem": "传送带以 v 速度水平运动，物体以 u 速度轻放，动摩擦因数 μ，求物体相对传送带位移",
+    "options": [],
+    "answer": "相对加速度 a = μg，相对初速度 u，相对位移 s = u²/(2μg)，绝对位移 s' = v²/(2μg) - u²/(2μg) (视方向)",
+    "difficulty": "hard",
+    "knowledgePoint": "传送带相对位移",
+    "id": "accel-force-step-q5"
+  }
+]

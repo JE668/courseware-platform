@@ -1,48 +1,52 @@
 [
   {
     "type": "single",
-    "stem": "对于放热反应 N₂(g) + 3H₂(g) ⇌ 2NH₃(g)，升高温度，下列说法正确的是？",
+    "stem": "2SO₂(g)+O₂(g)⇌2SO₃(g) ΔH<0，升高温度，下列变化正确的是？",
     "options": [
-      "A. 平衡正移，Kc 增大",
-      "B. 平衡正移，Kc 减小",
-      "C. 平衡逆移，Kc 增大",
-      "D. 平衡逆移，Kc 减小"
-    ],
-    "answer": "D",
-    "difficulty": 2,
-    "knowledgePoint": "温度对放热反应平衡的影响",
-    "id": "equilibrium-step-q1"
-  },
-  {
-    "type": "single",
-    "stem": "反应 2SO₂(g) + O₂(g) ⇌ 2SO₃(g) ΔH < 0，在定容容器中达到平衡。若增大压强(压缩体积)，下列判断正确的是？",
-    "options": [
-      "A. 平衡正移，Kc 增大",
-      "B. 平衡正移，Kc 不变",
-      "C. 平衡逆移，Kc 减小",
-      "D. 平衡不移动，Kc 不变"
+      "A. K 增大，正向移动",
+      "B. K 减小，逆向移动",
+      "C. K 不变，逆向移动",
+      "D. K 减小，正向移动"
     ],
     "answer": "B",
     "difficulty": 2,
-    "knowledgePoint": "压强对气体平衡的影响",
-    "id": "equilibrium-step-q2"
+    "knowledgePoint": "温度对放热反应平衡影响",
+    "id": "equilibrium-step-q1"
   },
   {
     "type": "calculation",
-    "stem": "2mol A 与 1mol B 在 2L 定容容器中反应：A(g) + B(g) ⇌ 2C(g)。平衡时测得 C 浓度为 0.5 mol/L。求：(1) A、B 平衡浓度；(2) 平衡转化率；(3) Kc。",
+    "stem": "H₂(g)+I₂(g)⇌2HI(g)，平衡时 c(H₂)=0.2, c(I₂)=0.2, c(HI)=0.6，求 Kc",
     "options": [],
-    "answer": "(1) 反应量表：A 消耗 0.5，B 消耗 0.25，C 生成 0.5。平衡：[A]=0.5, [B]=0.25, [C]=0.5 mol/L；(2) A 转化率 = 0.5/1 = 50%；(3) Kc = [C]²/([A][B]) = 0.5²/(0.5×0.25) = 2",
-    "difficulty": 3,
+    "answer": "Kc = [HI]²/([H₂][I₂]) = 0.6²/(0.2×0.2) = 9",
+    "difficulty": "easy",
     "knowledgePoint": "平衡常数计算",
+    "id": "equilibrium-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么催化剂不改变化学平衡状态？",
+    "options": [],
+    "answer": "催化剂同等程度降低正逆反应活化能，加快达平衡速率，不改变ΔG和K",
+    "difficulty": "medium",
+    "knowledgePoint": "催化剂与平衡",
     "id": "equilibrium-step-q3"
   },
   {
-    "type": "experiment",
-    "stem": "实验：Fe³⁺ + SCN⁻ ⇌ [FeSCN]²⁺ 观察平衡移动。分别加入 FeCl₃、KSCN、KCl、加热/冷却，记录颜色变化，解释平衡移动方向。",
+    "type": "calculation",
+    "stem": "N₂(g)+3H₂(g)⇌2NH₃(g)，平衡时分压 p(N₂)=0.1, p(H₂)=0.3, p(NH₃)=0.6，求 Kp",
     "options": [],
-    "answer": "加 FeCl₃/SCN⁻：红色加深(正移)；加 KCl(共同离子效应不明显，主要稀释)；加热：红色加深(正移，正热反应)；冷却：红色变浅(逆移)。利用勒夏特列原理分析：增加反应物→正移；升温→吸热方向移动。",
-    "difficulty": 3,
-    "knowledgePoint": "平衡移动实验观察",
+    "answer": "Kp = p(NH₃)²/(p(N₂)·p(H₂)³) = 0.6²/(0.1×0.3³) = 0.36/0.0027 ≈ 133.3",
+    "difficulty": "medium",
+    "knowledgePoint": "Kp计算",
     "id": "equilibrium-step-q4"
+  },
+  {
+    "type": "comprehensive",
+    "stem": "N₂+3H₂⇌2NH₃ ΔH<0，如何提高氨合成转化率？",
+    "options": [],
+    "answer": "升高压强、降低温度（需催化剂）、连续分离产物、过量氮氢比",
+    "difficulty": "hard",
+    "knowledgePoint": "工业合成优化",
+    "id": "equilibrium-step-q5"
   }
 ]

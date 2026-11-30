@@ -1,28 +1,60 @@
 [
   {
-    "key": "current",
-    "label": "电流",
-    "unit": "A",
-    "min": 1000,
-    "max": 100000,
-    "step": 1000,
-    "default": 50000,
+    "key": "temperature",
+    "label": "熔点/反应温度",
+    "unit": "°C",
+    "min": 20,
+    "max": 300,
+    "step": 10,
+    "default": 98,
     "affects": [
-      "productionRate"
+      "phase",
+      "reactivity",
+      "storage"
     ],
-    "textbookRef": "p64-fig4.6"
+    "textbookRef": "p144-fig7.10"
   },
   {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": 100,
-    "max": 300,
+    "key": "medium",
+    "label": "反应介质",
+    "unit": "",
+    "min": 0,
+    "max": 3,
     "step": 1,
-    "default": 250,
+    "default": 0,
     "affects": [
-      "efficiency"
+      "reactionType",
+      "products",
+      "rate"
     ],
-    "textbookRef": "p65-fig4.7"
+    "textbookRef": "p145-fig7.11"
+  },
+  {
+    "key": "concentration",
+    "label": "溶液浓度",
+    "unit": "mol/L",
+    "min": 0.1,
+    "max": 10,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "reactionRate",
+      "heatRelease"
+    ],
+    "textbookRef": "p145-fig7.11"
+  },
+  {
+    "key": "exposure",
+    "label": "空气接触",
+    "unit": "",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "oxidation",
+      "hydroxideFormation"
+    ],
+    "textbookRef": "p146-fig7.12"
   }
 ]

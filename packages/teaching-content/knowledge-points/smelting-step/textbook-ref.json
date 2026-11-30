@@ -1,13 +1,39 @@
 {
-  "publisher": "People's Education Press",
-  "grade": 10,
-  "semester": 1,
-  "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 47,
-  "figure": "fig1.4",
-  "quote": "教材P11图5.5：Smelting Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 2,
+  "subject": "chemistry",
+  "chapter": "金属冶金",
+  "section": "常见金属冶炼",
+  "page": 124,
+  "figure": "fig5.10",
+  "quote": "金属冶金包括选矿、火法冶金、湿法冶金、电解精炼等过程。火法冶金利用高温还原，湿法冶金利用溶液浸出分离，电解精炼利用电化学提纯。不同金属根据其化学性质选择适宜的冶炼方法。",
+  "chapterTitle": "第五章 金属化学",
+  "sectionTitle": "第二节 常见金属冶炼",
+  "formulas": [
+    "浮选回收率 = (精矿金属量/原矿金属量)×100%",
+    "富集倍数 = 精矿品位/原矿品位",
+    "火法: Cu₂S + 2Cu₂O → 6Cu + SO₂↑",
+    "湿法: Cu + 2Fe³⁺ → Cu²⁺ + 2Fe²⁺(浸出)",
+    "电解: 阳极 Cu-2e⁻→Cu²⁺, 阴极 Cu²⁺+2e⁻→Cu"
+  ],
+  "experiments": [
+    "浮选实验(煤粉/硫化矿)",
+    "铜电解精炼模拟",
+    "渣样分析",
+    "湿法浸出柱实验"
+  ],
+  "commonMistakes": [
+    "火法/湿法/电解适用金属记混",
+    "浮选药剂作用对不上",
+    "电解精炼阳极泥成分(贵金属)遗漏",
+    "渣碱度与脱硫/脱磷关系不清"
+  ],
+  "examPoints": [
+    "选矿原理与药剂",
+    "火法冶金还原反应",
+    "湿法冶金浸出分离",
+    "电解精炼原理",
+    "稀贵金属冶炼特点"
+  ]
 }

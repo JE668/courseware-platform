@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "current-field-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于电场强度与电场线，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "电场强度与电场线相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "电场强度与电场线实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "电场强度与电场线综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "长螺线管内部磁感应强度公式正确的是？",
+    "options": [
+      "A. B = μ₀I/2πr",
+      "B. B = μ₀NI/2R",
+      "C. B = μ₀nI",
+      "D. B = μ₀I/4πr²"
+    ],
+    "answer": "C",
+    "difficulty": 2,
+    "knowledgePoint": "螺线管磁场公式",
+    "id": "current-field-step-q1"
+  },
+  {
+    "type": "calculation",
+    "stem": "1000 匝螺线管，长 0.5m，电流 2A，内部 B 多少？",
+    "options": [],
+    "answer": "n=1000/0.5=2000匝/m, B=4π×10⁻⁷×2000×2=5.03×10⁻³T",
+    "difficulty": "easy",
+    "knowledgePoint": "螺线管磁场计算",
+    "id": "current-field-step-q2"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么电磁铁用软铁而不用钢做铁芯？",
+    "options": [],
+    "answer": "软铁高导磁低矫顽力，通电强磁断电无磁，适合频繁通断；钢剩磁大难消磁",
+    "difficulty": "medium",
+    "knowledgePoint": "电磁铁铁芯材料选择",
+    "id": "current-field-step-q3"
+  }
+]

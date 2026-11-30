@@ -1,34 +1,34 @@
 [
   {
     "type": "single",
-    "stem": "下列关于Smelting Step的叙述正确的是",
+    "stem": "铜电解精炼阴极生成？",
     "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
+      "A. 粗铜",
+      "B. 纯铜",
+      "C. Cu₂O",
+      "D. CuO"
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
-    "knowledgePoint": "Smelting Step",
+    "knowledgePoint": "电解精炼阴极产物",
     "id": "smelting-step-q1"
   },
   {
-    "type": "calculation",
-    "stem": "已知条件A、B，求C",
+    "type": "concept",
+    "stem": "为什么浮选能分离硫化矿和脉石？",
     "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Smelting Step",
+    "answer": "捕收剂选择性吸附在硫化矿表面使其疏水，起泡剂气泡带起浮选；脉石亲水沉底",
+    "difficulty": "medium",
+    "knowledgePoint": "浮选分离原理",
     "id": "smelting-step-q2"
   },
   {
-    "type": "experiment",
-    "stem": "设计实验验证Smelting Step规律",
+    "type": "calculation",
+    "stem": "原矿品位 2%，精矿品位 25%，回收率 90%，富集倍数？",
     "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Smelting Step",
+    "answer": "富集倍数 = 25/2 = 12.5倍",
+    "difficulty": "easy",
+    "knowledgePoint": "富集倍数计算",
     "id": "smelting-step-q3"
   }
 ]

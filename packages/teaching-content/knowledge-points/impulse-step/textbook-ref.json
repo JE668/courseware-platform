@@ -1,13 +1,39 @@
 {
-  "publisher": "People's Education Press",
+  "publisher": "People Education Press",
   "grade": 10,
   "semester": 1,
   "subject": "physics",
-  "chapter": "物理必修第一册",
-  "section": "运动学",
-  "page": 51,
-  "figure": "fig6.4",
-  "quote": "教材P33图4.2：Impulse Step相关核心内容",
-  "chapterTitle": "物理必修第一册",
-  "sectionTitle": "运动学"
+  "chapter": "动量守恒定律",
+  "section": "动量与冲量",
+  "page": 22,
+  "figure": "fig1.4",
+  "quote": "动量是描述物体运动状态的物理量，冲量是力在时间内积累的效果。冲量定理：物体动量的改变量等于物体受到的冲量。在只有内力做功或外力合力为零的系统里，系统的总动量保持不变，这叫动量守恒定律。",
+  "chapterTitle": "第一章 动量守恒定律",
+  "sectionTitle": "第一节 动量与冲量",
+  "formulas": [
+    "p = mv (动量)",
+    "I = Ft = Δp (冲量定理,定力)",
+    "I = ∫F dt = Δp (变力)",
+    "动量守恒: m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'",
+    "复原系数 e = (v₂' - v₁')/(v₁ - v₂)"
+  ],
+  "experiments": [
+    "动量守恒验证(滑槽/气垫导轨)",
+    "复原系数测量",
+    "反冲运动演示",
+    "缓冲材料减震测试"
+  ],
+  "commonMistakes": [
+    "动量矢量性忽略(正负号)",
+    "冲量与功混淆(标量/矢量、时间/位移积分)",
+    "动量守恒条件判断错误(忽略外力)",
+    "完全非弹性碰撞动能损失最大但非零"
+  ],
+  "examPoints": [
+    "冲量定理与动量守恒",
+    "碰撞分类与计算",
+    "反冲运动",
+    "变力冲量(F-t图面积)",
+    "工程应用(安全设计)"
+  ]
 }

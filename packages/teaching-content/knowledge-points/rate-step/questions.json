@@ -1,48 +1,34 @@
 [
   {
     "type": "single",
-    "stem": "对于一级反应 A → B，下列说法正确的是？",
+    "stem": "升高温度加快反应速率的根本原因是？",
     "options": [
-      "A. 半衰期与初始浓度有关",
-      "B. 反应速率常数 k 的单位是 mol·L⁻¹·s⁻¹",
-      "C. 浓度-时间曲线是指数衰减曲线",
-      "D. 反应级数为 2"
+      "A. 分子运动加快碰撞频率增加",
+      "B. 活化分子数占比增加",
+      "C. 反应物浓度增加",
+      "D. 催化剂活性增强"
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
-    "knowledgePoint": "一级反应动力学",
+    "knowledgePoint": "温度影响速率本质",
     "id": "rate-step-q1"
   },
   {
-    "type": "single",
-    "stem": "某反应升高 10℃，速率常数约增大 3 倍。根据阿伦尼乌斯方程，该反应的活化能约为多少？",
-    "options": [
-      "A. 50 kJ/mol",
-      "B. 75 kJ/mol",
-      "C. 100 kJ/mol",
-      "D. 125 kJ/mol"
-    ],
-    "answer": "A",
-    "difficulty": 3,
-    "knowledgePoint": "阿伦尼乌斯方程",
+    "type": "calculation",
+    "stem": "某反应 25℃ k=0.01s⁻¹, 35℃ k=0.02s⁻¹，求 Ea？",
+    "options": [],
+    "answer": "ln(k2/k1)=Ea/R(1/T1-1/T2) → Ea=8.314×ln2/(1/298-1/308)≈52.9kJ/mol",
+    "difficulty": "medium",
+    "knowledgePoint": "阿伦尼乌斯方程求Ea",
     "id": "rate-step-q2"
   },
   {
-    "type": "calculation",
-    "stem": "一级反应 A → 产物，k = 0.02 min⁻¹，初始浓度 [A]₀ = 0.1 mol/L。求：(1) 10min 后 [A]；(2) 半衰期；(3) 反应进行 90% 所需时间。",
+    "type": "concept",
+    "stem": "为什么催化剂不改变化学平衡常数？",
     "options": [],
-    "answer": "(1) [A] = 0.1e^(-0.02×10) ≈ 0.082 mol/L；(2) t½ = ln2/k ≈ 34.7 min；(3) t = ln10/k ≈ 115 min",
-    "difficulty": 3,
-    "knowledgePoint": "一级反应计算",
+    "answer": "催化剂同等降低正逆反应活化能，加快正逆速率同倍数，平衡常数 K=k正/k逆 不变",
+    "difficulty": "medium",
+    "knowledgePoint": "催化剂不影响平衡",
     "id": "rate-step-q3"
-  },
-  {
-    "type": "experiment",
-    "stem": "设实验：用分光光度法测定乙酸乙酯碱性水解反应速率常数。简述实验原理、步骤及数据处理方法。",
-    "options": [],
-    "answer": "原理：反应物/生成物有特征吸收峰，吸光度与浓度成正比（比尔定律）。步骤：配制反应混合液，定时取样测吸光度，绘制 ln(A∞-At)-t 图，斜率为 -k。",
-    "difficulty": 4,
-    "knowledgePoint": "反应速率实验测定",
-    "id": "rate-step-q4"
   }
 ]

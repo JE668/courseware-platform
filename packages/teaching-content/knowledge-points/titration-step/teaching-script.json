@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "酸碱滴定实验操作现象演示，提出核心问题",
+      "content": "展示：酸碱中和/氧化还原/沉淀/络合滴定、医药分析/环境监测/食品检测/工艺控制。核心问题：如何精准测定未知浓度？终点与当量点差异？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "titrant": 0,
+        "analyteConc": 0.1,
+        "indicator": 0,
+        "titrationType": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立酸碱滴定实验操作核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "滴定分析基本原理",
+      "content": "标准物质/标准溶液(基准/工作)；滴定剂/被滴定物；当量点(化学计量完整) vs 终点(指示剂变色)；滴定误差 = 终点 - 当量点。滴定曲线：pH/电位/电导 vs 滴定剂体积。",
+      "duration": 12,
+      "params": {
+        "titrant": 0,
+        "analyteConc": 0.1,
+        "indicator": 0,
+        "titrationType": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "酸碱滴定与指示剂选择",
+      "content": "强酸强碱：当量点 pH=7、跃度大、指示剂宽(甲基橙/酚酞)；强酸弱碱：当量点 pH<7、选甲基橙；弱酸强碱：当量点 pH>7、选酚酞；弱酸弱碱：跃度小、难滴定。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "titrant": 0,
+        "analyteConc": 0.1,
+        "indicator": 1,
+        "titrationType": 0
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "氧化还原/沉淀/络合滴定",
+      "content": "氧化还原：高锰酸钾/重铬酸钾/碘量法(淀粉指示)；沉淀：莫尔法(铬酸钾指示)/福尔哈德法/伏尔哈德法；络合：EDTA/黑色素T/掩蔽/解离。",
+      "duration": 12,
+      "params": {
+        "titrant": 1,
+        "analyteConc": 0.05,
+        "indicator": 2,
+        "titrationType": 1
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
+      "title": "操作规范与误差控制",
+      "content": "洗涤/漂洗/移取/定容/滴定(漏尖/气泡/读数/震荡/终点判断)；平行测定/相对偏差/粗精密度/显著数字。空白实验/标准加入/内标法校正。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "titrant": 0,
+        "analyteConc": 0.1,
+        "indicator": 0,
+        "titrationType": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：四大滴定原理、指示剂选择依据、滴定曲线分析、操作规范、误差来源与控制。经典题：指示剂选择理由、滴定曲线识别、误差计算、操作步骤排序、特殊滴定(回滴/置换/竞争)。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "titrant": 0,
+        "analyteConc": 0.1,
+        "indicator": 0,
+        "titrationType": 0
+      }
     }
   ]
 }

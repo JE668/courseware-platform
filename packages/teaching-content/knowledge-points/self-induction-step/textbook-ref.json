@@ -1,41 +1,41 @@
 {
-  "knowledgePointId": "self-induction-step",
-  "subject": "physics",
-  "grade": 2,
+  "publisher": "People Education Press",
+  "grade": 10,
   "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 物理 选修必修 第三册",
-  "chapter": "第5章 电磁感应",
-  "section": "5.2 法拉第电磁感应定律",
-  "pages": "0-0",
-  "figures": [
-    "图: 自感现象与电感线圈相关图示"
+  "subject": "physics",
+  "chapter": "电磁感应",
+  "section": "自感与互感",
+  "page": 82,
+  "figure": "fig3.18",
+  "quote": "电流变化引起线圈自身磁通变化，从而在线圈中产生感应电动势，这种现象叫自感。自感电动势的方向总是阻碍引起它的电流变化(楞次定律)。自感系数 L 表示线圈自感能力的大小。",
+  "chapterTitle": "第三章 电磁感应",
+  "sectionTitle": "第三节 自感与互感",
+  "formulas": [
+    "ε_L = -L(dI/dt) (自感电动势)",
+    "L = NΦ/I (自感系数)",
+    "τ = L/R (时间常数)",
+    "接通: I = I₀(1-e^(-t/τ))",
+    "断路: I = I₀e^(-t/τ)",
+    "W = ½LI² (磁场能量)",
+    "M = N₂Φ₂₁/I₁ (互感系数)"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 自感电动势、电感 L、能量存储 W=½LI²、RL电路暂态过程",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "自感现象演示(灯泡/霓虹灯管)",
+    "RL 电路暂态过程示波器观测",
+    "变压器变压比测量",
+    "互感系数测定"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "自感电动势方向判断反(楞次定律)",
+    "时间常数 τ=L/R 记成 R/L",
+    "接通/断路瞬间电感电压记混",
+    "互感与自感概念混淆"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "自感现象与楞次定律",
+    "RL 电路暂态过程分析",
+    "电感储能计算",
+    "互感与变压器原理",
+    "自感在工程中的应用与防护"
   ]
 }

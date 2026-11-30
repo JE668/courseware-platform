@@ -1,41 +1,34 @@
 {
-  "knowledgePointId": "ball-stick-step",
-  "subject": "biology",
-  "grade": 1,
-  "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 生物学 必修 1",
-  "chapter": "第1章 细胞的分子组成",
-  "section": "1.3 核酸",
-  "pages": "0-0",
-  "figures": [
-    "图: DNA球棍模型结构相关图示"
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 2,
+  "subject": "chemistry",
+  "chapter": "分子结构与性质",
+  "section": "分子的空间结构",
+  "page": 144,
+  "figure": "fig7.1",
+  "quote": "分子的空间结构由价层电子对互斥理论(VSEPR)预测。电子对按孤对-孤对 > 孤对-键对 > 键对-键对顺序排斥，决定分子几何。",
+  "chapterTitle": "第七章 分子结构与性质",
+  "sectionTitle": "第一节 共价键与分子结构",
+  "formulas": [
+    "AXₙEₘ 标记法",
+    "sp/sp²/sp³/sp³d/sp³d² 杂化",
+    "μ = q×d"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 双螺旋结构、碱基配对A-T/G-C、反向平行、大小沟、半保留复制",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "球棍模型搭建",
+    "分子极性测定",
+    "键角测量(微波光谱)"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "电子对几何与分子几何混淆",
+    "孤对电子数数错",
+    "极性分子判断仅看极性键"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "VSEPR预测分子几何",
+    "杂化类型判断",
+    "键角大小比较",
+    "分子极性与偶极矩"
   ]
 }

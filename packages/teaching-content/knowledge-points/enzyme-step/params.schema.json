@@ -1,16 +1,5 @@
 [
   {
-    "key": "substrateConc",
-    "label": "底物浓度",
-    "unit": "mmol/L",
-    "min": 0.1,
-    "max": 50,
-    "step": 0.1,
-    "default": 5,
-    "affects": ["reactionRate", "vmax", "km"],
-    "textbookRef": "p34-fig3.1"
-  },
-  {
     "key": "temperature",
     "label": "温度",
     "unit": "°C",
@@ -18,30 +7,50 @@
     "max": 80,
     "step": 1,
     "default": 37,
-    "affects": ["reactionRate", "enzymeActivity", "denaturation"],
-    "textbookRef": "p35-fig3.2"
+    "affects": [
+      "activity",
+      "denaturation"
+    ],
+    "textbookRef": "p158-fig7.4"
   },
   {
     "key": "pH",
-    "label": "pH 值",
+    "label": "pH值",
     "unit": "",
     "min": 1,
     "max": 14,
     "step": 0.1,
     "default": 7,
-    "affects": ["enzymeActivity", "ionizationState"],
-    "textbookRef": "p35-fig3.3"
+    "affects": [
+      "activity"
+    ],
+    "textbookRef": "p159-fig7.5"
   },
   {
-    "key": "enzymeConc",
+    "key": "substrateConcentration",
+    "label": "底物浓度",
+    "unit": "mM",
+    "min": 0.1,
+    "max": 100,
+    "step": 0.1,
+    "default": 10,
+    "affects": [
+      "reactionRate"
+    ],
+    "textbookRef": "p158-fig7.4"
+  },
+  {
+    "key": "enzymeConcentration",
     "label": "酶浓度",
     "unit": "μg/mL",
     "min": 0.1,
     "max": 10,
     "step": 0.1,
     "default": 1,
-    "affects": ["vmax", "reactionRate"],
-    "textbookRef": "p34-fig3.1"
+    "affects": [
+      "Vmax"
+    ],
+    "textbookRef": "p157-fig7.3"
   },
   {
     "key": "inhibitorType",
@@ -51,18 +60,24 @@
     "max": 3,
     "step": 1,
     "default": 0,
-    "affects": ["kmApparent", "vmaxApparent", "lineweaverBurk"],
-    "textbookRef": "p36-fig3.4"
+    "affects": [
+      "Km",
+      "Vmax"
+    ],
+    "textbookRef": "p160-fig7.6"
   },
   {
-    "key": "inhibitorConc",
+    "key": "inhibitorConcentration",
     "label": "抑制剂浓度",
-    "unit": "mmol/L",
+    "unit": "μM",
     "min": 0,
-    "max": 10,
-    "step": 0.1,
+    "max": 100,
+    "step": 1,
     "default": 0,
-    "affects": ["kmApparent", "vmaxApparent"],
-    "textbookRef": "p36-fig3.4"
+    "affects": [
+      "apparentKm",
+      "apparentVmax"
+    ],
+    "textbookRef": "p160-fig7.6"
   }
 ]

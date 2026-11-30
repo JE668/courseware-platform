@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "电路能量转换与功率现象演示，提出核心问题",
+      "content": "展示：过山车/钟摆/弹簧振子/卫星轨道/水电站。核心问题：能量如何转化守恒？机械能守恒条件？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "mass": 1,
+        "height": 10,
+        "velocity": 10,
+        "springK": 100
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立电路能量转换与功率核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "功与能量关系",
+      "content": "功 W = F·s·cosθ；动能 Ek = ½mv²；动能定理 W_net = ΔEk。功率 P = W/t = F·v。",
+      "duration": 10,
+      "params": {
+        "mass": 1,
+        "height": 10,
+        "velocity": 10,
+        "springK": 100
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "势能与机械能守恒",
+      "content": "重力势能 Ep = mgh(零面任选)；弹性势能 Ep = ½kx²。仅重力/弹力做功时：Ek + Ep = 恒定。非保守力做功：ΔE = W_nc。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "mass": 1,
+        "height": 10,
+        "velocity": 10,
+        "springK": 100
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "能量守恒定律推广",
+      "content": "化学能/电能/内能/核能相互转化、总能量守恒。能量品质降低(熵增)。功能原理：机器不节省功、理想机械效率 100%。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "mass": 1,
+        "height": 10,
+        "velocity": 0,
+        "springK": 100
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "典型模型与应用",
+      "content": "斜面滑块/钟摆/弹簧振子/圆周运动/碰撞(弹性/非弹性)/火箭/卫星轨道能量。动量守恒配合能量分析。",
+      "duration": 12,
+      "params": {
+        "mass": 1,
+        "height": 5,
+        "velocity": 15,
+        "springK": 100
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：功能原理、动能定理、势能定义、机械能守恒条件、能量转化链。经典题：功能关系、守恒方程建立、临界条件、碰撞分类。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "mass": 1,
+        "height": 10,
+        "velocity": 10,
+        "springK": 100
+      }
     }
   ]
 }

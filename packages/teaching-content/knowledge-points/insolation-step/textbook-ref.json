@@ -1,41 +1,40 @@
 {
-  "knowledgePointId": "insolation-step",
-  "subject": "biology",
-  "grade": 2,
-  "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 生物学 必修 1",
-  "chapter": "第4章 生物体内能量转换",
-  "section": "4.1 光合作用",
-  "pages": "0-0",
-  "figures": [
-    "图: 光合作用光反应暗反应相关图示"
+  "publisher": "People Education Press",
+  "grade": 10,
+  "semester": 2,
+  "subject": "geography",
+  "chapter": "地球的运动",
+  "section": "太阳辐射与地面辐射",
+  "page": 42,
+  "figure": "fig2.8",
+  "quote": "太阳辐射是地球表面能量的主要来源。太阳高度角、日照时数、大气透射率、地表反照率共同决定地面接收的太阳辐射量。太阳高度角随纬度、季节、时间变化。",
+  "chapterTitle": "第二章 太阳辐射与地表环境",
+  "sectionTitle": "第一节 太阳辐射",
+  "formulas": [
+    "sin h = sin φ sin δ + cos φ cos δ cos ω",
+    "δ = 23.44° sin(360°(284+n)/365)",
+    "ω₀ = arccos(-tan φ tan δ)",
+    "N = 2ω₀/15°",
+    "S = S₀ τ^m",
+    "水平面总辐射 = S sin h + D"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 叶绿体结构、光反应水分解/产氧/ATP/NADPH、暗反应卡尔文循环固碳",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "日影测量太阳高度角",
+    "日照时数记录仪",
+    "光伏板倾角实测发电量对比",
+    "不同地表反照率测量"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "时角正负号(午前负/午後正)",
+    "赤纬角公式记错",
+    "大气质量 m 计算错误",
+    "倾斜面辐射计算忽略散射/反射分量"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "太阳高度角/方位角计算",
+    "日照时数与日出日落时刻",
+    "太阳辐射大气消减",
+    "地面辐射收支平衡",
+    "光伏/建筑应用"
   ]
 }

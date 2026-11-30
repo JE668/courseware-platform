@@ -1,34 +1,34 @@
 [
   {
     "type": "single",
-    "stem": "下列关于Impulse Step的叙述正确的是",
+    "stem": "物体受恒定力 F 作用时间 t，动量改变量为？",
     "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
+      "A. Ft",
+      "B. F/t",
+      "C. Ft²",
+      "D. F²t"
     ],
-    "answer": "C",
-    "difficulty": 2,
-    "knowledgePoint": "Impulse Step",
+    "answer": "A",
+    "difficulty": 1,
+    "knowledgePoint": "冲量定理基本公式",
     "id": "impulse-step-q1"
   },
   {
     "type": "calculation",
-    "stem": "已知条件A、B，求C",
+    "stem": "0.15kg 网球 v=30m/s 打回 v=25m/s，拍球接触 0.01s，平均力？",
     "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Impulse Step",
+    "answer": "Δp=0.15×(25-(-30))=8.25kg·m/s, F_avg=8.25/0.01=825N",
+    "difficulty": "medium",
+    "knowledgePoint": "冲量计算平均力",
     "id": "impulse-step-q2"
   },
   {
-    "type": "experiment",
-    "stem": "设计实验验证Impulse Step规律",
+    "type": "concept",
+    "stem": "为什么汽车设计溃缩区而不是钢板极硬？",
     "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Impulse Step",
+    "answer": "溃缩区延长碰撞时间 Δt，使平均力 F_avg=Δp/Δt 减小，保护乘员舱完整性",
+    "difficulty": "medium",
+    "knowledgePoint": "冲量原理在安全设计应用",
     "id": "impulse-step-q3"
   }
 ]

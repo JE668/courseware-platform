@@ -1,34 +1,34 @@
 [
   {
     "type": "single",
-    "stem": "下列关于Iron Step的叙述正确的是",
+    "stem": "高炉炼铁中焦炭的作用不包括？",
     "options": [
-      "A. 选项1",
-      "B. 选项2",
-      "C. 选项3",
-      "D. 选项4"
+      "A. 还原剂",
+      "B. 热源",
+      "C. 熔剂",
+      "D. 料柱骨架"
     ],
     "answer": "C",
     "difficulty": 2,
-    "knowledgePoint": "Iron Step",
+    "knowledgePoint": "焦炭四大作用",
     "id": "iron-step-q1"
   },
   {
-    "type": "calculation",
-    "stem": "已知条件A、B，求C",
+    "type": "concept",
+    "stem": "为什么高炉要用熔剂(石灰石)？",
     "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Iron Step",
+    "answer": "CaO 与矿石中酸性氧化物 SiO₂/Al₂O₃ 反应生成低熔点渣(碱度 1.1-1.3)，实现渣铁分离、脱硫、保护炉衬",
+    "difficulty": "medium",
+    "knowledgePoint": "熔剂作用与渣系设计",
     "id": "iron-step-q2"
   },
   {
-    "type": "experiment",
-    "stem": "设计实验验证Iron Step规律",
+    "type": "calculation",
+    "stem": "某高炉矿石 SiO₂ 5%，需加入 CaO 多少？(渣碱度 1.2，SiO₂ 全入渣)",
     "options": [],
-    "answer": "见解析",
-    "difficulty": 3,
-    "knowledgePoint": "Iron Step",
+    "answer": "每吨铁约 300kg 矿石×5%=15kg SiO₂, CaO=1.2×15×56/60=16.8kg, 考虑石灰石分解 CaCO₃→CaO+CO₂, 约 30kg 石灰石/吨铁",
+    "difficulty": "hard",
+    "knowledgePoint": "熔剂用量计算",
     "id": "iron-step-q3"
   }
 ]

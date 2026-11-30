@@ -1,60 +1,34 @@
-{
-  "knowledgePointId": "ball-stick-step",
-  "questions": [
-    {
-      "id": "q1",
-      "type": "single_choice",
-      "stem": "关于DNA球棍模型结构，下列说法正确的是（ ）",
-      "options": [
-        "A. 选项1",
-        "B. 选项2",
-        "C. 选项3",
-        "D. 选项4"
-      ],
-      "answer": "C",
-      "explanation": "正确答案解析",
-      "difficulty": 1,
-      "tags": [
-        "概念理解"
-      ]
-    },
-    {
-      "id": "q2",
-      "type": "calculation",
-      "stem": "DNA球棍模型结构相关计算题",
-      "answer": "计算结果",
-      "explanation": "计算过程解析",
-      "difficulty": 2,
-      "tags": [
-        "基础计算"
-      ],
-      "steps": [
-        "步骤1",
-        "步骤2",
-        "步骤3"
-      ]
-    },
-    {
-      "id": "q3",
-      "type": "experiment",
-      "stem": "DNA球棍模型结构实验设计题",
-      "answer": "实验方案",
-      "explanation": "实验原理解析",
-      "difficulty": 2,
-      "tags": [
-        "实验设计"
-      ]
-    },
-    {
-      "id": "q4",
-      "type": "comprehensive",
-      "stem": "DNA球棍模型结构综合应用题",
-      "answer": "综合答案",
-      "explanation": "综合解析",
-      "difficulty": 3,
-      "tags": [
-        "综合应用"
-      ]
-    }
-  ]
-}
+[
+  {
+    "type": "single",
+    "stem": "NH₃ 分子几何构型为？",
+    "options": [
+      "A. 三角平面",
+      "B. 三角锥",
+      "C. 正四面体",
+      "D. 弯曲"
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "knowledgePoint": "VSEPR预测",
+    "id": "ball-stick-step-q1"
+  },
+  {
+    "type": "concept",
+    "stem": "为什么 H₂O 键角 104.5° 小于 NH₃ 的 107°？",
+    "options": [],
+    "answer": "H₂O 有 2 对孤对电子，排斥更强，压缩键角更大",
+    "difficulty": "medium",
+    "knowledgePoint": "孤对电子排斥",
+    "id": "ball-stick-step-q2"
+  },
+  {
+    "type": "calculation",
+    "stem": "SF₆ 采用何种杂化？键角多少？",
+    "options": [],
+    "answer": "sp³d² 杂化，八面体，键角 90°",
+    "difficulty": "easy",
+    "knowledgePoint": "杂化与键角",
+    "id": "ball-stick-step-q3"
+  }
+]

@@ -1,41 +1,36 @@
 {
-  "knowledgePointId": "blast-furnace-step",
-  "subject": "chemistry",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 11,
   "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第4章 金属的化学性质",
-  "section": "4.2 铁的冶炼",
-  "pages": "0-0",
-  "figures": [
-    "图: 高炉炼铁原理相关图示"
+  "subject": "chemistry",
+  "chapter": "金属的冶炼与应用",
+  "section": "铁的冶炼",
+  "page": 128,
+  "figure": "fig6.4",
+  "quote": "高炉炼铁是以铁矿石、焦炭、熔剂为原料，利用高温下碳及一氧化碳还原铁氧化物，获得生铁的过程。",
+  "chapterTitle": "第六章 金属的冶炼与应用",
+  "sectionTitle": "第一节 铁的冶炼",
+  "formulas": [
+    "Fe₂O₃ + 3CO → 2Fe + 3CO₂(间接)",
+    "FeO + C → Fe + CO(直接)",
+    "CaO + SiO₂ → CaSiO₃(造渣)",
+    "C + CO₂ → 2CO(碳解析)",
+    "R = CaO/SiO₂"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 高炉结构、焦碳燃烧/还原反应区、炉渣形成、生铁成分控制",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "高炉模型演示",
+    "生铁成分分析",
+    "炉渣碱度测定"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "间接/直接还原区界限不清",
+    "炉渣碱度公式记错",
+    "脱硫脱磷条件相反"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "高炉分区反应",
+    "气体利用度",
+    "造渣与碱度控制",
+    "生铁成分控制"
   ]
 }

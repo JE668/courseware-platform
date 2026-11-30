@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "喀斯特地貌发育现象演示，提出核心问题",
+      "content": "展示：桂林山水/石林/喀斯特峰丛/地下暗河/天坑/溶洞旅游。核心问题：石灰岩如何溶蚀形成奇特地貌？地上地下如何对应？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "rockType": 0,
+        "rainfall": 1200,
+        "co2Concentration": 2,
+        "structure": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立喀斯特地貌发育核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "岩溶作用化学原理",
+      "content": "CaCO₃ + H₂O + CO₂ ⇌ Ca²⁺ + 2HCO₃⁻(可溶)。双向平衡：CO₂ 压力↑/温度↓ → 正向溶解；CO₂ 逸出/温度↑/蒸发 → 逆向沉淀(石笋/石钟乳/石幔)。",
+      "duration": 12,
+      "params": {
+        "rockType": 0,
+        "rainfall": 1200,
+        "co2Concentration": 2,
+        "structure": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "地面喀斯特地貌",
+      "content": "峰林/峰丛(热带/亚热带)、石林(垂直节理控制)、溶槽/溶沟/石芽、漏斗/天窥/天坑(塌陷)、干谷/盲谷/溪谷(地表水下渗)。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "rockType": 0,
+        "rainfall": 1500,
+        "co2Concentration": 2,
+        "structure": 1
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "地下喀斯特与地下水",
+      "content": "溶洞/地下暗河/地下湖/钟乳石/石笋/石幔/石花/珊瑚池。渗透带/漏斗带/溶蚀基面带。喀斯特水文：补给/径流/排泄快、水位波动大、水质硬度高。",
+      "duration": 12,
+      "params": {
+        "rockType": 0,
+        "rainfall": 1200,
+        "co2Concentration": 3,
+        "structure": 0
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "喀斯特环境问题与利用",
+      "content": "岩石溶蚀塌陷/地下水污染/土壤流失/石漠化治理(工程/生物/生态)。旅游开发/地下水资源/地热/天然气储存/二氧化碳封存。",
+      "duration": 8,
+      "params": {
+        "rockType": 0,
+        "rainfall": 1200,
+        "co2Concentration": 2,
+        "structure": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：碳酸盐岩溶解平衡、地上地下喀斯特地貌对应、喀斯特水文特征、岩石溶蚀塌陷防治、资源利用。经典题：溶解平衡移动、地貌成因分析、水文特征判断、区域差异。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "rockType": 0,
+        "rainfall": 1200,
+        "co2Concentration": 2,
+        "structure": 0
+      }
     }
   ]
 }

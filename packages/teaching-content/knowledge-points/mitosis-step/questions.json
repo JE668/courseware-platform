@@ -1,48 +1,34 @@
 [
   {
     "type": "single",
-    "stem": "某生物体细胞有 10 条染色体，处于有丝分裂后期，此时细胞中染色单体数目为？",
+    "stem": "有丝分裂中期染色体形态特征是？",
     "options": [
-      "A. 10",
-      "B. 20",
-      "C. 40",
-      "D. 5"
+      "A. 染色单体分离",
+      "B. 染色体排列在赤道板",
+      "C. 核膜重建",
+      "D. 染色质凝缩"
     ],
     "answer": "B",
-    "difficulty": 2,
-    "knowledgePoint": "染色体/染色单体数目变化",
+    "difficulty": 1,
+    "knowledgePoint": "中期标志事件",
     "id": "mitosis-step-q1"
   },
   {
-    "type": "single",
-    "stem": "下列关于有丝分裂的叙述，错误的是？",
-    "options": [
-      "A. 前期：染色质高度螺旋化形成染色体，核膜核仁消失",
-      "B. 中期：染色体排列在赤道板上，着丝粒分裂",
-      "C. 后期：染色单体分离，向两极移动",
-      "D. 末期：染色体解螺旋，核膜核仁重现"
-    ],
-    "answer": "B",
-    "difficulty": 2,
-    "knowledgePoint": "有丝分裂各期特征",
+    "type": "concept",
+    "stem": "为什么植物细胞无中心体也能形成纺锤体？",
+    "options": [],
+    "answer": "植物细胞微管组织中心(MTOC)分散在核膜/皮层微管，可自我组装成双极纺锤体",
+    "difficulty": "medium",
+    "knowledgePoint": "植物纺锤体形成",
     "id": "mitosis-step-q2"
   },
   {
     "type": "calculation",
-    "stem": "某植物根尖分生区细胞，染色体数 2n=14。该细胞经历一个细胞周期后：(1) DNA 分子数最大为多少？(2) 染色体数最大为多少？(3) 后期染色单体数为多少？",
+    "stem": "某细胞 G1 期 DNA 含量 2C，经 S 期后 G2 期 DNA 含量？有丝分裂后期子细胞 DNA？",
     "options": [],
-    "answer": "(1) 间期末期 S 期结束后：DNA 分子数 = 4n = 56；(2) 前期~中期：染色体数 = 2n = 14（每条染色体含 2 个染色单体）；(3) 后期：染色单体分离为染色体，数目暂时为 4n = 28",
-    "difficulty": 3,
-    "knowledgePoint": "DNA/染色体/染色单体数目计算",
+    "answer": "G2 期 4C，后期分离为单染色单体染色体，子细胞 2C",
+    "difficulty": "easy",
+    "knowledgePoint": "DNA含量周期性变化",
     "id": "mitosis-step-q3"
-  },
-  {
-    "type": "experiment",
-    "stem": "设计实验：观察洋葱根尖分生区细胞有丝分裂。简述材料选择、处理步骤、显微镜观察要点。",
-    "options": [],
-    "answer": "材料：洋葱根尖(分生区旺盛)。步骤：解离(1mol/L HCl, 60℃, 8min)→ 水洗 → 染色(龙胆紫/乙酸洋红)→ 压片(吸水纸+盖玻片+拇指压)→ 观察。要点：低倍找分生区→高倍找各期典型像→画图标注。",
-    "difficulty": 3,
-    "knowledgePoint": "有丝分裂观察实验",
-    "id": "mitosis-step-q4"
   }
 ]

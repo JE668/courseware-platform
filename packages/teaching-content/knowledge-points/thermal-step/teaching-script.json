@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "细胞呼吸三阶段现象演示，提出核心问题",
+      "content": "展示：铁轨预留缝隙/电线夏松冬紧/双金属片温控/恒温器/热胀冷缩发动机/玻璃倒热水炸裂。核心问题：物体受热为何膨胀？如何定量描述？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "temperature": 20,
+        "material": 0,
+        "heatInput": 5000,
+        "constraint": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立细胞呼吸三阶段核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "热胀冷缩微观机制",
+      "content": "分子热运动加剧、平均间距增大、宏观体积膨胀。固体线膨胀系数 α、面膨胀 β=2α、体膨胀 γ=3α。液体视膨胀/真膨胀(容器也膨胀)。水 0-4℃ 异常收缩(密度最大)。",
+      "duration": 12,
+      "params": {
+        "temperature": 20,
+        "material": 0,
+        "heatInput": 5000,
+        "constraint": 0
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
+      "title": "热应力与约束膨胀",
+      "content": "自由膨胀无应力；完全约束产生热应力 σ = EαΔT。铁轨/管道/桥梁预留伸缩缝/补偿器。双金属片：α 不同 → 加热弯曲 → 温控开关/温度计/热继电器。",
       "duration": 12,
-      "params": {}
+      "params": {
+        "temperature": 100,
+        "material": 1,
+        "heatInput": 5000,
+        "constraint": 1
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
-      "duration": 10,
-      "params": {}
+      "title": "比热容与相变热",
+      "content": "c = Q/(mΔT) 表征热惯性。水 c=4.2kJ/(kg·K) 调节气候/冷却剂。潜热：熔化热/汽化热。相变温度恒定、吸放热巨大。制冷/蒸汽动力/热管/相变储能。",
+      "duration": 12,
+      "params": {
+        "temperature": 100,
+        "material": 2,
+        "heatInput": 50000,
+        "constraint": 0
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "热传导/对流/辐射工程应用",
+      "content": "导热系数 λ：金属大、非金属小、气体极小。保温/隔热/散热器/热管/真空隔热板/航天隔热瓦。辐射热盾/选择性涂层/太阳能吸热器。",
+      "duration": 8,
+      "params": {
+        "temperature": 500,
+        "material": 3,
+        "heatInput": 10000,
+        "constraint": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：膨胀系数定义/测量、热应力产生条件、水异常膨胀、比热容/潜热应用、三种传热工程利用。经典题：伸缩缝宽度计算、双金属片弯曲方向、相变图分析、导热复合壁热流计算。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "temperature": 20,
+        "material": 0,
+        "heatInput": 5000,
+        "constraint": 0
+      }
     }
   ]
 }

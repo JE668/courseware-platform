@@ -1,41 +1,41 @@
 {
-  "knowledgePointId": "sulfuric-step",
-  "subject": "chemistry",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 11,
   "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.6 硫及其化合物",
-  "pages": "0-0",
-  "figures": [
-    "图: 接触法制硫酸工艺相关图示"
+  "subject": "chemistry",
+  "chapter": "硫及其化合物",
+  "section": "硫酸",
+  "page": 118,
+  "figure": "fig4.18",
+  "quote": "硫酸是工业上产量最大的化学品之一，被誉为'工业的血液'。浓硫酸具有吸水性、脱水性、氧化性、低挥发性等特性。稀硫酸表现为一般强酸性质。工业上采用接触法生产硫酸。",
+  "chapterTitle": "第四章 硫及其化合物",
+  "sectionTitle": "第二节 硫酸",
+  "formulas": [
+    "浓: C₁₂H₂₂O₁₁ → 12C + 11H₂O (脱水)",
+    "浓热: Cu + 2H₂SO₄ → CuSO₄ + SO₂↑ + 2H₂O",
+    "稀: Zn + H₂SO₄ → ZnSO₄ + H₂↑",
+    "BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl",
+    "NaCl + H₂SO₄(浓) → NaHSO₄ + HCl↑",
+    "接触法: 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450℃)"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: SO₂→SO₃催化氧化(V₂O₅)、吸收塔设计、浓硫酸性质(吸水/脱水/氧化/非挥发)",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "浓硫酸吸水/脱水/氧化性演示",
+    "金属钝化现象(铁钉)",
+    "稀硫酸酸性/沉淀反应",
+    "BaSO₄ 沉淀鉴别硫酸根"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "浓/稀硫酸性质界限模糊(浓热氧化、稀/冷不氧化)",
+    "钝化条件记错(常温浓、热浓反应)",
+    "脱水产物写错(糖→C、乙醇→乙烯、草酸→CO/CO₂/H₂O)",
+    "制取 HCl/HNO₃ 用稀硫酸(误)"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "浓硫酸三大特性本质与应用",
+    "稀硫酸酸性与反应规律",
+    "金属与浓/稀硫酸反应差异",
+    "钝化现象条件与本质",
+    "接触法工艺流程与条件",
+    "硫酸综合性质推断"
   ]
 }

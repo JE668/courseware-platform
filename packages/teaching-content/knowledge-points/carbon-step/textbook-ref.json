@@ -1,41 +1,35 @@
 {
-  "knowledgePointId": "carbon-step",
-  "subject": "chemistry",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 11,
   "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.1 碳单质",
-  "pages": "0-0",
-  "figures": [
-    "图: 碳单质同素异形体相关图示"
+  "subject": "chemistry",
+  "chapter": "有机化学基础",
+  "section": "碳的同素异形体",
+  "page": 148,
+  "figure": "fig7.4",
+  "quote": "碳的同素异形体包括金刚石、石墨、C₆₀、碳纳米管、石墨烯等。它们结构不同，物理性质差异巨大，但化学性质相似(高温均可氧化)。",
+  "chapterTitle": "第七章 有机化学基础",
+  "sectionTitle": "第一节 碳的同素异形体",
+  "formulas": [
+    "C + O₂ → CO₂",
+    "2C + O₂ → 2CO",
+    "C + CO₂ → 2CO",
+    "C + 2H₂SO₄(浓) → CO₂ + 2SO₂ + 2H₂O"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 金刚石/石墨/C60结构性质对比、导电性/硬度差异微观解释",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "金刚石/石墨导电性对比",
+    "石墨烯制备剥离",
+    "碳还原金属氧化物"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "晶体类型判断错误",
+    "忽略石墨层间范德华力",
+    "C₆₀ 分子晶体性质混淆"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "结构决定性质",
+    "同素异形体转化",
+    "氧化还原反应",
+    "新型碳材料应用"
   ]
 }

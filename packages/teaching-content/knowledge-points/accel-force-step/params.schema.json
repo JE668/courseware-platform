@@ -1,108 +1,56 @@
-{
-  "id": "accel-force-step",
-  "subject": "physics",
-  "grade": 1,
-  "semester": 2,
-  "chapter": "第4章 牛顿运动定律",
-  "section": "4.2 牛顿第二定律",
-  "name": "加速度与力的关系探究",
-  "description": "探究小车加速度与拉力、小车质量的关系，验证牛顿第二定律 a = F/m",
-  "parameters": [
-    {
-      "key": "force",
-      "label": "拉力 F",
-      "unit": "N",
-      "type": "number",
-      "min": 0.5,
-      "max": 5.0,
-      "step": 0.5,
-      "default": 2.0,
-      "affects": ["acceleration"],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第4章 牛顿运动定律",
-        "section": "4.2 牛顿第二定律",
-        "page": 78,
-        "figure": "图4.2-3 牛顿第二定律实验装置",
-        "quote": "物体的加速度与物体受到的合外力成正比，与物体的质量成反比，加速度的方向与合外力的方向相同。"
-      }
-    },
-    {
-      "key": "mass",
-      "label": "小车质量 m",
-      "unit": "kg",
-      "type": "number",
-      "min": 0.2,
-      "max": 2.0,
-      "step": 0.2,
-      "default": 0.5,
-      "affects": ["acceleration"],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第4章 牛顿运动定律",
-        "section": "4.2 牛顿第二定律",
-        "page": 79,
-        "figure": "图4.2-4 探究加速度与质量关系",
-        "quote": "在合外力一定时，物体的加速度与物体的质量成反比。"
-      }
-    },
-    {
-      "key": "friction",
-      "label": "摩擦因数 μ",
-      "unit": "",
-      "type": "number",
-      "min": 0.0,
-      "max": 0.3,
-      "step": 0.05,
-      "default": 0.05,
-      "affects": ["netForce", "acceleration"],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第4章 牛顿运动定律",
-        "section": "4.2 牛顿第二定律",
-        "page": 80,
-        "figure": "",
-        "quote": "实验中要减小摩擦力的影响，可使用气导轨或在轨道上放置滑块减小摩擦。"
-      }
-    },
-    {
-      "key": "mode",
-      "label": "实验模式",
-      "unit": "",
-      "type": "select",
-      "options": [
-        { "value": "force-var", "label": "定质量变拉力" },
-        { "value": "mass-var", "label": "定拉力变质量" },
-        { "value": "combined", "label": "综合验证" }
-      ],
-      "default": "force-var",
-      "affects": ["experimentFlow"],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第4章 牛顿运动定律",
-        "section": "4.2 牛顿第二定律",
-        "page": 78,
-        "figure": "图4.2-2 探究加速度与力、质量关系的实验设计",
-        "quote": "采用控制变量法，分两步探究：(1) 定质量变拉力 (2) 定拉力变质量。"
-      }
-    }
-  ],
-  "observables": [
-    { "key": "acceleration", "label": "加速度 a", "unit": "m/s²", "decimals": 2 },
-    { "key": "netForce", "label": "合外力 F_net", "unit": "N", "decimals": 2 },
-    { "key": "velocity", "label": "瞬时速度 v", "unit": "m/s", "decimals": 2 },
-    { "key": "displacement", "label": "位移 x", "unit": "m", "decimals": 3 }
-  ]
-}
+[
+  {
+    "key": "force",
+    "label": "外力大小",
+    "unit": "N",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "default": 10,
+    "affects": [
+      "acceleration"
+    ],
+    "textbookRef": "p44-fig2.7"
+  },
+  {
+    "key": "mass",
+    "label": "物体质量",
+    "unit": "kg",
+    "min": 0.1,
+    "max": 20,
+    "step": 0.1,
+    "default": 2,
+    "affects": [
+      "acceleration"
+    ],
+    "textbookRef": "p44-fig2.7"
+  },
+  {
+    "key": "friction",
+    "label": "摩擦力",
+    "unit": "N",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "netForce",
+      "acceleration"
+    ],
+    "textbookRef": "p45-fig2.8"
+  },
+  {
+    "key": "angle",
+    "label": "施力角度",
+    "unit": "°",
+    "min": 0,
+    "max": 90,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "horizontalForce",
+      "normalForce"
+    ],
+    "textbookRef": "p46-fig2.9"
+  }
+]

@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "接触法制硫酸工艺现象演示，提出核心问题",
+      "content": "展示：工业血液/化肥/炸药/染料/石油催化/金属表面处理/电池电解液/实验室常用试剂。核心问题：浓硫酸为何有强氧化/脱水/吸水/低挥发？稀硫酸何时显酸性？",
       "duration": 3,
-      "params": {}
+      "params": {
+        "concentration": 98,
+        "temperature": 20,
+        "reactant": 0,
+        "metal": 0
+      }
     },
     {
       "step": 2,
-      "title": "核心概念建立",
-      "content": "建立接触法制硫酸工艺核心概念、定义、公式",
-      "duration": 8,
-      "params": {}
+      "title": "浓硫酸三大特性",
+      "content": "吸水性(吸气体/液体/固体水、制干燥剂/脱水剂)；脱水性(含氧有机物脱 H/O 生成 C、糖/草酸/甲酸/乙醇→乙烯)；氧化性(热浓: Cu/C/S 等 → SO₂/CO₂/金属硫酸盐、稀/常温不显氧化)。低挥发性(HCl/HNO₃/HF 制取)。",
+      "duration": 12,
+      "params": {
+        "concentration": 98,
+        "temperature": 150,
+        "reactant": 1,
+        "metal": 1
+      }
     },
     {
       "step": 3,
-      "title": "参数探究与规律发现",
-      "content": "调节参数，观察变化，归纳规律",
-      "duration": 12,
-      "params": {}
+      "title": "稀硫酸酸性与反应",
+      "content": "强酸、电离完全。与碱/碱性氧化物/活泼金属(Zn/Fe/Mg/Al) → 盐 + H₂；与难溶碳酸盐/硫化物/亚硫酸盐 → 气体↑；Ba²⁺/Pb²⁺/Sr²⁺ → 白沉淀(不溶硫酸盐)。",
+      "duration": 10,
+      "params": {
+        "concentration": 10,
+        "temperature": 20,
+        "reactant": 2,
+        "metal": 2
+      }
     },
     {
       "step": 4,
-      "title": "定量分析与公式验证",
-      "content": "代入数据验证公式，进行定量计算",
+      "title": "金属钝化与选择性反应",
+      "content": "浓硫酸常温使 Fe/Al 钝化(致密氧化膜) → 可盛装运输；热浓则反应生成 SO₂。Cu/Hg/Ag/Pt 不溶于稀/冷浓、溶于热浓。",
       "duration": 10,
-      "params": {}
+      "params": {
+        "concentration": 98,
+        "temperature": 20,
+        "reactant": 0,
+        "metal": 3
+      }
     },
     {
       "step": 5,
-      "title": "实验演示与操作规范",
-      "content": "演示相关实验，强调操作细节与误差分析",
-      "duration": 10,
-      "params": {}
+      "title": "工业制取接触法与应用",
+      "content": "S/FeS₂/天然气 → SO₂ → V₂O₅ 450℃ → SO₃ → 98%H₂SO₄ 吸收。用途：磷肥/氮肥/炸药/纤维/染料/石油催化裂化/金属酸洗/铅蓄电池/有机合成脱水/磺化。",
+      "duration": 12,
+      "params": {
+        "concentration": 98,
+        "temperature": 450,
+        "reactant": 0,
+        "metal": 0
+      }
     },
     {
       "step": 6,
-      "title": "典型例题与易错点辨析",
-      "content": "讲解典型例题，辨析常见误区",
-      "duration": 10,
-      "params": {}
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "知识点梳理，考点预测，拓展延伸，布置作业",
+      "title": "课堂小结",
+      "content": "核心：浓/稀硫酸性质分野、三大特性本质、钝化条件、金属反应活性序列、接触法流程、用途广度。经典题：浓稀选择、脱水/氧化产物预测、制取 HCl/HNO₃ 原理、沉淀转化、钝化判断。",
       "duration": 5,
-      "params": {}
+      "params": {
+        "concentration": 98,
+        "temperature": 20,
+        "reactant": 0,
+        "metal": 0
+      }
     }
   ]
 }

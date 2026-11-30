@@ -1,41 +1,37 @@
 {
-  "knowledgePointId": "corrosion-step",
+  "publisher": "People Education Press",
+  "grade": 11,
+  "semester": 1,
   "subject": "chemistry",
-  "grade": 1,
-  "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第4章 金属的化学性质",
-  "section": "4.1 金属腐蚀与防护",
-  "pages": "0-0",
-  "figures": [
-    "图: 金属腐蚀电化学原理相关图示"
+  "chapter": "金属腐蚀与防护",
+  "section": "金属腐蚀原理",
+  "page": 118,
+  "figure": "fig5.6",
+  "quote": "金属腐蚀是指金属受周围介质作用而遭到破坏的现象。电化学腐蚀是最常见的腐蚀形式，其本质是原电池反应。防护金属腐蚀的方法主要有改善金属性质、隔绝腐蚀介质、阴极保护等。",
+  "chapterTitle": "第五章 金属化学",
+  "sectionTitle": "第三节 金属腐蚀与防护",
+  "formulas": [
+    "阳极: Fe - 2e⁻ → Fe²⁺",
+    "阴极(氧消极): O₂ + 2H₂O + 4e⁻ → 4OH⁻",
+    "阴极(氢消极): 2H⁺ + 2e⁻ → H₂↑",
+    "总反应: 2Fe + O₂ + 2H₂O → 2Fe(OH)₂ → 4Fe(OH)₃",
+    "牺牲阳极: Zn - 2e⁻ → Zn²⁺ (保护 Fe)"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 电化学腐蚀原电池模型、阴极保护/阳极保护/涂层防护原理",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "铁钉生锈条件探究",
+    "原电池腐蚀模型搭建",
+    "牺牲阳极保护演示",
+    "缓蚀剂效果比较"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "化学/电化学腐蚀界限模糊",
+    "阴极反应写反",
+    "牺牲阳极材料选错(需比被保护金属电位负)"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "电化学腐蚀原理与原电池模型",
+    "腐蚀类型与影响因素",
+    "阴极保护原理与计算",
+    "防护方法选择与经济性"
   ]
 }

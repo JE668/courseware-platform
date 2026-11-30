@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "展示：云雨形成、河流入海、地下水涌出、冰川融化、城市内涝。核心问题：地球上的水从哪来到哪去？为何总量不变却分布不均？人类如何影响水循环？",
+      "content": "展示：水循环示意图/全球水量分布/海陆水汽输送/区域水资源/水文极端事件/海绵城市。核心问题：水如何在地球各圈层循环？人类如何影响？",
       "duration": 3,
-      "params": { "evaporationRate": 5, "precipitationRate": 5, "temperature": 20, "landCover": 1, "timeDays": 30 }
+      "params": {
+        "evaporation": 1000,
+        "precipitation": 1000,
+        "runoffCoeff": 0.3,
+        "landUse": 0
+      }
     },
     {
       "step": 2,
-      "title": "水循环三大类型与动力",
-      "content": "演示：海洋内部(海面蒸发→海面降水)、陆地内部(陆面蒸发→陆面降水)、海陆往复(海洋蒸发→大气输水→陆地降水→径流入海)。动力：太阳辐射(蒸发/升华/蒸腾)提供能量，重力(降水/径流/下渗)驱动运动。",
-      "duration": 10,
-      "params": { "evaporationRate": 5, "precipitationRate": 5, "temperature": 20, "landCover": 1, "timeDays": 30 }
+      "title": "水循环基本环节",
+      "content": "蒸发(海面/陆面/植物蒸腾/升华) → 水汽输送 → 凝结/降水 → 地面径流/入渗/地下径流 → 汇入海洋/湖泊。水量平衡：P = E + R + ΔS。",
+      "duration": 12,
+      "params": {
+        "evaporation": 1000,
+        "precipitation": 1000,
+        "runoffCoeff": 0.3,
+        "landUse": 0
+      }
     },
     {
       "step": 3,
-      "title": "水量平衡方程与全球/区域平衡",
-      "content": "全球：海洋蒸发≈海洋降水+海陆输水，陆地降水=陆地蒸发+径流。区域：P = E + R ± ΔS(蓄水量变化)。演示：调节蒸发/降水，观察径流响应。全球年均：海洋蒸发 45.8 万 km³，海陆输水 4.0 万 km³，陆地降水 11.1 万 km³。",
-      "duration": 10,
-      "params": { "evaporationRate": 5, "precipitationRate": 5, "temperature": 20, "landCover": 1, "timeDays": 365 }
+      "title": "海陆水汽交换与降水类型",
+      "content": "海洋蒸发 86% → 陆地降水 78%(净得)；陆地蒸发 14% → 海洋降水 22%。对流雨/锋面雨/地形雨/台风雨。水汽通道/季风/西风带/ITCZ。",
+      "duration": 12,
+      "params": {
+        "evaporation": 1200,
+        "precipitation": 1500,
+        "runoffCoeff": 0.4,
+        "landUse": 1
+      }
     },
     {
       "step": 4,
-      "title": "下垫面对水循环的调节作用",
-      "content": "切换 landCover：(1) 森林：拦截蒸发大、落叶层增大下渗、根系疏松土壤→径流小、洪峰缓；(2) 草地：介于森林裸地间；(3) 裸地：蒸发大、下渗小、径流大、侵蚀强；(4) 城市：不透水面大→径流极大、下渗极小、峰值早/高(城市洪涝)；(5) 农田：灌溉增蒸发、排水改变径流。",
+      "title": "陆面水文过程",
+      "content": "拦截/凹陷蓄水/入渗(霍顿/格林-安普特) → 面源/河道径流 → 河网汇流。地下水补给/排泄/基流。流域水量平衡与洪水演算。",
       "duration": 12,
-      "params": { "evaporationRate": 4, "precipitationRate": 10, "temperature": 20, "landCover": 4, "timeDays": 10 }
+      "params": {
+        "evaporation": 800,
+        "precipitation": 1000,
+        "runoffCoeff": 0.5,
+        "landUse": 2
+      }
     },
     {
       "step": 5,
-      "title": "人类活动影响与水资源管理",
-      "content": "正向：水库调蓄(削峰填谷)、跨流域调水(南水北调)、节水灌溉(滴灌/喷灌)、海水淡化、雨水收集。负向：地下水超采→地面沉降/咸潮入侵、污染减少可用水量、城市热岛增强蒸发、气候变化重塑降水格局。演示：模拟超采导致地下水位下降锥。",
+      "title": "水资源评价与可持续利用",
+      "content": "可再生水资源/生态环境用水/取用水平衡/地下水超采/跨流域调水/海绵城市/节水农业/非常规水源(再生水/海水淡化/雨水收集)。",
       "duration": 10,
-      "params": { "evaporationRate": 6, "precipitationRate": 4, "temperature": 22, "landCover": 4, "timeDays": 365 }
+      "params": {
+        "evaporation": 1000,
+        "precipitation": 1000,
+        "runoffCoeff": 0.3,
+        "landUse": 3
+      }
     },
     {
       "step": 6,
-      "title": "典型图像判读与计算题型",
-      "content": "图像：水循环示意图(识别环节/方向)、水量平衡柱状图(计算径流/蒸发)、下垫面对比图、地下水埋深变化曲线。计算：水量平衡 P=E+R±ΔS、径流系数=R/P、地下水补给量、水资源人均占有量。演示：读图求未知量。",
-      "duration": 8,
-      "params": { "evaporationRate": 5, "precipitationRate": 5, "temperature": 20, "landCover": 1, "timeDays": 30 }
-    },
-    {
-      "step": 7,
       "title": "课堂小结",
-      "content": "核心：水循环 = 相变 + 循环，动力 = 太阳辐射 + 重力。水量平衡 P = E + R ± ΔS。三大循环、下垫面影响、人类活动双面性。考点：循环识别、平衡计算、图像判读、调节措施。布置：绘制所在流域水循环示意图，标注主要水量数据。",
+      "content": "核心：水循环环节与水量平衡、海陆水汽交换、降水成因分类、陆面水文过程、水资源可持续利用。经典题：水量平衡计算、降水类型判断、入渗模型、流域水资源评价。",
       "duration": 5,
-      "params": { "evaporationRate": 5, "precipitationRate": 5, "temperature": 20, "landCover": 1, "timeDays": 30 }
+      "params": {
+        "evaporation": 1000,
+        "precipitation": 1000,
+        "runoffCoeff": 0.3,
+        "landUse": 0
+      }
     }
   ]
 }

@@ -1,41 +1,37 @@
 {
-  "knowledgePointId": "current-field-step",
+  "publisher": "People Education Press",
+  "grade": 10,
+  "semester": 2,
   "subject": "physics",
-  "grade": 2,
-  "semester": 1,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 物理 选修必修 第三册",
-  "chapter": "第3章 电场与电路",
-  "section": "3.1 电场强度",
-  "pages": "0-0",
-  "figures": [
-    "图: 电场强度与电场线相关图示"
+  "chapter": "磁场",
+  "section": "电流的磁场",
+  "page": 68,
+  "figure": "fig3.12",
+  "quote": "电流产生磁场，磁场对电流产作用力。直导线、圆环、螺线管通电后都产生磁场，螺线管内部磁场近似均匀。加入铁芯可大大增强磁场。",
+  "chapterTitle": "第三章 磁场",
+  "sectionTitle": "第一节 电流的磁场",
+  "formulas": [
+    "B = μ₀I/2πr (直导线)",
+    "B = μ₀NI/2R (圆环中心)",
+    "B = μ₀nI (长螺线管内部)",
+    "F = BILsinθ (安培力)",
+    "M = NIS B sinα (力矩)"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 理解电场强度定义、电场线性质，计算点电荷/均匀电场电场强度",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "奥斯特实验",
+    "螺线管磁场分布测绘",
+    "电磁铁吸钉实验",
+    "安培力演示"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "右手定则与左手定则混用",
+    "磁场叠加忽略矢量性",
+    "螺线管末端磁场取半值"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "安培定则与磁场方向",
+    "毕奥-萨伐尔定律应用",
+    "螺线管磁场与电磁铁",
+    "安培力与左手定则"
   ]
 }

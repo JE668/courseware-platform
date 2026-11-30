@@ -3,51 +3,74 @@
     {
       "step": 1,
       "title": "情境引入",
-      "content": "展示：受精卵发育、伤口愈合、植物根尖生长。核心问题：一个细胞如何变成两个相同的细胞？遗传物质如何准确分配？",
+      "content": "展示：洋葱根尖分裂相/白鱼胚/癌细胞失控分裂/抗癌药靶点/组织修复。核心问题：一个细胞如何精准分成两个相同子细胞？",
       "duration": 3,
-      "params": { "phase": 1, "speed": 1, "showLabels": 1, "highlightDNA": 1 }
+      "params": {
+        "phase": 0,
+        "cellType": 0,
+        "drugTreatment": 0,
+        "temperature": 25
+      }
     },
     {
       "step": 2,
-      "title": "间期与前期：准备与凝缩",
-      "content": "演示：间期 S 期 DNA 复制(2C→4C)，染色质螺旋化成染色体(各含 2 条染色单体)。中心体复制，星射线形成。核膜核仁解体。开启标注显示：着丝粒、姐妹染色单体。",
-      "duration": 10,
-      "params": { "phase": 1, "speed": 0.5, "showLabels": 1, "highlightDNA": 1 }
+      "title": "细胞周期与间期",
+      "content": "G1(生长/合成蛋白) → S(DNA 复制、染色单体加倍) → G2(准备分裂/合成微管蛋白) → M(有丝分裂)。检查点：G1/S、G2/M、纺锤体检查点。",
+      "duration": 12,
+      "params": {
+        "phase": 0,
+        "cellType": 0,
+        "drugTreatment": 0,
+        "temperature": 25
+      }
     },
     {
       "step": 3,
-      "title": "中期：精准排列",
-      "content": "演示：纺锤丝连接着丝粒，染色体排列在赤道板(细胞中部)。强调：这是观察染色体形态最佳时期(染色体最短粗、染色单体清晰)。解释：为何着丝粒未分裂？",
-      "duration": 8,
-      "params": { "phase": 2, "speed": 0.5, "showLabels": 1, "highlightDNA": 1 }
+      "title": "有丝分裂四期详解",
+      "content": "前期：染色质凝缩、核仁消失、核膜解体、中心体分离成星射线。中期：染色体排赤道板、着丝粒着丝粒微管附着。后期：着丝粒分裂、姐妹染色单体分离向两极。末期：染色体去凝缩、核膜重建、核仁出现、纺锤体消失。",
+      "duration": 15,
+      "params": {
+        "phase": 1,
+        "cellType": 0,
+        "drugTreatment": 0,
+        "temperature": 25
+      }
     },
     {
       "step": 4,
-      "title": "后期：均等分配",
-      "content": "演示：着丝粒分裂，姐妹染色单体分离→成为子代染色体，向两极移动。DNA 含量：4C→2C(每极)。强调：这是遗传物质准确分配的关键时刻。对比：减数分裂后期 I 是同源染色体分离。",
-      "duration": 8,
-      "params": { "phase": 3, "speed": 0.5, "showLabels": 1, "highlightDNA": 1 }
+      "title": "胞质分裂与动植物差异",
+      "content": "动物：收缩环(肌动球蛋白)勒裂 → 裂沟加深分离。植物：胞质分裂囊(高尔基体囊泡)向中心聚合 → 形成细胞板 → 新细胞壁。",
+      "duration": 10,
+      "params": {
+        "phase": 4,
+        "cellType": 0,
+        "drugTreatment": 0,
+        "temperature": 25
+      }
     },
     {
       "step": 5,
-      "title": "末期与胞质分裂：复原与分离",
-      "content": "演示：染色体解螺旋→染色质，核膜核仁重现，纺锤丝消失。动物细胞：赤道面向内收缩形成分裂沟；植物细胞：赤道面形成胞板→细胞壁。两子细胞遗传物质完全相同。",
-      "duration": 8,
-      "params": { "phase": 4, "speed": 0.5, "showLabels": 1, "highlightDNA": 1 }
+      "title": "调控机制与应用",
+      "content": "周期素-CDK 复合物驱动：Cyclin D-CDK4/6(G1)、Cyclin E-CDK2(G1/S)、Cyclin A-CDK2(S)、Cyclin B-CDK1(G2/M)。抗癌药：紫杉醇(稳定微管)、长春新碱(抑制微管组装)、拓扑异构酶抑制剂。",
+      "duration": 12,
+      "params": {
+        "phase": 2,
+        "cellType": 1,
+        "drugTreatment": 1,
+        "temperature": 37
+      }
     },
     {
       "step": 6,
-      "title": "核心规律归纳",
-      "content": "梳理：(1) 染色体数目：间期末 2n→前期/中期 2n(每条 2 单体)→后期暂时 4n→子细胞 2n；(2) DNA 分子数：G1 2C→S 期末 4C→后期分配→子细胞 2C；(3) 遗传稳定性：亲代→子代染色体组成、基因完全相同。",
-      "duration": 8,
-      "params": { "phase": 5, "speed": 1, "showLabels": 1, "highlightDNA": 1 }
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与实验联系",
-      "content": "总结：有丝分裂是生物体生长、发育、繁殖的基础。复习洋葱根尖实验要点。布置：画出 2n=4 细胞有丝分裂全过程示意图，标注 DNA/染色体/染色单体数目变化。",
+      "title": "课堂小结",
+      "content": "核心：细胞周期检查点、四期标志事件、动植物胞质分裂差异、CDK-周期素调控、抗癌药靶点。经典题：分裂相识别、DNA/染色体数变化、药物作用机制、癌细胞特征。",
       "duration": 5,
-      "params": { "phase": 1, "speed": 1, "showLabels": 1, "highlightDNA": 1 }
+      "params": {
+        "phase": 0,
+        "cellType": 0,
+        "drugTreatment": 0,
+        "temperature": 25
+      }
     }
   ]
 }

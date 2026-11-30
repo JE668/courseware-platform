@@ -1,48 +1,52 @@
 [
   {
     "type": "single",
-    "stem": "某酶催化反应，底物浓度 [S] 很大时，反应速率接近 Vmax。若加入竞争性抑制剂，下列变化正确的是？",
+    "stem": "某酶催化反应，底物浓度远大于 Km 时，反应级数为？",
     "options": [
-      "A. Vmax 减小，Km 不变",
-      "B. Vmax 不变，Km 增大",
-      "C. Vmax 增大，Km 减小",
-      "D. Vmax、Km 都不变"
+      "A. 零级",
+      "B. 一级",
+      "C. 二级",
+      "D. 不定"
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
-    "knowledgePoint": "竞争性抑制特征",
+    "knowledgePoint": "米氏方程极限情况",
     "id": "enzyme-step-q1"
   },
   {
-    "type": "single",
-    "stem": "酶的最适温度为 37℃，若将反应温度升至 60℃，酶活性下降的主要原因是？",
-    "options": [
-      "A. 分子运动减缓",
-      "B. 酶变性，空间结构破坏",
-      "C. 底物浓度相对降低",
-      "D. 反应平衡常数改变"
-    ],
-    "answer": "B",
-    "difficulty": 2,
-    "knowledgePoint": "高温酶变性",
+    "type": "calculation",
+    "stem": "某酶 Km=2mM, Vmax=100 μmol/min，[S]=4mM 时反应速率？",
+    "options": [],
+    "answer": "v = Vmax[S]/(Km+[S]) = 100×4/(2+4) = 66.7 μmol/min",
+    "difficulty": "medium",
+    "knowledgePoint": "米氏方程计算",
     "id": "enzyme-step-q2"
   },
   {
-    "type": "calculation",
-    "stem": "某酶催化反应，Vmax = 100 μmol/(L·min)，Km = 2 mmol/L。求：(1) [S] = 2 mmol/L 时反应速率；(2) [S] = 8 mmol/L 时反应速率；(3) 反应速率达到 Vmax 90% 所需 [S]。",
+    "type": "concept",
+    "stem": "为什么高温会使酶失活？",
     "options": [],
-    "answer": "(1) v = 100×2/(2+2) = 50 μmol/(L·min)；(2) v = 100×8/(2+8) = 80 μmol/(L·min)；(3) 0.9 = [S]/(2+[S]) → [S] = 18 mmol/L",
-    "difficulty": 3,
-    "knowledgePoint": "米氏方程计算",
+    "answer": "高温破坏蛋白质空间结构（变性），活性中心构象改变",
+    "difficulty": "easy",
+    "knowledgePoint": "酶变性",
     "id": "enzyme-step-q3"
   },
   {
-    "type": "experiment",
-    "stem": "实验：探究温度/ pH/ 底物浓度/ 抑制剂对过氧化氢酶活性的影响。简述：对照组设置、测定指标(氧气产生速率/高度)、结果分析。",
+    "type": "calculation",
+    "stem": "竞争性抑制剂存在时，表观 Km 增加 3 倍，Vmax 不变。若原 Km=1mM，[S]=2mM，抑制后速率为原速率的多少？",
     "options": [],
-    "answer": "原理：2H₂O₂ --酶--> 2H₂O+O₂↑。测定：集气法/气压传感器测 O₂ 产生速率。分组：(1) 温度梯度(0-80℃)；(2) pH 梯度(1-12)；(3) 底物浓度梯度；(4) 加抑制剂(重金属离子/氰化物)。对照：同等条件不加酶/变性酶。分析：作 v-T、v-pH、v-[S] 曲线，确定最适条件。",
-    "difficulty": 3,
-    "knowledgePoint": "酶活性影响因素实验",
+    "answer": "原 v = Vmax·2/3，抑制后 v' = Vmax·2/(3+2) = 0.4Vmax，比值 = 0.4/(2/3) = 0.6",
+    "difficulty": "hard",
+    "knowledgePoint": "竞争性抑制动力学",
     "id": "enzyme-step-q4"
+  },
+  {
+    "type": "comprehensive",
+    "stem": "某代谢途径末产物抑制第一步关键酶，属于什么调节？",
+    "options": [],
+    "answer": "负反馈调节/别构调节",
+    "difficulty": "medium",
+    "knowledgePoint": "代谢负反馈调节",
+    "id": "enzyme-step-q5"
   }
 ]

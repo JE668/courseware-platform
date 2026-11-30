@@ -2,52 +2,75 @@
   "steps": [
     {
       "step": 1,
-      "title": "历史回顾与现象引入",
-      "content": "1827年布朗观察花粉在水中无规则运动；1905年爱因斯坦从分子运动理论定量解释。核心问题：肉眼看不见的分子运动，如何通过显微镜下的颗粒运动间接证实？",
-      "duration": 4,
-      "params": { "particleCount": 50, "temperature": 300, "particleSize": 2.0, "mediumViscosity": 1.0 }
+      "title": "情境引入",
+      "content": "展示：花粉在水中无规则运动、烟雾颗粒扩散、墨滴在水中扩散。核心问题：微观粒子为什么永不静止？运动有什么规律？",
+      "duration": 3,
+      "params": {
+        "temperature": 298,
+        "particleRadius": 1,
+        "viscosity": 1,
+        "time": 100
+      }
     },
     {
       "step": 2,
-      "title": "布朗运动的本质与特征",
-      "content": "演示：颗粒轨迹呈锯齿状、无方向性、永不停止。本质：分子高速无规则撞击颗粒，合力瞬时不为零→颗粒加速度变化→无规则运动。区别：布朗运动≠分子运动(宏观表现 vs 微观本质)。",
-      "duration": 8,
-      "params": { "particleCount": 50, "temperature": 300, "particleSize": 2.0, "mediumViscosity": 1.0 }
+      "title": "布朗运动观察与特征",
+      "content": "显微镜下观察：轨迹锯齿状、方向随机、速度大小不一、永不停止。越小颗粒、越高温度、越稀介质 → 运动越剧烈。",
+      "duration": 10,
+      "params": {
+        "temperature": 298,
+        "particleRadius": 1,
+        "viscosity": 1,
+        "time": 100
+      }
     },
     {
       "step": 3,
-      "title": "影响因素探究：温度、颗粒大小、介质",
-      "content": "调节 temperature：300K→500K，观察轨迹更长、速度更快；调节 particleSize：2μm→0.5μm，运动幅度显著增大；调节 mediumViscosity：水(1.0)→甘油(5.0)，运动显著阻尼。结论：T↑→运动↑，r↓→运动↑，η↑→运动↓。",
-      "duration": 10,
-      "params": { "particleCount": 50, "temperature": 500, "particleSize": 0.5, "mediumViscosity": 1.0 }
+      "title": "爱因斯坦布朗运动理论",
+      "content": "均方位移 ⟨x²⟩ = 2Dt，D = kT/(6πηr)。验证阿伏加德罗常数、确证分子运动论。诺贝尔奖成果。",
+      "duration": 12,
+      "params": {
+        "temperature": 298,
+        "particleRadius": 1,
+        "viscosity": 1,
+        "time": 100
+      }
     },
     {
       "step": 4,
-      "title": "定量分析：平均平方位移与扩散系数",
-      "content": "引入统计量 ⟨r²⟩ 随时间线性增长：⟨r²⟩=4Dt(二维) 或 6Dt(三维)。演示：记录轨迹计算 ⟨r²⟩-t 图像，斜率得 D。斯托克斯-爱因斯坦公式 D=kT/(6πηr) 连接微观参数。验证：改变 T、r、η，观察 D 变化是否符合公式预测。",
-      "duration": 12,
-      "params": { "particleCount": 100, "temperature": 300, "particleSize": 2.0, "mediumViscosity": 1.0 }
+      "title": "温度与颗粒大小影响",
+      "content": "T↑ → D↑ → 运动剧烈；r↑ → D↓ → 运动平缓。η↑ → D↓。拖动参数定量对比。",
+      "duration": 8,
+      "params": {
+        "temperature": 350,
+        "particleRadius": 0.5,
+        "viscosity": 0.5,
+        "time": 100
+      }
     },
     {
       "step": 5,
-      "title": "分子运动特点总结与扩散现象微观解释",
-      "content": "三大特点：(1)无规则性 (2)永不停止 (3)温度越高越剧烈。扩散：墨滴入水/气体混合 → 分子无规则运动导致浓度均匀化。爱因斯坦1905年论文以此确立原子论地位。",
+      "title": "扩散与布朗运动联系",
+      "content": "宏观扩散 = 微观布朗运动统计结果。菲克定律 J = -D∇c。扩散系数 D 相同。",
       "duration": 8,
-      "params": { "particleCount": 50, "temperature": 400, "particleSize": 1.0, "mediumViscosity": 0.5 }
+      "params": {
+        "temperature": 298,
+        "particleRadius": 1,
+        "viscosity": 1,
+        "time": 100
+      }
     },
     {
       "step": 6,
-      "title": "易错点辨析与实验细节",
-      "content": "易错：①布朗运动=分子运动；②颗粒越大越明显；③绝对零度静止。实验细节：烟粒制备(引燃绳子在集气瓶收集)、载玻片清洁、低倍镜观察、防震动。演示：对比高倍/低倍镜视野差异。",
-      "duration": 8,
-      "params": { "particleCount": 30, "temperature": 300, "particleSize": 5.0, "mediumViscosity": 1.0 }
-    },
-    {
-      "step": 7,
-      "title": "课堂小结与拓展",
-      "content": "核心：布朗运动是分子热运动的间接证据；⟨r²⟩∝t；D=kT/(6πηr)。考点：本质区别、影响因素、扩散微观解释、公式计算。拓展：扩散张量各向异性、单分子追踪技术、细胞内异常扩散。布置：P10 思考题 1-2。",
-      "duration": 6,
-      "params": { "particleCount": 50, "temperature": 300, "particleSize": 2.0, "mediumViscosity": 1.0 }
+      "title": "课堂小结",
+      "content": "核心：⟨x²⟩=2Dt、D=kT/6πηr、阿伏加德罗常数测定。布朗运动是分子热运动的直接证据。",
+      "duration": 5,
+      "params": {
+        "temperature": 298,
+        "particleRadius": 1,
+        "viscosity": 1,
+        "time": 100
+      }
     }
   ]
 }

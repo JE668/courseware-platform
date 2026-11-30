@@ -1,41 +1,35 @@
 {
-  "knowledgePointId": "chlor-alkali-step",
-  "subject": "chemistry",
-  "grade": 1,
+  "publisher": "People Education Press",
+  "grade": 11,
   "semester": 2,
-  "publisher": "People's Education Press",
-  "textbook": "普通高中教科书 化学 必修 第一册",
-  "chapter": "第3章 非金属及其化合物",
-  "section": "3.3 卤素",
-  "pages": "0-0",
-  "figures": [
-    "图: 氯碱工业电解相关图示"
+  "subject": "chemistry",
+  "chapter": "硅酸盐工业与氯碱工业",
+  "section": "氯碱工业",
+  "page": 130,
+  "figure": "fig6.5",
+  "quote": "氯碱工业是以食盐为原料，通过电解生产氢氧化钠、氯气、氢气的工业。现代采用离子膜法，具有能耗低、产品质量高、无污染的优点。",
+  "chapterTitle": "第六章 硅酸盐工业与氯碱工业",
+  "sectionTitle": "第三节 氯碱工业",
+  "formulas": [
+    "2NaCl + 2H₂O → 2NaOH + Cl₂↑ + H₂↑",
+    "阳极: 2Cl⁻ - 2e⁻ → Cl₂",
+    "阴极: 2H₂O + 2e⁻ → H₂ + 2OH⁻",
+    "电流效率 = 理论产量/实际产量 × 100%"
   ],
-  "coreQuotes": [
-    {
-      "quote": "教材核心内容: 饱和食盐水电解、膜法/汞法/隔膜法、产物分离、氢氧化钠用途",
-      "location": "相关页码"
-    }
+  "experiments": [
+    "食盐水电解实验",
+    "离子膜选择透过性演示",
+    "烧碱浓缩结晶"
   ],
-  "keyFormulas": [
-    {
-      "formula": "相关公式",
-      "name": "核心公式",
-      "variables": "变量说明"
-    }
+  "commonMistakes": [
+    "三代工艺特点记混",
+    "电极反应方向写反",
+    "膜的选择透过性理解反"
   ],
-  "experimentSteps": [
-    "实验步骤1",
-    "实验步骤2",
-    "实验步骤3"
-  ],
-  "commonMisconceptions": [
-    "易错点1",
-    "易错点2"
-  ],
-  "examFocus": [
-    "考点1",
-    "考点2",
-    "考点3"
+  "examPoints": [
+    "电解原理与电极反应",
+    "三代工艺演进对比",
+    "关键技术指标",
+    "产业链综合利用"
   ]
 }

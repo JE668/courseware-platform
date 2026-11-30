@@ -1,123 +1,59 @@
-{
-  "id": "photoelectric-step",
-  "subject": "physics",
-  "grade": 2,
-  "semester": 2,
-  "chapter": "第6章 光的波粒二象性",
-  "section": "6.1 光电效应",
-  "name": "光电效应与光子说",
-  "description": "光电效应实验规律、爱因斯坦光电效应方程、光子能量、阻止电压",
-  "parameters": [
-    {
-      "key": "frequency",
-      "label": "光频率 ν",
-      "unit": "Hz",
-      "type": "number",
-      "min": 400000000000000,
-      "max": 1200000000000000,
-      "step": 100000000000000,
-      "default": 600000000000000,
-      "affects": [
-        "kineticEnergy",
-        "cutoff"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第6章 光的波粒二象性",
-        "section": "6.1 光电效应",
-        "page": 130,
-        "figure": "图6.1-1 光电效应",
-        "quote": "光电效应：光照金属表面逸出电子，需频率超过红限。"
-      }
-    },
-    {
-      "key": "intensity",
-      "label": "光强 I",
-      "unit": "W/m²",
-      "type": "number",
-      "min": 1,
-      "max": 1000,
-      "step": 10,
-      "default": 100,
-      "affects": [
-        "photocurrent"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第6章 光的波粒二象性",
-        "section": "6.1 光电效应",
-        "page": 131,
-        "figure": "图6.1-2 伏安特性",
-        "quote": "饱和电流与光强成正比，阻止电压与光强无关。"
-      }
-    },
-    {
-      "key": "workFunction",
-      "label": "逸出功 W",
-      "unit": "eV",
-      "type": "number",
-      "min": 1,
-      "max": 5,
-      "step": 0.1,
-      "default": 2.3,
-      "affects": [
-        "cutoffFrequency"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第6章 光的波粒二象性",
-        "section": "6.1 光电效应",
-        "page": 131,
-        "figure": "",
-        "quote": "爱因斯坦方程：hν = W + K_max。"
-      }
-    },
-    {
-      "key": "voltage",
-      "label": "加速/阻止电压 U",
-      "unit": "V",
-      "type": "number",
-      "min": -5,
-      "max": 10,
-      "step": 0.1,
-      "default": 0,
-      "affects": [
-        "photocurrent"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "physics",
-        "semester": 2,
-        "chapter": "第6章 光的波粒二象性",
-        "section": "6.1 光电效应",
-        "page": 132,
-        "figure": "图6.1-3 光电效应规律",
-        "quote": "阻止电压 U_k = K_max/e，与频率成正比。"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "frequency",
+    "label": "入射光频率",
+    "unit": "Hz",
+    "min": 400000000000000,
+    "max": 1200000000000000,
+    "step": 10000000000000,
+    "default": 750000000000000,
+    "affects": [
+      "photonEnergy",
+      "cutoff",
+      "emission"
+    ],
+    "textbookRef": "p98-fig4.12"
+  },
+  {
+    "key": "intensity",
+    "label": "光强",
+    "unit": "W/m²",
+    "min": 1,
+    "max": 1000,
+    "step": 10,
+    "default": 100,
+    "affects": [
+      "photocurrent",
+      "saturationCurrent"
+    ],
+    "textbookRef": "p99-fig4.13"
+  },
+  {
+    "key": "voltage",
+    "label": "阻止/加速电压",
+    "unit": "V",
+    "min": -5,
+    "max": 5,
+    "step": 0.1,
+    "default": 0,
+    "affects": [
+      "photocurrent",
+      "stoppingPotential"
+    ],
+    "textbookRef": "p100-fig4.14"
+  },
+  {
+    "key": "material",
+    "label": "光阴极材料",
+    "unit": "",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "workFunction",
+      "thresholdFrequency"
+    ],
+    "textbookRef": "p101-fig4.15"
+  }
+]
