@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   nginx:
-    image: nginx:alpine
+    image: nginx:alpine3.20
     container_name: courseware-gateway
     restart: unless-stopped
     ports:
@@ -10,13 +10,14 @@ services:
     volumes:
       - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
-      - teacher-api
-      - console-ui
+      teacher-api:
+        condition: service_healthy
+      console-ui:
+        condition: service_healthy
     networks:
       - courseware-net
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
-    # Resource limits
     deploy:
       resources:
         limits:

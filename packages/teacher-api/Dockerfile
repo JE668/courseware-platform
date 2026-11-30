@@ -48,14 +48,19 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs
 
 # Copy built application
 COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/dist ./dist
-COPY --from=builder --chown=nestjs:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/package.json ./package.json
 COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/prisma ./prisma
 
-# Copy built core packages
+# Copy built core packages (REQUIRED for @courseware/core imports)
 COPY --from=builder --chown=nestjs:nodejs /app/packages/core/dist ./packages/core/dist
+COPY --from=builder --chown=nestjs:nodejs /app/packages/core/package.json ./packages/core/package.json
 COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/dist ./packages/sim-kernels/dist
+COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/package.json ./packages/sim-kernels/package.json
 COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/dist ./packages/three-world/dist
+COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/package.json ./packages/three-world/package.json
+
+# Copy node_modules (production only) - includes all transitive deps
+COPY --from=builder --chown=nestjs:nodejs /app/node_modules ./node_modules
 
 USER nestjs
 
