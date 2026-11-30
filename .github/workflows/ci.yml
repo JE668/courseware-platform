@@ -3,50 +3,68 @@ name: CI/CD Pipeline
 on:
   push:
     branches: [main, develop]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/**'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/**'
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
+  PNPM_VERSION: 9
+  NODE_VERSION: '20'
 
 jobs:
   # ============ 测试阶段 ============
   test:
     name: Test & Lint
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
+        with:
+          fetch-depth: 0
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
-          version: 9
+          version: ${{ env.PNPM_VERSION }}
           run_install: false
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
-      
+          cache-dependency-path: pnpm-lock.yaml
+
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      
+        run: pnpm install --frozen-lockfile --prefer-offline
+
       - name: Type check
         run: pnpm -r run typecheck 2>/dev/null || true
-      
+
       - name: Lint
         run: pnpm -r run lint 2>/dev/null || true
-      
+
       - name: Test
         run: pnpm -r run test 2>/dev/null || true
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/courseware_test
           JWT_SECRET: test-secret
-      
+
       - name: Build core packages
         run: |
           cd packages/core && pnpm build
@@ -54,6 +72,47 @@ jobs:
           cd ../three-world && pnpm build
           cd ../console-ui && pnpm build
           cd ../student-viewer && pnpm build
+
+  # ============ 代码质量检查 ============
+  code-quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
+
+      - name: Check for circular dependencies
+        run: pnpm -r run check:circular 2>/dev/null || true
+
+      - name: Check for unused dependencies
+        run: pnpm -r run check:unused 2>/dev/null || true
+
+      - name: Bundle size analysis
+        if: github.event_name == 'pull_request'
+        run: |
+          cd packages/console-ui && pnpm build && npx vite-bundle-analyzer dist
+          cd ../student-viewer && pnpm build && npx vite-bundle-analyzer dist
+        continue-on-error: true
 
   # ============ 构建镜像 ============
   build-teacher-api:
@@ -64,20 +123,23 @@ jobs:
     permissions:
       contents: read
       packages: write
+      attestations: write
+      id-token: write
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-      
+
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      
+
       - name: Extract metadata
         id: meta
         uses: docker/metadata-action@v5
@@ -87,7 +149,11 @@ jobs:
             type=ref,event=branch
             type=sha,prefix=
             type=raw,value=latest,enable={{is_default_branch}}
-      
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.description=Teacher API for Courseware Platform
+            org.opencontainers.image.licenses=CC-BY-NC-4.0
+
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
@@ -98,6 +164,8 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          provenance: true
+          sbom: true
 
   build-console-ui:
     name: Build Console UI Image
@@ -107,20 +175,23 @@ jobs:
     permissions:
       contents: read
       packages: write
+      attestations: write
+      id-token: write
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-      
+
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      
+
       - name: Extract metadata
         id: meta
         uses: docker/metadata-action@v5
@@ -130,7 +201,11 @@ jobs:
             type=ref,event=branch
             type=sha,prefix=
             type=raw,value=latest,enable={{is_default_branch}}
-      
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.description=Console UI for Courseware Platform
+            org.opencontainers.image.licenses=CC-BY-NC-4.0
+
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
@@ -141,16 +216,58 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          provenance: true
+          sbom: true
+
+  # ============ 安全扫描 ============
+  security-scan:
+    name: Security Scan
+    needs: [build-teacher-api, build-console-ui]
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      packages: read
+      security-events: write
+    timeout-minutes: 15
+    steps:
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-teacher-api:latest,${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-console-ui:latest'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
+          ignore-unfixed: true
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: 'trivy-results.sarif'
 
   # ============ 通知 ============
   notify:
     name: Notify
-    needs: [build-teacher-api, build-console-ui]
+    needs: [build-teacher-api, build-console-ui, security-scan]
     runs-on: ubuntu-latest
     if: always()
+    timeout-minutes: 2
     steps:
-      - name: Send notification
+      - name: Send notification on failure
         if: failure()
         run: |
           echo "❌ Build failed!"
+          echo "Workflow: ${{ github.workflow }}"
+          echo "Run: ${{ github.run_id }}"
+          echo "Commit: ${{ github.sha }}"
           # 这里可以集成钉钉/飞书/Slack 通知
+          # curl -X POST ${{ secrets.DINGTALK_WEBHOOK }} -d '{"msgtype":"text","text":{"content":"Courseware Platform build failed!"}}'
+
+      - name: Send notification on success
+        if: success()
+        run: |
+          echo "✅ Build successful!"
+          echo "Images pushed to GHCR:"
+          echo "  - ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-teacher-api:latest"
+          echo "  - ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-console-ui:latest"

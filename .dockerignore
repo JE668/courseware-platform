@@ -1,6 +1,9 @@
+# Git
+.git
+.gitignore
+
 # Dependencies
 node_modules
-.pnpm-store
 
 # Build outputs
 dist
@@ -8,8 +11,8 @@ build
 *.tsbuildinfo
 
 # IDE
-.vscode
 .idea
+.vscode
 *.swp
 *.swo
 
@@ -17,33 +20,37 @@ build
 .DS_Store
 Thumbs.db
 
-# Git
-.git
-.gitignore
-
 # Logs
 *.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
 
 # Test coverage
 coverage
+.nyc_output
 
 # Environment
 .env
-.env.local
-.env.*.local
+.env.*
+*.local
 
 # Docker
 docker-compose*.yml
 Dockerfile*
 
+# Cache
+.cache
+.turbo
+
+# Documentation
+README.md
+docs
+
+# GitHub
+.github
+
 # Misc
 *.md
-!.github
-LICENSE
-
-# Models (large files)
-packages/console-ui/public/models
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!.npmrc

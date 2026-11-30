@@ -3,7 +3,7 @@ FROM node:20-alpine AS base
 
 # Install dependencies only when needed
 FROM base AS deps
-RUN apk add --no-cache libc6-compat openssl
+RUN apk add --no-cache libc6-compat openssl python3 make g++
 WORKDIR /app
 
 # Copy package files
@@ -13,8 +13,8 @@ COPY packages/sim-kernels/package.json ./packages/sim-kernels/
 COPY packages/three-world/package.json ./packages/three-world/
 COPY packages/teacher-api/package.json ./packages/teacher-api/
 
-# Install ALL dependencies
-RUN corepack enable pnpm && pnpm install --frozen-lockfile
+# Install ALL dependencies (cached layer)
+RUN corepack enable pnpm && pnpm install --frozen-lockfile --prefer-offline
 
 # Generate Prisma client
 COPY packages/teacher-api/prisma ./packages/teacher-api/prisma/
@@ -44,23 +44,25 @@ ENV NODE_ENV=production
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs
 
 # Copy built application
-COPY --from=builder /app/packages/teacher-api/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/packages/teacher-api/package.json ./package.json
-COPY --from=builder /app/packages/teacher-api/prisma ./prisma
+COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/dist ./dist
+COPY --from=builder --chown=nestjs:nodejs /app/node_modules ./node_modules
+COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/package.json ./package.json
+COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/prisma ./prisma
 
 # Copy built core packages
-COPY --from=builder /app/packages/core/dist ./packages/core/dist
-COPY --from=builder /app/packages/sim-kernels/dist ./packages/sim-kernels/dist
-COPY --from=builder /app/packages/three-world/dist ./packages/three-world/dist
+COPY --from=builder --chown=nestjs:nodejs /app/packages/core/dist ./packages/core/dist
+COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/dist ./packages/sim-kernels/dist
+COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/dist ./packages/three-world/dist
 
 USER nestjs
 
 EXPOSE 3001
 ENV PORT=3001
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
+# Health check with better timeout
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
   CMD wget -q --spider http://localhost:3001/api/health || exit 1
 
+# Use dumb-init for proper signal handling
+ENTRYPOINT ["dumb-init", "--"]
 CMD ["node", "dist/main.js"]
