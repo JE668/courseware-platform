@@ -1,9 +1,9 @@
-# Teacher API - Optimized Multi-stage Build
-FROM node:20-alpine AS base
+# Teacher API - Security Hardened Multi-stage Build
+FROM node:20-alpine3.20 AS base
 
 # Install dependencies only when needed
 FROM base AS deps
-RUN apk add --no-cache libc6-compat openssl python3 make g++
+RUN apk add --no-cache --upgrade libc6-compat openssl
 WORKDIR /app
 
 # Copy package files
@@ -14,7 +14,7 @@ COPY packages/three-world/package.json ./packages/three-world/
 COPY packages/teacher-api/package.json ./packages/teacher-api/
 
 # Install ALL dependencies (cached layer)
-RUN corepack enable pnpm && pnpm install --frozen-lockfile --prefer-offline
+RUN corepack enable pnpm && pnpm install --frozen-lockfile --prefer-offline --prod=false
 
 # Generate Prisma client
 COPY packages/teacher-api/prisma ./packages/teacher-api/prisma/
@@ -35,13 +35,13 @@ RUN cd packages/three-world && pnpm build
 # Build teacher-api
 RUN cd packages/teacher-api && pnpm build
 
-# Production image - minimal
-FROM base AS runner
+# Production image - minimal with security updates
+FROM node:20-alpine3.20 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
-# Install dumb-init for proper signal handling
-RUN apk add --no-cache dumb-init
+# Install security updates and dumb-init only
+RUN apk add --no-cache --upgrade dumb-init
 
 # Create non-root user
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs

@@ -1,9 +1,9 @@
-# Console UI - Optimized Multi-stage Build (Nginx + Vite)
-FROM node:20-alpine AS base
+# Console UI - Security Hardened Multi-stage Build (Nginx + Vite)
+FROM node:20-alpine3.20 AS base
 
 # Install dependencies only when needed
 FROM base AS deps
-RUN apk add --no-cache libc6-compat python3 make g++
+RUN apk add --no-cache --upgrade libc6-compat
 WORKDIR /app
 
 # Copy package files and lockfile
@@ -15,7 +15,7 @@ COPY packages/console-ui/package.json ./packages/console-ui/
 COPY tsconfig.base.json ./
 
 # Install ALL dependencies (cached layer)
-RUN corepack enable pnpm && pnpm install --frozen-lockfile --prefer-offline
+RUN corepack enable pnpm && pnpm install --frozen-lockfile --prefer-offline --prod=false
 
 # Build stage
 FROM base AS builder
@@ -35,11 +35,11 @@ RUN cd packages/console-ui && pnpm build
 # Ensure models directory exists in builder for copy
 RUN mkdir -p /app/packages/console-ui/public/models
 
-# Production stage - Nginx
-FROM nginx:alpine AS runner
+# Production stage - Nginx with security updates
+FROM nginx:alpine3.20 AS runner
 
-# Install dumb-init for signal handling
-RUN apk add --no-cache dumb-init
+# Install security updates and dumb-init only
+RUN apk add --no-cache --upgrade dumb-init
 
 # Copy nginx config
 COPY packages/console-ui/nginx.conf /etc/nginx/conf.d/default.conf
