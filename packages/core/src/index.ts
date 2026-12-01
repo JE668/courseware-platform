@@ -16,7 +16,7 @@ export * from '@courseware/core/rbac';
 export * from '@courseware/core/anti-scrape';
 
 // 仿真内核实现
-export * from '@courseware/core/sim-core';
+export * from './sim-core';
 
 // Zod Schema 验证
 export * from '@courseware/core/zod';
