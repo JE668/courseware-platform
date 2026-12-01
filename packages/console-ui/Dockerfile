@@ -38,8 +38,8 @@ RUN mkdir -p /app/packages/console-ui/public/models
 # Production stage - Nginx with security updates
 FROM nginx:alpine3.20 AS runner
 
-# Install security updates and dumb-init only
-RUN apk add --no-cache --upgrade dumb-init
+# Install security updates, dumb-init, and wget for health checks
+RUN apk add --no-cache --upgrade dumb-init wget
 
 # Copy nginx config
 COPY packages/console-ui/nginx.conf /etc/nginx/conf.d/default.conf
