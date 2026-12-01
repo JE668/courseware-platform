@@ -1,1 +1,1 @@
-export * from '../sim-core';
+export * from './sim-core';
