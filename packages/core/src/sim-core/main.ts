@@ -8,7 +8,7 @@ import {
   Publisher,
   SimKernelInput,
   SimKernelOutput,
-} from './types';
+} from '../types';
 
 const makeTextbookRef = (
   publisher: Publisher,
