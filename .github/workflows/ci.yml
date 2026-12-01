@@ -26,7 +26,6 @@ env:
   NODE_VERSION: '20'
 
 jobs:
-  # ============ 测试阶段 ============
   test:
     name: Test & Lint
     runs-on: ubuntu-latest
@@ -73,7 +72,6 @@ jobs:
           cd ../console-ui && pnpm build
           cd ../student-viewer && pnpm build
 
-  # ============ 代码质量检查 ============
   code-quality:
     name: Code Quality
     runs-on: ubuntu-latest
@@ -114,7 +112,6 @@ jobs:
           cd ../student-viewer && pnpm build && npx vite-bundle-analyzer dist
         continue-on-error: true
 
-  # ============ 构建镜像 ============
   build-teacher-api:
     name: Build Teacher API Image
     needs: test
@@ -219,10 +216,61 @@ jobs:
           provenance: true
           sbom: true
 
-  # ============ 安全扫描 (非阻塞) ============
+  build-gateway:
+    name: Build Gateway Image
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-gateway
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix=
+            type=raw,value=latest,enable={{is_default_branch}}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.description=Gateway Nginx for Courseware Platform
+            org.opencontainers.image.licenses=CC-BY-NC-4.0
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: gateway/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: true
+          sbom: true
+
   security-scan-teacher-api:
     name: Security Scan Teacher API
-    needs: [build-teacher-api, build-console-ui]
+    needs: [build-teacher-api, build-console-ui, build-gateway]
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request'
     permissions:
@@ -251,7 +299,7 @@ jobs:
 
   security-scan-console-ui:
     name: Security Scan Console UI
-    needs: [build-teacher-api, build-console-ui]
+    needs: [build-teacher-api, build-console-ui, build-gateway]
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request'
     permissions:
@@ -278,10 +326,38 @@ jobs:
         with:
           sarif_file: 'trivy-console-ui.sarif'
 
-  # ============ 通知 ============
+  security-scan-gateway:
+    name: Security Scan Gateway
+    needs: [build-teacher-api, build-console-ui, build-gateway]
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      packages: read
+      security-events: write
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-gateway:latest'
+          format: 'sarif'
+          output: 'trivy-gateway.sarif'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '0'
+          ignore-unfixed: true
+          scan-type: 'image'
+          vuln-type: 'os,library'
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: 'trivy-gateway.sarif'
+
   notify:
     name: Notify
-    needs: [build-teacher-api, build-console-ui, security-scan-teacher-api, security-scan-console-ui]
+    needs: [build-teacher-api, build-console-ui, build-gateway, security-scan-teacher-api, security-scan-console-ui, security-scan-gateway]
     runs-on: ubuntu-latest
     if: always()
     timeout-minutes: 2
@@ -303,3 +379,4 @@ jobs:
           echo "Images pushed to GHCR:"
           echo "  - ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-teacher-api:latest"
           echo "  - ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-console-ui:latest"
+          echo "  - ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-gateway:latest"
