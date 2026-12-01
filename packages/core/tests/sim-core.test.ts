@@ -5,7 +5,7 @@ import {
   kineticsKernel,
   dnaReplicationKernel,
   plateTectonicsKernel,
-} from '../src/sim-core';
+} from '@courseware/core/sim-core';
 
 describe('Sim Kernels - Unit Tests', () => {
   describe('convexLensKernel (凸透镜成像)', () => {
