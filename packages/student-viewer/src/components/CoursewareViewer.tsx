@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { SimUnit, SyncMessage, CameraState, Annotation } from '@courseware/core'
+import { SimUnit, SyncMessage, CameraState, Annotation } from '@courseware/core/types'
 import { getKernel, type SimKernel } from '@courseware/sim-kernels'
 import { useSyncStore } from '../stores/syncStore'
 

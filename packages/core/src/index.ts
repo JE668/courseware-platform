@@ -1,25 +1,14 @@
 /**
- * @courseware/core - 核心共享库
- * 类型定义、认证、权限、反爬、验证、仿真内核
+ * @courseware/core - 核心共享库（浏览器兼容版）
+ * 仅导出浏览器兼容的模块：types, sim-core
+ * 服务端专用模块请使用子路径导入：@courseware/core/auth, @courseware/core/rbac, @courseware/core/anti-scrape, @courseware/core/zod
  */
 
-// 类型定义
+// 类型定义（浏览器兼容）
 export * from '@courseware/core/types';
 
-// 认证授权
-export * from '@courseware/core/auth';
-
-// 权限控制
-export * from '@courseware/core/rbac';
-
-// 反爬虫
-export * from '@courseware/core/anti-scrape';
-
-// 仿真内核实现
+// 仿真内核实现（浏览器兼容）
 export * from './sim-core';
-
-// Zod Schema 验证
-export * from '@courseware/core/zod';
 
 // 版本信息
 export const VERSION = '1.0.0';

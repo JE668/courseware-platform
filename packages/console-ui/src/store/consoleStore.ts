@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { SimUnit, SyncMessage, CameraState, Annotation } from '@courseware/core';
+import { SimUnit, SyncMessage, CameraState, Annotation } from '@courseware/core/types';
 import axios from 'axios';
 import { io, Socket } from 'socket.io-client';
 

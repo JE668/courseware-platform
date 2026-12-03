@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { CoursewareModule } from './courseware/courseware.module.js';
 import { RoomModule } from './room/room.module.js';
 import { SyncModule } from './sync/sync.module.js';
+import { HealthController } from './health/health.controller.js';
 
 @Module({
   imports: [
@@ -18,5 +19,6 @@ import { SyncModule } from './sync/sync.module.js';
     RoomModule,
     SyncModule,
   ],
+  controllers: [HealthController],
 })
 export class AppModule {}

@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { Inject } from '@nestjs/common';
-import { SimUnitSchema } from '@courseware/core';
+import { SimUnitSchema } from '@courseware/core/zod';
 
 @Injectable()
 export class CoursewareService {
