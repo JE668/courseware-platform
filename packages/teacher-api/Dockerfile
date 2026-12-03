@@ -59,8 +59,11 @@ COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/package.json
 COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/dist ./packages/three-world/dist
 COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/package.json ./packages/three-world/package.json
 
-# Copy node_modules (production only) - includes all transitive deps
-COPY --from=builder --chown=nestjs:nodejs /app/node_modules ./node_modules
+# Install production dependencies only (no dev deps in final image)
+COPY --from=builder --chown=nestjs:nodejs /app/pnpm-lock.yaml ./pnpm-lock.yaml
+COPY --from=builder --chown=nestjs:nodejs /app/package.json ./package.json
+COPY --from=builder --chown=nestjs:nodejs /app/packages ./packages
+RUN corepack enable pnpm && pnpm install --prod --frozen-lockfile --prefer-offline && pnpm store prune
 
 USER nestjs
 
