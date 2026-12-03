@@ -44,6 +44,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --prefer-offline
 
+      - name: Generate Prisma client
+        run: |
+          pnpm --filter @courseware/db db:generate
+          pnpm --filter @courseware/teacher-api db:generate
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/courseware_test
+
       - name: Type check
         run: pnpm -r run build
 

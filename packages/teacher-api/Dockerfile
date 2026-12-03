@@ -17,7 +17,7 @@ COPY packages/teacher-api/package.json ./packages/teacher-api/
 RUN corepack enable pnpm && pnpm install --frozen-lockfile --prefer-offline --prod=false
 
 # Generate Prisma client
-COPY packages/teacher-api/prisma ./packages/teacher-api/prisma/
+COPY packages/db/prisma ./packages/db/prisma/
 RUN cd packages/teacher-api && pnpm db:generate
 
 # Build stage
@@ -49,7 +49,7 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs
 # Copy built application
 COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/dist ./dist
 COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/package.json ./package.json
-COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/prisma ./prisma
+COPY --from=builder --chown=nestjs:nodejs /app/packages/db/prisma ./prisma
 
 # Copy built core packages (REQUIRED for @courseware/core imports)
 COPY --from=builder --chown=nestjs:nodejs /app/packages/core/dist ./packages/core/dist
