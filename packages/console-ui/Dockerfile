@@ -53,7 +53,9 @@ COPY --from=builder /app/packages/console-ui/public/models /usr/share/nginx/html
 # Create cache directories with proper permissions
 RUN mkdir -p /var/cache/nginx /var/log/nginx /tmp/nginx && chown -R nginx:nginx /var/cache/nginx /var/log/nginx /tmp/nginx /usr/share/nginx/html
 
-USER nginx
+# NOTE: the nginx master process must run as root here: the base image writes its pid
+# file to /run/nginx.pid (root owned). Worker processes still drop to the nginx user
+# through the "user nginx;" directive of the stock main nginx.conf.
 
 EXPOSE 80
 

@@ -2,9 +2,10 @@ version: '3.8'
 
 services:
   nginx:
-    build:
-      context: ./gateway
-      dockerfile: Dockerfile
+    # Image is built and pushed by GitHub Actions (CI job: Build Gateway Image).
+    # Do NOT use a local `build:` block here: the compose project directory on the NAS
+    # does not contain the repository source tree, so a local build cannot succeed.
+    image: ghcr.io/je668/courseware-platform-gateway:latest
     container_name: courseware-gateway
     restart: unless-stopped
     ports:

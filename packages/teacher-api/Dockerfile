@@ -16,7 +16,7 @@ COPY packages/teacher-api/package.json ./packages/teacher-api/
 # Install ALL dependencies (cached layer)
 RUN corepack enable pnpm && pnpm install --frozen-lockfile --prefer-offline --prod=false
 
-# Generate Prisma client
+# Generate Prisma client (platform specific engine) - reused by the runner stage
 COPY packages/db/prisma ./packages/db/prisma/
 RUN cd packages/teacher-api && pnpm db:generate
 
@@ -40,43 +40,51 @@ FROM node:20-alpine3.21 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
-# Install security updates and dumb-init only
-RUN apk add --no-cache --upgrade dumb-init && which dumb-init
+# Install security updates, dumb-init, openssl + musl compat (Prisma engines need them)
+RUN apk add --no-cache --upgrade dumb-init openssl libc6-compat
 
 # Create non-root user
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs
 
-# Copy built application
-COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/dist ./dist
-COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/package.json ./package.json
-COPY --from=builder --chown=nestjs:nodejs /app/packages/db/prisma ./prisma
-
-# Copy built core packages (REQUIRED for @courseware/core imports)
-COPY --from=builder --chown=nestjs:nodejs /app/packages/core/dist ./packages/core/dist
-COPY --from=builder --chown=nestjs:nodejs /app/packages/core/package.json ./packages/core/package.json
-COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/dist ./packages/sim-kernels/dist
-COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/package.json ./packages/sim-kernels/package.json
-COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/dist ./packages/three-world/dist
-COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/package.json ./packages/three-world/package.json
-
-# Install production dependencies only (no dev deps in final image)
-COPY --from=builder --chown=nestjs:nodejs /app/pnpm-lock.yaml ./pnpm-lock.yaml
+# --- workspace skeleton: manifests only, so pnpm rebuilds the exact locked dependency graph ---
 COPY --from=builder --chown=nestjs:nodejs /app/package.json ./package.json
+COPY --from=builder --chown=nestjs:nodejs /app/pnpm-lock.yaml ./pnpm-lock.yaml
 COPY --from=builder --chown=nestjs:nodejs /app/pnpm-workspace.yaml ./pnpm-workspace.yaml
+COPY --from=builder --chown=nestjs:nodejs /app/.npmrc ./.npmrc
 COPY --from=builder --chown=nestjs:nodejs /app/packages/core/package.json ./packages/core/package.json
 COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/package.json ./packages/sim-kernels/package.json
 COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/package.json ./packages/three-world/package.json
 COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/package.json ./packages/teacher-api/package.json
 
+# --- production dependencies ---
+# pnpm workspace layout: each package keeps its own node_modules, so the app must run
+# from /app/packages/teacher-api (node resolves packages/teacher-api/node_modules first).
 RUN corepack enable pnpm && pnpm install --prod --frozen-lockfile --prefer-offline --ignore-scripts && pnpm store prune
 
+# --- Prisma client generated in the deps stage (alpine engine) ---
+COPY --from=deps /app/node_modules/.pnpm/@prisma+client@*/node_modules/.prisma /tmp/prisma-client
+RUN set -eux; \
+    target="$(ls -d node_modules/.pnpm/@prisma+client@*/node_modules | head -n 1)"; \
+    test -n "$target"; \
+    mkdir -p "$target/.prisma"; \
+    cp -R /tmp/prisma-client/. "$target/.prisma/"; \
+    rm -rf /tmp/prisma-client
+
+# --- application code ---
+COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/dist ./packages/teacher-api/dist
+COPY --from=builder --chown=nestjs:nodejs /app/packages/core/dist ./packages/core/dist
+COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/dist ./packages/sim-kernels/dist
+COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/dist ./packages/three-world/dist
+COPY --from=builder --chown=nestjs:nodejs /app/packages/db/prisma ./packages/db/prisma
+
+# Run from the workspace package directory so node resolves packages/teacher-api/node_modules
+WORKDIR /app/packages/teacher-api
+ENV PORT=3001
 USER nestjs
 
 EXPOSE 3001
-ENV PORT=3001
 
-# Health check with better timeout
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
   CMD wget -q --spider http://localhost:3001/api/health || exit 1
 
 # Use dumb-init for proper signal handling
