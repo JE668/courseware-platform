@@ -1,5 +1,5 @@
 # Console UI - Security Hardened Multi-stage Build (Nginx + Vite)
-FROM node:20-alpine3.20 AS base
+FROM node:20-alpine3.21 AS base
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -36,7 +36,7 @@ RUN cd packages/console-ui && pnpm build
 RUN mkdir -p /app/packages/console-ui/public/models
 
 # Production stage - Nginx with security updates
-FROM nginx:alpine3.20 AS runner
+FROM nginx:alpine3.21 AS runner
 
 # Install security updates, dumb-init, and wget for health checks
 RUN apk add --no-cache --upgrade dumb-init wget

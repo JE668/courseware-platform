@@ -1,5 +1,5 @@
 # Teacher API - Security Hardened Multi-stage Build
-FROM node:20-alpine3.20 AS base
+FROM node:20-alpine3.21 AS base
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -36,7 +36,7 @@ RUN cd packages/three-world && pnpm build
 RUN cd packages/teacher-api && pnpm build
 
 # Production image - minimal with security updates
-FROM node:20-alpine3.20 AS runner
+FROM node:20-alpine3.21 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 

@@ -1,5 +1,5 @@
 # Gateway Nginx - Security Hardened
-FROM nginx:alpine3.20
+FROM nginx:alpine3.21
 
 # Install security updates, dumb-init, and wget for health checks
 RUN apk add --no-cache --upgrade dumb-init wget
