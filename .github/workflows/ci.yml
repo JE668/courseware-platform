@@ -271,15 +271,16 @@ jobs:
 
       - name: Scan Teacher API image
         run: |
-          trivy image --format sarif --output trivy-teacher-api.sarif --severity CRITICAL             --ignore-unfixed --scanners vuln --exit-code 0 --quiet --trivyignores .trivyignore             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-teacher-api:latest
+          trivy --version
+          trivy image --format sarif --output trivy-teacher-api.sarif --severity CRITICAL             --ignore-unfixed --scanners vuln --exit-code 0 --quiet --ignorefile .trivyignore             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-teacher-api:latest
 
       - name: Scan Console UI image
         run: |
-          trivy image --format sarif --output trivy-console-ui.sarif --severity CRITICAL             --ignore-unfixed --scanners vuln --exit-code 0 --quiet --trivyignores .trivyignore             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-console-ui:latest
+          trivy image --format sarif --output trivy-console-ui.sarif --severity CRITICAL             --ignore-unfixed --scanners vuln --exit-code 0 --quiet --ignorefile .trivyignore             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-console-ui:latest
 
       - name: Scan Gateway image
         run: |
-          trivy image --format sarif --output trivy-gateway.sarif --severity CRITICAL             --ignore-unfixed --scanners vuln --exit-code 0 --quiet --trivyignores .trivyignore             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-gateway:latest
+          trivy image --format sarif --output trivy-gateway.sarif --severity CRITICAL             --ignore-unfixed --scanners vuln --exit-code 0 --quiet --ignorefile .trivyignore             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-gateway:latest
 
       - name: Summarize findings
         run: |
