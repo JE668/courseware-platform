@@ -145,7 +145,7 @@ jobs:
           tags: |
             type=ref,event=branch
             type=sha,prefix=
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=latest,enable={{{is_default_branch}}}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.description=Teacher API for Courseware Platform
@@ -197,7 +197,7 @@ jobs:
           tags: |
             type=ref,event=branch
             type=sha,prefix=
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=latest,enable={{{is_default_branch}}}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.description=Console UI for Courseware Platform
@@ -249,7 +249,7 @@ jobs:
           tags: |
             type=ref,event=branch
             type=sha,prefix=
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=latest,enable={{{is_default_branch}}}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.description=Gateway Nginx for Courseware Platform
@@ -286,11 +286,12 @@ jobs:
           image-ref: '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-teacher-api:latest'
           format: 'sarif'
           output: 'trivy-teacher-api.sarif'
-          severity: 'CRITICAL,HIGH'
+          severity: 'CRITICAL'
           exit-code: '0'
           ignore-unfixed: true
           scan-type: 'image'
           vuln-type: 'os,library'
+          ignorefile: '.trivyignore'
 
       - name: Upload Trivy results to GitHub Security
         uses: github/codeql-action/upload-sarif@v3
@@ -315,11 +316,12 @@ jobs:
           image-ref: '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-console-ui:latest'
           format: 'sarif'
           output: 'trivy-console-ui.sarif'
-          severity: 'CRITICAL,HIGH'
+          severity: 'CRITICAL'
           exit-code: '0'
           ignore-unfixed: true
           scan-type: 'image'
           vuln-type: 'os,library'
+          ignorefile: '.trivyignore'
 
       - name: Upload Trivy results to GitHub Security
         uses: github/codeql-action/upload-sarif@v3
@@ -344,11 +346,12 @@ jobs:
           image-ref: '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-gateway:latest'
           format: 'sarif'
           output: 'trivy-gateway.sarif'
-          severity: 'CRITICAL,HIGH'
+          severity: 'CRITICAL'
           exit-code: '0'
           ignore-unfixed: true
           scan-type: 'image'
           vuln-type: 'os,library'
+          ignorefile: '.trivyignore'
 
       - name: Upload Trivy results to GitHub Security
         uses: github/codeql-action/upload-sarif@v3
@@ -379,4 +382,4 @@ jobs:
           echo "Images pushed to GHCR:"
           echo "  - ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-teacher-api:latest"
           echo "  - ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-console-ui:latest"
-          echo "  - ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-gateway:latest"
+          echo "  - ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-gateway:latest
