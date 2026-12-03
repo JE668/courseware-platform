@@ -272,15 +272,21 @@ jobs:
       - name: Scan Teacher API image
         run: |
           trivy --version
-          trivy image --format sarif --output trivy-teacher-api.sarif --severity CRITICAL             --ignore-unfixed --scanners vuln --exit-code 0 --quiet --ignorefile .trivyignore             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-teacher-api:latest
+          IMAGE="$(echo '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-teacher-api:latest' | tr '[:upper:]' '[:lower:]')"
+          echo "scanning $IMAGE"
+          trivy image --format sarif --output trivy-teacher-api.sarif --severity CRITICAL --ignore-unfixed --scanners vuln --exit-code 0 --quiet --ignorefile .trivyignore "$IMAGE"
 
       - name: Scan Console UI image
         run: |
-          trivy image --format sarif --output trivy-console-ui.sarif --severity CRITICAL             --ignore-unfixed --scanners vuln --exit-code 0 --quiet --ignorefile .trivyignore             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-console-ui:latest
+          IMAGE="$(echo '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-console-ui:latest' | tr '[:upper:]' '[:lower:]')"
+          echo "scanning $IMAGE"
+          trivy image --format sarif --output trivy-console-ui.sarif --severity CRITICAL --ignore-unfixed --scanners vuln --exit-code 0 --quiet --ignorefile .trivyignore "$IMAGE"
 
       - name: Scan Gateway image
         run: |
-          trivy image --format sarif --output trivy-gateway.sarif --severity CRITICAL             --ignore-unfixed --scanners vuln --exit-code 0 --quiet --ignorefile .trivyignore             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-gateway:latest
+          IMAGE="$(echo '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-gateway:latest' | tr '[:upper:]' '[:lower:]')"
+          echo "scanning $IMAGE"
+          trivy image --format sarif --output trivy-gateway.sarif --severity CRITICAL --ignore-unfixed --scanners vuln --exit-code 0 --quiet --ignorefile .trivyignore "$IMAGE"
 
       - name: Summarize findings
         run: |
@@ -321,9 +327,9 @@ jobs:
           echo "workflow: ${WORKFLOW_NAME}"
           echo "run: ${RUN_ID}"
           echo "commit: ${COMMIT_SHA}"
-          echo "teacher-api image: ${TEACHER_API_IMAGE}"
-          echo "console-ui image: ${CONSOLE_UI_IMAGE}"
-          echo "gateway image: ${GATEWAY_IMAGE}"
+          echo "teacher-api image: $(echo "${TEACHER_API_IMAGE}" | tr '[:upper:]' '[:lower:]')"
+          echo "console-ui image: $(echo "${CONSOLE_UI_IMAGE}" | tr '[:upper:]' '[:lower:]')"
+          echo "gateway image: $(echo "${GATEWAY_IMAGE}" | tr '[:upper:]' '[:lower:]')"
           echo "done"
 
   deploy-nas:
