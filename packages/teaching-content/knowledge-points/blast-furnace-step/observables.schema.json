@@ -1,0 +1,34 @@
+[
+  {
+    "key": "P",
+    "label": "铁水产量",
+    "unit": "无量纲",
+    "description": "主观测量：铁水产量",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "K",
+    "label": "焦比",
+    "unit": "无量纲",
+    "description": "测量口径：达标 ≤ 360",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "eta",
+    "label": "CO 利用率",
+    "unit": "%",
+    "description": "测量口径：炉顶煤气",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "R",
+    "label": "炉渣碱度",
+    "unit": "无量纲",
+    "description": "测量口径：1.00–1.30",
+    "precision": 3,
+    "isDerived": true
+  }
+]

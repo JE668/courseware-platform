@@ -1,0 +1,34 @@
+[
+  {
+    "key": "I",
+    "label": "电流表读数",
+    "unit": "A",
+    "description": "主观测量：电流表读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "cath",
+    "label": "阴极产物",
+    "unit": "无量纲",
+    "description": "测量口径：示意读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "an",
+    "label": "阳极产物",
+    "unit": "无量纲",
+    "description": "测量口径：示意读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "ind",
+    "label": "现象",
+    "unit": "无量纲",
+    "description": "测量口径：文字读数",
+    "precision": 3,
+    "isDerived": true
+  }
+]

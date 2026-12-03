@@ -1,0 +1,34 @@
+[
+  {
+    "key": "lDown",
+    "label": "大气逆辐射",
+    "unit": "无量纲",
+    "description": "主观测量：大气逆辐射",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "range",
+    "label": "昼夜温差",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "sSfc",
+    "label": "到达地面",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "nNight",
+    "label": "夜间净损失",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  }
+]

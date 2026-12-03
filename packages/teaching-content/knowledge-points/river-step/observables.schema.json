@@ -1,0 +1,26 @@
+[
+  {
+    "key": "v",
+    "label": "流速",
+    "unit": "无量纲",
+    "description": "主观测量：流速",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "dmax",
+    "label": "最大粒径",
+    "unit": "mm",
+    "description": "测量口径：mm · 示意",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "ratio",
+    "label": "河谷宽深比",
+    "unit": "无量纲",
+    "description": "测量口径：谷宽÷谷深",
+    "precision": 3,
+    "isDerived": true
+  }
+]

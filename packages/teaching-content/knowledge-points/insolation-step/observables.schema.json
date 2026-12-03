@@ -1,0 +1,36 @@
+[
+  {
+    "key": "noonAlt",
+    "label": "正午太阳高度",
+    "unit": "m",
+    "description": "主观测量：正午太阳高度；默认工况锚点 66.6",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 66.6,
+    "anchorSource": "label"
+  },
+  {
+    "key": "decl",
+    "label": "直射点纬度",
+    "unit": "无量纲",
+    "description": "测量口径：近似值",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "zone",
+    "label": "五带",
+    "unit": "无量纲",
+    "description": "测量口径：±23°26′",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "season",
+    "label": "当地季节",
+    "unit": "无量纲",
+    "description": "测量口径：3–5 春 …",
+    "precision": 3,
+    "isDerived": true
+  }
+]

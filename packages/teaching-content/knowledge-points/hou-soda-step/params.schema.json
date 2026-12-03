@@ -1,60 +1,82 @@
 [
   {
-    "key": "temperature",
-    "label": "反应温度",
-    "unit": "°C",
+    "key": "Tc",
+    "label": "碳化温度",
+    "unit": "℃",
     "min": 10,
-    "max": 50,
+    "max": 60,
     "step": 1,
-    "default": 20,
+    "default": 30,
     "affects": [
-      "solubility",
-      "crystallization",
-      "yield"
+      "etaPre",
+      "etaCalc"
     ],
-    "textbookRef": "p134-fig6.11"
+    "description": "铜匠中控台滑块「碳化温度」",
+    "isAdvanced": false
   },
   {
-    "key": "nh3Concentration",
-    "label": "氨水浓度",
-    "unit": "mol/L",
-    "min": 2,
-    "max": 15,
-    "step": 0.5,
-    "default": 8,
+    "key": "Tk",
+    "label": "煅烧温度",
+    "unit": "℃",
+    "min": 100,
+    "max": 360,
+    "step": 1,
+    "default": 200,
     "affects": [
-      "NH4Cl_formation",
-      "pH",
-      "yield"
+      "rate",
+      "etaPre",
+      "etaCalc",
+      "etaCry"
     ],
-    "textbookRef": "p135-fig6.12"
+    "description": "铜匠中控台滑块「煅烧温度」",
+    "isAdvanced": false
   },
   {
-    "key": "naclConcentration",
-    "label": "食盐水浓度",
-    "unit": "mol/L",
-    "min": 3,
-    "max": 6,
-    "step": 0.1,
-    "default": 5,
+    "key": "Tl",
+    "label": "冷析温度",
+    "unit": "℃",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "default": 10,
     "affects": [
-      "NaHCO3_precipitation",
-      "purity"
+      "etaCry"
     ],
-    "textbookRef": "p135-fig6.12"
+    "description": "铜匠中控台滑块「冷析温度」",
+    "isAdvanced": false
   },
   {
-    "key": "co2Pressure",
-    "label": "CO₂ 压力",
-    "unit": "atm",
-    "min": 1,
-    "max": 5,
-    "step": 0.1,
-    "default": 2,
+    "key": "amm",
+    "label": "吸氨",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
     "affects": [
-      "absorptionRate",
-      "carbonation"
+      "rate",
+      "etaPre",
+      "etaCalc",
+      "etaCry"
     ],
-    "textbookRef": "p136-fig6.13"
+    "description": "铜匠中控台开关「吸氨」",
+    "isAdvanced": false
+  },
+  {
+    "key": "cyc",
+    "label": "CO₂ 回收",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "rate",
+      "etaPre",
+      "etaCalc",
+      "etaCry"
+    ],
+    "description": "铜匠中控台开关「CO₂ 回收」",
+    "isAdvanced": false
   }
 ]

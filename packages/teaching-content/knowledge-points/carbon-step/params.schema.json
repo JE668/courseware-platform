@@ -1,59 +1,74 @@
 [
   {
-    "key": "allotrope",
-    "label": "同素异形体",
-    "unit": "",
-    "min": 0,
-    "max": 4,
-    "step": 1,
-    "default": 0,
-    "affects": [
-      "structure",
-      "properties",
-      "conductivity"
-    ],
-    "textbookRef": "p148-fig7.4"
-  },
-  {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": 200,
-    "max": 3000,
-    "step": 50,
-    "default": 25,
-    "affects": [
-      "phaseTransition",
-      "reactivity"
-    ],
-    "textbookRef": "p149-fig7.5"
-  },
-  {
-    "key": "pressure",
-    "label": "压强",
-    "unit": "GPa",
+    "key": "fossil",
+    "label": "化石燃料与工业过程碳排放",
+    "unit": "无量纲",
     "min": 0,
     "max": 20,
-    "step": 0.5,
-    "default": 0,
+    "step": 0.1,
+    "default": 9.4,
     "affects": [
-      "diamondFormation",
-      "graphiteStructure"
+      "dT",
+      "C",
+      "dF",
+      "cumE",
+      "margin2"
     ],
-    "textbookRef": "p150-fig7.6"
+    "description": "铜匠中控台滑块「化石燃料与工业过程碳排放」",
+    "isAdvanced": false
   },
   {
-    "key": "oxidant",
-    "label": "氧化剂",
-    "unit": "",
+    "key": "land",
+    "label": "土地利用变化排放",
+    "unit": "无量纲",
     "min": 0,
-    "max": 3,
-    "step": 1,
-    "default": 0,
+    "max": 5,
+    "step": 0.1,
+    "default": 1.6,
     "affects": [
-      "oxidationProduct",
-      "reactionRate"
+      "dT",
+      "C",
+      "dF",
+      "cumE",
+      "margin2"
     ],
-    "textbookRef": "p150-fig7.6"
+    "description": "铜匠中控台滑块「土地利用变化排放」",
+    "isAdvanced": false
+  },
+  {
+    "key": "years",
+    "label": "观察年数",
+    "unit": "无量纲",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "default": 50,
+    "affects": [
+      "dT",
+      "C",
+      "dF",
+      "cumE",
+      "margin2"
+    ],
+    "description": "铜匠中控台滑块「观察年数」",
+    "isAdvanced": false
+  },
+  {
+    "key": "af",
+    "label": "大气留存比例",
+    "unit": "无量纲",
+    "min": 0.2,
+    "max": 0.7,
+    "step": 0.01,
+    "default": 0.44,
+    "affects": [
+      "dT",
+      "C",
+      "dF",
+      "cumE",
+      "margin2"
+    ],
+    "description": "铜匠中控台滑块「大气留存比例」",
+    "isAdvanced": false
   }
 ]

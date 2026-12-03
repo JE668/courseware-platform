@@ -1,0 +1,38 @@
+[
+  {
+    "key": "v0",
+    "label": "初速度 v₀",
+    "unit": "m/s",
+    "description": "主观测量：初速度 v₀",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "x",
+    "label": "落点位移 x",
+    "unit": "m",
+    "description": "测量口径：读到 0.5 mm；默认工况锚点 191.66",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 191.66,
+    "anchorSource": "key"
+  },
+  {
+    "key": "dxv",
+    "label": "相邻 Δx",
+    "unit": "无量纲",
+    "description": "测量口径：两档之差",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "k",
+    "label": "轨迹系数 k",
+    "unit": "无量纲",
+    "description": "测量口径：k = y/x²；默认工况锚点 4.9",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 4.9,
+    "anchorSource": "key"
+  }
+]

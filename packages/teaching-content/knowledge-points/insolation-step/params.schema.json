@@ -1,60 +1,32 @@
 [
   {
-    "key": "latitude",
-    "label": "纬度",
-    "unit": "°",
-    "min": -90,
-    "max": 90,
-    "step": 1,
-    "default": 35,
-    "affects": [
-      "solarAltitude",
-      "dayLength",
-      "insolation"
-    ],
-    "textbookRef": "p42-fig2.8"
-  },
-  {
-    "key": "dayOfYear",
-    "label": "年积日",
-    "unit": "",
+    "key": "doy",
+    "label": "日期",
+    "unit": "无量纲",
     "min": 1,
     "max": 365,
     "step": 1,
     "default": 172,
     "affects": [
-      "declination",
-      "solarAltitude",
-      "insolation"
+      "decl",
+      "noonAlt",
+      "zone"
     ],
-    "textbookRef": "p43-fig2.9"
+    "description": "铜匠中控台滑块「日期」",
+    "isAdvanced": false
   },
   {
-    "key": "atmosphere",
-    "label": "大气透射率",
-    "unit": "",
-    "min": 0.3,
-    "max": 0.9,
-    "step": 0.05,
-    "default": 0.7,
+    "key": "lat",
+    "label": "观测点纬度",
+    "unit": " °",
+    "min": -90,
+    "max": 90,
+    "step": 5,
+    "default": 40,
     "affects": [
-      "directRadiation",
-      "diffuseRadiation"
+      "decl"
     ],
-    "textbookRef": "p44-fig2.10"
-  },
-  {
-    "key": "surfaceType",
-    "label": "地表类型",
-    "unit": "",
-    "min": 0,
-    "max": 4,
-    "step": 1,
-    "default": 0,
-    "affects": [
-      "albedo",
-      "absorbedRadiation"
-    ],
-    "textbookRef": "p45-fig2.11"
+    "description": "铜匠中控台滑块「观测点纬度」",
+    "isAdvanced": false
   }
 ]

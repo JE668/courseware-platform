@@ -1,61 +1,121 @@
 [
   {
-    "key": "allotrope",
-    "label": "同素异形体",
-    "unit": "",
+    "key": "exp",
+    "label": "实验工况",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "red",
+      "phen",
+      "V",
+      "oxi"
+    ],
+    "description": "铜匠中控台滑块「实验工况」",
+    "isAdvanced": false
+  },
+  {
+    "key": "tube",
+    "label": "检验管",
+    "unit": "无量纲",
     "min": 0,
     "max": 2,
     "step": 1,
     "default": 0,
     "affects": [
-      "structure",
-      "solubility",
-      "reactivity"
+      "red",
+      "phen",
+      "V",
+      "oxi"
     ],
-    "textbookRef": "p114-fig4.14"
+    "description": "铜匠中控台滑块「检验管」",
+    "isAdvanced": false
   },
   {
-    "key": "temperature",
-    "label": "熔融/反应温度",
-    "unit": "°C",
-    "min": 20,
-    "max": 500,
-    "step": 10,
-    "default": 120,
-    "affects": [
-      "viscosity",
-      "vaporPressure",
-      "polymerization"
-    ],
-    "textbookRef": "p115-fig4.15"
-  },
-  {
-    "key": "oxidant",
-    "label": "氧化剂",
-    "unit": "",
+    "key": "so2",
+    "label": "通入 SO₂",
+    "unit": "mL",
     "min": 0,
-    "max": 3,
+    "max": 30,
+    "step": 5,
+    "default": 0,
+    "affects": [
+      "red",
+      "phen",
+      "V",
+      "oxi"
+    ],
+    "description": "铜匠中控台滑块「通入 SO₂」",
+    "isAdvanced": false
+  },
+  {
+    "key": "heat",
+    "label": "加热反应管",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "oxidationState",
-      "products",
-      "rate"
+      "red",
+      "phen",
+      "V",
+      "oxi"
     ],
-    "textbookRef": "p116-fig4.16"
+    "description": "铜匠中控台开关「加热反应管」",
+    "isAdvanced": false
   },
   {
-    "key": "catalyst",
-    "label": "催化剂",
-    "unit": "",
+    "key": "acid",
+    "label": "硫酸",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 2,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "red",
+      "phen",
+      "V",
+      "oxi"
+    ],
+    "description": "铜匠中控台开关「硫酸」",
+    "isAdvanced": false
+  },
+  {
+    "key": "warm",
+    "label": "加热已褪色的品红",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "SO2_conversion",
-      "selectivity"
+      "red",
+      "phen",
+      "V",
+      "oxi"
     ],
-    "textbookRef": "p117-fig4.17"
+    "description": "铜匠中控台开关「加热已褪色的品红」",
+    "isAdvanced": false
+  },
+  {
+    "key": "tail",
+    "label": "尾气棉团",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "red",
+      "phen",
+      "V",
+      "oxi"
+    ],
+    "description": "铜匠中控台开关「尾气棉团」",
+    "isAdvanced": false
   }
 ]

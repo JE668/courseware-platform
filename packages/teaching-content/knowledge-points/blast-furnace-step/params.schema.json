@@ -1,61 +1,86 @@
 [
   {
-    "key": "temperature",
-    "label": "炉温",
-    "unit": "°C",
-    "min": 1200,
-    "max": 1800,
+    "key": "Tb",
+    "label": "热风温度",
+    "unit": "℃",
+    "min": 900,
+    "max": 1300,
     "step": 10,
-    "default": 1500,
+    "default": 1200,
     "affects": [
-      "reductionRate",
-      "slagViscosity",
-      "ironQuality"
+      "P",
+      "K",
+      "eta",
+      "R"
     ],
-    "textbookRef": "p128-fig6.4"
+    "description": "铜匠中控台滑块「热风温度」",
+    "isAdvanced": false
   },
   {
-    "key": "cokeRatio",
-    "label": "焦比",
+    "key": "L",
+    "label": "石灰石用量",
     "unit": "kg/t",
-    "min": 300,
-    "max": 600,
-    "step": 10,
-    "default": 450,
+    "min": 0,
+    "max": 300,
+    "step": 6,
+    "default": 180,
     "affects": [
-      "COContent",
-      "heatBalance",
-      "carbonContent"
+      "P",
+      "K",
+      "eta",
+      "R"
     ],
-    "textbookRef": "p129-fig6.5"
+    "description": "铜匠中控台滑块「石灰石用量」",
+    "isAdvanced": false
   },
   {
-    "key": "oreGrade",
-    "label": "矿石品位",
+    "key": "h",
+    "label": "富氧率",
     "unit": "%",
-    "min": 40,
-    "max": 70,
-    "step": 1,
-    "default": 62,
+    "min": 0,
+    "max": 5,
+    "step": 0.5,
+    "default": 3,
     "affects": [
-      "slagAmount",
-      "cokeRate"
+      "P",
+      "K",
+      "eta",
+      "R"
     ],
-    "textbookRef": "p130-fig6.6"
+    "description": "铜匠中控台滑块「富氧率」",
+    "isAdvanced": false
   },
   {
-    "key": "basicity",
-    "label": "炉渣碱度",
-    "unit": "",
-    "min": 0.8,
-    "max": 1.5,
-    "step": 0.05,
-    "default": 1.2,
+    "key": "stove",
+    "label": "热风炉",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
     "affects": [
-      "desulfurization",
-      "viscosity",
-      "alkaliCirculation"
+      "P",
+      "K",
+      "eta"
     ],
-    "textbookRef": "p130-fig6.6"
+    "description": "铜匠中控台开关「热风炉」",
+    "isAdvanced": false
+  },
+  {
+    "key": "flux",
+    "label": "石灰石",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "P",
+      "K",
+      "eta",
+      "R"
+    ],
+    "description": "铜匠中控台开关「石灰石」",
+    "isAdvanced": false
   }
 ]

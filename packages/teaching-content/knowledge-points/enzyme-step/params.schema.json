@@ -1,83 +1,51 @@
 [
   {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
+    "key": "T",
+    "label": "水浴温度",
+    "unit": "℃",
     "min": 0,
-    "max": 80,
+    "max": 70,
     "step": 1,
     "default": 37,
     "affects": [
-      "activity",
-      "denaturation"
+      "act",
+      "iod",
+      "bub",
+      "st"
     ],
-    "textbookRef": "p158-fig7.4"
+    "description": "铜匠中控台滑块「水浴温度」",
+    "isAdvanced": false
   },
   {
     "key": "pH",
-    "label": "pH值",
-    "unit": "",
-    "min": 1,
-    "max": 14,
+    "label": "溶液 pH",
+    "unit": "无量纲",
+    "min": 2,
+    "max": 12,
     "step": 0.1,
-    "default": 7,
+    "default": 6.8,
     "affects": [
-      "activity"
+      "iod",
+      "bub"
     ],
-    "textbookRef": "p159-fig7.5"
+    "description": "铜匠中控台滑块「溶液 pH」",
+    "isAdvanced": false
   },
   {
-    "key": "substrateConcentration",
-    "label": "底物浓度",
-    "unit": "mM",
-    "min": 0.1,
-    "max": 100,
-    "step": 0.1,
-    "default": 10,
-    "affects": [
-      "reactionRate"
-    ],
-    "textbookRef": "p158-fig7.4"
-  },
-  {
-    "key": "enzymeConcentration",
-    "label": "酶浓度",
-    "unit": "μg/mL",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "Vmax"
-    ],
-    "textbookRef": "p157-fig7.3"
-  },
-  {
-    "key": "inhibitorType",
-    "label": "抑制剂类型",
-    "unit": "",
+    "key": "pre",
+    "label": "预处理",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 3,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "Km",
-      "Vmax"
+      "act",
+      "iod",
+      "bub",
+      "st"
     ],
-    "textbookRef": "p160-fig7.6"
-  },
-  {
-    "key": "inhibitorConcentration",
-    "label": "抑制剂浓度",
-    "unit": "μM",
-    "min": 0,
-    "max": 100,
-    "step": 1,
-    "default": 0,
-    "affects": [
-      "apparentKm",
-      "apparentVmax"
-    ],
-    "textbookRef": "p160-fig7.6"
+    "description": "铜匠中控台开关「预处理」",
+    "isAdvanced": false
   }
 ]

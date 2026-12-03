@@ -1,0 +1,34 @@
+[
+  {
+    "key": "dT",
+    "label": "东西海温差",
+    "unit": "无量纲",
+    "description": "主观测量：东西海温差",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "tEast",
+    "label": "东太平洋海温",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "wEast",
+    "label": "东侧垂直",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "status",
+    "label": "状态",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  }
+]

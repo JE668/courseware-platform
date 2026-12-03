@@ -1,62 +1,118 @@
 [
   {
-    "key": "temperature",
-    "label": "炉温",
-    "unit": "°C",
-    "min": 1200,
-    "max": 1600,
-    "step": 10,
-    "default": 1500,
-    "affects": [
-      "reductionRate",
-      "slagFormation",
-      "pigIronQuality"
-    ],
-    "textbookRef": "p126-fig5.14"
-  },
-  {
-    "key": "cokeRatio",
-    "label": "焦比",
-    "unit": "kg/t",
-    "min": 300,
-    "max": 500,
-    "step": 10,
-    "default": 400,
-    "affects": [
-      "CO_generation",
-      "heatBalance",
-      "cost"
-    ],
-    "textbookRef": "p127-fig5.15"
-  },
-  {
-    "key": "fluxType",
-    "label": "熔剂类型",
-    "unit": "",
+    "key": "tube",
+    "label": "工位",
+    "unit": "无量纲",
     "min": 0,
-    "max": 3,
+    "max": 10,
     "step": 1,
     "default": 0,
     "affects": [
-      "slagBasicity",
-      "desulfurization",
-      "viscosity"
+      "color"
     ],
-    "textbookRef": "p128-fig5.16"
+    "description": "铜匠中控台滑块「工位」",
+    "isAdvanced": false
   },
   {
-    "key": "blastTemp",
-    "label": "风温",
-    "unit": "°C",
-    "min": 800,
-    "max": 1300,
-    "step": 50,
-    "default": 1100,
+    "key": "t",
+    "label": "敞口静置时间",
+    "unit": "s",
+    "min": 0,
+    "max": 120,
+    "step": 5,
+    "default": 0,
     "affects": [
-      "racewayTemp",
-      "cokeRate",
-      "production"
+      "phi",
+      "color",
+      "kscn",
+      "ions"
     ],
-    "textbookRef": "p128-fig5.16"
+    "description": "铜匠中控台滑块「敞口静置时间」",
+    "isAdvanced": false
+  },
+  {
+    "key": "seal",
+    "label": "隔绝空气（煮沸 + 长滴管 + 煤油液封）",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "phi",
+      "color",
+      "kscn",
+      "ions"
+    ],
+    "description": "铜匠中控台开关「隔绝空气（煮沸 + 长滴管 + 煤油液封）」",
+    "isAdvanced": false
+  },
+  {
+    "key": "kscn",
+    "label": "已滴加 KSCN 溶液",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "phi",
+      "color",
+      "kscn",
+      "ions"
+    ],
+    "description": "铜匠中控台开关「已滴加 KSCN 溶液」",
+    "isAdvanced": false
+  },
+  {
+    "key": "fe",
+    "label": "已加入过量铁粉",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "phi",
+      "color",
+      "kscn",
+      "ions"
+    ],
+    "description": "铜匠中控台开关「已加入过量铁粉」",
+    "isAdvanced": false
+  },
+  {
+    "key": "cl2",
+    "label": "已加入氯水（取上层清液后）",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "phi",
+      "color",
+      "kscn",
+      "ions"
+    ],
+    "description": "铜匠中控台开关「已加入氯水（取上层清液后）」",
+    "isAdvanced": false
+  },
+  {
+    "key": "hno3",
+    "label": "已加入稀硝酸（样本前处理）",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "phi",
+      "color",
+      "kscn",
+      "ions"
+    ],
+    "description": "铜匠中控台开关「已加入稀硝酸（样本前处理）」",
+    "isAdvanced": false
   }
 ]

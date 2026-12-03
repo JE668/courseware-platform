@@ -1,59 +1,116 @@
 [
   {
-    "key": "frequency",
-    "label": "入射光频率",
-    "unit": "Hz",
-    "min": 400000000000000,
-    "max": 1200000000000000,
-    "step": 10000000000000,
-    "default": 750000000000000,
-    "affects": [
-      "photonEnergy",
-      "cutoff",
-      "emission"
-    ],
-    "textbookRef": "p98-fig4.12"
-  },
-  {
-    "key": "intensity",
-    "label": "光强",
-    "unit": "W/m²",
-    "min": 1,
-    "max": 1000,
-    "step": 10,
-    "default": 100,
-    "affects": [
-      "photocurrent",
-      "saturationCurrent"
-    ],
-    "textbookRef": "p99-fig4.13"
-  },
-  {
-    "key": "voltage",
-    "label": "阻止/加速电压",
+    "key": "Umag",
+    "label": "电压 U",
     "unit": "V",
-    "min": -5,
-    "max": 5,
-    "step": 0.1,
+    "min": 0,
+    "max": 6,
+    "step": 0.01,
     "default": 0,
     "affects": [
-      "photocurrent",
-      "stoppingPotential"
+      "U",
+      "Uc"
     ],
-    "textbookRef": "p100-fig4.14"
+    "description": "铜匠中控台滑块「电压 U」",
+    "isAdvanced": false
   },
   {
-    "key": "material",
-    "label": "光阴极材料",
-    "unit": "",
+    "key": "metal",
+    "label": "阴极金属",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 4,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "workFunction",
-      "thresholdFrequency"
+      "I",
+      "U",
+      "Uc",
+      "Isat"
     ],
-    "textbookRef": "p101-fig4.15"
+    "description": "铜匠中控台开关「阴极金属」",
+    "isAdvanced": false
+  },
+  {
+    "key": "lambda",
+    "label": "λ",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "I",
+      "U",
+      "Uc",
+      "Isat"
+    ],
+    "description": "铜匠中控台开关「λ」",
+    "isAdvanced": false
+  },
+  {
+    "key": "P",
+    "label": "光强",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "I",
+      "U",
+      "Uc"
+    ],
+    "description": "铜匠中控台开关「光强」",
+    "isAdvanced": false
+  },
+  {
+    "key": "pol",
+    "label": "极性",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "I",
+      "U",
+      "Uc",
+      "Isat"
+    ],
+    "description": "铜匠中控台开关「极性」",
+    "isAdvanced": false
+  },
+  {
+    "key": "light",
+    "label": "遮光板",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "I",
+      "U",
+      "Uc"
+    ],
+    "description": "铜匠中控台开关「遮光板」",
+    "isAdvanced": false
+  },
+  {
+    "key": "real",
+    "label": "器材",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "I",
+      "U",
+      "Uc"
+    ],
+    "description": "铜匠中控台开关「器材」",
+    "isAdvanced": false
   }
 ]

@@ -1,62 +1,69 @@
 [
   {
-    "key": "membraneType",
-    "label": "膜类型",
-    "unit": "",
+    "key": "C",
+    "label": "外界浓度",
+    "unit": "相对",
     "min": 0,
-    "max": 3,
-    "step": 1,
-    "default": 0,
+    "max": 120,
+    "step": 5,
+    "default": 120,
     "affects": [
-      "permeability",
-      "selectivity",
-      "transportMechanism"
+      "mode",
+      "dir",
+      "energy"
     ],
-    "textbookRef": "p28-fig2.4"
+    "description": "铜匠中控台滑块「外界浓度」",
+    "isAdvanced": false
   },
   {
-    "key": "concentrationGradient",
-    "label": "浓度梯度",
-    "unit": "mol/L",
-    "min": 0.01,
+    "key": "N",
+    "label": "载体蛋白数量",
+    "unit": "个",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "default": 5,
+    "affects": [
+      "J",
+      "mode",
+      "dir",
+      "energy"
+    ],
+    "description": "铜匠中控台滑块「载体蛋白数量」",
+    "isAdvanced": false
+  },
+  {
+    "key": "sub",
+    "label": "sub",
+    "unit": "开关(0/1)",
+    "min": 0,
     "max": 1,
-    "step": 0.01,
-    "default": 0.1,
-    "affects": [
-      "flux",
-      "direction",
-      "rate"
-    ],
-    "textbookRef": "p29-fig2.5"
-  },
-  {
-    "key": "energySource",
-    "label": "能量来源",
-    "unit": "",
-    "min": 0,
-    "max": 3,
     "step": 1,
     "default": 0,
     "affects": [
-      "transportType",
-      "againstGradient",
-      "saturation"
+      "J",
+      "mode",
+      "dir",
+      "energy"
     ],
-    "textbookRef": "p30-fig2.6"
+    "description": "铜匠中控台开关「sub」",
+    "isAdvanced": false
   },
   {
-    "key": "proteinType",
-    "label": "转运蛋白",
-    "unit": "",
+    "key": "atp",
+    "label": "供能",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 3,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "specificity",
-      "kinetics",
-      "regulation"
+      "mode",
+      "dir",
+      "energy",
+      "J"
     ],
-    "textbookRef": "p31-fig2.7"
+    "description": "铜匠中控台开关「供能」",
+    "isAdvanced": false
   }
 ]

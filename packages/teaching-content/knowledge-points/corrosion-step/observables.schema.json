@@ -1,0 +1,36 @@
+[
+  {
+    "key": "h",
+    "label": "导管中液柱高度 h",
+    "unit": "m",
+    "description": "主观测量：导管中液柱高度 h；默认工况锚点 58",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 58,
+    "anchorSource": "key"
+  },
+  {
+    "key": "temp",
+    "label": "暖贴温度 T",
+    "unit": "K",
+    "description": "测量口径：0.1 ℃ 分度",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "fe",
+    "label": "Fe²⁺ 检验",
+    "unit": "无量纲",
+    "description": "测量口径：铁氰化钾",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "dir",
+    "label": "液柱方向",
+    "unit": "无量纲",
+    "description": "测量口径：文字读数",
+    "precision": 3,
+    "isDerived": true
+  }
+]

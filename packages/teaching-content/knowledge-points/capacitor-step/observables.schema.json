@@ -1,0 +1,38 @@
+[
+  {
+    "key": "iShown",
+    "label": "电流 i",
+    "unit": "A",
+    "description": "主观测量：电流 i",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "uC",
+    "label": "u_C",
+    "unit": "V",
+    "description": "测量口径：V · 电压表；默认工况锚点 0",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 0,
+    "anchorSource": "label"
+  },
+  {
+    "key": "q",
+    "label": "电荷量 q",
+    "unit": "mC",
+    "description": "测量口径：mC · 面积；默认工况锚点 3.73",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 3.73,
+    "anchorSource": "key"
+  },
+  {
+    "key": "c",
+    "label": "电容 C",
+    "unit": "μF",
+    "description": "测量口径：μF·q/u_C",
+    "precision": 3,
+    "isDerived": true
+  }
+]

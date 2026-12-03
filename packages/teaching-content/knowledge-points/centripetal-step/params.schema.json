@@ -1,56 +1,103 @@
 [
   {
-    "key": "mass",
-    "label": "物体质量",
-    "unit": "kg",
-    "min": 0.01,
-    "max": 5,
-    "step": 0.01,
-    "default": 0.5,
-    "affects": [
-      "centripetalForce"
-    ],
-    "textbookRef": "p44-fig2.7"
-  },
-  {
-    "key": "radius",
-    "label": "回转半径",
-    "unit": "m",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "centripetalForce",
-      "period"
-    ],
-    "textbookRef": "p45-fig2.8"
-  },
-  {
-    "key": "angularVelocity",
-    "label": "角速度",
-    "unit": "rad/s",
-    "min": 0.5,
-    "max": 20,
-    "step": 0.5,
-    "default": 5,
-    "affects": [
-      "centripetalForce",
-      "linearVelocity"
-    ],
-    "textbookRef": "p44-fig2.7"
-  },
-  {
-    "key": "friction",
-    "label": "摩擦力",
-    "unit": "N",
+    "key": "rpm",
+    "label": "手柄转速",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 50,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "netForce"
+      "kR"
     ],
-    "textbookRef": "p45-fig2.8"
+    "description": "铜匠中控台开关「手柄转速」",
+    "isAdvanced": false
+  },
+  {
+    "key": "gear",
+    "label": "变速塔轮",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "kR"
+    ],
+    "description": "铜匠中控台开关「变速塔轮」",
+    "isAdvanced": false
+  },
+  {
+    "key": "rL",
+    "label": "长槽半径",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "kR",
+      "qL",
+      "qR",
+      "wL"
+    ],
+    "description": "铜匠中控台开关「长槽半径」",
+    "isAdvanced": false
+  },
+  {
+    "key": "ballL",
+    "label": "左球",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "kR"
+    ],
+    "description": "铜匠中控台开关「左球」",
+    "isAdvanced": false
+  },
+  {
+    "key": "ballR",
+    "label": "右球",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "kR"
+    ],
+    "description": "铜匠中控台开关「右球」",
+    "isAdvanced": false
+  },
+  {
+    "key": "belt",
+    "label": "皮带",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "kR"
+    ],
+    "description": "铜匠中控台开关「皮带」",
+    "isAdvanced": false
+  },
+  {
+    "key": "real",
+    "label": "器材",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "kR"
+    ],
+    "description": "铜匠中控台开关「器材」",
+    "isAdvanced": false
   }
 ]

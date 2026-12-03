@@ -1,59 +1,80 @@
 [
   {
-    "key": "current",
-    "label": "电流大小",
+    "key": "I",
+    "label": "电流 I",
     "unit": "A",
-    "min": 0.1,
-    "max": 20,
-    "step": 0.1,
-    "default": 5,
-    "affects": [
-      "B_field",
-      "force",
-      "heating"
-    ],
-    "textbookRef": "p68-fig3.12"
-  },
-  {
-    "key": "wireShape",
-    "label": "导线形状",
-    "unit": "",
-    "min": 0,
-    "max": 3,
-    "step": 1,
-    "default": 0,
-    "affects": [
-      "fieldDistribution",
-      "symmetry"
-    ],
-    "textbookRef": "p69-fig3.13"
-  },
-  {
-    "key": "distance",
-    "label": "测量距离",
-    "unit": "cm",
-    "min": 1,
-    "max": 20,
+    "min": -5,
+    "max": 5,
     "step": 0.5,
-    "default": 5,
+    "default": 2,
     "affects": [
-      "fieldStrength",
-      "measurement"
+      "dir",
+      "rel"
     ],
-    "textbookRef": "p70-fig3.14"
+    "description": "铜匠中控台滑块「电流 I」",
+    "isAdvanced": false
   },
   {
-    "key": "coreMaterial",
-    "label": "铁芯材料",
-    "unit": "",
+    "key": "r",
+    "label": "探点距离 r",
+    "unit": "cm",
+    "min": 1.5,
+    "max": 4,
+    "step": 0.5,
+    "default": 2,
+    "affects": [
+      "dir",
+      "rel",
+      "relEarth"
+    ],
+    "description": "铜匠中控台滑块「探点距离 r」",
+    "isAdvanced": false
+  },
+  {
+    "key": "z",
+    "label": "轴向位置 z",
+    "unit": "cm",
+    "min": -10,
+    "max": 10,
+    "step": 0.5,
+    "default": 0,
+    "affects": [
+      "rel"
+    ],
+    "description": "铜匠中控台滑块「轴向位置 z」",
+    "isAdvanced": false
+  },
+  {
+    "key": "Nt",
+    "label": "线圈匝数",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 3,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "bU",
+      "rel",
+      "relEarth",
+      "dir"
+    ],
+    "description": "铜匠中控台开关「线圈匝数」",
+    "isAdvanced": false
+  },
+  {
+    "key": "sec",
+    "label": "铁屑",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "permeability",
-      "fieldEnhancement"
+      "dir",
+      "rel",
+      "relEarth"
     ],
-    "textbookRef": "p71-fig3.15"
+    "description": "铜匠中控台开关「铁屑」",
+    "isAdvanced": false
   }
 ]

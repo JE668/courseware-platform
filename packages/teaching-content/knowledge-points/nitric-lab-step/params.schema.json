@@ -1,59 +1,115 @@
 [
   {
-    "key": "temperature",
-    "label": "反应温度",
-    "unit": "°C",
-    "min": 50,
-    "max": 200,
-    "step": 10,
-    "default": 80,
-    "affects": [
-      "reactionRate",
-      "NO2_yield",
-      "HNO3_concentration"
-    ],
-    "textbookRef": "p120-fig5.8"
-  },
-  {
-    "key": "copperMass",
-    "label": "铜用量",
-    "unit": "g",
-    "min": 0.5,
-    "max": 5,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "NO2_volume",
-      "reactionTime"
-    ],
-    "textbookRef": "p121-fig5.9"
-  },
-  {
-    "key": "acidConc",
-    "label": "硝酸浓度",
-    "unit": "mol/L",
-    "min": 4,
-    "max": 16,
-    "step": 1,
-    "default": 8,
-    "affects": [
-      "oxidizingPower",
-      "reactionViolence"
-    ],
-    "textbookRef": "p121-fig5.9"
-  },
-  {
-    "key": "collectionMethod",
-    "label": "气体收集法",
-    "unit": "",
+    "key": "exp",
+    "label": "实验工况",
+    "unit": "无量纲",
     "min": 0,
     "max": 2,
     "step": 1,
     "default": 0,
     "affects": [
-      "purity",
-      "yield"
+      "bub"
     ],
-    "textbookRef": "p122-fig5.10"
+    "description": "铜匠中控台滑块「实验工况」",
+    "isAdvanced": false
+  },
+  {
+    "key": "air",
+    "label": "吸入空气",
+    "unit": "mL",
+    "min": 0,
+    "max": 30,
+    "step": 10,
+    "default": 0,
+    "affects": [
+      "phi",
+      "bub",
+      "V",
+      "col"
+    ],
+    "description": "铜匠中控台滑块「吸入空气」",
+    "isAdvanced": false
+  },
+  {
+    "key": "metal",
+    "label": "金属",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "bub"
+    ],
+    "description": "铜匠中控台开关「金属」",
+    "isAdvanced": false
+  },
+  {
+    "key": "cuIn",
+    "label": "金属丝",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "phi",
+      "bub",
+      "V",
+      "col"
+    ],
+    "description": "铜匠中控台开关「金属丝」",
+    "isAdvanced": false
+  },
+  {
+    "key": "tail",
+    "label": "尾气吸收",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "phi",
+      "bub",
+      "V",
+      "col"
+    ],
+    "description": "铜匠中控台开关「尾气吸收」",
+    "isAdvanced": false
+  },
+  {
+    "key": "dark",
+    "label": "浓硝酸保存",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "phi",
+      "bub",
+      "V",
+      "col"
+    ],
+    "description": "铜匠中控台开关「浓硝酸保存」",
+    "isAdvanced": false
+  },
+  {
+    "key": "shake",
+    "label": "振荡注射器",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "phi",
+      "bub",
+      "V",
+      "col"
+    ],
+    "description": "铜匠中控台开关「振荡注射器」",
+    "isAdvanced": false
   }
 ]

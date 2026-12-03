@@ -1,0 +1,34 @@
+[
+  {
+    "key": "purity",
+    "label": "集气瓶纯度",
+    "unit": "%",
+    "description": "主观测量：集气瓶纯度",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "r",
+    "label": "Cl₂ 产生速率",
+    "unit": "m/s",
+    "description": "测量口径：课件设定",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "ph",
+    "label": "氯水 pH",
+    "unit": "无量纲",
+    "description": "测量口径：图 2-16",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "ccl",
+    "label": "氯水 c(Cl⁻)",
+    "unit": "mol/L",
+    "description": "测量口径：图 2-16",
+    "precision": 3,
+    "isDerived": true
+  }
+]

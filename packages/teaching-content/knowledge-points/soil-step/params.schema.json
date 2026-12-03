@@ -1,62 +1,116 @@
 [
   {
-    "key": "parentMaterial",
-    "label": "母质类型",
-    "unit": "",
+    "key": "bio",
+    "label": "植被覆盖率",
+    "unit": "无量纲",
     "min": 0,
-    "max": 4,
-    "step": 1,
-    "default": 0,
+    "max": 100,
+    "step": 5,
+    "default": 60,
     "affects": [
-      "texture",
-      "mineralogy",
-      "fertility"
+      "hSoil",
+      "om",
+      "t20",
+      "profileText"
     ],
-    "textbookRef": "p34-fig2.2"
+    "description": "铜匠中控台滑块「植被覆盖率」",
+    "isAdvanced": false
   },
   {
-    "key": "climate",
-    "label": "气候类型",
-    "unit": "",
+    "key": "temp",
+    "label": "年均温",
+    "unit": "无量纲",
+    "min": 5,
+    "max": 25,
+    "step": 1,
+    "default": 15,
+    "affects": [
+      "om",
+      "profileText"
+    ],
+    "description": "铜匠中控台滑块「年均温」",
+    "isAdvanced": false
+  },
+  {
+    "key": "rain",
+    "label": "年降水量",
+    "unit": "无量纲",
+    "min": 200,
+    "max": 2000,
+    "step": 50,
+    "default": 800,
+    "affects": [
+      "hSoil",
+      "om",
+      "t20",
+      "profileText"
+    ],
+    "description": "铜匠中控台滑块「年降水量」",
+    "isAdvanced": false
+  },
+  {
+    "key": "parent",
+    "label": "成土母质",
+    "unit": "无量纲",
     "min": 0,
-    "max": 4,
+    "max": 2,
     "step": 1,
     "default": 1,
     "affects": [
-      "weatheringRate",
-      "organicMatter",
-      "profileDevelopment"
+      "profileText"
     ],
-    "textbookRef": "p35-fig2.3"
+    "description": "铜匠中控台滑块「成土母质」",
+    "isAdvanced": false
   },
   {
-    "key": "organicMatter",
-    "label": "有机质含量",
-    "unit": "%",
-    "min": 0.5,
-    "max": 10,
-    "step": 0.5,
-    "default": 3,
+    "key": "land",
+    "label": "地貌部位",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 2,
     "affects": [
-      "fertility",
-      "structure",
-      "waterRetention"
+      "hSoil",
+      "om",
+      "t20",
+      "profileText"
     ],
-    "textbookRef": "p36-fig2.4"
+    "description": "铜匠中控台滑块「地貌部位」",
+    "isAdvanced": false
   },
   {
-    "key": "pH",
-    "label": "土壤pH",
-    "unit": "",
-    "min": 3.5,
-    "max": 9,
-    "step": 0.1,
-    "default": 6.5,
+    "key": "years",
+    "label": "成土时间",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 2000,
+    "step": 50,
+    "default": 1000,
     "affects": [
-      "nutrientAvailability",
-      "microbialActivity",
-      "cropSuitability"
+      "hSoil",
+      "om",
+      "t20",
+      "profileText"
     ],
-    "textbookRef": "p37-fig2.5"
+    "description": "铜匠中控台滑块「成土时间」",
+    "isAdvanced": false
+  },
+  {
+    "key": "farm",
+    "label": "人类活动",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "hSoil",
+      "om",
+      "t20",
+      "profileText"
+    ],
+    "description": "铜匠中控台开关「人类活动」",
+    "isAdvanced": false
   }
 ]

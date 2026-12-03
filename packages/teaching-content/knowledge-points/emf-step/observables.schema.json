@@ -1,0 +1,38 @@
+[
+  {
+    "key": "U",
+    "label": "U",
+    "unit": "V",
+    "description": "主观测量：U；默认工况锚点 0",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 0,
+    "anchorSource": "label"
+  },
+  {
+    "key": "I",
+    "label": "电流 I",
+    "unit": "A",
+    "description": "测量口径：电流表读数；默认工况锚点 0",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 0,
+    "anchorSource": "key"
+  },
+  {
+    "key": "Rnow",
+    "label": "接入电阻 R",
+    "unit": "Ω",
+    "description": "测量口径：滑片位置",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "n",
+    "label": "已记录组数",
+    "unit": "无量纲",
+    "description": "测量口径：记录表",
+    "precision": 3,
+    "isDerived": true
+  }
+]

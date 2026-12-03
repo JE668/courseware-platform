@@ -1,0 +1,34 @@
+[
+  {
+    "key": "P",
+    "label": "单槽日产铝",
+    "unit": "无量纲",
+    "description": "主观测量：单槽日产铝",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "W",
+    "label": "吨铝直流电耗",
+    "unit": "无量纲",
+    "description": "测量口径：线 1.31 万",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "U",
+    "label": "槽电压",
+    "unit": "V",
+    "description": "测量口径：4.0–4.4 V",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "eta",
+    "label": "电流效率",
+    "unit": "kA",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  }
+]

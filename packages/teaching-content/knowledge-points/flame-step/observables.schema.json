@@ -1,0 +1,34 @@
+[
+  {
+    "key": "lam",
+    "label": "主谱线波长 λ",
+    "unit": "nm",
+    "description": "主观测量：主谱线波长 λ",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "flame",
+    "label": "火焰颜色",
+    "unit": "无量纲",
+    "description": "测量口径：教材色名",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "e",
+    "label": "光子能量 E",
+    "unit": "h",
+    "description": "测量口径：hc / λ",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "res",
+    "label": "光谱仪分辨",
+    "unit": "无量纲",
+    "description": "测量口径：分度 0.6 nm",
+    "precision": 3,
+    "isDerived": true
+  }
+]

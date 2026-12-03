@@ -1,62 +1,78 @@
 [
   {
-    "key": "velocity",
-    "label": "初速度",
-    "unit": "m/s",
-    "min": 5,
-    "max": 50,
+    "key": "h",
+    "label": "刻线",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
-    "default": 20,
+    "default": 1,
     "affects": [
-      "range",
-      "maxHeight",
-      "timeOfFlight"
+      "x",
+      "k"
     ],
-    "textbookRef": "p18-fig1.6"
+    "description": "铜匠中控台开关「刻线」",
+    "isAdvanced": false
   },
   {
-    "key": "angle",
-    "label": "抛射角度",
-    "unit": "°",
+    "key": "board",
+    "label": "挡板 / mm",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 90,
+    "max": 1,
     "step": 1,
-    "default": 45,
+    "default": 1,
     "affects": [
-      "range",
-      "maxHeight",
-      "timeOfFlight"
+      "v0",
+      "x",
+      "dxv",
+      "k"
     ],
-    "textbookRef": "p19-fig1.7"
+    "description": "铜匠中控台开关「挡板 / mm」",
+    "isAdvanced": false
   },
   {
-    "key": "height",
-    "label": "初始高度",
-    "unit": "m",
+    "key": "level",
+    "label": "末端水平",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 50,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "x",
+      "k"
+    ],
+    "description": "铜匠中控台开关「末端水平」",
+    "isAdvanced": false
+  },
+  {
+    "key": "real",
+    "label": "真实器材",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "range",
-      "timeOfFlight",
-      "impactVelocity"
+      "x"
     ],
-    "textbookRef": "p19-fig1.7"
+    "description": "铜匠中控台开关「真实器材」",
+    "isAdvanced": false
   },
   {
-    "key": "airResistance",
-    "label": "空气阻力系数",
-    "unit": "",
+    "key": "view",
+    "label": "方格纸",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 0.1,
-    "step": 0.01,
+    "max": 1,
+    "step": 1,
     "default": 0,
     "affects": [
-      "trajectory",
-      "range",
-      "maxHeight"
+      "x",
+      "k"
     ],
-    "textbookRef": "p20-fig1.8"
+    "description": "铜匠中控台开关「方格纸」",
+    "isAdvanced": false
   }
 ]

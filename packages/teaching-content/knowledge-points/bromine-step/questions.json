@@ -1,34 +1,464 @@
 [
   {
+    "id": "01080703-0805-4702-8302-010b0f00010d",
     "type": "single",
-    "stem": "溴水能迅速褪色且不生成沉淀的物质是？",
+    "stem": "海水提溴前先加硫酸酸化，主要目的是",
     "options": [
-      "A. 乙烯",
-      "B. 苯酚",
-      "C. 苯",
-      "D. 乙烷"
+      {
+        "key": "A",
+        "content": "加快氯气溶解"
+      },
+      {
+        "key": "B",
+        "content": "抑制 Br₂ 与 Cl₂ 歧化"
+      },
+      {
+        "key": "C",
+        "content": "把 Br⁻ 直接氧化成 Br₂"
+      },
+      {
+        "key": "D",
+        "content": "使溴变成离子"
+      }
     ],
-    "answer": "A",
-    "difficulty": 2,
-    "knowledgePoint": "溴水鉴别",
-    "id": "bromine-step-q1"
+    "correctAnswer": "B",
+    "explanation": "近中性/弱碱条件下 Br₂、Cl₂ 都会歧化，酸化到 pH 3.5 才能让溴以 Br₂ 分子存在并被吹出。",
+    "difficulty": 3,
+    "tags": [
+      "高中化学",
+      "① 酸化",
+      "0"
+    ],
+    "timeLimit": 60,
+    "textbookRef": {
+      "publisher": "人教版",
+      "grade": 10,
+      "semester": 2,
+      "subject": "chemistry",
+      "chapter": "第8章",
+      "chapterTitle": "化学与可持续发展",
+      "section": "第1节",
+      "sectionTitle": "自然资源的开发利用",
+      "page": 98,
+      "quote": "氧化—吹出—吸收",
+      "edition": "人教版(2019)·普通高中教科书·化学 必修 第二册",
+      "sourceBook": "普通高中教科书·化学 必修 第二册",
+      "copperLocate": "必修第二册 · 第八章第一节「自然资源的开发利用」",
+      "formulas": [
+        "2Br⁻ + Cl₂ = Br₂ + 2Cl⁻",
+        "Br⁻ → Br₂ → HBr → Br₂ → 液溴",
+        "Br₂ + 2OH⁻ = Br⁻ + BrO⁻ + H₂O",
+        "Br₂(溶液) → Br₂(g)（空气吹脱）",
+        "Br₂ + SO₂ + 2H₂O = 2HBr + H₂SO₄",
+        "2HBr + Cl₂ = Br₂ + 2HCl → 蒸馏 58.8 ℃",
+        "回收率 = η氧化 × η吹出 × η吸收 × η蒸馏"
+      ],
+      "experiments": [
+        "课件类型：工业流程"
+      ],
+      "commonMistakes": [],
+      "examPoints": [
+        "考点：海水提溴的五个工段与它们的先后顺序。",
+        "考点：为什么先酸化再通氯气（抑制歧化、减少氯耗）。",
+        "考点：离子方程式 2Br⁻ + Cl₂ = Br₂ + 2Cl⁻，以及「氯气为什么能氧化溴离子」。",
+        "考点：吹出是物理变化，以及「为什么加热、为什么气量要大」。",
+        "考点：吸收工段的方程式，以及「为什么这一步叫富集」。",
+        "考点：二次氯化的作用，以及「溴的沸点低」在分离上的应用。",
+        "考点：综合评价一套提溴方案（回收率、纯度、氯耗）。"
+      ],
+      "quotes": [
+        "氧化—吹出—吸收",
+        "氯气为什么能氧化溴离子",
+        "为什么加热、为什么气量要大",
+        "为什么这一步叫富集",
+        "3 秒倒计时 → 事故 → 复盘"
+      ],
+      "figures": []
+    }
   },
   {
-    "type": "concept",
-    "stem": "为什么苯酚与溴水反应生成白色沉淀而乙烯不生成？",
-    "options": [],
-    "answer": "苯酚羟基活化苯环，三溴取代生成难溶三溴苯酚；乙烯加成生成二溴乙烷可溶",
-    "difficulty": "medium",
-    "knowledgePoint": "苯酚溴化特性",
-    "id": "bromine-step-q2"
+    "id": "0e070303-0d00-470c-830b-050c0e07080e",
+    "type": "single",
+    "stem": "通入氯气后，溴元素的化合价",
+    "options": [
+      {
+        "key": "A",
+        "content": "由 −1 升到 0"
+      },
+      {
+        "key": "B",
+        "content": "由 0 降到 −1"
+      },
+      {
+        "key": "C",
+        "content": "不变"
+      },
+      {
+        "key": "D",
+        "content": "由 −1 升到 +5"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "2Br⁻ + Cl₂ = Br₂ + 2Cl⁻：Br 由 −1 升到 0，Cl 由 0 降到 −1。",
+    "difficulty": 3,
+    "tags": [
+      "高中化学",
+      "② 氧化",
+      "1"
+    ],
+    "timeLimit": 60,
+    "textbookRef": {
+      "publisher": "人教版",
+      "grade": 10,
+      "semester": 2,
+      "subject": "chemistry",
+      "chapter": "第8章",
+      "chapterTitle": "化学与可持续发展",
+      "section": "第1节",
+      "sectionTitle": "自然资源的开发利用",
+      "page": 98,
+      "quote": "氧化—吹出—吸收",
+      "edition": "人教版(2019)·普通高中教科书·化学 必修 第二册",
+      "sourceBook": "普通高中教科书·化学 必修 第二册",
+      "copperLocate": "必修第二册 · 第八章第一节「自然资源的开发利用」",
+      "formulas": [
+        "2Br⁻ + Cl₂ = Br₂ + 2Cl⁻",
+        "Br⁻ → Br₂ → HBr → Br₂ → 液溴",
+        "Br₂ + 2OH⁻ = Br⁻ + BrO⁻ + H₂O",
+        "Br₂(溶液) → Br₂(g)（空气吹脱）",
+        "Br₂ + SO₂ + 2H₂O = 2HBr + H₂SO₄",
+        "2HBr + Cl₂ = Br₂ + 2HCl → 蒸馏 58.8 ℃",
+        "回收率 = η氧化 × η吹出 × η吸收 × η蒸馏"
+      ],
+      "experiments": [
+        "课件类型：工业流程"
+      ],
+      "commonMistakes": [],
+      "examPoints": [
+        "考点：海水提溴的五个工段与它们的先后顺序。",
+        "考点：为什么先酸化再通氯气（抑制歧化、减少氯耗）。",
+        "考点：离子方程式 2Br⁻ + Cl₂ = Br₂ + 2Cl⁻，以及「氯气为什么能氧化溴离子」。",
+        "考点：吹出是物理变化，以及「为什么加热、为什么气量要大」。",
+        "考点：吸收工段的方程式，以及「为什么这一步叫富集」。",
+        "考点：二次氯化的作用，以及「溴的沸点低」在分离上的应用。",
+        "考点：综合评价一套提溴方案（回收率、纯度、氯耗）。"
+      ],
+      "quotes": [
+        "氧化—吹出—吸收",
+        "氯气为什么能氧化溴离子",
+        "为什么加热、为什么气量要大",
+        "为什么这一步叫富集",
+        "3 秒倒计时 → 事故 → 复盘"
+      ],
+      "figures": []
+    }
   },
   {
-    "type": "calculation",
-    "stem": "0.1mol/L 溴水 50mL 加入过量乙烯，消耗溴水多少 mol？",
-    "options": [],
-    "answer": "n(Br₂) = 0.1 × 0.05 = 0.005mol (1:1 加成)",
-    "difficulty": "easy",
-    "knowledgePoint": "加成反应计量",
-    "id": "bromine-step-q3"
+    "id": "0907080d-0c02-4805-8e07-0d06080e0e07",
+    "type": "single",
+    "stem": "空气吹出溴这一步属于",
+    "options": [
+      {
+        "key": "A",
+        "content": "氧化还原反应"
+      },
+      {
+        "key": "B",
+        "content": "物理变化"
+      },
+      {
+        "key": "C",
+        "content": "复分解反应"
+      },
+      {
+        "key": "D",
+        "content": "水解反应"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "溴由液相进入气相，价态不变，是物理过程；靠的是 Br₂ 沸点只有 58.8 ℃。",
+    "difficulty": 3,
+    "tags": [
+      "高中化学",
+      "③ 吹出",
+      "2"
+    ],
+    "timeLimit": 60,
+    "textbookRef": {
+      "publisher": "人教版",
+      "grade": 10,
+      "semester": 2,
+      "subject": "chemistry",
+      "chapter": "第8章",
+      "chapterTitle": "化学与可持续发展",
+      "section": "第1节",
+      "sectionTitle": "自然资源的开发利用",
+      "page": 98,
+      "quote": "氧化—吹出—吸收",
+      "edition": "人教版(2019)·普通高中教科书·化学 必修 第二册",
+      "sourceBook": "普通高中教科书·化学 必修 第二册",
+      "copperLocate": "必修第二册 · 第八章第一节「自然资源的开发利用」",
+      "formulas": [
+        "2Br⁻ + Cl₂ = Br₂ + 2Cl⁻",
+        "Br⁻ → Br₂ → HBr → Br₂ → 液溴",
+        "Br₂ + 2OH⁻ = Br⁻ + BrO⁻ + H₂O",
+        "Br₂(溶液) → Br₂(g)（空气吹脱）",
+        "Br₂ + SO₂ + 2H₂O = 2HBr + H₂SO₄",
+        "2HBr + Cl₂ = Br₂ + 2HCl → 蒸馏 58.8 ℃",
+        "回收率 = η氧化 × η吹出 × η吸收 × η蒸馏"
+      ],
+      "experiments": [
+        "课件类型：工业流程"
+      ],
+      "commonMistakes": [],
+      "examPoints": [
+        "考点：海水提溴的五个工段与它们的先后顺序。",
+        "考点：为什么先酸化再通氯气（抑制歧化、减少氯耗）。",
+        "考点：离子方程式 2Br⁻ + Cl₂ = Br₂ + 2Cl⁻，以及「氯气为什么能氧化溴离子」。",
+        "考点：吹出是物理变化，以及「为什么加热、为什么气量要大」。",
+        "考点：吸收工段的方程式，以及「为什么这一步叫富集」。",
+        "考点：二次氯化的作用，以及「溴的沸点低」在分离上的应用。",
+        "考点：综合评价一套提溴方案（回收率、纯度、氯耗）。"
+      ],
+      "quotes": [
+        "氧化—吹出—吸收",
+        "氯气为什么能氧化溴离子",
+        "为什么加热、为什么气量要大",
+        "为什么这一步叫富集",
+        "3 秒倒计时 → 事故 → 复盘"
+      ],
+      "figures": []
+    }
+  },
+  {
+    "id": "03090d08-0106-4f00-8501-070c0e01040a",
+    "type": "single",
+    "stem": "吸收工段中 SO₂ 的作用是",
+    "options": [
+      {
+        "key": "A",
+        "content": "氧化剂"
+      },
+      {
+        "key": "B",
+        "content": "还原剂"
+      },
+      {
+        "key": "C",
+        "content": "催化剂"
+      },
+      {
+        "key": "D",
+        "content": "不参加反应"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Br₂ + SO₂ + 2H₂O = 2HBr + H₂SO₄：S 由 +4 升到 +6，SO₂ 作还原剂。",
+    "difficulty": 3,
+    "tags": [
+      "高中化学",
+      "④ 吸收",
+      "3"
+    ],
+    "timeLimit": 60,
+    "textbookRef": {
+      "publisher": "人教版",
+      "grade": 10,
+      "semester": 2,
+      "subject": "chemistry",
+      "chapter": "第8章",
+      "chapterTitle": "化学与可持续发展",
+      "section": "第1节",
+      "sectionTitle": "自然资源的开发利用",
+      "page": 98,
+      "quote": "氧化—吹出—吸收",
+      "edition": "人教版(2019)·普通高中教科书·化学 必修 第二册",
+      "sourceBook": "普通高中教科书·化学 必修 第二册",
+      "copperLocate": "必修第二册 · 第八章第一节「自然资源的开发利用」",
+      "formulas": [
+        "2Br⁻ + Cl₂ = Br₂ + 2Cl⁻",
+        "Br⁻ → Br₂ → HBr → Br₂ → 液溴",
+        "Br₂ + 2OH⁻ = Br⁻ + BrO⁻ + H₂O",
+        "Br₂(溶液) → Br₂(g)（空气吹脱）",
+        "Br₂ + SO₂ + 2H₂O = 2HBr + H₂SO₄",
+        "2HBr + Cl₂ = Br₂ + 2HCl → 蒸馏 58.8 ℃",
+        "回收率 = η氧化 × η吹出 × η吸收 × η蒸馏"
+      ],
+      "experiments": [
+        "课件类型：工业流程"
+      ],
+      "commonMistakes": [],
+      "examPoints": [
+        "考点：海水提溴的五个工段与它们的先后顺序。",
+        "考点：为什么先酸化再通氯气（抑制歧化、减少氯耗）。",
+        "考点：离子方程式 2Br⁻ + Cl₂ = Br₂ + 2Cl⁻，以及「氯气为什么能氧化溴离子」。",
+        "考点：吹出是物理变化，以及「为什么加热、为什么气量要大」。",
+        "考点：吸收工段的方程式，以及「为什么这一步叫富集」。",
+        "考点：二次氯化的作用，以及「溴的沸点低」在分离上的应用。",
+        "考点：综合评价一套提溴方案（回收率、纯度、氯耗）。"
+      ],
+      "quotes": [
+        "氧化—吹出—吸收",
+        "氯气为什么能氧化溴离子",
+        "为什么加热、为什么气量要大",
+        "为什么这一步叫富集",
+        "3 秒倒计时 → 事故 → 复盘"
+      ],
+      "figures": []
+    }
+  },
+  {
+    "id": "0b0c020e-0e0c-470c-860e-0b070a0f0b0b",
+    "type": "single",
+    "stem": "「富集」主要发生在哪个工段？",
+    "options": [
+      {
+        "key": "A",
+        "content": "酸化"
+      },
+      {
+        "key": "B",
+        "content": "氧化"
+      },
+      {
+        "key": "C",
+        "content": "吹出 + 吸收"
+      },
+      {
+        "key": "D",
+        "content": "蒸馏"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "吹出把溴从大量海水搬进空气，吸收再把溴搬进少量 SO₂ 溶液，浓度放大 255 倍。",
+    "difficulty": 3,
+    "tags": [
+      "高中化学",
+      "⑤ 富集",
+      "3"
+    ],
+    "timeLimit": 60,
+    "textbookRef": {
+      "publisher": "人教版",
+      "grade": 10,
+      "semester": 2,
+      "subject": "chemistry",
+      "chapter": "第8章",
+      "chapterTitle": "化学与可持续发展",
+      "section": "第1节",
+      "sectionTitle": "自然资源的开发利用",
+      "page": 98,
+      "quote": "氧化—吹出—吸收",
+      "edition": "人教版(2019)·普通高中教科书·化学 必修 第二册",
+      "sourceBook": "普通高中教科书·化学 必修 第二册",
+      "copperLocate": "必修第二册 · 第八章第一节「自然资源的开发利用」",
+      "formulas": [
+        "2Br⁻ + Cl₂ = Br₂ + 2Cl⁻",
+        "Br⁻ → Br₂ → HBr → Br₂ → 液溴",
+        "Br₂ + 2OH⁻ = Br⁻ + BrO⁻ + H₂O",
+        "Br₂(溶液) → Br₂(g)（空气吹脱）",
+        "Br₂ + SO₂ + 2H₂O = 2HBr + H₂SO₄",
+        "2HBr + Cl₂ = Br₂ + 2HCl → 蒸馏 58.8 ℃",
+        "回收率 = η氧化 × η吹出 × η吸收 × η蒸馏"
+      ],
+      "experiments": [
+        "课件类型：工业流程"
+      ],
+      "commonMistakes": [],
+      "examPoints": [
+        "考点：海水提溴的五个工段与它们的先后顺序。",
+        "考点：为什么先酸化再通氯气（抑制歧化、减少氯耗）。",
+        "考点：离子方程式 2Br⁻ + Cl₂ = Br₂ + 2Cl⁻，以及「氯气为什么能氧化溴离子」。",
+        "考点：吹出是物理变化，以及「为什么加热、为什么气量要大」。",
+        "考点：吸收工段的方程式，以及「为什么这一步叫富集」。",
+        "考点：二次氯化的作用，以及「溴的沸点低」在分离上的应用。",
+        "考点：综合评价一套提溴方案（回收率、纯度、氯耗）。"
+      ],
+      "quotes": [
+        "氧化—吹出—吸收",
+        "氯气为什么能氧化溴离子",
+        "为什么加热、为什么气量要大",
+        "为什么这一步叫富集",
+        "3 秒倒计时 → 事故 → 复盘"
+      ],
+      "figures": []
+    }
+  },
+  {
+    "id": "0c0f010e-050f-4202-8f01-040b090f0906",
+    "type": "single",
+    "stem": "最后用蒸馏分离液溴，依据是",
+    "options": [
+      {
+        "key": "A",
+        "content": "溴的密度大"
+      },
+      {
+        "key": "B",
+        "content": "溴的沸点低（58.8 ℃）"
+      },
+      {
+        "key": "C",
+        "content": "溴不溶于水"
+      },
+      {
+        "key": "D",
+        "content": "溴有颜色"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Br₂ 沸点 58.8 ℃，远低于水，加热蒸馏时先汽化，冷凝即得液溴。",
+    "difficulty": 3,
+    "tags": [
+      "高中化学",
+      "⑥ 提纯",
+      "4"
+    ],
+    "timeLimit": 60,
+    "textbookRef": {
+      "publisher": "人教版",
+      "grade": 10,
+      "semester": 2,
+      "subject": "chemistry",
+      "chapter": "第8章",
+      "chapterTitle": "化学与可持续发展",
+      "section": "第1节",
+      "sectionTitle": "自然资源的开发利用",
+      "page": 98,
+      "quote": "氧化—吹出—吸收",
+      "edition": "人教版(2019)·普通高中教科书·化学 必修 第二册",
+      "sourceBook": "普通高中教科书·化学 必修 第二册",
+      "copperLocate": "必修第二册 · 第八章第一节「自然资源的开发利用」",
+      "formulas": [
+        "2Br⁻ + Cl₂ = Br₂ + 2Cl⁻",
+        "Br⁻ → Br₂ → HBr → Br₂ → 液溴",
+        "Br₂ + 2OH⁻ = Br⁻ + BrO⁻ + H₂O",
+        "Br₂(溶液) → Br₂(g)（空气吹脱）",
+        "Br₂ + SO₂ + 2H₂O = 2HBr + H₂SO₄",
+        "2HBr + Cl₂ = Br₂ + 2HCl → 蒸馏 58.8 ℃",
+        "回收率 = η氧化 × η吹出 × η吸收 × η蒸馏"
+      ],
+      "experiments": [
+        "课件类型：工业流程"
+      ],
+      "commonMistakes": [],
+      "examPoints": [
+        "考点：海水提溴的五个工段与它们的先后顺序。",
+        "考点：为什么先酸化再通氯气（抑制歧化、减少氯耗）。",
+        "考点：离子方程式 2Br⁻ + Cl₂ = Br₂ + 2Cl⁻，以及「氯气为什么能氧化溴离子」。",
+        "考点：吹出是物理变化，以及「为什么加热、为什么气量要大」。",
+        "考点：吸收工段的方程式，以及「为什么这一步叫富集」。",
+        "考点：二次氯化的作用，以及「溴的沸点低」在分离上的应用。",
+        "考点：综合评价一套提溴方案（回收率、纯度、氯耗）。"
+      ],
+      "quotes": [
+        "氧化—吹出—吸收",
+        "氯气为什么能氧化溴离子",
+        "为什么加热、为什么气量要大",
+        "为什么这一步叫富集",
+        "3 秒倒计时 → 事故 → 复盘"
+      ],
+      "figures": []
+    }
   }
 ]

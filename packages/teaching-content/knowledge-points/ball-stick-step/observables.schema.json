@@ -1,0 +1,34 @@
+[
+  {
+    "key": "ang",
+    "label": "键角",
+    "unit": "无量纲",
+    "description": "主观测量：键角",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "na",
+    "label": "原子数",
+    "unit": "无量纲",
+    "description": "测量口径：个数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "lcc",
+    "label": "碳碳键长",
+    "unit": "无量纲",
+    "description": "测量口径：教材值",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "form",
+    "label": "分子式",
+    "unit": "无量纲",
+    "description": "测量口径：按事实表",
+    "precision": 3,
+    "isDerived": true
+  }
+]

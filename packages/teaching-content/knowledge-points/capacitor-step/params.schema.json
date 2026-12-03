@@ -1,79 +1,117 @@
 [
   {
-    "key": "capacitance",
-    "label": "电容量",
-    "unit": "μF",
-    "min": 1,
-    "max": 1000,
-    "step": 1,
-    "default": 100,
-    "affects": ["timeConstant", "charge", "energy"],
-    "textbookRef": "p58-fig3.2"
-  },
-  {
-    "key": "resistance",
-    "label": "电阻",
-    "unit": "kΩ",
-    "min": 1,
-    "max": 1000,
-    "step": 1,
-    "default": 10,
-    "affects": ["timeConstant", "current"],
-    "textbookRef": "p58-fig3.2"
-  },
-  {
-    "key": "voltage",
-    "label": "电源电压",
+    "key": "U",
+    "label": "电源电压 U",
     "unit": "V",
-    "min": 1,
-    "max": 20,
+    "min": 4,
+    "max": 12,
     "step": 0.5,
-    "default": 6,
-    "affects": ["charge", "energy", "current"],
-    "textbookRef": "p59-fig3.3"
+    "default": 8,
+    "affects": [
+      "uC",
+      "q",
+      "c"
+    ],
+    "description": "铜匠中控台滑块「电源电压 U」",
+    "isAdvanced": false
   },
   {
-    "key": "mode",
-    "label": "充放电模式",
-    "unit": "",
+    "key": "R",
+    "label": "放电电阻 R",
+    "unit": "kΩ",
+    "min": 0.47,
+    "max": 4.7,
+    "step": 0.01,
+    "default": 3.3,
+    "affects": [
+      "uC",
+      "c",
+      "q"
+    ],
+    "description": "铜匠中控台滑块「放电电阻 R」",
+    "isAdvanced": false
+  },
+  {
+    "key": "C",
+    "label": "电容 C（铭牌）",
+    "unit": "μF",
+    "min": 220,
+    "max": 2200,
+    "step": 10,
+    "default": 470,
+    "affects": [
+      "uC",
+      "c",
+      "q"
+    ],
+    "description": "铜匠中控台滑块「电容 C（铭牌）」",
+    "isAdvanced": false
+  },
+  {
+    "key": "closed",
+    "label": "总开关",
+    "unit": "开关(0/1)",
     "min": 0,
     "max": 1,
     "step": 1,
     "default": 0,
-    "affects": ["timeConstant", "charge", "current", "energy"],
-    "textbookRef": "p60-fig3.4"
+    "affects": [
+      "iShown",
+      "uC",
+      "q",
+      "c"
+    ],
+    "description": "铜匠中控台开关「总开关」",
+    "isAdvanced": false
   },
   {
-    "key": "dielectricConstant",
-    "label": "介电常数",
-    "unit": "",
-    "min": 1,
-    "max": 10,
-    "step": 0.1,
-    "default": 3.5,
-    "affects": ["capacitance", "energy"],
-    "textbookRef": "p58-fig3.2"
+    "key": "side",
+    "label": "双掷开关拨向",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "iShown",
+      "uC",
+      "q",
+      "c"
+    ],
+    "description": "铜匠中控台开关「双掷开关拨向」",
+    "isAdvanced": false
   },
   {
-    "key": "plateArea",
-    "label": "极板面积",
-    "unit": "cm²",
-    "min": 10,
-    "max": 500,
-    "step": 10,
-    "default": 100,
-    "affects": ["capacitance"],
-    "textbookRef": "p57-fig3.1"
-  },
-  {
-    "key": "plateDistance",
-    "label": "极板间距",
-    "unit": "mm",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
+    "key": "fig1",
+    "label": "接法（教材图）",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
     "default": 1,
-    "affects": ["capacitance", "breakdownVoltage"],
-    "textbookRef": "p57-fig3.1"
+    "affects": [
+      "iShown",
+      "uC",
+      "q",
+      "c"
+    ],
+    "description": "铜匠中控台开关「接法（教材图）」",
+    "isAdvanced": false
+  },
+  {
+    "key": "real",
+    "label": "器材",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "uC",
+      "c",
+      "q"
+    ],
+    "description": "铜匠中控台开关「器材」",
+    "isAdvanced": false
   }
 ]

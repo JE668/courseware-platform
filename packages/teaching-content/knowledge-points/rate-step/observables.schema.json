@@ -1,0 +1,34 @@
+[
+  {
+    "key": "t",
+    "label": "实验管出现浑浊的时间",
+    "unit": "s",
+    "description": "主观测量：实验管出现浑浊的时间",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "tCtrl",
+    "label": "对照浑浊时间",
+    "unit": "s",
+    "description": "测量口径：课件设定",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "tH2",
+    "label": "收集 H₂ 用时",
+    "unit": "无量纲",
+    "description": "测量口径：课件设定",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "vcat",
+    "label": "催化剂气泡",
+    "unit": "无量纲",
+    "description": "测量口径：示意倍数",
+    "precision": 3,
+    "isDerived": true
+  }
+]

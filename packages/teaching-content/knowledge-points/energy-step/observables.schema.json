@@ -1,0 +1,48 @@
+[
+  {
+    "key": "v",
+    "label": "B 点速度 v",
+    "unit": "m/s",
+    "description": "主观测量：B 点速度 v；默认工况锚点 1.96",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 1.96,
+    "anchorSource": "key"
+  },
+  {
+    "key": "h",
+    "label": "h_B 高度",
+    "unit": "m",
+    "description": "测量口径：刻度尺",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "dEp",
+    "label": "ΔEp",
+    "unit": "mg",
+    "description": "测量口径：mgh_B；默认工况锚点 0.3842",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 0.3842,
+    "anchorSource": "label"
+  },
+  {
+    "key": "dEk",
+    "label": "ΔEk",
+    "unit": "无量纲",
+    "description": "测量口径：½mv_B²；默认工况锚点 0.3842",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 0.3842,
+    "anchorSource": "label"
+  },
+  {
+    "key": "slope",
+    "label": "k 斜率",
+    "unit": "无量纲",
+    "description": "测量口径：过原点",
+    "precision": 3,
+    "isDerived": true
+  }
+]

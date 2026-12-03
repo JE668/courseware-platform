@@ -1,0 +1,34 @@
+[
+  {
+    "key": "decl",
+    "label": "太阳直射点纬度",
+    "unit": "无量纲",
+    "description": "主观测量：太阳直射点纬度",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "shift",
+    "label": "带系平移",
+    "unit": "无量纲",
+    "description": "测量口径：示意",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "subN",
+    "label": "副高（北）",
+    "unit": "无量纲",
+    "description": "测量口径：中心纬度",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "rome",
+    "label": "罗马受控",
+    "unit": "无量纲",
+    "description": "测量口径：模型判定",
+    "precision": 3,
+    "isDerived": true
+  }
+]

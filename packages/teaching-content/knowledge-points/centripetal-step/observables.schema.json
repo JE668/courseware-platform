@@ -1,0 +1,34 @@
+[
+  {
+    "key": "kR",
+    "label": "格数比",
+    "unit": "无量纲",
+    "description": "主观测量：格数比",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "qL",
+    "label": "左标尺格数",
+    "unit": "无量纲",
+    "description": "测量口径：格",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "qR",
+    "label": "右标尺格数",
+    "unit": "无量纲",
+    "description": "测量口径：格",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "wL",
+    "label": "左球角速度",
+    "unit": "m/s",
+    "description": "测量口径：rad/s",
+    "precision": 3,
+    "isDerived": true
+  }
+]

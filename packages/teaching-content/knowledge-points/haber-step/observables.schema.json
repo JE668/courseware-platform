@@ -1,0 +1,34 @@
+[
+  {
+    "key": "rate",
+    "label": "氨产率",
+    "unit": "%",
+    "description": "主观测量：氨产率",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "xeq",
+    "label": "NH₃ 平衡含量",
+    "unit": "%",
+    "description": "测量口径：教材表",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "util",
+    "label": "原料利用率",
+    "unit": "%",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "act",
+    "label": "触媒活性",
+    "unit": "无量纲",
+    "description": "测量口径：净化·温度",
+    "precision": 3,
+    "isDerived": true
+  }
+]

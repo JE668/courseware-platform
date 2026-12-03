@@ -1,0 +1,34 @@
+[
+  {
+    "key": "ne",
+    "label": "已转移电子 n(e⁻)",
+    "unit": "mol",
+    "description": "主观测量：已转移电子 n(e⁻)",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "phenW",
+    "label": "现象",
+    "unit": "无量纲",
+    "description": "测量口径：教材 p.36",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "vh2",
+    "label": "放出 H₂",
+    "unit": "无量纲",
+    "description": "测量口径：标准状况",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "ph",
+    "label": "溶液的 pH",
+    "unit": "无量纲",
+    "description": "测量口径：课件设定",
+    "precision": 3,
+    "isDerived": true
+  }
+]

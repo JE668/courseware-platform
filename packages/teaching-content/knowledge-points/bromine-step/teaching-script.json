@@ -1,75 +1,334 @@
 {
+  "simUnitId": "bromine-step",
+  "version": 1,
+  "totalEstimatedMinutes": 11,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "海水里的溴只有 65 mg/L，怎么把它变成一瓶液溴？",
+  "chain": [
+    {
+      "k": "稀",
+      "t": "海水 Br⁻ 只有 65 mg/L"
+    },
+    {
+      "k": "酸",
+      "t": "酸化到 pH 3.5，抑制歧化"
+    },
+    {
+      "k": "氧化",
+      "t": "通 Cl₂：Br⁻(−1) → Br₂(0)"
+    },
+    {
+      "k": "富集",
+      "t": "吹出 + SO₂ 吸收，浓缩 255 倍"
+    },
+    {
+      "k": "提纯",
+      "t": "再氯化 + 蒸馏得液溴"
+    }
+  ],
   "steps": [
     {
+      "index": 1,
       "step": 1,
-      "title": "情境引入",
-      "content": "展示：溴水褪色实验、烯烃/苯酚加成、烷烃取代、有机合成中间体。核心问题：溴水如何检验不饱和度？取代反应条件？",
-      "duration": 3,
-      "params": {
-        "temperature": 50,
-        "concentration": 0.1,
-        "organicType": 0,
-        "lightIntensity": 50
+      "title": "全场",
+      "description": "海水里溴只有 65 mg/L，为什么不能直接把它蒸出来？ —— 参考工况在跑：溴回收率 84.2 %、液溴 54.7 kg/h",
+      "content": "海水里溴只有 65 mg/L，为什么不能直接把它蒸出来？ —— 参考工况在跑：溴回收率 84.2 %、液溴 54.7 kg/h",
+      "narration": "参考工况在跑：溴回收率 84.2 %、液溴 54.7 kg/h；溴太稀（65 mg/L），直接蒸发整片海水不现实；工业用「氧化—吹出—吸收」先把溴富集 255 倍，再氯化、蒸馏。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "00000104-0006-400a-8604-0a0b0b090a0a",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "A3.1.1、A1.9、B2.1 行1、B2.3",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "海水里 Br⁻ 只有 65 mg/L，1 m³ 海水里只有 65 g 溴。",
+        "全流程两次氯化、一次吸收：溴的价态走 −1 → 0 → −1 → 0。",
+        "富集发生在吸收工段（浓缩 255 倍），不靠蒸馏。",
+        "去掉富集这一步：1 L 液溴要从 57 m³ 海水里拿，等于把几万吨水搬一遍。"
+      ],
+      "ref": "A3.1.1、A1.9、B2.1 行1、B2.3",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角，把五个工段看一圈"
       }
     },
     {
+      "index": 2,
       "step": 2,
-      "title": "溴水性质与显色",
-      "content": "Br₂ 橙红色、Br⁻ 无色。溴水 = Br₂+Br⁻+HBrO。加成反应 Br₂ 加成 → 褪色；氧化反应 HBrO 氧化 → 褪色。",
-      "duration": 10,
-      "params": {
-        "temperature": 50,
-        "concentration": 0.1,
-        "organicType": 0,
-        "lightIntensity": 50
+      "title": "酸化",
+      "description": "海水近中性，为什么一定要先加硫酸酸化？ —— 吹出率 88.5 → 39.8 %，回收率 84.2 → 37.9 %，富集 255 → 115 倍",
+      "content": "海水近中性，为什么一定要先加硫酸酸化？ —— 吹出率 88.5 → 39.8 %，回收率 84.2 → 37.9 %，富集 255 → 115 倍",
+      "narration": "吹出率 88.5 → 39.8 %，回收率 84.2 → 37.9 %，富集 255 → 115 倍；海水近中性，Br₂ 与 Cl₂ 都会歧化，溴白丢、氯白耗；酸化到 pH 3.5 让溴以 Br₂ 分子存在，才吹得出来。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "0b0c0707-0a05-410d-8203-0c020d050700",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "A4、R5、R6、B2.1 行5",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "海水近中性，Br₂ 在碱性条件下歧化：Br₂ + 2OH⁻ = Br⁻ + BrO⁻ + H₂O。",
+        "Cl₂ 在碱性条件下也歧化，等于白耗氯气。",
+        "酸化到 pH 3.5，溴以 Br₂ 分子存在，才容易被空气带走。",
+        "去掉酸化：吹出率从 88.5 % 掉到 39.8 %。"
+      ],
+      "ref": "A4、R5、R6、B2.1 行5",
+      "act": {
+        "kind": "slider",
+        "key": "pH",
+        "op": ">=",
+        "to": 6.5,
+        "demo": 7,
+        "text": "把酸化 pH 从 3.5 拖到 7（等于不加硫酸）"
       }
     },
     {
+      "index": 3,
       "step": 3,
-      "title": "加成反应：烯烃/炔烃",
-      "content": "CH₂=CH₂ + Br₂ → CH₂Br-CH₂Br(常温、无催化剂、迅速褪色)。炔烃可加 2mol Br₂。环加成立体专一性(反式加成)。",
-      "duration": 12,
-      "params": {
-        "temperature": 50,
-        "concentration": 0.1,
-        "organicType": 0,
-        "lightIntensity": 50
+      "title": "氧化",
+      "description": "通氯气这一步，到底把溴变成了什么？ —— 氧化率 59.4 → 99.0 %，回收率 50.5 → 84.2 %，富集 153 → 255 倍",
+      "content": "通氯气这一步，到底把溴变成了什么？ —— 氧化率 59.4 → 99.0 %，回收率 50.5 → 84.2 %，富集 153 → 255 倍",
+      "narration": "氧化率 59.4 → 99.0 %，回收率 50.5 → 84.2 %，富集 153 → 255 倍；Cl₂ 氧化性强于 Br₂（卤族自上而下非金属性减弱），2Br⁻ + Cl₂ = Br₂ + 2Cl⁻，Br 由 −1 升到 0；氯气按理论量 1.1 倍通入，过量会让液溴带氯（纯度 95.0 → 72.5 %）。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "0d020b07-0101-4609-8b00-050c060c0d0b",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "R1、A1.7、A2.1、B2.1 行1/2/7",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "Cl₂ 的氧化性比 Br₂ 强（同主族自上而下非金属性减弱），所以能把 Br⁻ 氧化。",
+        "Br 由 −1 升到 0，Cl 由 0 降到 −1，电子转移 2 mol / mol Br₂。",
+        "按理论量的 1.1 倍通氯；过量会让液溴带氯、纯度掉到 72.5 %。",
+        "去掉氧化：Br⁻ 还是 Br⁻，后面一步也吹不出任何东西。"
+      ],
+      "ref": "R1、A1.7、A2.1、B2.1 行1/2/7",
+      "act": {
+        "kind": "slider",
+        "key": "nr",
+        "op": ">=",
+        "to": 1,
+        "demo": 1.1,
+        "text": "把通氯比从 0.6 拖到 1.1（理论量的 1.1 倍）"
       }
     },
     {
+      "index": 4,
       "step": 4,
-      "title": "取代反应：烷烃/苯环",
-      "content": "烷烃：光照/高温、自由基取代、生成 HBr。苯酚/苯胺：活化苯环、三溴化物白色沉淀(无需催化剂、常温)。",
-      "duration": 12,
-      "params": {
-        "temperature": 80,
-        "concentration": 0.1,
-        "organicType": 1,
-        "lightIntensity": 80
+      "title": "吹出",
+      "description": "溴已经变出来了，为什么要用大量空气把它吹走？ —— 吹出率 47.7 → 88.5 %，回收率 45.3 → 84.2 %",
+      "content": "溴已经变出来了，为什么要用大量空气把它吹走？ —— 吹出率 47.7 → 88.5 %，回收率 45.3 → 84.2 %",
+      "narration": "吹出率 47.7 → 88.5 %，回收率 45.3 → 84.2 %；Br₂ 沸点只有 58.8 ℃、极易挥发；海水加温到 80 ℃、空气按 300:1 的气水比自下而上逆流吹脱，溴由液相进入气相。温度低就吹不出来。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "0e0e010d-0100-4502-8809-030803080e04",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "A3.2.1、A5.1、A4、B2.1 行1/3",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "Br₂ 沸点 58.8 ℃，是常温下唯一的液态非金属单质，极易挥发。",
+        "吹出是物理过程：溴从液相进入气相，价态仍然是 0。",
+        "加温到 80 ℃ + 气水比 300:1 逆流，吹出率才有 88.5 %。",
+        "去掉吹出：溴留在几万吨海水里，后面的富集无从谈起。"
+      ],
+      "ref": "A3.2.1、A5.1、A4、B2.1 行1/3",
+      "act": {
+        "kind": "slider",
+        "key": "Tair",
+        "op": ">=",
+        "to": 76,
+        "demo": 80,
+        "text": "把吹出塔空气温度从 40 ℃ 升到 80 ℃，看剖开的塔里气液怎样接触"
       }
     },
     {
+      "index": 5,
       "step": 5,
-      "title": "溴水鉴别实验",
-      "content": "烯烃/炔烃/苯酚/苯胺 → 迅速褪色；烷烃/苯/醇/酸 → 不褪色(需光照/加热)。苯酚额外生成 2,4,6-三溴苯酚沉淀。",
-      "duration": 10,
-      "params": {
-        "temperature": 25,
-        "concentration": 0.1,
-        "organicType": 2,
-        "lightIntensity": 0
+      "title": "吸收",
+      "description": "吹出来的溴气那么稀，怎么变成能蒸馏的浓溶液？ —— 回收率 0.0 → 84.2 %，富集倍数 0 → 255 倍",
+      "content": "吹出来的溴气那么稀，怎么变成能蒸馏的浓溶液？ —— 回收率 0.0 → 84.2 %，富集倍数 0 → 255 倍",
+      "narration": "回收率 0.0 → 84.2 %，富集倍数 0 → 255 倍；用 SO₂ 水溶液把 Br₂ 还原吸收：Br₂ + SO₂ + 2H₂O = 2HBr + H₂SO₄（Br 0→−1、S +4→+6）；吸收液只占海水量的 1/300，溴浓度放大 255 倍——这一步才是「富集」。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "0304090f-060a-450d-8907-01040b09030f",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "R2、A2.1、A5.2、B2.1 行1/6",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "SO₂ 是还原剂，把 Br₂ 还原成 HBr 溶进水里。",
+        "Br 由 0 降到 −1，S 由 +4 升到 +6，电子守恒 2 mol e⁻ / mol Br₂。",
+        "吸收液只占海水量的 1/300，溴浓度放大 255 倍。",
+        "去掉吸收：溴随尾气排空，回收率归零，还污染大气。"
+      ],
+      "ref": "R2、A2.1、A5.2、B2.1 行1/6",
+      "act": {
+        "kind": "toggle",
+        "key": "absorb",
+        "want": true,
+        "text": "打开 SO₂ 吸收塔（先看关着时候的后果）"
       }
     },
     {
+      "index": 6,
       "step": 6,
-      "title": "课堂小结",
-      "content": "核心：加成vs取代条件、溴水褪色机理、鉴别步骤、立体化学。经典题：同分异构体鉴别、反应机理书写、产物预测。",
-      "duration": 5,
-      "params": {
-        "temperature": 25,
-        "concentration": 0.1,
-        "organicType": 0,
-        "lightIntensity": 0
+      "title": "提纯",
+      "description": "吸收液里是 HBr，怎么变回液溴并拿到手？ —— 液溴产量 0.0 → 54.7 kg/h，纯度 95.0 %",
+      "content": "吸收液里是 HBr，怎么变回液溴并拿到手？ —— 液溴产量 0.0 → 54.7 kg/h，纯度 95.0 %",
+      "narration": "液溴产量 0.0 → 54.7 kg/h，纯度 95.0 %；吸收液再通氯气：2HBr + Cl₂ = Br₂ + 2HCl（Br −1→0），再蒸馏（Br₂ 沸点 58.8 ℃）与 H₂SO₄/水分离得液溴；全流程理论耗 Cl₂ 2 mol、SO₂ 1 mol 每 mol Br₂。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "0e000901-0e05-4209-8604-0602030f0f08",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "R3、R4、A2.1、B2.1 行1",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "二次氯化：Br 由 −1 回到 0，又得到 Br₂。",
+        "蒸馏靠沸点差分离：Br₂ 58.8 ℃，水 100 ℃，H₂SO₄ 难挥发。",
+        "理论摩尔比 Cl₂ : SO₂ : Br₂ = 2 : 1 : 1，三段反应各转移 2 mol 电子。",
+        "去掉蒸馏：只有吸收液，拿不到产品。"
+      ],
+      "ref": "R3、R4、A2.1、B2.1 行1",
+      "act": {
+        "kind": "toggle",
+        "key": "still",
+        "want": true,
+        "text": "投用二次氯化与蒸馏（吸收液 → Br₂ → 液溴）"
+      }
+    },
+    {
+      "index": 7,
+      "step": 7,
+      "title": "考核",
+      "description": "考核：你来当值班长 —— 达标横幅；越界走「3 秒倒计时 → 事故 → 复盘」",
+      "content": "考核：你来当值班长 —— 达标横幅；越界走「3 秒倒计时 → 事故 → 复盘」",
+      "narration": "达标横幅；越界走「3 秒倒计时 → 事故 → 复盘」；把每一步的条件都落在区间里：pH 3.5、通氯比 1.05、吹出 85 ℃、气水比 350。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "0a070a09-0901-4801-8b04-0c05050a0f02",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "B2.2、B2.1 行10",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "回收率 = 氧化率 × 吹出率 × 吸收率 × 蒸馏收率，一环掉链子全盘掉。",
+        "纯度由通氯比决定：过氯就让溴里带氯。",
+        "温度、气水比、pH 三个条件互相牵制，要同时照顾。",
+        "去掉任一工段：要么没有产品，要么产品不合格。"
+      ],
+      "ref": "B2.2、B2.1 行10",
+      "act": {
+        "kind": "hold",
+        "text": "把溴回收率调到 ≥ 78 %、纯度 ≥ 93 %，并保持 15 s"
       }
     }
   ]

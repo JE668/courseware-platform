@@ -1,0 +1,34 @@
+[
+  {
+    "key": "nDiv",
+    "label": "分裂期细胞",
+    "unit": "无量纲",
+    "description": "主观测量：分裂期细胞",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "phase",
+    "label": "主角时期",
+    "unit": "无量纲",
+    "description": "测量口径：教材四期划分",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "chrom",
+    "label": "染色体数",
+    "unit": "无量纲",
+    "description": "测量口径：洋葱 8 对",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "dna",
+    "label": "DNA 数",
+    "unit": "无量纲",
+    "description": "测量口径：间期复制后",
+    "precision": 3,
+    "isDerived": true
+  }
+]

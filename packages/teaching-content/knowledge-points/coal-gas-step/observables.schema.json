@@ -1,0 +1,34 @@
+[
+  {
+    "key": "eff",
+    "label": "有效气含量",
+    "unit": "%",
+    "description": "主观测量：有效气含量",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "hcr",
+    "label": "H₂/CO",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "xc",
+    "label": "碳转化率",
+    "unit": "无量纲",
+    "description": "测量口径：入炉碳",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "ppm",
+    "label": "总硫",
+    "unit": "无量纲",
+    "description": "测量口径：≤ 1 ppm",
+    "precision": 3,
+    "isDerived": true
+  }
+]

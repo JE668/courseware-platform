@@ -1,61 +1,79 @@
 [
   {
-    "key": "emf",
-    "label": "电动势",
-    "unit": "V",
-    "min": 1,
+    "key": "R",
+    "label": "变阻器接入电阻 R",
+    "unit": "Ω",
+    "min": 2,
     "max": 20,
     "step": 0.5,
-    "default": 12,
+    "default": 8,
     "affects": [
-      "current",
-      "terminalVoltage",
-      "power"
+      "U",
+      "I"
     ],
-    "textbookRef": "p54-fig2.18"
+    "description": "铜匠中控台滑块「变阻器接入电阻 R」",
+    "isAdvanced": false
   },
   {
-    "key": "internalR",
-    "label": "内阻",
-    "unit": "Ω",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "terminalVoltage",
-      "efficiency",
-      "maxPower"
-    ],
-    "textbookRef": "p55-fig2.19"
-  },
-  {
-    "key": "externalR",
-    "label": "外阻",
-    "unit": "Ω",
-    "min": 0.1,
-    "max": 100,
-    "step": 0.5,
-    "default": 10,
-    "affects": [
-      "current",
-      "terminalVoltage",
-      "power"
-    ],
-    "textbookRef": "p56-fig2.20"
-  },
-  {
-    "key": "numCells",
-    "label": "电池串联数",
-    "unit": "",
-    "min": 1,
-    "max": 10,
+    "key": "closed",
+    "label": "总开关",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
-    "default": 1,
+    "default": 0,
     "affects": [
-      "totalEMF",
-      "totalInternalR"
+      "U",
+      "I",
+      "Rnow",
+      "n"
     ],
-    "textbookRef": "p57-fig2.21"
+    "description": "铜匠中控台开关「总开关」",
+    "isAdvanced": false
+  },
+  {
+    "key": "alt",
+    "label": "接法",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "U",
+      "I"
+    ],
+    "description": "铜匠中控台开关「接法」",
+    "isAdvanced": false
+  },
+  {
+    "key": "real",
+    "label": "电表",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "U",
+      "I"
+    ],
+    "description": "铜匠中控台开关「电表」",
+    "isAdvanced": false
+  },
+  {
+    "key": "fromZero",
+    "label": "纵轴",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "U",
+      "I"
+    ],
+    "description": "铜匠中控台开关「纵轴」",
+    "isAdvanced": false
   }
 ]

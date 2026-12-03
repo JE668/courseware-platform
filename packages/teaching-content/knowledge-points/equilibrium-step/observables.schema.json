@@ -1,0 +1,38 @@
+[
+  {
+    "key": "main",
+    "label": "c(有色组分)",
+    "unit": "mol/L",
+    "description": "主观测量：c(有色组分)",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "Q",
+    "label": "刚改变时 Q",
+    "unit": "无量纲",
+    "description": "测量口径：无量纲；默认工况锚点 26",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 26,
+    "anchorSource": "key"
+  },
+  {
+    "key": "K",
+    "label": "平衡常数 K",
+    "unit": "无量纲",
+    "description": "测量口径：只随温度变；默认工况锚点 146",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 146,
+    "anchorSource": "key"
+  },
+  {
+    "key": "dir",
+    "label": "移动方向",
+    "unit": "无量纲",
+    "description": "测量口径：Q 与 K 比较",
+    "precision": 3,
+    "isDerived": true
+  }
+]

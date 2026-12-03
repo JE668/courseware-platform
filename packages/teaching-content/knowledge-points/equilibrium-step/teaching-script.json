@@ -1,157 +1,417 @@
 {
+  "simUnitId": "equilibrium-step",
+  "version": 1,
+  "totalEstimatedMinutes": 14,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "改变一个条件，凭什么说平衡「往哪边移」？",
+  "chain": [
+    {
+      "k": "判据",
+      "t": "Q 与 K 比大小：Q<K 正向、Q>K 逆向"
+    },
+    {
+      "k": "浓度",
+      "t": "加反应物使 Q 变小 → 正向；减反应物使 Q 变大 → 逆向"
+    },
+    {
+      "k": "温度",
+      "t": "温度改的是 K 本身：放热反应升温 K 变小 → 逆向"
+    },
+    {
+      "k": "可靠",
+      "t": "读数要同温同体积才可比：温度没恢复就读会偏高"
+    }
+  ],
   "steps": [
     {
+      "index": 1,
       "step": 1,
-      "title": "情境引入",
-      "content": "展示：工业合成氨、硫酸接触法、可逆反应动态平衡。核心问题：反应到底进行到什么程度？如何让生成物更多？",
-      "duration": 3,
-      "params": {
-        "temperature": 298,
-        "pressure": 1,
-        "initialA": 2,
-        "initialB": 1,
-        "volume": 1,
-        "inertGas": 0
+      "title": "认识实验台",
+      "description": "颜色不变，反应就停了吗？ —— 四个站依次排开：红色的铁管、橙黄的铬管、红棕的两只球、示意放大的粒子框——粒子一直双向跑",
+      "content": "颜色不变，反应就停了吗？ —— 四个站依次排开：红色的铁管、橙黄的铬管、红棕的两只球、示意放大的粒子框——粒子一直双向跑",
+      "narration": "四个站依次排开：红色的铁管、橙黄的铬管、红棕的两只球、示意放大的粒子框——粒子一直双向跑；平衡是动态的：v(正) = v(逆) ≠ 0，各组分浓度不变。「颜色不变」不等于反应停了；判「往哪边移」要看 Q 与 K。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "0d080f05-0908-4307-8e09-00030b0e0f00",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "facts A5-1、A5-2",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "两支试管的颜色不再变化，是达到平衡，不是反应停止。",
+        "示意放大里粒子一直双向转化：v(正) = v(逆) ≠ 0。",
+        "判断「是否平衡、往哪边移」，看浓度商 Q 与平衡常数 K 的大小。",
+        "去掉这一步：学生会把「颜色不变」当成「反应停了」。"
+      ],
+      "ref": "facts A5-1、A5-2",
+      "act": {
+        "kind": "orbit",
+        "text": "拖视角绕台面看一圈"
       }
     },
     {
+      "index": 2,
       "step": 2,
-      "title": "化学平衡状态判断",
-      "content": "正逆反应速率相等 v(正)=v(逆)；浓度/压强/颜色不再变化；ΔG=0。宏观不变、微观激烈。",
-      "duration": 8,
-      "params": {
-        "temperature": 298,
-        "pressure": 1,
-        "initialA": 2,
-        "initialB": 1,
-        "volume": 1,
-        "inertGas": 0
+      "title": "铁管加料",
+      "description": "再滴 5 滴 FeCl₃，红为什么更深？ —— c(FeSCN²⁺) 由 0.379 升到 1.095 mmol/L，红色明显加深；Q = 26 < K = 146；对照管不变",
+      "content": "再滴 5 滴 FeCl₃，红为什么更深？ —— c(FeSCN²⁺) 由 0.379 升到 1.095 mmol/L，红色明显加深；Q = 26 < K = 146；对照管不变",
+      "narration": "c(FeSCN²⁺) 由 0.379 升到 1.095 mmol/L，红色明显加深；Q = 26 < K = 146；对照管不变；加反应物的瞬间 Q 变小（< K），正反应速率大于逆反应，平衡正向移动；达到新平衡时 Q 又回到 K。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "08010f0f-0709-4202-8d06-0d0904050e05",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "facts A3.2、标准值表第 2 行",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "加 Fe³⁺ 的瞬间，Q = 26 < K = 146。",
+        "正向移动后 c(FeSCN²⁺) 从 0.379 升到 1.095 mmol/L。",
+        "新平衡时 Q 又等于 K：K 只随温度变。",
+        "去掉这一步：只看颜色加深，说不出「为什么」深。"
+      ],
+      "ref": "facts A3.2、标准值表第 2 行",
+      "act": {
+        "kind": "slider",
+        "key": "nDrop",
+        "op": ">=",
+        "to": 5,
+        "demo": 5,
+        "text": "把滴数拖到 5 滴（教材做法），看红色和读数"
       }
     },
     {
+      "index": 3,
       "step": 3,
-      "title": "平衡常数 Kc、Kp",
-      "content": "仅与温度有关！Kc = [C]ᶜ[D]ᵈ/[A]ᵃ[B]ᵇ，纯固液不写。Kp = Kc(RT)^Δn。反应商 Q 判断方向。",
-      "duration": 12,
-      "params": {
-        "temperature": 298,
-        "pressure": 1,
-        "initialA": 2,
-        "initialB": 1,
-        "volume": 1,
-        "inertGas": 0
+      "title": "铁粉减料",
+      "description": "加铁粉后红色为什么变浅？ —— c(FeSCN²⁺) 由 1.095 掉到 0.072 mmol/L，几乎褪色；Q = 1.5×10³ > K = 146（逆向）",
+      "content": "加铁粉后红色为什么变浅？ —— c(FeSCN²⁺) 由 1.095 掉到 0.072 mmol/L，几乎褪色；Q = 1.5×10³ > K = 146（逆向）",
+      "narration": "c(FeSCN²⁺) 由 1.095 掉到 0.072 mmol/L，几乎褪色；Q = 1.5×10³ > K = 146（逆向）；铁粉把 Fe³⁺ 还原成 Fe²⁺（2Fe³⁺ + Fe = 3Fe²⁺），c(Fe³⁺) 变小 → Q 变大，超过 K → 平衡逆向移动。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "03090f0b-040a-4c04-8707-0a0d010e050f",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "facts A3.3、标准值表第 5 行",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "铁粉把 Fe³⁺ 还原，c(Fe³⁺) 变小。",
+        "Q = 1.5×10³ > K = 146，Q 变大 → 逆向。",
+        "红色几乎褪掉（0.072 mmol/L），说明 FeSCN²⁺ 分解了。",
+        "去掉这一步：只讲「加料正向」，遇到「变浅」就答不出方向。"
+      ],
+      "ref": "facts A3.3、标准值表第 5 行",
+      "act": {
+        "kind": "toggle",
+        "key": "iron",
+        "want": true,
+        "text": "加入少量铁粉，看红色褪去"
       }
     },
     {
+      "index": 4,
       "step": 4,
-      "title": "勒夏特列原理——浓度/压强/体积",
-      "content": "加反应物→正向；增压/减容→气体摩尔数少方向；定容加惰性气体→不移动；定压加惰性气体→气体摩尔数多方向。",
-      "duration": 12,
-      "params": {
-        "temperature": 298,
-        "pressure": 1,
-        "initialA": 3,
-        "initialB": 1,
-        "volume": 1,
-        "inertGas": 0
+      "title": "铬管加碱",
+      "description": "滴 5 滴 NaOH，橙色为什么变黄？ —— c(CrO₄²⁻) 由 0.152 升到 178 mmol/L，橙色转黄；Q = 5.2×10⁻³⁵ < K = 2.3×10⁻¹⁵（正向）；对照管仍是橙色",
+      "content": "滴 5 滴 NaOH，橙色为什么变黄？ —— c(CrO₄²⁻) 由 0.152 升到 178 mmol/L，橙色转黄；Q = 5.2×10⁻³⁵ < K = 2.3×10⁻¹⁵（正向）；对照管仍是橙色",
+      "narration": "c(CrO₄²⁻) 由 0.152 升到 178 mmol/L，橙色转黄；Q = 5.2×10⁻³⁵ < K = 2.3×10⁻¹⁵（正向）；对照管仍是橙色；加碱中和了 H⁺，Q 变小（< K）→ 平衡正向移动：Cr₂O₇²⁻ + H₂O ⇌ 2CrO₄²⁻ + 2H⁺ 向生成 CrO₄²⁻（黄色）的方向移动。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "0405020c-0904-4605-8109-090e06010e03",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "facts A3.4、标准值表第 7 行",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "铬管里是 Cr₂O₇²⁻，橙色。",
+        "加碱中和 H⁺，Q 变小 → 正向，颜色转黄（CrO₄²⁻）。",
+        "对照管（不加碱）仍然是橙色。",
+        "去掉这一步：只会背「加碱变黄」，不知道是 Q 变小。"
+      ],
+      "ref": "facts A3.4、标准值表第 7 行",
+      "act": {
+        "kind": "slider",
+        "key": "nCr",
+        "op": ">=",
+        "to": 5,
+        "demo": 5,
+        "text": "把铬管拖到「NaOH 5 滴」，看颜色由橙转黄"
       }
     },
     {
+      "index": 5,
       "step": 5,
-      "title": "温度对平衡的影响",
-      "content": "吸热反应 ΔH>0：升温 K 增大、正向；放热反应 ΔH<0：升温 K 减小、逆向。工业合成氨：中温折中（速率与平衡）。",
-      "duration": 10,
-      "params": {
-        "temperature": 400,
-        "pressure": 1,
-        "initialA": 2,
-        "initialB": 1,
-        "volume": 1,
-        "inertGas": 0
+      "title": "铬管加酸",
+      "description": "接着滴 H₂SO₄，为什么又变回橙色？ —— c(CrO₄²⁻) 由 178 掉到 1.1×10⁻⁵ mmol/L，溶液回到橙色；Q = 4.1×10⁻⁷ > K（逆向）",
+      "content": "接着滴 H₂SO₄，为什么又变回橙色？ —— c(CrO₄²⁻) 由 178 掉到 1.1×10⁻⁵ mmol/L，溶液回到橙色；Q = 4.1×10⁻⁷ > K（逆向）",
+      "narration": "c(CrO₄²⁻) 由 178 掉到 1.1×10⁻⁵ mmol/L，溶液回到橙色；Q = 4.1×10⁻⁷ > K（逆向）；加酸使 c(H⁺) 变大，Q 变大（> K）→ 平衡逆向移动，溶液回到 Cr₂O₇²⁻ 的橙色。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "000f050b-0b0d-4e03-8404-05050f0d0b05",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "facts A3.4、标准值表第 9 行",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "加酸使 c(H⁺) 变大，Q 变大 → 逆向，回到橙色。",
+        "与上一步合起来：同一支管，加碱变黄、加酸变橙。",
+        "两个方向都只是 Q 与 K 的比较，不需要另记一套规律。",
+        "去掉这一步：只有一半规律，学生会以为「加什么都正向」。"
+      ],
+      "ref": "facts A3.4、标准值表第 9 行",
+      "act": {
+        "kind": "slider",
+        "key": "nCr",
+        "op": "<=",
+        "to": -5,
+        "demo": -5,
+        "text": "从「NaOH 5 滴」往左拖到「H₂SO₄ 5 滴」，看黄色又变回橙色"
       }
     },
     {
+      "index": 6,
       "step": 6,
-      "title": "催化剂作用",
-      "content": "同等降低 Ea，加快达平衡速度，不改变 K、平衡组成。工业：Fe(合成氨)、V₂O₅(接触法)。",
-      "duration": 8,
-      "params": {
-        "temperature": 298,
-        "pressure": 1,
-        "initialA": 2,
-        "initialB": 1,
-        "volume": 1,
-        "inertGas": 0
+      "title": "冷热两盆",
+      "description": "同一只球，热水里红棕更深、冰水里变浅，为什么？ —— 70 ℃：c(NO₂) 12.878 → 40.726 mmol/L，红棕加深，K = 8.2 < Q = 165.6（逆向）；0 ℃：降到 4.824 mmol/L 变浅，K = 1.4×10³ > Q（正向）；2 号球一直是 25 ℃ 的对照",
+      "content": "同一只球，热水里红棕更深、冰水里变浅，为什么？ —— 70 ℃：c(NO₂) 12.878 → 40.726 mmol/L，红棕加深，K = 8.2 < Q = 165.6（逆向）；0 ℃：降到 4.824 mmol/L 变浅，K = 1.4×10³ > Q（正向）；2 号球一直是 25 ℃ 的对照",
+      "narration": "70 ℃：c(NO₂) 12.878 → 40.726 mmol/L，红棕加深，K = 8.2 < Q = 165.6（逆向）；0 ℃：降到 4.824 mmol/L 变浅，K = 1.4×10³ > Q（正向）；2 号球一直是 25 ℃ 的对照；2NO₂ ⇌ N₂O₄ 正反应放热（ΔH = −56.9 kJ/mol）：温度改的是 K 本身。升温 K 变小 → Q > K → 逆向（NO₂ 变多、红棕加深）；降温 K 变大 → Q < K → 正向（变浅）。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "07060304-0600-4f0c-8b08-020b04090103",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "facts A2.3、A3.6、标准值表第 12、14 行",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "温度改变的是 K 本身，浓度瞬间不变，Q 仍是 165.6。",
+        "70 ℃ 时 K = 8.2 < Q → 逆向，c(NO₂) 12.878 → 40.726 mmol/L。",
+        "0 ℃ 时 K = 1.4×10³ > Q → 正向，降到 4.824 mmol/L。",
+        "去掉这一步：学生最容易把「升温」当成「一定正向」。"
+      ],
+      "ref": "facts A2.3、A3.6、标准值表第 12、14 行",
+      "act": {
+        "kind": "slider",
+        "key": "T",
+        "op": ">=",
+        "to": 70,
+        "demo": 70,
+        "text": "把水浴拖到 70 ℃（热水），再拖回 0 ℃（冰水）比较"
       }
     },
     {
+      "index": 7,
       "step": 7,
-      "title": "综合应用：氨合成/硫酸工业优化",
-      "content": "N₂+3H₂⇌2NH₃：高压、中温(400-500℃)、Fe催化剂、过量 N₂、循环流程。2SO₂+O₂⇌2SO₃：V₂O₅、适温、过量 O₂、多级吸收。",
-      "duration": 12,
-      "params": {
-        "temperature": 673,
-        "pressure": 10,
-        "initialA": 1,
-        "initialB": 3,
-        "volume": 0.5,
-        "inertGas": 0
+      "title": "看进去",
+      "description": "颜色背后，粒子在做什么？ —— 当前体系的粒子一直互相转化：平衡时两边速率相等；改变条件后一边的粒子数明显变多，方向与 Q/K 判断一致",
+      "content": "颜色背后，粒子在做什么？ —— 当前体系的粒子一直互相转化：平衡时两边速率相等；改变条件后一边的粒子数明显变多，方向与 Q/K 判断一致",
+      "narration": "当前体系的粒子一直互相转化：平衡时两边速率相等；改变条件后一边的粒子数明显变多，方向与 Q/K 判断一致；平衡不是「粒子不动」，而是两边转化速率相等；条件一改，两边速率不再相等，粒子数此消彼长，直到新的 Q = K。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "0f020c02-0b0d-4008-8a08-040604050c01",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "facts A5-1、A5-2",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "两边粒子一直在互相转化，从不停止。",
+        "平衡时两边速率相等，粒子数不再变化。",
+        "条件改变后一边明显变多，直到建立新的平衡。",
+        "去掉这一步：现象只能背，说不出「方向为什么会反过来」。"
+      ],
+      "ref": "facts A5-1、A5-2",
+      "act": {
+        "kind": "watch",
+        "secs": 4,
+        "text": "在本步停留几秒，看示意放大里两边粒子的转化"
       }
     },
     {
+      "index": 8,
       "step": 8,
-      "title": "改变浓度对平衡影响",
-      "content": "增加反应物浓度，平衡正向移动",
-      "duration": 5,
-      "params": {
-        "temperature": 298,
-        "pressure": 1,
-        "initialA": 3,
-        "initialB": 1,
-        "volume": 1,
-        "inertGas": 0
+      "title": "误差 · 读数",
+      "description": "为什么一定要等温度回到室温再比颜色？ —— 读数从 12.878 跳到 26.978 mmol/L（偏高 2.09 倍），真值仍是 12.878；照这个数会误判成「逆向移动」",
+      "content": "为什么一定要等温度回到室温再比颜色？ —— 读数从 12.878 跳到 26.978 mmol/L（偏高 2.09 倍），真值仍是 12.878；照这个数会误判成「逆向移动」",
+      "narration": "读数从 12.878 跳到 26.978 mmol/L（偏高 2.09 倍），真值仍是 12.878；照这个数会误判成「逆向移动」；温度没恢复时，颜色里混着温度的影响，读数偏高；研究浓度的影响必须控制温度一致（教材「问题与讨论」第 1 条：控制变量、对比）。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "00080704-0505-4f07-8001-050a03080605",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "facts A3 问题与讨论 1、标准值表第 15 行",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "温度没恢复，颜色里混着温度效应。",
+        "打开后读数 26.978，比真值 12.878 偏高 2.09 倍。",
+        "教材要求：研究浓度影响时温度必须一致。",
+        "去掉这一步：学生会把温度效应记成浓度效应。"
+      ],
+      "ref": "facts A3 问题与讨论 1、标准值表第 15 行",
+      "act": {
+        "kind": "toggle",
+        "key": "errT",
+        "want": true,
+        "text": "打开「未回室温就读数」，看读数怎么偏"
       }
     },
     {
+      "index": 9,
       "step": 9,
-      "title": "改变压强/体积影响",
-      "content": "气相反应减小体积，平衡向气体摩尔数少方向移动",
-      "duration": 5,
-      "params": {
-        "temperature": 298,
-        "pressure": 5,
-        "initialA": 2,
-        "initialB": 1,
-        "volume": 0.5,
-        "inertGas": 0
-      }
-    },
-    {
-      "step": 10,
-      "title": "惰性气体作用对比",
-      "content": "定压加惰性气体 vs 定容加惰性气体",
-      "duration": 5,
-      "params": {
-        "temperature": 298,
-        "pressure": 1,
-        "initialA": 2,
-        "initialB": 1,
-        "volume": 1,
-        "inertGas": 2
-      }
-    },
-    {
-      "step": 11,
-      "title": "温度对平衡常数影响",
-      "content": "吸热反应升温 K 增大，放热反应升温 K 减小",
-      "duration": 5,
-      "params": {
-        "temperature": 400,
-        "pressure": 1,
-        "initialA": 2,
-        "initialB": 1,
-        "volume": 1,
-        "inertGas": 0
+      "title": "考核",
+      "description": "考核：能不能把红色调到 c ≥ 1.00 mmol/L 并稳住？ —— 达标横幅出现、加 15 分；换错滴瓶（KSCN）只能到 0.720，达不到",
+      "content": "考核：能不能把红色调到 c ≥ 1.00 mmol/L 并稳住？ —— 达标横幅出现、加 15 分；换错滴瓶（KSCN）只能到 0.720，达不到",
+      "narration": "达标横幅出现、加 15 分；换错滴瓶（KSCN）只能到 0.720，达不到；选对试剂、按教材的量加（FeCl₃ 5 滴 → 1.095 mmol/L），并且用 c 而不是「颜色深不深」来判断。",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [
+        {
+          "id": "090d0107-040a-470f-8000-0209060a0903",
+          "type": "text",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "content": "facts B3、标准值表第 2–3 行",
+          "style": {
+            "color": "#ffd166",
+            "size": 2,
+            "opacity": 0.9
+          },
+          "createdBy": "teacher",
+          "createdAt": 1704067200000
+        }
+      ],
+      "points": [
+        "要选对滴瓶：FeCl₃ 5 滴 → 1.095；KSCN 5 滴只有 0.720。",
+        "达标看的是 c，不是「颜色深不深」。",
+        "多滴几滴也能达标（10 滴 → 1.440）。",
+        "去掉这一步：只会看现象，不会定量。"
+      ],
+      "ref": "facts B3、标准值表第 2–3 行",
+      "act": {
+        "kind": "hold",
+        "text": "把铁管的 c(FeSCN²⁺) 调到达标线以上，保持 15 s"
       }
     }
   ]

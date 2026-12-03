@@ -1,60 +1,119 @@
 [
   {
-    "key": "temperature",
-    "label": "熔点/反应温度",
-    "unit": "°C",
-    "min": 20,
-    "max": 300,
-    "step": 10,
-    "default": 98,
-    "affects": [
-      "phase",
-      "reactivity",
-      "storage"
-    ],
-    "textbookRef": "p144-fig7.10"
-  },
-  {
-    "key": "medium",
-    "label": "反应介质",
-    "unit": "",
+    "key": "exp",
+    "label": "当前站位",
+    "unit": "无量纲",
     "min": 0,
     "max": 3,
     "step": 1,
     "default": 0,
     "affects": [
-      "reactionType",
-      "products",
-      "rate"
+      "ne",
+      "phenW",
+      "vh2",
+      "ph"
     ],
-    "textbookRef": "p145-fig7.11"
+    "description": "铜匠中控台滑块「当前站位」",
+    "isAdvanced": false
   },
   {
-    "key": "concentration",
-    "label": "溶液浓度",
-    "unit": "mol/L",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 1,
+    "key": "t",
+    "label": "在空气中放置的时间",
+    "unit": "s",
+    "min": 0,
+    "max": 300,
+    "step": 5,
+    "default": 0,
     "affects": [
-      "reactionRate",
-      "heatRelease"
+      "ne",
+      "phenW",
+      "vh2",
+      "ph"
     ],
-    "textbookRef": "p145-fig7.11"
+    "description": "铜匠中控台滑块「在空气中放置的时间」",
+    "isAdvanced": false
   },
   {
-    "key": "exposure",
-    "label": "空气接触",
-    "unit": "",
+    "key": "way",
+    "label": "灭火方式",
+    "unit": "无量纲",
     "min": 0,
     "max": 2,
     "step": 1,
     "default": 0,
     "affects": [
-      "oxidation",
-      "hydroxideFormation"
+      "ne",
+      "phenW",
+      "vh2",
+      "ph"
     ],
-    "textbookRef": "p146-fig7.12"
+    "description": "铜匠中控台滑块「灭火方式」",
+    "isAdvanced": false
+  },
+  {
+    "key": "m",
+    "label": "钠块质量（绿豆大 = 0.20 g）",
+    "unit": "g",
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05,
+    "default": 0.2,
+    "affects": [
+      "phenW",
+      "vh2"
+    ],
+    "description": "铜匠中控台滑块「钠块质量（绿豆大 = 0.20 g）」",
+    "isAdvanced": false
+  },
+  {
+    "key": "oil",
+    "label": "保存在煤油中",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "ne",
+      "phenW",
+      "vh2",
+      "ph"
+    ],
+    "description": "铜匠中控台开关「保存在煤油中」",
+    "isAdvanced": false
+  },
+  {
+    "key": "heat",
+    "label": "加热（酒精灯外焰）",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "ne",
+      "phenW",
+      "vh2",
+      "ph"
+    ],
+    "description": "铜匠中控台开关「加热（酒精灯外焰）」",
+    "isAdvanced": false
+  },
+  {
+    "key": "phen",
+    "label": "已滴加酚酞溶液",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "ne",
+      "phenW",
+      "vh2",
+      "ph"
+    ],
+    "description": "铜匠中控台开关「已滴加酚酞溶液」",
+    "isAdvanced": false
   }
 ]

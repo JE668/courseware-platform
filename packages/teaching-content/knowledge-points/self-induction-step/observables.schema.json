@@ -1,0 +1,26 @@
+[
+  {
+    "key": "iL",
+    "label": "线圈电流",
+    "unit": "A",
+    "description": "主观测量：线圈电流",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "iBulb",
+    "label": "灯泡电流",
+    "unit": "A",
+    "description": "测量口径：A · 断开为负",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "bright",
+    "label": "亮度比",
+    "unit": "无量纲",
+    "description": "测量口径：倍 · 瞬时",
+    "precision": 3,
+    "isDerived": true
+  }
+]

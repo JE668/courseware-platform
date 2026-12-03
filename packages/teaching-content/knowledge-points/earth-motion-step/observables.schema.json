@@ -1,0 +1,10 @@
+[
+  {
+    "key": "main",
+    "label": "主观测量",
+    "unit": "无量纲",
+    "description": "课件主观测输出",
+    "precision": 3,
+    "isDerived": true
+  }
+]

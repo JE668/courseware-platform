@@ -1,0 +1,34 @@
+[
+  {
+    "key": "pH",
+    "label": "锥形瓶 pH",
+    "unit": "无量纲",
+    "description": "主观测量：锥形瓶 pH",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "Vread",
+    "label": "滴定管末读数",
+    "unit": "无量纲",
+    "description": "测量口径：0.01 mL 估读",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "cCalc",
+    "label": "算出的浓度",
+    "unit": "mol/L",
+    "description": "测量口径：课件设定",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "stat",
+    "label": "终点判断",
+    "unit": "无量纲",
+    "description": "测量口径：指示剂变色",
+    "precision": 3,
+    "isDerived": true
+  }
+]

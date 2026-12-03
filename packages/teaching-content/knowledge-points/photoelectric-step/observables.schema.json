@@ -1,0 +1,38 @@
+[
+  {
+    "key": "I",
+    "label": "光电流 I",
+    "unit": "A",
+    "description": "主观测量：光电流 I；默认工况锚点 0.294",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 0.294,
+    "anchorSource": "key"
+  },
+  {
+    "key": "U",
+    "label": "电压 U",
+    "unit": "V",
+    "description": "测量口径：V · 电压表；默认工况锚点 0",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 0,
+    "anchorSource": "key"
+  },
+  {
+    "key": "Uc",
+    "label": "遏止 Uc",
+    "unit": "V",
+    "description": "测量口径：V · 停零点",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "Isat",
+    "label": "饱和 Isat",
+    "unit": "无量纲",
+    "description": "测量口径：μA · 满格",
+    "precision": 3,
+    "isDerived": true
+  }
+]

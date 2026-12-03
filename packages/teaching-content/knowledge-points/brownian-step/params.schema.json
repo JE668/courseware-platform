@@ -1,55 +1,82 @@
 [
   {
-    "key": "temperature",
+    "key": "T",
     "label": "温度",
     "unit": "K",
     "min": 273,
-    "max": 400,
-    "step": 1,
-    "default": 298,
+    "max": 373,
+    "step": 10,
+    "default": 293,
     "affects": [
-      "diffusionCoefficient",
-      "meanSquareDisplacement"
+      "inkW"
     ],
-    "textbookRef": "p115-fig5.9"
+    "description": "铜匠中控台滑块「温度」",
+    "isAdvanced": false
   },
   {
-    "key": "particleRadius",
-    "label": "颗粒半径",
+    "key": "r",
+    "label": "微粒半径",
     "unit": "μm",
     "min": 0.1,
-    "max": 10,
+    "max": 2,
     "step": 0.1,
-    "default": 1,
+    "default": 0.5,
     "affects": [
-      "diffusionCoefficient"
+      "path",
+      "net"
     ],
-    "textbookRef": "p115-fig5.9"
+    "description": "铜匠中控台滑块「微粒半径」",
+    "isAdvanced": false
   },
   {
-    "key": "viscosity",
-    "label": "介质粘度",
-    "unit": "mPa·s",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 1,
+    "key": "n",
+    "label": "记录次数",
+    "unit": "次",
+    "min": 4,
+    "max": 20,
+    "step": 2,
+    "default": 10,
     "affects": [
-      "diffusionCoefficient"
+      "msd_um2",
+      "net",
+      "path",
+      "inkW"
     ],
-    "textbookRef": "p115-fig5.9"
+    "description": "铜匠中控台滑块「记录次数」",
+    "isAdvanced": false
   },
   {
-    "key": "time",
-    "label": "观察时间",
+    "key": "inkT",
+    "label": "观察时长",
     "unit": "s",
-    "min": 1,
-    "max": 1000,
-    "step": 1,
-    "default": 100,
+    "min": 300,
+    "max": 3600,
+    "step": 300,
+    "default": 1800,
     "affects": [
-      "meanSquareDisplacement"
+      "msd_um2",
+      "net",
+      "path",
+      "inkW"
     ],
-    "textbookRef": "p116-fig5.10"
+    "description": "铜匠中控台滑块「观察时长」",
+    "isAdvanced": false
+  },
+  {
+    "key": "seed",
+    "label": "哪颗微粒",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "msd_um2",
+      "net",
+      "path",
+      "inkW"
+    ],
+    "description": "铜匠中控台开关「哪颗微粒」",
+    "isAdvanced": false
   }
 ]

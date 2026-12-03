@@ -1,105 +1,19 @@
-{
-  "id": "circulation-step",
-  "subject": "biology",
-  "grade": 2,
-  "semester": 1,
-  "chapter": "第3章 生物体内物质运输",
-  "section": "3.1 血液循环",
-  "name": "体循环与肺循环",
-  "description": "心脏四腔结构、瓣膜单向、体/肺循环路径、心动周期压力变化",
-  "parameters": [
-    {
-      "key": "param1",
-      "label": "参数1",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output1"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "biology",
-        "semester": 1,
-        "chapter": "第3章 生物体内物质运输",
-        "section": "3.1 血液循环",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param2",
-      "label": "参数2",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output2"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "biology",
-        "semester": 1,
-        "chapter": "第3章 生物体内物质运输",
-        "section": "3.1 血液循环",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param3",
-      "label": "参数3",
-      "unit": "单位",
-      "type": "select",
-      "options": [
-        {
-          "value": "opt1",
-          "label": "选项1"
-        },
-        {
-          "value": "opt2",
-          "label": "选项2"
-        }
-      ],
-      "default": "opt1",
-      "affects": [
-        "mode"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 2,
-        "subject": "biology",
-        "semester": 1,
-        "chapter": "第3章 生物体内物质运输",
-        "section": "3.1 血液循环",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "month",
+    "label": "月份",
+    "unit": "无量纲",
+    "min": 1,
+    "max": 12,
+    "step": 1,
+    "default": 3,
+    "affects": [
+      "decl",
+      "shift",
+      "subN",
+      "rome"
+    ],
+    "description": "铜匠中控台滑块「月份」",
+    "isAdvanced": false
+  }
+]

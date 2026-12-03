@@ -1,61 +1,53 @@
 [
   {
-    "key": "phase",
-    "label": "观察时期",
-    "unit": "",
+    "key": "stage",
+    "label": "时期",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 5,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "chromosomeState",
-      "spindle",
-      "nuclearEnvelope"
+      "nDiv",
+      "phase",
+      "chrom",
+      "dna"
     ],
-    "textbookRef": "p56-fig3.8"
+    "description": "铜匠中控台开关「时期」",
+    "isAdvanced": false
   },
   {
-    "key": "cellType",
-    "label": "细胞类型",
-    "unit": "",
+    "key": "obj",
+    "label": "物镜",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 2,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "centriole",
-      "spindleOrigin",
-      "cytokinesis"
+      "nDiv",
+      "phase",
+      "chrom",
+      "dna"
     ],
-    "textbookRef": "p57-fig3.9"
+    "description": "铜匠中控台开关「物镜」",
+    "isAdvanced": false
   },
   {
-    "key": "drugTreatment",
-    "label": "药物处理",
-    "unit": "",
+    "key": "view",
+    "label": "视野",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 3,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "spindleFormation",
-      "chromosomeAlignment",
-      "arrestPhase"
+      "nDiv",
+      "phase",
+      "chrom",
+      "dna"
     ],
-    "textbookRef": "p58-fig3.10"
-  },
-  {
-    "key": "temperature",
-    "label": "培养温度",
-    "unit": "°C",
-    "min": 15,
-    "max": 37,
-    "step": 1,
-    "default": 25,
-    "affects": [
-      "divisionRate",
-      "phaseDuration"
-    ],
-    "textbookRef": "p58-fig3.10"
+    "description": "铜匠中控台开关「视野」",
+    "isAdvanced": false
   }
 ]

@@ -1,0 +1,34 @@
+[
+  {
+    "key": "rec",
+    "label": "溴回收率",
+    "unit": "%",
+    "description": "主观测量：溴回收率",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "blow",
+    "label": "吹出率",
+    "unit": "%",
+    "description": "测量口径：%",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "E",
+    "label": "富集倍数",
+    "unit": "无量纲",
+    "description": "测量口径：倍",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "P",
+    "label": "液溴纯度",
+    "unit": "%",
+    "description": "测量口径：% 示意",
+    "precision": 3,
+    "isDerived": true
+  }
+]

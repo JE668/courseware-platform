@@ -1,62 +1,110 @@
 [
   {
-    "key": "electrolyte",
-    "label": "电解质溶液",
-    "unit": "",
+    "key": "bath",
+    "label": "电解质",
+    "unit": "无量纲",
     "min": 0,
-    "max": 4,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "anodeReaction",
-      "cathodeReaction",
-      "products"
+      "ind"
     ],
-    "textbookRef": "p112-fig5.2"
+    "description": "铜匠中控台滑块「电解质」",
+    "isAdvanced": false
   },
   {
-    "key": "voltage",
-    "label": "电解电压",
-    "unit": "V",
-    "min": 1,
-    "max": 30,
-    "step": 0.5,
-    "default": 5,
+    "key": "I",
+    "label": "电流",
+    "unit": "A",
+    "min": 0.05,
+    "max": 0.5,
+    "step": 0.05,
+    "default": 0.2,
     "affects": [
-      "current",
-      "efficiency",
-      "sideReactions"
+      "ind",
+      "I"
     ],
-    "textbookRef": "p113-fig5.3"
+    "description": "铜匠中控台滑块「电流」",
+    "isAdvanced": false
   },
   {
-    "key": "anodeMaterial",
-    "label": "阳极材料",
-    "unit": "",
+    "key": "t",
+    "label": "通电时间",
+    "unit": "s",
     "min": 0,
-    "max": 3,
+    "max": 1800,
+    "step": 30,
+    "default": 0,
+    "affects": [
+      "I"
+    ],
+    "description": "铜匠中控台滑块「通电时间」",
+    "isAdvanced": false
+  },
+  {
+    "key": "pwr",
+    "label": "直流电源",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "anodeReaction",
-      "purity",
-      "cost"
+      "ind"
     ],
-    "textbookRef": "p114-fig5.4"
+    "description": "铜匠中控台开关「直流电源」",
+    "isAdvanced": false
   },
   {
-    "key": "concentration",
-    "label": "溶液浓度",
-    "unit": "mol/L",
-    "min": 0.1,
-    "max": 5,
-    "step": 0.1,
+    "key": "cuAnode",
+    "label": "① 站阳极材料",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "I",
+      "cath",
+      "an",
+      "ind"
+    ],
+    "description": "铜匠中控台开关「① 站阳极材料」",
+    "isAdvanced": false
+  },
+  {
+    "key": "phen",
+    "label": "阴极区已滴酚酞",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "I",
+      "cath",
+      "an",
+      "ind"
+    ],
+    "description": "铜匠中控台开关「阴极区已滴酚酞」",
+    "isAdvanced": false
+  },
+  {
+    "key": "ki",
+    "label": "① 站阳极口湿润碘化钾淀粉试纸",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
     "default": 1,
     "affects": [
-      "conductivity",
-      "depositionRate",
-      "purity"
+      "I",
+      "cath",
+      "an",
+      "ind"
     ],
-    "textbookRef": "p114-fig5.4"
+    "description": "铜匠中控台开关「① 站阳极口湿润碘化钾淀粉试纸」",
+    "isAdvanced": false
   }
 ]

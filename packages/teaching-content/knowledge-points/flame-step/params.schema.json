@@ -1,61 +1,84 @@
 [
   {
-    "key": "fuelType",
-    "label": "燃料类型",
-    "unit": "",
+    "key": "salt",
+    "label": "试样",
+    "unit": "无量纲",
     "min": 0,
-    "max": 4,
-    "step": 1,
-    "default": 0,
-    "affects": [
-      "flameTemp",
-      "color",
-      "products"
-    ],
-    "textbookRef": "p122-fig5.10"
-  },
-  {
-    "key": "airRatio",
-    "label": "空气过量系数",
-    "unit": "",
-    "min": 0.5,
-    "max": 2,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "combustionComplete",
-      "flameTemp",
-      "CO_emission"
-    ],
-    "textbookRef": "p123-fig5.11"
-  },
-  {
-    "key": "pressure",
-    "label": "燃烧压力",
-    "unit": "atm",
-    "min": 0.5,
     "max": 10,
-    "step": 0.1,
+    "step": 1,
     "default": 1,
     "affects": [
-      "flameSpeed",
-      "adiabaticTemp"
+      "flame"
     ],
-    "textbookRef": "p123-fig5.11"
+    "description": "铜匠中控台滑块「试样」",
+    "isAdvanced": false
   },
   {
-    "key": "additive",
-    "label": "添加剂/催化剂",
-    "unit": "",
+    "key": "slit",
+    "label": "光谱仪狭缝宽度",
+    "unit": "mm",
+    "min": 0.05,
+    "max": 0.5,
+    "step": 0.05,
+    "default": 0.3,
+    "affects": [
+      "lam",
+      "flame",
+      "e",
+      "res"
+    ],
+    "description": "铜匠中控台滑块「光谱仪狭缝宽度」",
+    "isAdvanced": false
+  },
+  {
+    "key": "cobalt",
+    "label": "蓝色钴玻璃",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 3,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "flameColor",
-      "ignitionTemp",
-      "stability"
+      "lam",
+      "flame",
+      "e",
+      "res"
     ],
-    "textbookRef": "p124-fig5.12"
+    "description": "铜匠中控台开关「蓝色钴玻璃」",
+    "isAdvanced": false
+  },
+  {
+    "key": "clean",
+    "label": "铂丝已用盐酸洗净并灼烧",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "lam",
+      "flame",
+      "e",
+      "res"
+    ],
+    "description": "铜匠中控台开关「铂丝已用盐酸洗净并灼烧」",
+    "isAdvanced": false
+  },
+  {
+    "key": "absorb",
+    "label": "光谱仪模式",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "lam",
+      "flame",
+      "e",
+      "res"
+    ],
+    "description": "铜匠中控台开关「光谱仪模式」",
+    "isAdvanced": false
   }
 ]

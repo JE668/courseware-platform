@@ -1,60 +1,52 @@
 [
   {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": -50,
-    "max": 200,
-    "step": 1,
-    "default": 20,
+    "key": "dT",
+    "label": "温差",
+    "unit": "K",
+    "min": 0,
+    "max": 10,
+    "step": 0.5,
+    "default": 5,
     "affects": [
-      "expansion",
-      "conductivity",
-      "phaseState"
+      "u",
+      "dP",
+      "dir",
+      "grad"
     ],
-    "textbookRef": "p24-fig1.6"
+    "description": "铜匠中控台滑块「温差」",
+    "isAdvanced": false
   },
   {
-    "key": "material",
-    "label": "材料类型",
-    "unit": "",
+    "key": "night",
+    "label": "昼夜",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 4,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "thermalExpansion",
-      "specificHeat",
-      "conductivity"
+      "dir",
+      "dP",
+      "grad"
     ],
-    "textbookRef": "p25-fig1.7"
+    "description": "铜匠中控台开关「昼夜」",
+    "isAdvanced": false
   },
   {
-    "key": "heatInput",
-    "label": "热输入",
-    "unit": "J",
-    "min": 100,
-    "max": 100000,
-    "step": 100,
-    "default": 5000,
-    "affects": [
-      "temperatureRise",
-      "phaseChange"
-    ],
-    "textbookRef": "p25-fig1.7"
-  },
-  {
-    "key": "constraint",
-    "label": "约束条件",
-    "unit": "",
+    "key": "site",
+    "label": "污染企业位置",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 2,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "thermalStress",
-      "deformation"
+      "u",
+      "dP",
+      "grad",
+      "dir"
     ],
-    "textbookRef": "p26-fig1.8"
+    "description": "铜匠中控台开关「污染企业位置」",
+    "isAdvanced": false
   }
 ]

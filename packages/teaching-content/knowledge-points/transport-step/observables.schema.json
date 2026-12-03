@@ -1,0 +1,34 @@
+[
+  {
+    "key": "J",
+    "label": "净流量",
+    "unit": "无量纲",
+    "description": "主观测量：净流量",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "mode",
+    "label": "方式",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "dir",
+    "label": "方向",
+    "unit": "无量纲",
+    "description": "测量口径：设定",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "energy",
+    "label": "能量",
+    "unit": "J",
+    "description": "测量口径：教材",
+    "precision": 3,
+    "isDerived": true
+  }
+]

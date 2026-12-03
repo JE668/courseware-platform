@@ -1,58 +1,104 @@
 [
   {
-    "key": "temperature",
-    "label": "反应温度",
-    "unit": "°C",
-    "min": -20,
-    "max": 200,
-    "step": 5,
-    "default": 25,
-    "affects": [
-      "reactionRate",
-      "productDistribution"
-    ],
-    "textbookRef": "p124-fig5.12"
-  },
-  {
-    "key": "concentration",
-    "label": "氯气浓度",
-    "unit": "mol/L",
-    "min": 0.1,
-    "max": 5,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "oxidizingPower",
-      "reactionRate"
-    ],
-    "textbookRef": "p125-fig5.13"
-  },
-  {
-    "key": "reductant",
-    "label": "还原剂类型",
-    "unit": "",
+    "key": "rate",
+    "label": "浓盐酸滴加速率",
+    "unit": "滴/min",
     "min": 0,
-    "max": 4,
-    "step": 1,
+    "max": 60,
+    "step": 5,
+    "default": 40,
+    "affects": [
+      "purity",
+      "r",
+      "ph",
+      "ccl"
+    ],
+    "description": "铜匠中控台滑块「浓盐酸滴加速率」",
+    "isAdvanced": false
+  },
+  {
+    "key": "light",
+    "label": "光照时间",
+    "unit": "s",
+    "min": 0,
+    "max": 150,
+    "step": 10,
     "default": 0,
     "affects": [
-      "reactionType",
-      "products"
+      "purity",
+      "r",
+      "ph",
+      "ccl"
     ],
-    "textbookRef": "p125-fig5.13"
+    "description": "铜匠中控台滑块「光照时间」",
+    "isAdvanced": false
   },
   {
-    "key": "pH",
-    "label": "溶液pH",
-    "unit": "",
+    "key": "heat",
+    "label": "加热",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 14,
-    "step": 0.5,
-    "default": 7,
+    "max": 1,
+    "step": 1,
+    "default": 1,
     "affects": [
-      "disproportionation",
-      "productStability"
+      "purity",
+      "r",
+      "ph",
+      "ccl"
     ],
-    "textbookRef": "p126-fig5.14"
+    "description": "铜匠中控台开关「加热」",
+    "isAdvanced": false
+  },
+  {
+    "key": "salt",
+    "label": "饱和食盐水除 HCl",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "purity",
+      "r",
+      "ph",
+      "ccl"
+    ],
+    "description": "铜匠中控台开关「饱和食盐水除 HCl」",
+    "isAdvanced": false
+  },
+  {
+    "key": "dry",
+    "label": "浓硫酸干燥",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "purity",
+      "r",
+      "ph",
+      "ccl"
+    ],
+    "description": "铜匠中控台开关「浓硫酸干燥」",
+    "isAdvanced": false
+  },
+  {
+    "key": "tail",
+    "label": "NaOH 尾气吸收",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "purity",
+      "r",
+      "ph",
+      "ccl"
+    ],
+    "description": "铜匠中控台开关「NaOH 尾气吸收」",
+    "isAdvanced": false
   }
 ]

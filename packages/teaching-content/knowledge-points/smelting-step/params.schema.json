@@ -1,62 +1,53 @@
 [
   {
-    "key": "oreGrade",
-    "label": "矿石品位",
-    "unit": "%",
-    "min": 10,
-    "max": 60,
+    "key": "I",
+    "label": "系列电流",
+    "unit": "kA",
+    "min": 100,
+    "max": 400,
+    "step": 5,
+    "default": 300,
+    "affects": [
+      "P",
+      "W",
+      "U",
+      "eta"
+    ],
+    "description": "铜匠中控台滑块「系列电流」",
+    "isAdvanced": false
+  },
+  {
+    "key": "t",
+    "label": "槽温",
+    "unit": "℃",
+    "min": 930,
+    "max": 990,
     "step": 1,
-    "default": 30,
+    "default": 955,
     "affects": [
-      "concentrateGrade",
-      "recovery",
-      "reagentConsumption"
+      "P",
+      "W",
+      "U",
+      "eta"
     ],
-    "textbookRef": "p124-fig5.10"
+    "description": "铜匠中控台滑块「槽温」",
+    "isAdvanced": false
   },
   {
-    "key": "temperature",
-    "label": "冶炼温度",
-    "unit": "°C",
-    "min": 1000,
-    "max": 1800,
-    "step": 50,
-    "default": 1300,
-    "affects": [
-      "reductionRate",
-      "slagFluidity",
-      "metalQuality"
-    ],
-    "textbookRef": "p125-fig5.11"
-  },
-  {
-    "key": "reducingAgent",
-    "label": "还原剂",
-    "unit": "",
+    "key": "cry",
+    "label": "冰晶石助熔",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 3,
+    "max": 1,
     "step": 1,
-    "default": 0,
+    "default": 1,
     "affects": [
-      "reductionPath",
-      "cost",
-      "purity"
+      "P",
+      "W",
+      "U",
+      "eta"
     ],
-    "textbookRef": "p126-fig5.12"
-  },
-  {
-    "key": "fluxBasicity",
-    "label": "熔剂碱度",
-    "unit": "",
-    "min": 0.5,
-    "max": 2,
-    "step": 0.1,
-    "default": 1.2,
-    "affects": [
-      "slagViscosity",
-      "desulfurization",
-      "metalLoss"
-    ],
-    "textbookRef": "p126-fig5.12"
+    "description": "铜匠中控台开关「冰晶石助熔」",
+    "isAdvanced": false
   }
 ]

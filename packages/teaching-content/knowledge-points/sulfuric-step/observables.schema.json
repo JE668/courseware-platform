@@ -1,0 +1,34 @@
+[
+  {
+    "key": "acid",
+    "label": "产酸量",
+    "unit": "无量纲",
+    "description": "主观测量：产酸量",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "eta",
+    "label": "总转化率",
+    "unit": "无量纲",
+    "description": "测量口径：按硫计",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "so2",
+    "label": "尾气 SO₂",
+    "unit": "无量纲",
+    "description": "测量口径：限 400",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "mist",
+    "label": "硫酸雾",
+    "unit": "无量纲",
+    "description": "测量口径：限 30",
+    "precision": 3,
+    "isDerived": true
+  }
+]

@@ -1,60 +1,80 @@
 [
   {
-    "key": "centralAtom",
-    "label": "中心原子",
-    "unit": "",
+    "key": "mol",
+    "label": "当前分子",
+    "unit": "无量纲",
     "min": 0,
-    "max": 10,
-    "step": 1,
-    "default": 0,
-    "affects": [
-      "geometry",
-      "bondAngle",
-      "hybridization"
-    ],
-    "textbookRef": "p144-fig7.1"
-  },
-  {
-    "key": "ligandCount",
-    "label": "配体数",
-    "unit": "",
-    "min": 2,
     "max": 6,
     "step": 1,
-    "default": 4,
+    "default": 0,
     "affects": [
-      "geometry",
-      "bondAngle"
+      "ang",
+      "na",
+      "lcc",
+      "form"
     ],
-    "textbookRef": "p144-fig7.1"
+    "description": "铜匠中控台滑块「当前分子」",
+    "isAdvanced": false
   },
   {
-    "key": "lonePairs",
-    "label": "孤对电子数",
-    "unit": "",
+    "key": "rot",
+    "label": "C—C 单键旋转角",
+    "unit": "°",
     "min": 0,
-    "max": 3,
+    "max": 360,
+    "step": 5,
+    "default": 0,
+    "affects": [
+      "ang"
+    ],
+    "description": "铜匠中控台滑块「C—C 单键旋转角」",
+    "isAdvanced": false
+  },
+  {
+    "key": "branch",
+    "label": "支链",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "geometry",
-      "bondAngle",
-      "polarity"
+      "ang",
+      "na",
+      "form"
     ],
-    "textbookRef": "p145-fig7.2"
+    "description": "铜匠中控台开关「支链」",
+    "isAdvanced": false
   },
   {
-    "key": "electronegativityDiff",
-    "label": "电负性差",
-    "unit": "",
+    "key": "fill",
+    "label": "空间填充模型",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 4,
-    "step": 0.1,
-    "default": 1,
+    "max": 1,
+    "step": 1,
+    "default": 0,
     "affects": [
-      "polarity",
-      "dipoleMoment"
+      "ang"
     ],
-    "textbookRef": "p146-fig7.3"
+    "description": "铜匠中控台开关「空间填充模型」",
+    "isAdvanced": false
+  },
+  {
+    "key": "cl",
+    "label": "氯取代",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "ang",
+      "na",
+      "lcc",
+      "form"
+    ],
+    "description": "铜匠中控台开关「氯取代」",
+    "isAdvanced": false
   }
 ]

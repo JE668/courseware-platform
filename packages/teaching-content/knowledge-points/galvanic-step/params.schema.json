@@ -1,58 +1,87 @@
 [
   {
-    "key": "anodeMetal",
-    "label": "负极金属",
-    "unit": "",
+    "key": "c",
+    "label": "电解质浓度",
+    "unit": "mol/L",
+    "min": 0.05,
+    "max": 1,
+    "step": 0.05,
+    "default": 0.5,
+    "affects": [
+      "I",
+      "emf",
+      "dir",
+      "eta"
+    ],
+    "description": "铜匠中控台滑块「电解质浓度」",
+    "isAdvanced": false
+  },
+  {
+    "key": "t",
+    "label": "通电时间",
+    "unit": "min",
     "min": 0,
-    "max": 5,
+    "max": 30,
     "step": 1,
     "default": 0,
     "affects": [
-      "cellPotential",
-      "anodeReaction"
+      "I",
+      "emf",
+      "dir",
+      "eta"
     ],
-    "textbookRef": "p106-fig4.18"
+    "description": "铜匠中控台滑块「通电时间」",
+    "isAdvanced": false
   },
   {
-    "key": "cathodeMetal",
-    "label": "正极金属",
-    "unit": "",
+    "key": "dual",
+    "label": "装置",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 5,
+    "max": 1,
     "step": 1,
-    "default": 2,
+    "default": 0,
     "affects": [
-      "cellPotential",
-      "cathodeReaction"
+      "I",
+      "emf",
+      "dir",
+      "eta"
     ],
-    "textbookRef": "p106-fig4.18"
+    "description": "铜匠中控台开关「装置」",
+    "isAdvanced": false
   },
   {
-    "key": "electrolyteConc",
-    "label": "电解质浓度",
-    "unit": "mol/L",
-    "min": 0.01,
-    "max": 2,
-    "step": 0.01,
+    "key": "bridge",
+    "label": "盐桥",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "I",
+      "emf",
+      "dir",
+      "eta"
+    ],
+    "description": "铜匠中控台开关「盐桥」",
+    "isAdvanced": false
+  },
+  {
+    "key": "closed",
+    "label": "导线",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
     "default": 1,
     "affects": [
-      "cellPotential",
-      "current"
+      "I",
+      "emf",
+      "dir",
+      "eta"
     ],
-    "textbookRef": "p107-fig4.19"
-  },
-  {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": 0,
-    "max": 80,
-    "step": 5,
-    "default": 25,
-    "affects": [
-      "cellPotential",
-      "kinetics"
-    ],
-    "textbookRef": "p108-fig4.20"
+    "description": "铜匠中控台开关「导线」",
+    "isAdvanced": false
   }
 ]

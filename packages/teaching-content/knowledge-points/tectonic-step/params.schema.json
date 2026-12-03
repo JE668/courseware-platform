@@ -1,110 +1,84 @@
 [
   {
-    "key": "poleLat",
-    "label": "欧拉极纬度",
-    "unit": "°",
-    "min": -90,
-    "max": 90,
-    "step": 1,
-    "default": 30,
-    "affects": [
-      "angularVelocity",
-      "boundaryType"
-    ],
-    "textbookRef": "p203-fig9.1"
-  },
-  {
-    "key": "poleLon",
-    "label": "欧拉极经度",
-    "unit": "°",
-    "min": -180,
-    "max": 180,
-    "step": 1,
-    "default": 120,
-    "affects": [
-      "angularVelocity"
-    ],
-    "textbookRef": "p203-fig9.1"
-  },
-  {
-    "key": "angularSpeed",
-    "label": "角速度",
-    "unit": "°/Ma",
-    "min": 0.1,
-    "max": 5,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "linearVelocity"
-    ],
-    "textbookRef": "p204-fig9.2"
-  },
-  {
-    "key": "pointLat",
-    "label": "观测点纬度",
-    "unit": "°",
-    "min": -90,
-    "max": 90,
-    "step": 1,
-    "default": 0,
-    "affects": [
-      "linearVelocity"
-    ],
-    "textbookRef": "p204-fig9.2"
-  },
-  {
-    "key": "pointLon",
-    "label": "观测点经度",
-    "unit": "°",
-    "min": -180,
-    "max": 180,
-    "step": 1,
-    "default": 0,
-    "affects": [
-      "linearVelocity"
-    ],
-    "textbookRef": "p204-fig9.2"
-  },
-  {
-    "key": "plateAge",
-    "label": "板块年龄",
-    "unit": "Ma",
-    "min": 0,
-    "max": 200,
-    "step": 1,
+    "key": "squeeze",
+    "label": "挤压力",
+    "unit": "无量纲",
+    "min": 10,
+    "max": 100,
+    "step": 5,
     "default": 50,
     "affects": [
-      "thickness",
-      "heatFlow"
+      "dh",
+      "amp",
+      "relief",
+      "offset"
     ],
-    "textbookRef": "p203-fig9.1"
+    "description": "铜匠中控台滑块「挤压力」",
+    "isAdvanced": false
   },
   {
-    "key": "spreadingRate",
-    "label": "扩张速率",
-    "unit": "cm/yr",
-    "min": 1,
-    "max": 20,
+    "key": "erode",
+    "label": "剥蚀时间",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 4.5,
     "step": 0.5,
-    "default": 5,
+    "default": 0,
     "affects": [
-      "ridgeTopography",
-      "magmaticActivity"
+      "dh",
+      "amp",
+      "relief",
+      "offset"
     ],
-    "textbookRef": "p204-fig9.2"
+    "description": "铜匠中控台滑块「剥蚀时间」",
+    "isAdvanced": false
   },
   {
-    "key": "subductionAngle",
-    "label": "俯冲角度",
-    "unit": "°",
-    "min": 20,
-    "max": 90,
-    "step": 5,
-    "default": 45,
+    "key": "fault",
+    "label": "断层类型",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
     "affects": [
-      "arcDistance",
-      "earthquakeDepth"
+      "dh",
+      "amp",
+      "relief",
+      "offset"
     ],
-    "textbookRef": "p205-fig9.3"
+    "description": "铜匠中控台滑块「断层类型」",
+    "isAdvanced": false
+  },
+  {
+    "key": "slip",
+    "label": "水平错距",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 200,
+    "step": 20,
+    "default": 100,
+    "affects": [
+      "offset"
+    ],
+    "description": "铜匠中控台滑块「水平错距」",
+    "isAdvanced": false
+  },
+  {
+    "key": "throw",
+    "label": "断层落差",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 160,
+    "step": 20,
+    "default": 60,
+    "affects": [
+      "dh",
+      "amp",
+      "relief",
+      "offset"
+    ],
+    "description": "铜匠中控台滑块「断层落差」",
+    "isAdvanced": false
   }
 ]

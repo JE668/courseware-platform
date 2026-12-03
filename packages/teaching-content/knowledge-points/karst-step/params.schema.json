@@ -1,60 +1,87 @@
 [
   {
-    "key": "rockType",
-    "label": "岩石类型",
-    "unit": "",
+    "key": "stage",
+    "label": "演化阶段",
+    "unit": "无量纲",
     "min": 0,
-    "max": 3,
-    "step": 1,
-    "default": 0,
-    "affects": [
-      "solubility",
-      "landformType",
-      "developmentRate"
-    ],
-    "textbookRef": "p38-fig2.4"
-  },
-  {
-    "key": "rainfall",
-    "label": "年降水量",
-    "unit": "mm",
-    "min": 500,
-    "max": 2000,
-    "step": 50,
-    "default": 1200,
-    "affects": [
-      "dissolutionRate",
-      "groundwaterRecharge"
-    ],
-    "textbookRef": "p39-fig2.5"
-  },
-  {
-    "key": "co2Concentration",
-    "label": "土壤 CO₂ 浓度",
-    "unit": "%",
-    "min": 0.5,
     "max": 5,
-    "step": 0.1,
-    "default": 2,
-    "affects": [
-      "carbonicAcid",
-      "dissolutionCapacity"
-    ],
-    "textbookRef": "p39-fig2.5"
-  },
-  {
-    "key": "structure",
-    "label": "地质构造",
-    "unit": "",
-    "min": 0,
-    "max": 3,
     "step": 1,
     "default": 0,
     "affects": [
-      "fractureDensity",
-      "groundwaterFlow",
-      "caveDevelopment"
+      "relief",
+      "denud",
+      "tStage",
+      "cave"
     ],
-    "textbookRef": "p40-fig2.6"
+    "description": "铜匠中控台滑块「演化阶段」",
+    "isAdvanced": false
+  },
+  {
+    "key": "rain",
+    "label": "年降水量",
+    "unit": "无量纲",
+    "min": 600,
+    "max": 2400,
+    "step": 100,
+    "default": 1400,
+    "affects": [
+      "relief",
+      "denud",
+      "tStage",
+      "cave"
+    ],
+    "description": "铜匠中控台滑块「年降水量」",
+    "isAdvanced": false
+  },
+  {
+    "key": "temp",
+    "label": "年均温",
+    "unit": "无量纲",
+    "min": 5,
+    "max": 25,
+    "step": 1,
+    "default": 18,
+    "affects": [
+      "relief",
+      "denud",
+      "tStage",
+      "cave"
+    ],
+    "description": "铜匠中控台滑块「年均温」",
+    "isAdvanced": false
+  },
+  {
+    "key": "caveH",
+    "label": "溶洞高度",
+    "unit": "无量纲",
+    "min": 2,
+    "max": 20,
+    "step": 1,
+    "default": 12,
+    "affects": [
+      "relief",
+      "denud",
+      "tStage",
+      "cave"
+    ],
+    "description": "铜匠中控台滑块「溶洞高度」",
+    "isAdvanced": false
+  },
+  {
+    "key": "years",
+    "label": "洞内堆积时间",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 400,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "relief",
+      "denud",
+      "tStage",
+      "cave"
+    ],
+    "description": "铜匠中控台滑块「洞内堆积时间」",
+    "isAdvanced": false
   }
 ]

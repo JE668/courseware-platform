@@ -1,58 +1,81 @@
 [
   {
-    "key": "limestoneRatio",
-    "label": "石灰石配比",
-    "unit": "%",
-    "min": 70,
-    "max": 85,
-    "step": 1,
-    "default": 78,
-    "affects": [
-      "clinkerQuality",
-      "CaO_content"
-    ],
-    "textbookRef": "p132-fig6.8"
-  },
-  {
-    "key": "clayRatio",
-    "label": "粘土配比",
-    "unit": "%",
-    "min": 10,
-    "max": 25,
-    "step": 1,
-    "default": 18,
-    "affects": [
-      "SiO2_Al2O3",
-      "liquidPhase"
-    ],
-    "textbookRef": "p132-fig6.8"
-  },
-  {
-    "key": "calcinationTemp",
-    "label": "烧成温度",
-    "unit": "°C",
-    "min": 1350,
+    "key": "Tb",
+    "label": "烧成带温度",
+    "unit": "℃",
+    "min": 1200,
     "max": 1500,
     "step": 10,
-    "default": 1450,
+    "default": 1420,
     "affects": [
-      "clinkerMinerals",
-      "freeCaO"
+      "f"
     ],
-    "textbookRef": "p133-fig6.9"
+    "description": "铜匠中控台滑块「烧成带温度」",
+    "isAdvanced": false
   },
   {
-    "key": "gypsumAmount",
+    "key": "Td",
+    "label": "分解炉出口温度",
+    "unit": "℃",
+    "min": 780,
+    "max": 960,
+    "step": 10,
+    "default": 880,
+    "affects": [
+      "f",
+      "d",
+      "H",
+      "t"
+    ],
+    "description": "铜匠中控台滑块「分解炉出口温度」",
+    "isAdvanced": false
+  },
+  {
+    "key": "G",
     "label": "石膏掺量",
     "unit": "%",
-    "min": 2,
-    "max": 5,
-    "step": 0.1,
-    "default": 3.5,
+    "min": 0,
+    "max": 8,
+    "step": 0.5,
+    "default": 4,
     "affects": [
-      "settingTime",
-      "strength"
+      "f",
+      "d",
+      "H",
+      "t"
     ],
-    "textbookRef": "p134-fig6.10"
+    "description": "铜匠中控台滑块「石膏掺量」",
+    "isAdvanced": false
+  },
+  {
+    "key": "fine",
+    "label": "生料磨细与均化",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "f",
+      "d",
+      "H",
+      "t"
+    ],
+    "description": "铜匠中控台开关「生料磨细与均化」",
+    "isAdvanced": false
+  },
+  {
+    "key": "cool",
+    "label": "篦冷机",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "f"
+    ],
+    "description": "铜匠中控台开关「篦冷机」",
+    "isAdvanced": false
   }
 ]

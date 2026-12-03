@@ -1,61 +1,97 @@
 [
   {
-    "key": "temperature",
-    "label": "反应温度",
-    "unit": "°C",
+    "key": "T",
+    "label": "床层温度",
+    "unit": "℃",
     "min": 300,
-    "max": 600,
-    "step": 10,
-    "default": 500,
+    "max": 700,
+    "step": 5,
+    "default": 450,
     "affects": [
-      "equilibrium",
       "rate",
-      "conversion"
+      "xeq",
+      "util",
+      "act"
     ],
-    "textbookRef": "p116-fig4.28"
+    "description": "铜匠中控台滑块「床层温度」",
+    "isAdvanced": false
   },
   {
-    "key": "pressure",
-    "label": "反应压力",
+    "key": "P",
+    "label": "系统压力",
     "unit": "MPa",
     "min": 5,
-    "max": 30,
-    "step": 1,
-    "default": 20,
+    "max": 45,
+    "step": 0.5,
+    "default": 25,
     "affects": [
-      "equilibrium",
-      "conversion",
-      "equipmentCost"
+      "xeq",
+      "act"
     ],
-    "textbookRef": "p117-fig4.29"
+    "description": "铜匠中控台滑块「系统压力」",
+    "isAdvanced": false
   },
   {
-    "key": "catalyst",
-    "label": "催化剂类型",
-    "unit": "",
+    "key": "r",
+    "label": "氢氮比 H₂∶N₂",
+    "unit": "无量纲",
+    "min": 2.2,
+    "max": 4,
+    "step": 0.05,
+    "default": 2.8,
+    "affects": [
+      "xeq"
+    ],
+    "description": "铜匠中控台滑块「氢氮比 H₂∶N₂」",
+    "isAdvanced": false
+  },
+  {
+    "key": "cat",
+    "label": "铁触媒",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 3,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "xeq",
+      "act"
+    ],
+    "description": "铜匠中控台开关「铁触媒」",
+    "isAdvanced": false
+  },
+  {
+    "key": "purify",
+    "label": "原料气净化",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
       "rate",
-      "selectivity",
-      "lifetime"
+      "xeq",
+      "util",
+      "act"
     ],
-    "textbookRef": "p117-fig4.29"
+    "description": "铜匠中控台开关「原料气净化」",
+    "isAdvanced": false
   },
   {
-    "key": "h2n2Ratio",
-    "label": "H₂:N₂ 摩尔比",
-    "unit": "",
-    "min": 2,
-    "max": 4,
-    "step": 0.1,
-    "default": 3,
+    "key": "rec",
+    "label": "循环（未反应气回炉）",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
     "affects": [
-      "conversion",
-      "unreactedRecycle"
+      "rate",
+      "xeq",
+      "util",
+      "act"
     ],
-    "textbookRef": "p118-fig4.30"
+    "description": "铜匠中控台开关「循环（未反应气回炉）」",
+    "isAdvanced": false
   }
 ]

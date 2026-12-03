@@ -1,61 +1,95 @@
 [
   {
-    "key": "metalType",
-    "label": "金属类型",
-    "unit": "",
+    "key": "env",
+    "label": "溶液",
+    "unit": "无量纲",
     "min": 0,
-    "max": 4,
+    "max": 2,
     "step": 1,
     "default": 0,
     "affects": [
-      "corrosionRate",
-      "productType",
-      "protectionMethod"
+      "h",
+      "fe"
     ],
-    "textbookRef": "p118-fig5.6"
+    "description": "铜匠中控台滑块「溶液」",
+    "isAdvanced": false
   },
   {
-    "key": "electrolyte",
-    "label": "电解质环境",
-    "unit": "",
+    "key": "t",
+    "label": "放置时间",
+    "unit": "min",
     "min": 0,
-    "max": 3,
+    "max": 30,
+    "step": 1,
+    "default": 30,
+    "affects": [
+      "h",
+      "temp",
+      "fe",
+      "dir"
+    ],
+    "description": "铜匠中控台滑块「放置时间」",
+    "isAdvanced": false
+  },
+  {
+    "key": "mix",
+    "label": "暖贴碳粉比例",
+    "unit": "无量纲",
+    "min": 0.05,
+    "max": 0.4,
+    "step": 0.05,
+    "default": 0.2,
+    "affects": [
+      "h",
+      "temp",
+      "fe",
+      "dir"
+    ],
+    "description": "铜匠中控台滑块「暖贴碳粉比例」",
+    "isAdvanced": false
+  },
+  {
+    "key": "carbon",
+    "label": "碳粉",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "h"
+    ],
+    "description": "铜匠中控台开关「碳粉」",
+    "isAdvanced": false
+  },
+  {
+    "key": "air",
+    "label": "空气",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "h",
+      "fe"
+    ],
+    "description": "铜匠中控台开关「空气」",
+    "isAdvanced": false
+  },
+  {
+    "key": "zn",
+    "label": "锌块",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "conductivity",
-      "corrosionType",
-      "rate"
+      "h",
+      "fe"
     ],
-    "textbookRef": "p119-fig5.7"
-  },
-  {
-    "key": "oxygenLevel",
-    "label": "溶氧量",
-    "unit": "mg/L",
-    "min": 0,
-    "max": 10,
-    "step": 0.5,
-    "default": 8,
-    "affects": [
-      "cathodicReaction",
-      "rustFormation"
-    ],
-    "textbookRef": "p120-fig5.8"
-  },
-  {
-    "key": "protectionMethod",
-    "label": "防护方法",
-    "unit": "",
-    "min": 0,
-    "max": 4,
-    "step": 1,
-    "default": 0,
-    "affects": [
-      "effectiveness",
-      "cost",
-      "lifetime"
-    ],
-    "textbookRef": "p121-fig5.9"
+    "description": "铜匠中控台开关「锌块」",
+    "isAdvanced": false
   }
 ]

@@ -1,60 +1,64 @@
 [
   {
-    "key": "processType",
-    "label": "工艺类型",
-    "unit": "",
+    "key": "i",
+    "label": "电流密度",
+    "unit": "kA/m²",
+    "min": 1,
+    "max": 7,
+    "step": 0.1,
+    "default": 3.3,
+    "affects": [
+      "W",
+      "U"
+    ],
+    "description": "铜匠中控台滑块「电流密度」",
+    "isAdvanced": false
+  },
+  {
+    "key": "t",
+    "label": "槽温",
+    "unit": "℃",
+    "min": 80,
+    "max": 95,
+    "step": 1,
+    "default": 90,
+    "affects": [
+      "W",
+      "U"
+    ],
+    "description": "铜匠中控台滑块「槽温」",
+    "isAdvanced": false
+  },
+  {
+    "key": "purify",
+    "label": "盐水精制",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 2,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "energyConsumption",
-      "productPurity",
-      "investment"
+      "P",
+      "W",
+      "U",
+      "eta"
     ],
-    "textbookRef": "p130-fig6.5"
+    "description": "铜匠中控台开关「盐水精制」",
+    "isAdvanced": false
   },
   {
-    "key": "currentDensity",
-    "label": "电流密度",
-    "unit": "A/m²",
-    "min": 2000,
-    "max": 6000,
-    "step": 100,
-    "default": 4000,
-    "affects": [
-      "cellVoltage",
-      "Cl2_purity",
-      "NaOH_concentration"
-    ],
-    "textbookRef": "p131-fig6.6"
-  },
-  {
-    "key": "brineConcentration",
-    "label": "盐水浓度",
-    "unit": "g/L",
-    "min": 250,
-    "max": 320,
-    "step": 5,
-    "default": 300,
-    "affects": [
-      "currentEfficiency",
-      "NaOH_output"
-    ],
-    "textbookRef": "p131-fig6.6"
-  },
-  {
-    "key": "temperature",
-    "label": "电解温度",
-    "unit": "°C",
-    "min": 70,
-    "max": 100,
+    "key": "mem",
+    "label": "离子交换膜",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
-    "default": 85,
+    "default": 0,
     "affects": [
-      "energyConsumption",
-      "membraneLife"
+      "U",
+      "eta"
     ],
-    "textbookRef": "p132-fig6.7"
+    "description": "铜匠中控台开关「离子交换膜」",
+    "isAdvanced": false
   }
 ]

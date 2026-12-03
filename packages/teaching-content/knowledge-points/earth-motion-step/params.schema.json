@@ -1,105 +1,16 @@
-{
-  "id": "earth-motion-step",
-  "subject": "geography",
-  "grade": 1,
-  "semester": 1,
-  "chapter": "第1章 地球运动",
-  "section": "1.1 地球自转",
-  "name": "地球自转地理意义",
-  "description": "昼夜更替、偏向力/科里奥利效应、时间/日期计算、日出日落方位",
-  "parameters": [
-    {
-      "key": "param1",
-      "label": "参数1",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output1"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "geography",
-        "semester": 1,
-        "chapter": "第1章 地球运动",
-        "section": "1.1 地球自转",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param2",
-      "label": "参数2",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output2"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "geography",
-        "semester": 1,
-        "chapter": "第1章 地球运动",
-        "section": "1.1 地球自转",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param3",
-      "label": "参数3",
-      "unit": "单位",
-      "type": "select",
-      "options": [
-        {
-          "value": "opt1",
-          "label": "选项1"
-        },
-        {
-          "value": "opt2",
-          "label": "选项2"
-        }
-      ],
-      "default": "opt1",
-      "affects": [
-        "mode"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "geography",
-        "semester": 1,
-        "chapter": "第1章 地球运动",
-        "section": "1.1 地球自转",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "stepIndex",
+    "label": "教学步骤",
+    "unit": "步",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "main"
+    ],
+    "description": "课件无连续可调参数，改为按教学步骤推进",
+    "isAdvanced": false
+  }
+]

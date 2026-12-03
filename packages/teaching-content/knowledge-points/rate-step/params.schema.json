@@ -1,60 +1,87 @@
 [
   {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "°C",
-    "min": 0,
-    "max": 100,
-    "step": 5,
+    "key": "V_thio",
+    "label": "Na₂S₂O₃ 溶液体积",
+    "unit": "mL",
+    "min": 1,
+    "max": 2,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "t",
+      "tCtrl",
+      "tH2",
+      "vcat"
+    ],
+    "description": "铜匠中控台滑块「Na₂S₂O₃ 溶液体积」",
+    "isAdvanced": false
+  },
+  {
+    "key": "T_bath",
+    "label": "水浴温度",
+    "unit": "℃",
+    "min": 10,
+    "max": 65,
+    "step": 1,
     "default": 25,
     "affects": [
-      "rateConstant",
-      "halfLife",
-      "activationEnergy"
+      "t",
+      "tCtrl",
+      "tH2",
+      "vcat"
     ],
-    "textbookRef": "p108-fig4.10"
+    "description": "铜匠中控台滑块「水浴温度」",
+    "isAdvanced": false
   },
   {
-    "key": "concentrationA",
-    "label": "反应物A浓度",
+    "key": "c_acid",
+    "label": "硫酸浓度（锌粒实验）",
     "unit": "mol/L",
-    "min": 0.01,
-    "max": 2,
-    "step": 0.01,
-    "default": 0.1,
+    "min": 1,
+    "max": 4,
+    "step": 0.5,
+    "default": 1,
     "affects": [
-      "initialRate",
-      "reactionOrder"
+      "t",
+      "tCtrl",
+      "tH2",
+      "vcat"
     ],
-    "textbookRef": "p109-fig4.11"
+    "description": "铜匠中控台滑块「硫酸浓度（锌粒实验）」",
+    "isAdvanced": false
   },
   {
-    "key": "concentrationB",
-    "label": "反应物B浓度",
-    "unit": "mol/L",
-    "min": 0.01,
-    "max": 2,
-    "step": 0.01,
-    "default": 0.1,
-    "affects": [
-      "initialRate",
-      "reactionOrder"
-    ],
-    "textbookRef": "p109-fig4.11"
-  },
-  {
-    "key": "catalyst",
-    "label": "催化剂",
-    "unit": "",
+    "key": "mno2",
+    "label": "MnO₂ 粉末",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 3,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "rateConstant",
-      "activationEnergy",
-      "pathway"
+      "t",
+      "tCtrl",
+      "tH2",
+      "vcat"
     ],
-    "textbookRef": "p110-fig4.12"
+    "description": "铜匠中控台开关「MnO₂ 粉末」",
+    "isAdvanced": false
+  },
+  {
+    "key": "dilute",
+    "label": "稀释管补加蒸馏水",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "t",
+      "tCtrl",
+      "tH2",
+      "vcat"
+    ],
+    "description": "铜匠中控台开关「稀释管补加蒸馏水」",
+    "isAdvanced": false
   }
 ]

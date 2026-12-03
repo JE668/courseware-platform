@@ -1,62 +1,108 @@
 [
   {
-    "key": "titrant",
-    "label": "滴定剂",
-    "unit": "",
+    "key": "V",
+    "label": "加入 HCl 的体积（粗滴）",
+    "unit": "mL",
     "min": 0,
-    "max": 4,
-    "step": 1,
+    "max": 40,
+    "step": 0.1,
     "default": 0,
     "affects": [
-      "reactionType",
-      "indicator",
-      "endpoint"
+      "pH"
     ],
-    "textbookRef": "p102-fig4.6"
+    "description": "铜匠中控台滑块「加入 HCl 的体积（粗滴）」",
+    "isAdvanced": false
   },
   {
-    "key": "analyteConc",
-    "label": "待测浓度",
-    "unit": "mol/L",
-    "min": 0.01,
-    "max": 1,
+    "key": "dV",
+    "label": "半滴微调（−0.20…+0.20）",
+    "unit": "mL",
+    "min": -0.2,
+    "max": 0.2,
     "step": 0.01,
-    "default": 0.1,
+    "default": 0,
     "affects": [
-      "buretteVolume",
-      "precision",
-      "dilution"
+      "pH"
     ],
-    "textbookRef": "p103-fig4.7"
+    "description": "铜匠中控台滑块「半滴微调（−0.20…+0.20）」",
+    "isAdvanced": false
   },
   {
-    "key": "indicator",
+    "key": "read",
+    "label": "读数方式",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "pH"
+    ],
+    "description": "铜匠中控台滑块「读数方式」",
+    "isAdvanced": false
+  },
+  {
+    "key": "ind",
     "label": "指示剂",
-    "unit": "",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 4,
+    "max": 1,
     "step": 1,
-    "default": 0,
+    "default": 1,
     "affects": [
-      "endpointPH",
-      "error",
-      "colorChange"
+      "pH",
+      "Vread"
     ],
-    "textbookRef": "p104-fig4.8"
+    "description": "铜匠中控台开关「指示剂」",
+    "isAdvanced": false
   },
   {
-    "key": "titrationType",
-    "label": "滴定类型",
-    "unit": "",
+    "key": "rinse",
+    "label": "酸式滴定管润洗",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 3,
+    "max": 1,
     "step": 1,
-    "default": 0,
+    "default": 1,
     "affects": [
-      "curveShape",
-      "equivalencePoint",
-      "indicatorChoice"
+      "pH",
+      "Vread",
+      "cCalc",
+      "stat"
     ],
-    "textbookRef": "p105-fig4.9"
+    "description": "铜匠中控台开关「酸式滴定管润洗」",
+    "isAdvanced": false
+  },
+  {
+    "key": "bubble",
+    "label": "尖嘴气泡",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "pH",
+      "Vread",
+      "cCalc",
+      "stat"
+    ],
+    "description": "铜匠中控台开关「尖嘴气泡」",
+    "isAdvanced": false
+  },
+  {
+    "key": "flask",
+    "label": "锥形瓶",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "pH",
+      "Vread"
+    ],
+    "description": "铜匠中控台开关「锥形瓶」",
+    "isAdvanced": false
   }
 ]

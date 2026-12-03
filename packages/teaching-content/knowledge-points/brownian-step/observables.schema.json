@@ -1,0 +1,36 @@
+[
+  {
+    "key": "msd_um2",
+    "label": "均方位移（统计平均）",
+    "unit": "m",
+    "description": "主观测量：均方位移（统计平均）",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "net",
+    "label": "净位移",
+    "unit": "μm",
+    "description": "测量口径：μm 单次",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "path",
+    "label": "路程 L",
+    "unit": "μm",
+    "description": "测量口径：μm 总长",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "inkW",
+    "label": "扩散宽度",
+    "unit": "mm",
+    "description": "测量口径：mm 剖面；默认工况锚点 20",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 20,
+    "anchorSource": "label-text"
+  }
+]

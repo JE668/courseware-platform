@@ -1,84 +1,117 @@
 [
   {
-    "key": "temperature",
-    "label": "温度",
-    "unit": "K",
-    "min": 200,
-    "max": 600,
-    "step": 1,
-    "default": 298,
-    "affects": [
-      "Kc",
-      "rate"
-    ],
-    "textbookRef": "p50-fig2.3"
-  },
-  {
-    "key": "pressure",
-    "label": "压强",
-    "unit": "atm",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "concentrations",
-      "Kp"
-    ],
-    "textbookRef": "p51-fig2.4"
-  },
-  {
-    "key": "initialA",
-    "label": "A初始浓度",
-    "unit": "mol/L",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 2,
-    "affects": [
-      "equilibriumA",
-      "equilibriumB"
-    ],
-    "textbookRef": "p50-fig2.3"
-  },
-  {
-    "key": "initialB",
-    "label": "B初始浓度",
-    "unit": "mol/L",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "equilibriumA",
-      "equilibriumB"
-    ],
-    "textbookRef": "p50-fig2.3"
-  },
-  {
-    "key": "volume",
-    "label": "容器体积",
-    "unit": "L",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 1,
-    "affects": [
-      "equilibriumConcentrations"
-    ],
-    "textbookRef": "p51-fig2.4"
-  },
-  {
-    "key": "inertGas",
-    "label": "惰性气体分压",
-    "unit": "atm",
+    "key": "sys",
+    "label": "读数体系",
+    "unit": "无量纲",
     "min": 0,
-    "max": 5,
-    "step": 0.1,
+    "max": 2,
+    "step": 1,
     "default": 0,
     "affects": [
-      "equilibriumShift"
+      "main",
+      "Q",
+      "K",
+      "dir"
     ],
-    "textbookRef": "p52-fig2.5"
+    "description": "铜匠中控台滑块「读数体系」",
+    "isAdvanced": false
+  },
+  {
+    "key": "nDrop",
+    "label": "铁管滴数",
+    "unit": "滴",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "main",
+      "Q",
+      "K",
+      "dir"
+    ],
+    "description": "铜匠中控台滑块「铁管滴数」",
+    "isAdvanced": false
+  },
+  {
+    "key": "nCr",
+    "label": "铬管加碱",
+    "unit": "滴",
+    "min": -10,
+    "max": 10,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "Q",
+      "K"
+    ],
+    "description": "铜匠中控台滑块「铬管加碱」",
+    "isAdvanced": false
+  },
+  {
+    "key": "T",
+    "label": "水浴温度",
+    "unit": "℃",
+    "min": 0,
+    "max": 80,
+    "step": 1,
+    "default": 25,
+    "affects": [
+      "main",
+      "Q",
+      "K",
+      "dir"
+    ],
+    "description": "铜匠中控台滑块「水浴温度」",
+    "isAdvanced": false
+  },
+  {
+    "key": "reagent",
+    "label": "铁管滴瓶",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "main",
+      "Q",
+      "K",
+      "dir"
+    ],
+    "description": "铜匠中控台开关「铁管滴瓶」",
+    "isAdvanced": false
+  },
+  {
+    "key": "iron",
+    "label": "铁粉",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "Q",
+      "K"
+    ],
+    "description": "铜匠中控台开关「铁粉」",
+    "isAdvanced": false
+  },
+  {
+    "key": "errT",
+    "label": "未回室温就读数",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "main",
+      "Q",
+      "K",
+      "dir"
+    ],
+    "description": "铜匠中控台开关「未回室温就读数」",
+    "isAdvanced": false
   }
 ]

@@ -1,105 +1,47 @@
-{
-  "id": "wind-step",
-  "subject": "geography",
-  "grade": 1,
-  "semester": 2,
-  "chapter": "第3章 地表形态",
-  "section": "3.3 风成地貌",
-  "name": "风蚀风积地貌",
-  "description": "风蚀蘑菇岩/雅丹、风积沙丘类型(新月形/纵向/星形)、绿洲形成",
-  "parameters": [
-    {
-      "key": "param1",
-      "label": "参数1",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output1"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "geography",
-        "semester": 2,
-        "chapter": "第3章 地表形态",
-        "section": "3.3 风成地貌",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param2",
-      "label": "参数2",
-      "unit": "单位",
-      "type": "number",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "affects": [
-        "output2"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "geography",
-        "semester": 2,
-        "chapter": "第3章 地表形态",
-        "section": "3.3 风成地貌",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    },
-    {
-      "key": "param3",
-      "label": "参数3",
-      "unit": "单位",
-      "type": "select",
-      "options": [
-        {
-          "value": "opt1",
-          "label": "选项1"
-        },
-        {
-          "value": "opt2",
-          "label": "选项2"
-        }
-      ],
-      "default": "opt1",
-      "affects": [
-        "mode"
-      ],
-      "textbookRef": {
-        "publisher": "People's Education Press",
-        "grade": 1,
-        "subject": "geography",
-        "semester": 2,
-        "chapter": "第3章 地表形态",
-        "section": "3.3 风成地貌",
-        "page": 0,
-        "figure": "",
-        "quote": "教材相关内容"
-      }
-    }
-  ],
-  "observables": [
-    {
-      "key": "output1",
-      "label": "输出量1",
-      "unit": "单位",
-      "decimals": 2
-    },
-    {
-      "key": "output2",
-      "label": "输出量2",
-      "unit": "单位",
-      "decimals": 2
-    }
-  ]
-}
+[
+  {
+    "key": "d",
+    "label": "等压线间距",
+    "unit": "km",
+    "min": 100,
+    "max": 300,
+    "step": 10,
+    "default": 200,
+    "affects": [
+      "v",
+      "grad"
+    ],
+    "description": "铜匠中控台滑块「等压线间距」",
+    "isAdvanced": false
+  },
+  {
+    "key": "fric",
+    "label": "摩擦系数",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "default": 0.6,
+    "affects": [
+      "v",
+      "grad"
+    ],
+    "description": "铜匠中控台滑块「摩擦系数」",
+    "isAdvanced": false
+  },
+  {
+    "key": "hemi",
+    "label": "半球",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "v",
+      "grad"
+    ],
+    "description": "铜匠中控台开关「半球」",
+    "isAdvanced": false
+  }
+]

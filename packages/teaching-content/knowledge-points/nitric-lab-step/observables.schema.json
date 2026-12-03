@@ -1,0 +1,34 @@
+[
+  {
+    "key": "phi",
+    "label": "φ = NO₂ 体积分数",
+    "unit": "mL",
+    "description": "主观测量：φ = NO₂ 体积分数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "bub",
+    "label": "反应快慢",
+    "unit": "无量纲",
+    "description": "测量口径：教材现象口径",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "V",
+    "label": "注射器气体",
+    "unit": "无量纲",
+    "description": "测量口径：示意读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "col",
+    "label": "溶液颜色",
+    "unit": "无量纲",
+    "description": "测量口径：教材第6题",
+    "precision": 3,
+    "isDerived": true
+  }
+]

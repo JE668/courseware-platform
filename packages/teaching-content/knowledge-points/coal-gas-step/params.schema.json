@@ -1,61 +1,87 @@
 [
   {
-    "key": "temperature",
-    "label": "干馏/气化温度",
-    "unit": "°C",
-    "min": 500,
-    "max": 1500,
-    "step": 50,
-    "default": 1000,
+    "key": "ox",
+    "label": "氧煤比 O₂/C",
+    "unit": "无量纲",
+    "min": 0.16,
+    "max": 0.4,
+    "step": 0.01,
+    "default": 0.26,
     "affects": [
-      "gasComposition",
-      "tarYield",
-      "reactionRate"
+      "eff",
+      "hcr",
+      "xc",
+      "ppm"
     ],
-    "textbookRef": "p140-fig7.2"
+    "description": "铜匠中控台滑块「氧煤比 O₂/C」",
+    "isAdvanced": false
   },
   {
-    "key": "coalType",
-    "label": "煤种类型",
-    "unit": "",
+    "key": "st",
+    "label": "蒸汽煤比 H₂O/C",
+    "unit": "无量纲",
+    "min": 0.2,
+    "max": 1,
+    "step": 0.02,
+    "default": 0.55,
+    "affects": [
+      "eff",
+      "hcr",
+      "xc",
+      "ppm"
+    ],
+    "description": "铜匠中控台滑块「蒸汽煤比 H₂O/C」",
+    "isAdvanced": false
+  },
+  {
+    "key": "Tsh",
+    "label": "变换炉出口温度",
+    "unit": "℃",
+    "min": 200,
+    "max": 450,
+    "step": 5,
+    "default": 320,
+    "affects": [
+      "eff",
+      "hcr",
+      "xc",
+      "ppm"
+    ],
+    "description": "铜匠中控台滑块「变换炉出口温度」",
+    "isAdvanced": false
+  },
+  {
+    "key": "desulf",
+    "label": "低温甲醇洗脱硫",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 3,
+    "max": 1,
     "step": 1,
-    "default": 1,
+    "default": 0,
     "affects": [
-      "volatileContent",
-      "calorificValue",
-      "gasQuality"
+      "eff",
+      "hcr",
+      "xc",
+      "ppm"
     ],
-    "textbookRef": "p141-fig7.3"
+    "description": "铜匠中控台开关「低温甲醇洗脱硫」",
+    "isAdvanced": false
   },
   {
-    "key": "steamRatio",
-    "label": "水蒸气/煤比",
-    "unit": "",
+    "key": "nh3",
+    "label": "产品气去向",
+    "unit": "开关(0/1)",
     "min": 0,
-    "max": 2,
-    "step": 0.1,
-    "default": 0.5,
+    "max": 1,
+    "step": 1,
+    "default": 0,
     "affects": [
-      "H2_content",
-      "CO_conversion",
-      "gasHeatingValue"
+      "eff",
+      "hcr",
+      "xc",
+      "ppm"
     ],
-    "textbookRef": "p142-fig7.4"
-  },
-  {
-    "key": "pressure",
-    "label": "气化压力",
-    "unit": "MPa",
-    "min": 0.1,
-    "max": 5,
-    "step": 0.1,
-    "default": 0.1,
-    "affects": [
-      "methaneContent",
-      "equilibriumShift"
-    ],
-    "textbookRef": "p142-fig7.4"
+    "description": "铜匠中控台开关「产品气去向」",
+    "isAdvanced": false
   }
 ]

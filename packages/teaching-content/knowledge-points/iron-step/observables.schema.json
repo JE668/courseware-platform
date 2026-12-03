@@ -1,0 +1,34 @@
+[
+  {
+    "key": "phi",
+    "label": "三价铁分数 φ(Fe³⁺)",
+    "unit": "%",
+    "description": "主观测量：三价铁分数 φ(Fe³⁺)",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "color",
+    "label": "颜色",
+    "unit": "无量纲",
+    "description": "测量口径：教材色名",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "kscn",
+    "label": "KSCN 检验",
+    "unit": "无量纲",
+    "description": "测量口径：文字读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "ions",
+    "label": "铁离子浓度",
+    "unit": "mm",
+    "description": "测量口径：mmol/L",
+    "precision": 3,
+    "isDerived": true
+  }
+]

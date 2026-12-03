@@ -1,60 +1,154 @@
 [
   {
-    "key": "inductance",
-    "label": "自感系数",
-    "unit": "H",
-    "min": 0.001,
-    "max": 10,
-    "step": 0.01,
-    "default": 0.1,
-    "affects": [
-      "backEMF",
-      "timeConstant",
-      "energyStorage"
-    ],
-    "textbookRef": "p82-fig3.18"
-  },
-  {
-    "key": "currentChangeRate",
-    "label": "电流变化率",
-    "unit": "A/s",
-    "min": 1,
-    "max": 10000,
-    "step": 100,
-    "default": 100,
-    "affects": [
-      "backEMF",
-      "sparkRisk"
-    ],
-    "textbookRef": "p83-fig3.19"
-  },
-  {
-    "key": "resistance",
-    "label": "电路电阻",
+    "key": "R1",
+    "label": "电阻 R₁",
     "unit": "Ω",
-    "min": 0.1,
-    "max": 100,
-    "step": 0.1,
-    "default": 10,
+    "min": 0,
+    "max": 10,
+    "step": 0.5,
+    "default": 3,
     "affects": [
-      "timeConstant",
-      "steadyCurrent",
-      "energyDissipation"
+      "iL",
+      "iBulb",
+      "bright"
     ],
-    "textbookRef": "p83-fig3.19"
+    "description": "铜匠中控台滑块「电阻 R₁」",
+    "isAdvanced": false
   },
   {
-    "key": "voltage",
-    "label": "电源电压",
+    "key": "U",
+    "label": "电压",
     "unit": "V",
-    "min": 1,
-    "max": 220,
-    "step": 1,
-    "default": 12,
+    "min": 3,
+    "max": 12,
+    "step": 0.5,
+    "default": 6,
     "affects": [
-      "steadyCurrent",
-      "energyStored"
+      "bright"
     ],
-    "textbookRef": "p84-fig3.20"
+    "description": "铜匠中控台滑块「电压」",
+    "isAdvanced": false
+  },
+  {
+    "key": "R",
+    "label": "电阻 R",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "bright",
+      "iL",
+      "iBulb"
+    ],
+    "description": "铜匠中控台开关「电阻 R」",
+    "isAdvanced": false
+  },
+  {
+    "key": "coil",
+    "label": "线圈",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "bright",
+      "iL",
+      "iBulb"
+    ],
+    "description": "铜匠中控台开关「线圈」",
+    "isAdvanced": false
+  },
+  {
+    "key": "damp",
+    "label": "铝管",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "iL",
+      "iBulb",
+      "bright"
+    ],
+    "description": "铜匠中控台开关「铝管」",
+    "isAdvanced": false
+  },
+  {
+    "key": "closed",
+    "label": "开关",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "bright",
+      "iL",
+      "iBulb"
+    ],
+    "description": "铜匠中控台开关「开关」",
+    "isAdvanced": false
+  },
+  {
+    "key": "fig3",
+    "label": "接法",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "bright"
+    ],
+    "description": "铜匠中控台开关「接法」",
+    "isAdvanced": false
+  },
+  {
+    "key": "probe",
+    "label": "传感器",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "bright"
+    ],
+    "description": "铜匠中控台开关「传感器」",
+    "isAdvanced": false
+  },
+  {
+    "key": "slow",
+    "label": "慢放",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "iL",
+      "bright",
+      "iBulb"
+    ],
+    "description": "铜匠中控台开关「慢放」",
+    "isAdvanced": false
+  },
+  {
+    "key": "real",
+    "label": "器材",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "bright"
+    ],
+    "description": "铜匠中控台开关「器材」",
+    "isAdvanced": false
   }
 ]

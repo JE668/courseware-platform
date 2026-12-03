@@ -1,0 +1,48 @@
+[
+  {
+    "key": "a",
+    "label": "加速度 a",
+    "unit": "m/s²",
+    "description": "主观测量：加速度 a；默认工况锚点 0.81",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 0.81,
+    "anchorSource": "key"
+  },
+  {
+    "key": "F",
+    "label": "拉力 F",
+    "unit": "N",
+    "description": "测量口径：表 3；默认工况锚点 0.29",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 0.29,
+    "anchorSource": "key"
+  },
+  {
+    "key": "m",
+    "label": "质量 m",
+    "unit": "kg",
+    "description": "测量口径：天平；默认工况锚点 0.36",
+    "precision": 3,
+    "isDerived": true,
+    "anchor": 0.36,
+    "anchorSource": "key"
+  },
+  {
+    "key": "dx",
+    "label": "间距差",
+    "unit": "无量纲",
+    "description": "测量口径：a·T²",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "state",
+    "label": "状态",
+    "unit": "无量纲",
+    "description": "测量口径：文字",
+    "precision": 3,
+    "isDerived": true
+  }
+]

@@ -1,59 +1,64 @@
 [
   {
-    "key": "mass",
-    "label": "物体质量",
-    "unit": "kg",
-    "min": 0.1,
-    "max": 10,
-    "step": 0.1,
-    "default": 1,
+    "key": "na",
+    "label": "膜外 Na⁺ 浓度",
+    "unit": "%",
+    "min": 50,
+    "max": 150,
+    "step": 5,
+    "default": 100,
     "affects": [
-      "momentum",
-      "impulse",
-      "velocityChange"
+      "u",
+      "state",
+      "peak",
+      "da"
     ],
-    "textbookRef": "p22-fig1.4"
+    "description": "铜匠中控台滑块「膜外 Na⁺ 浓度」",
+    "isAdvanced": false
   },
   {
-    "key": "force",
-    "label": "作用力大小",
-    "unit": "N",
-    "min": 1,
-    "max": 1000,
-    "step": 1,
-    "default": 50,
-    "affects": [
-      "impulse",
-      "acceleration"
-    ],
-    "textbookRef": "p23-fig1.5"
-  },
-  {
-    "key": "duration",
-    "label": "作用时间",
-    "unit": "s",
-    "min": 0.01,
-    "max": 10,
-    "step": 0.01,
-    "default": 0.1,
-    "affects": [
-      "impulse",
-      "velocityChange"
-    ],
-    "textbookRef": "p24-fig1.6"
-  },
-  {
-    "key": "initialVelocity",
-    "label": "初速度",
-    "unit": "m/s",
-    "min": -20,
-    "max": 20,
+    "key": "stim",
+    "label": "电刺激",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
     "step": 1,
     "default": 0,
     "affects": [
-      "finalVelocity",
-      "momentumChange"
+      "u",
+      "state",
+      "peak",
+      "da"
     ],
-    "textbookRef": "p24-fig1.6"
+    "description": "铜匠中控台开关「电刺激」",
+    "isAdvanced": false
+  },
+  {
+    "key": "block",
+    "label": "Na⁺ 通道",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "state"
+    ],
+    "description": "铜匠中控台开关「Na⁺ 通道」",
+    "isAdvanced": false
+  },
+  {
+    "key": "coc",
+    "label": "可卡因",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "da"
+    ],
+    "description": "铜匠中控台开关「可卡因」",
+    "isAdvanced": false
   }
 ]

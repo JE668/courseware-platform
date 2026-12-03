@@ -1,62 +1,65 @@
 [
   {
-    "key": "discharge",
-    "label": "流量",
-    "unit": "m³/s",
-    "min": 10,
-    "max": 50000,
-    "step": 100,
-    "default": 500,
+    "key": "stage",
+    "label": "演化阶段",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 1,
     "affects": [
-      "velocity",
-      "depth",
-      "erosion"
+      "v",
+      "dmax",
+      "ratio"
     ],
-    "textbookRef": "p28-fig1.12"
+    "description": "铜匠中控台滑块「演化阶段」",
+    "isAdvanced": false
   },
   {
-    "key": "gradient",
-    "label": "河床比降",
-    "unit": "‰",
-    "min": 0.01,
-    "max": 10,
-    "step": 0.1,
-    "default": 0.5,
-    "affects": [
-      "velocity",
-      "sedimentTransport",
-      "channelPattern"
-    ],
-    "textbookRef": "p29-fig1.13"
-  },
-  {
-    "key": "sedimentLoad",
-    "label": "含沙量",
-    "unit": "kg/m³",
-    "min": 0.1,
-    "max": 50,
-    "step": 0.1,
-    "default": 2,
-    "affects": [
-      "deposition",
-      "channelShape",
-      "waterQuality"
-    ],
-    "textbookRef": "p30-fig1.14"
-  },
-  {
-    "key": "channelPattern",
-    "label": "河道形态",
-    "unit": "",
+    "key": "reach",
+    "label": "观察河段",
+    "unit": "无量纲",
     "min": 0,
     "max": 3,
     "step": 1,
+    "default": 2,
+    "affects": [
+      "v",
+      "dmax",
+      "ratio"
+    ],
+    "description": "铜匠中控台滑块「观察河段」",
+    "isAdvanced": false
+  },
+  {
+    "key": "Q",
+    "label": "上游来水量（示意）",
+    "unit": "m³/s",
+    "min": 100,
+    "max": 400,
+    "step": 20,
+    "default": 200,
+    "affects": [
+      "v",
+      "dmax",
+      "ratio"
+    ],
+    "description": "铜匠中控台滑块「上游来水量（示意）」",
+    "isAdvanced": false
+  },
+  {
+    "key": "flood",
+    "label": "汛期",
+    "unit": "开关(0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
     "default": 0,
     "affects": [
-      "stability",
-      "floodRisk",
-      "ecology"
+      "v",
+      "dmax"
     ],
-    "textbookRef": "p31-fig1.15"
+    "description": "铜匠中控台开关「汛期」",
+    "isAdvanced": false
   }
 ]

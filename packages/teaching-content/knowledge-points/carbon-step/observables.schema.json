@@ -1,0 +1,42 @@
+[
+  {
+    "key": "dT",
+    "label": "平衡升温",
+    "unit": "无量纲",
+    "description": "主观测量：平衡升温",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "C",
+    "label": "CO₂",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "dF",
+    "label": "强迫",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "cumE",
+    "label": "累积",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "margin2",
+    "label": "距 2 ℃",
+    "unit": "无量纲",
+    "description": "课件读数",
+    "precision": 3,
+    "isDerived": true
+  }
+]
