@@ -1,4 +1,4 @@
-# Teacher API - Security Hardened Multi-stage Build
+# Teacher API - Security Hardened Multi-stage Build (with pnpm deploy)
 FROM node:20-alpine3.21 AS base
 
 # Install dependencies only when needed
@@ -7,7 +7,7 @@ RUN apk add --no-cache --upgrade libc6-compat openssl
 WORKDIR /app
 
 # Copy package files
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./ 
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY packages/core/package.json ./packages/core/
 COPY packages/sim-kernels/package.json ./packages/sim-kernels/
 COPY packages/three-world/package.json ./packages/three-world/
@@ -35,6 +35,19 @@ RUN cd packages/three-world && pnpm build
 # Build teacher-api
 RUN cd packages/teacher-api && pnpm build
 
+# Deploy stage - create production deployment with only runtime deps
+FROM base AS deployer
+WORKDIR /app
+RUN corepack enable pnpm
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/pnpm-lock.yaml ./pnpm-lock.yaml
+COPY --from=builder /app/pnpm-workspace.yaml ./pnpm-workspace.yaml
+COPY --from=builder /app/packages ./packages
+
+# Deploy only teacher-api with production dependencies
+RUN pnpm deploy --prod=/app/deploy --filter=@courseware/teacher-api --legacy
+
 # Production image - minimal with security updates
 FROM node:20-alpine3.21 AS runner
 WORKDIR /app
@@ -46,24 +59,8 @@ RUN apk add --no-cache --upgrade dumb-init && which dumb-init
 # Create non-root user
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs
 
-# Copy built application
-COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/dist ./dist
-COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/package.json ./package.json
-COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/prisma ./prisma
-
-# Copy built core packages (REQUIRED for @courseware/core imports)
-COPY --from=builder --chown=nestjs:nodejs /app/packages/core/dist ./packages/core/dist
-COPY --from=builder --chown=nestjs:nodejs /app/packages/core/package.json ./packages/core/package.json
-COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/dist ./packages/sim-kernels/dist
-COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/package.json ./packages/sim-kernels/package.json
-COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/dist ./packages/three-world/dist
-COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/package.json ./packages/three-world/package.json
-
-# Install production dependencies only (no dev deps in final image)
-COPY --from=builder --chown=nestjs:nodejs /app/pnpm-lock.yaml ./pnpm-lock.yaml
-COPY --from=builder --chown=nestjs:nodejs /app/package.json ./package.json
-COPY --from=builder --chown=nestjs:nodejs /app/packages ./packages
-RUN corepack enable pnpm && pnpm install --prod --frozen-lockfile --prefer-offline && pnpm store prune
+# Copy deployed production artifacts (includes all resolved deps)
+COPY --from=deployer --chown=nestjs:nodejs /app/deploy ./
 
 USER nestjs
 
