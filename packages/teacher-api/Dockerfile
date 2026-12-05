@@ -90,7 +90,9 @@ USER nestjs
 
 EXPOSE 3001
 
-HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
+# Healthcheck: generous start_period because first boot auto-initializes the DB
+# (schema push + knowledge-point import + optional admin creation) before listening.
+HEALTHCHECK --interval=10s --timeout=10s --start-period=180s --retries=12 \
   CMD wget -q --spider http://localhost:3001/api/health || exit 1
 
 # Use dumb-init for proper signal handling; entrypoint auto-inits empty DB then starts API

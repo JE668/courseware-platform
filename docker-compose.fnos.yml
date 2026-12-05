@@ -64,10 +64,11 @@ services:
           memory: 128M
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:3001/api/health"]
-      interval: 30s
+      interval: 10s
       timeout: 10s
-      retries: 3
-      start_period: 20s
+      retries: 12
+      # 首次启动会自动建表+导入知识点+按需建号，耗时较长，给足宽限期再判 unhealthy
+      start_period: 180s
 
   console-ui:
     image: ghcr.io/je668/courseware-platform-console-ui:latest
