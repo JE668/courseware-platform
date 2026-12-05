@@ -163,7 +163,7 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
     set({ loading: true });
     try {
       const res = await axios.get(`${API_BASE}/courseware`);
-      set({ coursewares: res.data });
+      set({ coursewares: res.data?.items ?? [] });
     } finally {
       set({ loading: false });
     }
