@@ -377,6 +377,64 @@ function resolveRef(loc: CoursewareLocator, d: TongjiangData) {
   return ref;
 }
 
+/** =====================================================================
+ * 手工覆盖表（防止重跑 fill-from-tongjiang 把已核实的开关默认值/锚点回退）
+ * ---------------------------------------------------------------------
+ * 背景：部分化学课件的开关 default 与铜匠 HTML `KEY : !0/!1` 初始态不一致，
+ * 或 observables.schema.json 的锚点与教材算例冲突。此表按 slug 强制写入正确值。
+ * ===================================================================== */
+
+/** 按 slug 的开关默认值覆盖表：key → default (0|1) */
+const SWITCH_DEFAULT_OVERRIDES: Record<string, Record<string, number>> = {
+  'blast-furnace-step': { stove: 1, flux: 1 },
+  'bromine-step': { absorb: 1, still: 1 },
+  'cement-step': { fine: 1, cool: 1 },
+  'chlor-alkali-step': { purify: 1, mem: 1 },
+  'coal-gas-step': { desulf: 1 },
+  'haber-step': { cat: 1, purify: 1, rec: 1 },
+};
+
+/** 按 slug + obsKey 的锚点覆盖表：锚点值 + 出处说明 */
+const OBSERVABLE_ANCHOR_OVERRIDES: Record<string, Record<string, { anchor: number; source: string }>> = {
+  'insolation-step': {
+    noonAlt: { anchor: 73.4, source: 's3 教材算例：40°N 夏至 73°26′ ≈ 73.4°（原 66.6 来自 s5 赤道最低，与默认工况冲突）' },
+  },
+};
+
+/** 应用开关默认值覆盖（写入 params.schema.json 前） */
+function applySwitchOverrides(slug: string, params: BuiltParam[]): BuiltParam[] {
+  const tbl = SWITCH_DEFAULT_OVERRIDES[slug];
+  if (!tbl) return params;
+  let hit = 0;
+  for (const p of params) {
+    if (Object.prototype.hasOwnProperty.call(tbl, p.key)) {
+      p.default = tbl[p.key];
+      p.description = (p.description || '') + ` [手工覆盖：参考工况 ${tbl[p.key]}]`;
+      hit++;
+    }
+  }
+  if (hit > 0) console.log(`  [开关覆盖] ${slug}: ${hit} 个开关默认值已按参考工况修正`);
+  return params;
+}
+
+/** 应用观测量锚点覆盖（写入 observables.schema.json 前） */
+function applyAnchorOverrides(slug: string, obs: BuiltObservable[]): BuiltObservable[] {
+  const tbl = OBSERVABLE_ANCHOR_OVERRIDES[slug];
+  if (!tbl) return obs;
+  let hit = 0;
+  for (const o of obs) {
+    if (Object.prototype.hasOwnProperty.call(tbl, o.key)) {
+      const { anchor, source } = tbl[o.key];
+      (o as any).anchor = anchor;
+      (o as any).anchorSource = source;
+      o.description = (o.description || '') + ` [锚点覆盖：${anchor} — ${source}]`;
+      hit++;
+    }
+  }
+  if (hit > 0) console.log(`  [锚点覆盖] ${slug}: ${hit} 个观测量锚点已按教材算例修正`);
+  return obs;
+}
+
 function main() {
   if (!fs.existsSync(SRC_DIR)) {
     console.error('源目录不存在: ' + SRC_DIR);
@@ -394,8 +452,8 @@ function main() {
       continue;
     }
     const ref = resolveRef(loc, d);
-    const observables = buildObservables(d);
-    const params = buildParams(d, observables);
+    const observables = applyAnchorOverrides(slug, buildObservables(d));
+    const params = applySwitchOverrides(slug, buildParams(d, observables));
     const questions = buildQuestions(d, slug, ref);
     const teachingScript = buildTeachingScript(d, slug);
 

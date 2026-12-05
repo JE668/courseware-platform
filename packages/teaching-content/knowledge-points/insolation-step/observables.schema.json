@@ -3,11 +3,11 @@
     "key": "noonAlt",
     "label": "正午太阳高度",
     "unit": "m",
-    "description": "主观测量：正午太阳高度；默认工况锚点 66.6",
+    "description": "主观测量：正午太阳高度；默认工况锚点 73.4",
     "precision": 3,
     "isDerived": true,
-    "anchor": 66.6,
-    "anchorSource": "label"
+    "anchor": 73.4,
+    "anchorSource": "s3 教材算例"
   },
   {
     "key": "decl",

@@ -1,0 +1,395 @@
+{
+  "centripetal-step": {
+    "title": "探究向心力大小与半径、角速度、质量的关系",
+    "loc": "人教版物理必修第二册 第六章第二节「实验：探究向心力的特点」印刷页 p.27–29",
+    "formulas": [
+      "Fn = mω²r（教材 p.28）",
+      "格数比 = 质量比 × 半径比 × (角速度比)²（p.29 标尺读数口径）",
+      "Fn = mω²r = mv²/r（p.26 练习第 3 题）",
+      "格数比_实 = 格数比_标称 ÷ 0.94²（皮带打滑，p.29 实测偏差）"
+    ],
+    "constants": {
+      "PI": 3.14159265358979
+    },
+    "observables": [
+      {
+        "key": "qL",
+        "expr": "16*(ballL==1?1:0.5)*(rL==1?1:1.5)*(rpm==1?4:1)",
+        "formula": "F左 ∝ m左·ω左²·r左（标尺基准：8 格）"
+      },
+      {
+        "key": "qR",
+        "expr": "belt==1 ? 16*(ballR==1?1:0.5)*(rpm==1?4:1)*(gear==1?4:1)*(real==1?0.8836:1) : 0",
+        "formula": "F右 ∝ m右·ω右²·r右（皮带脱开时右球不转，0 格）"
+      },
+      {
+        "key": "kR",
+        "expr": "qR==0 ? 0 : qL/qR",
+        "formula": "格数比 = 左标尺格数 ÷ 右标尺格数（p.29）"
+      },
+      {
+        "key": "wL",
+        "expr": "2*PI*(rpm==1?120:60)/60*0.04",
+        "label": "左球线速度 v = ωr",
+        "unit": "m/s",
+        "desc": "左球边缘线速度（教材以 rad/s 描述角速度，此处给出 v = ωr，r = 4.0 cm）",
+        "formula": "v = ωr，ω = 2πn/60"
+      }
+    ],
+    "events": [
+      {
+        "key": "beltOff",
+        "expr": "belt==1 ? 0 : 1",
+        "threshold": 1,
+        "type": "critical",
+        "message": "皮带脱开：右球不转，右标尺 0 格，格数比无意义"
+      },
+      {
+        "key": "aligned",
+        "expr": "qL==qR ? 1 : 0",
+        "threshold": 1,
+        "type": "phase_change",
+        "message": "四项调齐（同质量、同半径、同角速度），两标尺等高，格数比 = 1.00"
+      }
+    ],
+    "warnings": [
+      "标尺格数按教材标定反推：等质量、同半径 4.0 cm、60 r/min 时两球各露 8 格；长槽 6.0 cm + 皮带 II 时左 12 格、右 32 格",
+      "皮带打滑（真实器材档）按 eqCal 原文除以 0.94²：格数比 0.25 → 0.29"
+    ]
+  },
+  "current-field-step": {
+    "title": "电流的磁场",
+    "loc": "人教版物理必修第三册 第十三章第 1 节「磁场 磁感线」印刷页 p.104–108",
+    "formulas": [
+      "B̂ = Î × r̂（毕奥–萨伐尔定律方向）",
+      "B ∝ I / r（直导线）",
+      "B₀ = μ₀ N I /(2R)（单匝圆环圆心）",
+      "B(z) = B₀/(1+(z/R)²)^{3/2}",
+      "B内 = μ₀ n I（n = N/L，螺线管内部）"
+    ],
+    "constants": {
+      "MU0": 0.0000012566370614,
+      "PI": 3.14159265358979,
+      "EARTH_B": 0.00005,
+      "N_TURN": 400,
+      "L_COIL": 0.12,
+      "R_COIL": 0.05
+    },
+    "observables": [
+      {
+        "key": "bU",
+        "expr": "Nt==0 ? I/r : 1/pow(1+pow((z/100)/R_COIL,2),1.5)",
+        "label": "磁感应强度 B（相对量）",
+        "desc": "直导线按 B ∝ I/r 归一；螺线管按轴线上 B/B(0) = (1+(z/R)²)^{-3/2}",
+        "formula": "B ∝ I/r；B(z) = B₀/(1+(z/R)²)^{3/2}"
+      },
+      {
+        "key": "rel",
+        "expr": "Nt==0 ? 2/r : 1/pow(1+pow((z/100)/R_COIL,2),1.5)",
+        "label": "相对参考点的倍数",
+        "desc": "同一电流下与参考位置（直导线 r = 2.0 cm；螺线管 z = 0）相比的倍数",
+        "formula": "B/B参考"
+      },
+      {
+        "key": "relEarth",
+        "expr": "(Nt==0 ? MU0*I/(2*PI*(r/100)) : (MU0*(N_TURN/L_COIL)*I)/pow(1+pow((z/100)/R_COIL,2),1.5))/EARTH_B",
+        "label": "相对地磁场的倍数",
+        "desc": "B 与地磁场（约 50 μT）之比",
+        "formula": "B直 = μ₀I/(2πr)；B螺线管 = μ₀nI"
+      },
+      {
+        "key": "dir",
+        "expr": "Nt==0 ? (I>=0 ? '右手螺旋：绕导线逆时针（俯视）' : '右手螺旋：绕导线顺时针（俯视）') : (I>=0 ? '管内沿轴正向（右手螺旋）' : '管内沿轴反向（右手螺旋）')",
+        "desc": "磁场方向（安培定则）"
+      }
+    ],
+    "warnings": [
+      "拓展参数按课件设定：螺线管 400 匝 / L = 12.0 cm / R = 5.0 cm，管口取 z = 6.0 cm",
+      "课件标定 B(管口)/B(中心) = 0.51 与理想有限长螺线管公式在 z = 6.0 cm、R = 5.0 cm 下的 0.26 有差异，差异来自课件对「管口」的定义"
+    ]
+  },
+  "emf-step": {
+    "title": "测电源电动势和内阻",
+    "loc": "人教版物理必修第三册 第十二章第三节「实验：测量电源的电动势和内阻」印刷页 p.89–92",
+    "formulas": [
+      "E = U + Ir（教材式 1，p.89）",
+      "I = E /(R + r)",
+      "U = E − Ir",
+      "r = (U₁ − U₂)/(I₂ − I₁)",
+      "E测 = E·k、r测 = r·k（k = R_V/(R_V + r)）"
+    ],
+    "constants": {
+      "E": 1.5,
+      "R_IN": 0.6,
+      "RA": 0.5,
+      "RV": 3000
+    },
+    "observables": [
+      {
+        "key": "I",
+        "expr": "closed==1 ? E/(R + R_IN + (real==1&&alt==1 ? RA : 0)) : 0",
+        "formula": "I = E /(R + r)"
+      },
+      {
+        "key": "U",
+        "expr": "closed==1 ? I*R : 0",
+        "formula": "U = E − Ir"
+      },
+      {
+        "key": "Rnow",
+        "expr": "R",
+        "label": "接入电阻 R",
+        "desc": "滑动变阻器接入电路的阻值",
+        "formula": "R 由滑片位置决定"
+      },
+      {
+        "key": "n",
+        "expr": "closed==1 ? 5 : 0",
+        "label": "已记录组数",
+        "desc": "本课需要记录 5 组 (R, I, U) 数据",
+        "formula": "5 组：R 20.0 → 2.0 Ω"
+      }
+    ],
+    "events": [
+      {
+        "key": "enough",
+        "expr": "n",
+        "threshold": 5,
+        "type": "threshold",
+        "message": "已记录 5 组数据，可作图求 E 与 r"
+      }
+    ],
+    "warnings": [
+      "真值取课件标定 E = 1.50 V、r = 0.60 Ω；真实电表档按安培表内阻 R_A = 0.5 Ω 计入",
+      "考核判据：n ≥ 5，|E测 − 1.50| ≤ 0.01 V，|r测 − 0.60| ≤ 0.02 Ω"
+    ]
+  },
+  "energy-step": {
+    "title": "实验：验证机械能守恒定律",
+    "loc": "人教版物理必修第二册 第八章第五节「实验：验证机械能守恒定律」印刷页 p.95–98",
+    "formulas": [
+      "ΔEp = mgh_B，ΔEk = ½mv_B²",
+      "T = 0.02 s（50 Hz）",
+      "v_B = (h_C − h_A)/(2T)",
+      "½v² = k·h，k = Σ(h·½v²)/Σh²",
+      "k = g − f/m（真实器材含阻力）"
+    ],
+    "constants": {
+      "G": 9.8
+    },
+    "tables": {
+      "MASS": [
+        0.5,
+        0.2
+      ]
+    },
+    "observables": [
+      {
+        "key": "h",
+        "expr": "spot==1 ? 0.196 : 0.246",
+        "formula": "h_B = 0.196 m（课件标定）"
+      },
+      {
+        "key": "v",
+        "expr": "sqrt(2*G*h)",
+        "formula": "v_B = √(2gh_B)"
+      },
+      {
+        "key": "dEp",
+        "expr": "MASS[mass]*G*h",
+        "formula": "ΔEp = mgh_B"
+      },
+      {
+        "key": "dEk",
+        "expr": "0.5*MASS[mass]*v*v",
+        "formula": "ΔEk = ½mv_B²"
+      },
+      {
+        "key": "slope",
+        "expr": "G*(mode==1 ? 0.98 : 1)",
+        "label": "k 斜率",
+        "desc": "½v²–h 图像斜率，理想器材 k = g",
+        "formula": "k = Σ(h·½v²)/Σh²"
+      }
+    ],
+    "events": [
+      {
+        "key": "pass",
+        "expr": "abs(slope/G - 1)",
+        "threshold": 0.02,
+        "type": "threshold",
+        "gte": false,
+        "message": "|k/g − 1| ≤ 2 %，机械能守恒得到验证"
+      }
+    ],
+    "warnings": [
+      "重物质量按课件标定取 0.2 kg（默认档），另一档 0.5 kg",
+      "计时器需接通电源（power 档）；真实器材档按 k = g − f/m 取 f/m = 0.02 g"
+    ]
+  },
+  "photoelectric-step": {
+    "title": "光电效应",
+    "loc": "人教版物理选择性必修第三册 第四章第 2 节「光电效应」p.71–77",
+    "formulas": [
+      "E_k = hν − W₀",
+      "U_c = (h/e)ν − W₀/e",
+      "½mₑv_c² = eU_c",
+      "ν_c = W₀ / h",
+      "I_s ∝ P（ν 不变时饱和光电流与光强成正比）"
+    ],
+    "constants": {
+      "EV_NM": 1240,
+      "W_NA": 2.28,
+      "W_RB": 2.125,
+      "KTE": 0.05
+    },
+    "observables": [
+      {
+        "key": "U",
+        "expr": "pol==1 ? -Umag : Umag",
+        "formula": "U 为阳极相对阴极的电势差（反向时取负）"
+      },
+      {
+        "key": "Isat",
+        "expr": "(P==1 ? 2.935 : 1.468)*(real==1 ? 1.02 : 1)",
+        "unit": "μA",
+        "desc": "饱和光电流（课件标定 2.935 μA）",
+        "formula": "I_s ∝ P"
+      },
+      {
+        "key": "Uc",
+        "expr": "EV_NM/(lambda==1 ? 404.7 : 365) - (metal==1 ? W_RB : W_NA)",
+        "formula": "U_c = hν/e − W₀/e"
+      },
+      {
+        "key": "I",
+        "expr": "light==0 ? 0 : (Uc<=0 ? 0 : max(0, Isat*(U>=0 ? 0.1+0.9*(1-exp(-U/KTE)) : 0.1-0.9*(1-exp(U/KTE)))))",
+        "unit": "mA",
+        "desc": "光电流 I（课件标定 0.294 mA；ν < ν_c 时为 0）",
+        "formula": "I = I_s·f(U)，U ≤ −U_c 时截止"
+      }
+    ],
+    "events": [
+      {
+        "key": "cutoff",
+        "expr": "U<0 && U<=-Uc ? 1 : 0",
+        "threshold": 1,
+        "type": "critical",
+        "message": "反向电压达到遏止电压，光电流截止"
+      }
+    ],
+    "warnings": [
+      "逸出功取课件标定：钠 W₀ = 2.28 eV（365.0 nm 时 U_c = 1.12 V）、铷 W₀ = 2.125 eV",
+      "真实器材档按课件标定把饱和光电流放大 1.02 倍（2.935 → 2.994 μA）"
+    ]
+  },
+  "projectile-step": {
+    "title": "实验：探究平抛运动的特点",
+    "loc": "人教版物理必修第二册 第五章第三节「实验：探究平抛运动的特点」印刷页 p.10–13",
+    "formulas": [
+      "x = v₀t　y = ½gt²",
+      "t = √(2y/g)",
+      "Δx = v₀T（恒定）",
+      "y = (g/2v₀²)x²",
+      "v₀ = x√(g/2y)"
+    ],
+    "constants": {
+      "G": 9.8,
+      "S3": 0.052336,
+      "COS3": 0.99863
+    },
+    "observables": [
+      {
+        "key": "v0",
+        "expr": "(h==1 ? 1.0 : 1.5)*(real==1 ? 1.0161 : 1)",
+        "formula": "v₀ 由刻线位置决定（刻线① 1.00 m/s、刻线② 1.50 m/s）"
+      },
+      {
+        "key": "x",
+        "expr": "v0*(level==1 ? 1 : COS3)*sqrt(2*(board==1 ? 180 : 80)/1000/(level==1 ? G : G*S3))*1000",
+        "unit": "mm",
+        "desc": "平抛落点的水平位移",
+        "formula": "x = v₀√(2y/g)"
+      },
+      {
+        "key": "dxv",
+        "expr": "x/2",
+        "unit": "mm",
+        "desc": "相邻两组落点的水平间距（四档 x 比 1:2:3:4）",
+        "formula": "Δx = v₀T"
+      },
+      {
+        "key": "k",
+        "expr": "G/(2*v0*v0)*(real==1 ? 1.0304 : 1)",
+        "unit": "m⁻¹",
+        "desc": "轨迹方程 y = kx² 中的系数 k",
+        "formula": "k = g/(2v₀²)"
+      }
+    ],
+    "events": [
+      {
+        "key": "uniform",
+        "expr": "dxv>0 ? 1 : 0",
+        "threshold": 1,
+        "type": "phase_change",
+        "message": "相邻位移相等：平抛运动在水平方向做匀速直线运动"
+      }
+    ],
+    "warnings": [
+      "落台高度按课件标定：挡板默认档 180 mm（另一档 80 mm），四档标定 x = 95.83 / 191.66 / 287.49 / 383.33 mm",
+      "末端上翘 3° 时按 a回 = g·sin3° = 0.5129 m/s² 处理（课件标定）"
+    ]
+  },
+  "self-induction-step": {
+    "title": "自感与涡流",
+    "loc": "人教版物理选择性必修第二册 第二章第 3–4 节「自感、涡流、电磁阻尼和电磁驱动」",
+    "formulas": [
+      "E = L·ΔI/Δt",
+      "i_L(t) = I∞(1 − e^(−t/τ))",
+      "i_灯(0⁺) = −I_L0 = −U/R_L",
+      "i_灯(t) = −I_L0·e^(−t/τ)",
+      "ρ = R_灯 / R_L（1 < ρ ≤ 2）"
+    ],
+    "constants": {
+      "L_A": 0.5,
+      "L_B": 2,
+      "RL_A": 2,
+      "RL_B": 6,
+      "R_LAMP": 12,
+      "K_DAMP": 3
+    },
+    "observables": [
+      {
+        "key": "iL",
+        "expr": "closed==1 ? (U/(R1 + (R==1 ? 6 : 0) + (coil==1 ? RL_B : RL_A) + R_LAMP))*(1-exp(-time/((coil==1 ? L_B : L_A)/(R1 + (R==1 ? 6 : 0) + (coil==1 ? RL_B : RL_A) + R_LAMP)))) : 0",
+        "formula": "i_L(t) = I∞(1 − e^(−t/τ))"
+      },
+      {
+        "key": "iBulb",
+        "expr": "closed==1 ? -(U/(coil==1 ? RL_B : RL_A))*exp(-time/((coil==1 ? L_B : L_A)/(R1 + (R==1 ? 6 : 0) + (coil==1 ? RL_B : RL_A) + R_LAMP))/(damp==1 ? K_DAMP : 1)) : 0",
+        "desc": "灯泡电流（开关闭合瞬间方向相反，故为负值）",
+        "formula": "i_灯(t) = −I_L0·e^(−t/τ)"
+      },
+      {
+        "key": "bright",
+        "expr": "pow(iBulb/(U/(coil==1 ? RL_B : RL_A)),2)*(real==1 ? 0.94 : 1)",
+        "label": "亮度比",
+        "desc": "灯泡亮度与正常亮度的比值",
+        "formula": "亮度 ∝ i²"
+      }
+    ],
+    "events": [
+      {
+        "key": "steady",
+        "expr": "iL",
+        "threshold": 0.25,
+        "type": "threshold",
+        "message": "线圈电流接近稳定值 I∞，自感电动势衰减到 0"
+      }
+    ],
+    "warnings": [
+      "线圈按课件标定：A（B = 0.5 H / 2.0 Ω）、B（2.0 H / 6.0 Ω，默认档），灯泡 12.0 Ω",
+      "铝管（涡流）档按课件设定把衰减时间常数压缩为 1/3；真实器材档亮度比按 0.94 折算"
+    ]
+  }
+}

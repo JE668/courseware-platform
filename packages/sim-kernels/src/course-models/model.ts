@@ -65,11 +65,15 @@ export function buildCourseModel(
     const warnings: string[] = [...(spec.warnings || [])];
 
     for (const [key, def] of Object.entries(spec.observables)) {
-      if (!observableKeys.has(key)) continue;
+      // 所有声明的观测量都要按序求值并写入 vars——其中未在 schema 暴露的量
+      // （约定以 h_ 开头的隐藏中间量）是其它暴露量的依赖，必须参与计算，
+      // 否则依赖它们的暴露量会因变量缺失而静默算成 0。
       const raw = evaluate(def.expr, { vars });
       const value: number | string = typeof raw === 'boolean' ? (raw ? 1 : 0) : raw;
-      out[key] = value;
       vars[key] = value;
+      // 只有 schema 里声明（对学生暴露）的观测量才进入输出。
+      if (!observableKeys.has(key)) continue;
+      out[key] = value;
       if (def.formula) {
         warnings.push(`${def.label || key}：按 ${def.formula} 计算`);
       }
