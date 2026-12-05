@@ -23,10 +23,22 @@ if [ "$NEEDS_INIT" = "yes" ]; then
   pnpm exec prisma db push --schema=../db/prisma/schema.prisma --accept-data-loss --skip-generate
 
   echo "[teacher-api] [2/3] 创建初始管理员"
-  if [ -n "$ADMIN_EMAIL" ] && [ -n "$ADMIN_PASSWORD" ]; then
+  if [ -n "$ADMIN_EMAIL" ]; then
+    if [ -z "$ADMIN_PASSWORD" ]; then
+      # 未设密码：自动生成强密码并打印到日志
+      ADMIN_PASSWORD=$(openssl rand -base64 18 2>/dev/null | tr -dc 'A-Za-z0-9' | cut -c1-16 || echo "")
+      if [ -z "$ADMIN_PASSWORD" ]; then
+        ADMIN_PASSWORD=$(head -c 24 /dev/urandom | od -An -tx1 | tr -dc 'a-zA-Z0-9' | cut -c1-16)
+      fi
+      echo "=============================================================="
+      echo "  自动生成管理员密码: $ADMIN_PASSWORD"
+      echo "  账号邮箱: $ADMIN_EMAIL"
+      echo "  (请从本行上方复制密码，妥善保存)"
+      echo "=============================================================="
+    fi
     pnpm exec tsx ../../../scripts/init-admin.ts "$ADMIN_EMAIL" "$ADMIN_PASSWORD" "${ADMIN_NAME:-管理员}"
   else
-    echo "[teacher-api]   未设置 ADMIN_EMAIL/ADMIN_PASSWORD，跳过建号 —— 请打开网页在「初始化平台」页创建账号。"
+    echo "[teacher-api]   未设置 ADMIN_EMAIL，跳过建号 —— 请打开网页在「初始化平台」页创建账号。"
   fi
 
   echo "[teacher-api] [3/3] 导入知识点"
