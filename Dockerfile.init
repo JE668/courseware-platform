@@ -1,0 +1,39 @@
+# Init image — one-shot database bootstrap (schema + admin + knowledge points)
+# Build context: repo root.  Usage on the NAS:
+#   docker run --rm --network courseware-net \
+#     -e DATABASE_URL=postgresql://postgres:***@db:5432/courseware \
+#     -e ADMIN_EMAIL=... -e ADMIN_PASSWORD=... -e ADMIN_NAME=... \
+#     ghcr.io/je668/courseware-platform-init:latest
+# Safe to re-run: db push is additive, init-admin is idempotent, import upserts.
+FROM node:20-alpine3.21
+
+RUN apk add --no-cache --upgrade libc6-compat openssl
+WORKDIR /app
+RUN corepack enable pnpm
+
+# 1) manifests only -> reproducible locked install (full, incl. dev deps: prisma CLI + tsx)
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY packages/core/package.json ./packages/core/
+COPY packages/sim-kernels/package.json ./packages/sim-kernels/
+COPY packages/three-world/package.json ./packages/three-world/
+COPY packages/teacher-api/package.json ./packages/teacher-api/
+COPY packages/db/package.json ./packages/db/
+COPY packages/teaching-content/package.json ./packages/teaching-content/
+COPY packages/student-viewer/package.json ./packages/student-viewer/
+COPY packages/console-ui/package.json ./packages/console-ui/
+RUN pnpm install --frozen-lockfile --prefer-offline --prod=false
+
+# 2) sources the init scripts depend on (schema, teaching-content, the scripts themselves)
+COPY packages/db/prisma ./packages/db/prisma/
+COPY packages/teaching-content ./packages/teaching-content
+COPY scripts ./scripts
+
+# 3) generate Prisma client against the schema
+RUN pnpm --filter @courseware/db db:generate
+
+COPY docker/init-entrypoint.sh /usr/local/bin/init-entrypoint.sh
+RUN chmod +x /usr/local/bin/init-entrypoint.sh
+
+# default DATABASE_URL points at the compose "db" service on the internal network
+ENV DATABASE_URL=postgresql://postgres:postgres@db:5432/courseware
+ENTRYPOINT ["/usr/local/bin/init-entrypoint.sh"]
