@@ -10,6 +10,7 @@ interface ConsoleState {
   token: string | null;
   user: { id: string; name: string; role: string; subject?: string } | null;
   isAuthenticated: boolean;
+  setupNeeded: boolean;
   coursewares: SimUnit[];
   currentCourseware: SimUnit | null;
   currentRoom: { id: string; coursewareId: string } | null;
@@ -32,6 +33,8 @@ interface ConsoleState {
   setAuth: (token: string, user: any) => void;
   logout: () => void;
   login: (email: string, password: string) => Promise<void>;
+  checkSetupStatus: () => Promise<void>;
+  setupFirstAdmin: (data: { email: string; password: string; name: string; subject?: string; grade?: number }) => Promise<void>;
   fetchCoursewares: () => Promise<void>;
   setCurrentCourseware: (cw: SimUnit) => void;
   setCourseware: (cw: SimUnit) => void;
@@ -81,6 +84,7 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
   token: null,
   user: null,
   isAuthenticated: false,
+  setupNeeded: false,
   coursewares: [],
   currentCourseware: null,
   currentRoom: null,
@@ -132,6 +136,24 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
     set({ loading: true });
     try {
       const res = await axios.post(`${API_BASE}/auth/login`, { email, password });
+      get().setAuth(res.data.accessToken, res.data.user);
+    } finally {
+      set({ loading: false });
+    }
+  },
+  checkSetupStatus: async () => {
+    try {
+      const res = await axios.get(`${API_BASE}/auth/setup-status`);
+      set({ setupNeeded: !!res.data?.needed });
+    } catch {
+      set({ setupNeeded: false });
+    }
+  },
+  setupFirstAdmin: async (data) => {
+    set({ loading: true });
+    try {
+      const res = await axios.post(`${API_BASE}/auth/setup-first`, data);
+      set({ setupNeeded: false });
       get().setAuth(res.data.accessToken, res.data.user);
     } finally {
       set({ loading: false });

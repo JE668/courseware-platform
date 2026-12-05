@@ -56,10 +56,10 @@ COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/package.json
 COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/package.json ./packages/three-world/package.json
 COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/package.json ./packages/teacher-api/package.json
 
-# --- production dependencies ---
+# --- all dependencies (need prisma CLI + tsx for first-run auto-init) ---
 # pnpm workspace layout: each package keeps its own node_modules, so the app must run
 # from /app/packages/teacher-api (node resolves packages/teacher-api/node_modules first).
-RUN corepack enable pnpm && pnpm install --prod --frozen-lockfile --prefer-offline --ignore-scripts && pnpm store prune
+RUN corepack enable pnpm && pnpm install --frozen-lockfile --prefer-offline --ignore-scripts && pnpm store prune
 
 # --- Prisma client generated in the deps stage (alpine engine) ---
 COPY --from=deps /app/node_modules/.pnpm/@prisma+client@*/node_modules/.prisma /tmp/prisma-client
@@ -77,6 +77,12 @@ COPY --from=builder --chown=nestjs:nodejs /app/packages/sim-kernels/dist ./packa
 COPY --from=builder --chown=nestjs:nodejs /app/packages/three-world/dist ./packages/three-world/dist
 COPY --from=builder --chown=nestjs:nodejs /app/packages/db/prisma ./packages/db/prisma
 
+# --- first-run auto-init assets: admin/knowledge-point scripts + content data ---
+COPY --from=builder --chown=nestjs:nodejs /app/scripts ./scripts
+COPY --from=builder --chown=nestjs:nodejs /app/packages/teaching-content ./packages/teaching-content
+COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/docker/entrypoint.sh ./docker/entrypoint.sh
+RUN chmod +x ./docker/entrypoint.sh
+
 # Run from the workspace package directory so node resolves packages/teacher-api/node_modules
 WORKDIR /app/packages/teacher-api
 ENV PORT=3001
@@ -87,6 +93,6 @@ EXPOSE 3001
 HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
   CMD wget -q --spider http://localhost:3001/api/health || exit 1
 
-# Use dumb-init for proper signal handling
-ENTRYPOINT ["dumb-init", "--"]
+# Use dumb-init for proper signal handling; entrypoint auto-inits empty DB then starts API
+ENTRYPOINT ["dumb-init", "--", "./docker/entrypoint.sh"]
 CMD ["node", "dist/main.js"]

@@ -76,6 +76,34 @@ export class AuthService {
     return this.prisma.student.findUnique({ where: { id: userId } });
   }
 
+  /** 首次运行：是否还没有任何教师/管理员账号（决定是否显示初始化设置页）。 */
+  async isSetupNeeded(): Promise<boolean> {
+    const count = await this.prisma.teacher.count();
+    return count === 0;
+  }
+
+  /**
+   * 首次运行：创建初始管理员。仅在数据库中没有任何教师时允许，
+   * 一旦第一个管理员存在，此入口即永久关闭（公网环境安全）。
+   */
+  async setupFirstAdmin(data: { email: string; password: string; name: string; subject?: string; grade?: number }) {
+    const count = await this.prisma.teacher.count();
+    if (count > 0) throw new ConflictException('Setup already completed');
+
+    const passwordHash = await bcrypt.hash(data.password, 12);
+    const teacher = await this.prisma.teacher.create({
+      data: {
+        email: data.email,
+        passwordHash,
+        name: data.name,
+        subject: data.subject,
+        grade: data.grade,
+        role: 'admin',
+      },
+    });
+    return this.generateTokens(teacher.id, 'teacher', teacher.name, teacher.subject ?? undefined, teacher.grade ?? undefined);
+  }
+
   private generateTokens(userId: string, role: 'teacher' | 'student', name: string, subject?: string, grade?: number) {
     const payload = { sub: userId, role, name, subject, grade };
     const accessToken = this.jwtService.sign(payload);

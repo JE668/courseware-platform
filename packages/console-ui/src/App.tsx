@@ -1,13 +1,24 @@
+import React from 'react';
 import { ConsoleLayout } from './components/ConsoleLayout';
 import { CoursewareSelector } from './components/CoursewareSelector';
 import { LoginScreen } from './components/LoginScreen';
 import { RoomCreator } from './components/RoomCreator';
+import { SetupScreen } from './components/SetupScreen';
 import { useConsoleStore } from './store/consoleStore';
 
 function App() {
-  const { isAuthenticated, currentCourseware, currentRoom, setCurrentCourseware, setCurrentRoom } = useConsoleStore();
+  const { isAuthenticated, setupNeeded, checkSetupStatus, currentCourseware, currentRoom, setCurrentCourseware, setCurrentRoom } = useConsoleStore();
+
+  React.useEffect(() => {
+    if (!isAuthenticated) {
+      checkSetupStatus();
+    }
+  }, [isAuthenticated, checkSetupStatus]);
 
   if (!isAuthenticated) {
+    if (setupNeeded) {
+      return <SetupScreen />;
+    }
     return <LoginScreen onLogin={() => {}} />;
   }
 
