@@ -1,0 +1,18 @@
+[
+  {
+    "key": "relPronoun",
+    "label": "关系词",
+    "unit": "无量纲",
+    "description": "who/which/that/whose",
+    "precision": 0,
+    "isDerived": true
+  },
+  {
+    "key": "correctness",
+    "label": "从句正确度",
+    "unit": "无量纲",
+    "description": "关系词选择是否恰当",
+    "precision": 2,
+    "isDerived": true
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "凸多面体的欧拉公式是",
+    "options": [
+      {
+        "key": "A",
+        "content": "V+E+F=2"
+      },
+      {
+        "key": "B",
+        "content": "V-E+F=2"
+      },
+      {
+        "key": "C",
+        "content": "V+E-F=2"
+      },
+      {
+        "key": "D",
+        "content": "V-E-F=0"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "凸多面体满足 V - E + F = 2。",
+    "difficulty": 2,
+    "tags": [
+      "math",
+      "立体几何",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "立方体的 V、E、F 分别是",
+    "options": [
+      {
+        "key": "A",
+        "content": "8,12,6"
+      },
+      {
+        "key": "B",
+        "content": "6,12,8"
+      },
+      {
+        "key": "C",
+        "content": "8,6,12"
+      },
+      {
+        "key": "D",
+        "content": "12,8,6"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "立方体 8 个顶点、12 条棱、6 个面。",
+    "difficulty": 1,
+    "tags": [
+      "math",
+      "立体几何",
+      "1"
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "The flower ___ sweet.",
+    "options": [
+      {
+        "key": "A",
+        "content": "smells"
+      },
+      {
+        "key": "B",
+        "content": "smell"
+      },
+      {
+        "key": "C",
+        "content": "is smelling"
+      },
+      {
+        "key": "D",
+        "content": "smelled to"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "smell 作系动词，主语第三人称单数用 smells + 形容词。",
+    "difficulty": 2,
+    "tags": [
+      "english",
+      "动词",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "系动词后接的成分叫",
+    "options": [
+      {
+        "key": "A",
+        "content": "宾语"
+      },
+      {
+        "key": "B",
+        "content": "表语"
+      },
+      {
+        "key": "C",
+        "content": "定语"
+      },
+      {
+        "key": "D",
+        "content": "状语"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "系动词 + 表语，说明主语的状态或特征。",
+    "difficulty": 1,
+    "tags": [
+      "english",
+      "动词",
+      "1"
+    ]
+  }
+]

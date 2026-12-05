@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "y = sin(x) 的周期是",
+    "options": [
+      {
+        "key": "A",
+        "content": "π"
+      },
+      {
+        "key": "B",
+        "content": "2π"
+      },
+      {
+        "key": "C",
+        "content": "π/2"
+      },
+      {
+        "key": "D",
+        "content": "4π"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "sin 的周期是 2π。",
+    "difficulty": 1,
+    "tags": [
+      "math",
+      "三角函数",
+      "1"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "y = 2sin(3x) 的振幅与周期分别是",
+    "options": [
+      {
+        "key": "A",
+        "content": "2, 2π/3"
+      },
+      {
+        "key": "B",
+        "content": "3, 2π"
+      },
+      {
+        "key": "C",
+        "content": "2, 2π"
+      },
+      {
+        "key": "D",
+        "content": "1, 2π/3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "振幅 = |A| = 2，周期 = 2π/ω = 2π/3。",
+    "difficulty": 2,
+    "tags": [
+      "math",
+      "三角函数",
+      "2"
+    ]
+  }
+]

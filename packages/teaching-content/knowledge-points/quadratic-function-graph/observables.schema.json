@@ -1,0 +1,34 @@
+[
+  {
+    "key": "opening",
+    "label": "开口方向",
+    "unit": "无量纲",
+    "description": "a>0 向上，a<0 向下",
+    "precision": 0,
+    "isDerived": true
+  },
+  {
+    "key": "vertexX",
+    "label": "顶点横坐标",
+    "unit": "无量纲",
+    "description": "-b/2a",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "vertexY",
+    "label": "顶点纵坐标",
+    "unit": "无量纲",
+    "description": "顶点值",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "axisX",
+    "label": "对称轴",
+    "unit": "无量纲",
+    "description": "x = -b/2a",
+    "precision": 3,
+    "isDerived": true
+  }
+]

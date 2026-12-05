@@ -1,0 +1,78 @@
+{
+  "simUnitId": "linear-function",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "k 和 b 分别把直线怎么\"掰\"和\"抬\"？",
+  "chain": [
+    {
+      "k": "两点定线",
+      "t": "取 (0,b) 和 (1, k+b) 两点连成直线"
+    },
+    {
+      "k": "k 的意义",
+      "t": "k 是倾斜程度，k>0 上坡、k<0 下坡"
+    },
+    {
+      "k": "b 的意义",
+      "t": "b 是直线与 y 轴的交点高度"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "两点定线",
+      "description": "取 (0,b) 和 (1, k+b) 两点连成直线",
+      "content": "取 (0,b) 和 (1, k+b) 两点连成直线",
+      "narration": "取 (0,b) 和 (1, k+b) 两点连成直线",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "k 的意义",
+      "description": "k 是倾斜程度，k>0 上坡、k<0 下坡",
+      "content": "k 是倾斜程度，k>0 上坡、k<0 下坡",
+      "narration": "k 是倾斜程度，k>0 上坡、k<0 下坡",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "b 的意义",
+      "description": "b 是直线与 y 轴的交点高度",
+      "content": "b 是直线与 y 轴的交点高度",
+      "narration": "b 是直线与 y 轴的交点高度",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

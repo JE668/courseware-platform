@@ -1,0 +1,18 @@
+[
+  {
+    "key": "verbForm",
+    "label": "动词形式",
+    "unit": "无量纲",
+    "description": "对应类型的谓语形式",
+    "precision": 0,
+    "isDerived": true
+  },
+  {
+    "key": "correctness",
+    "label": "使用正确度",
+    "unit": "无量纲",
+    "description": "主从句时态搭配",
+    "precision": 2,
+    "isDerived": true
+  }
+]

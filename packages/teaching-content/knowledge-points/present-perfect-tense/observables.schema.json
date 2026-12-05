@@ -1,0 +1,18 @@
+[
+  {
+    "key": "auxVerb",
+    "label": "助动词形式",
+    "unit": "无量纲",
+    "description": "have/has",
+    "precision": 0,
+    "isDerived": true
+  },
+  {
+    "key": "correctness",
+    "label": "结构正确度",
+    "unit": "无量纲",
+    "description": "have/has + 过去分词",
+    "precision": 2,
+    "isDerived": true
+  }
+]

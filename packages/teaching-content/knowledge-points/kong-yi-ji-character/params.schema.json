@@ -1,0 +1,31 @@
+[
+  {
+    "key": "trait",
+    "label": "聚焦性格",
+    "unit": "开关(0-3)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "complexity",
+      "tragedy"
+    ],
+    "description": "迂腐/善良/虚荣/可怜",
+    "isAdvanced": false
+  },
+  {
+    "key": "perspective",
+    "label": "分析层面",
+    "unit": "开关(0-2)",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "tragedy"
+    ],
+    "description": "个人/社会/时代",
+    "isAdvanced": false
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "simUnitId": "attributive-clause",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "关系词 that / which / who 到底怎么选？",
+  "chain": [
+    {
+      "k": "先行词是人",
+      "t": "用 who / whom / that"
+    },
+    {
+      "k": "先行词是物",
+      "t": "用 which / that"
+    },
+    {
+      "k": "所有格",
+      "t": "用 whose"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "先行词是人",
+      "description": "用 who / whom / that",
+      "content": "用 who / whom / that",
+      "narration": "用 who / whom / that",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "先行词是物",
+      "description": "用 which / that",
+      "content": "用 which / that",
+      "narration": "用 which / that",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "所有格",
+      "description": "用 whose",
+      "content": "用 whose",
+      "narration": "用 whose",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

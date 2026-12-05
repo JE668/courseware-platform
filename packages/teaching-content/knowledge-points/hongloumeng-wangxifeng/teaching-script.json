@@ -1,0 +1,78 @@
+{
+  "simUnitId": "hongloumeng-wangxifeng",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "未见其人先闻其声——这段出场描写为什么是经典？",
+  "chain": [
+    {
+      "k": "先声夺人",
+      "t": "未见其人先闻其声，写出泼辣张扬"
+    },
+    {
+      "k": "外貌白描",
+      "t": "浑身珠光宝气，一双丹凤三角眼"
+    },
+    {
+      "k": "语言见性格",
+      "t": "一席话既讨贾母欢心又拉拢黛玉"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "先声夺人",
+      "description": "未见其人先闻其声，写出泼辣张扬",
+      "content": "未见其人先闻其声，写出泼辣张扬",
+      "narration": "未见其人先闻其声，写出泼辣张扬",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "外貌白描",
+      "description": "浑身珠光宝气，一双丹凤三角眼",
+      "content": "浑身珠光宝气，一双丹凤三角眼",
+      "narration": "浑身珠光宝气，一双丹凤三角眼",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "语言见性格",
+      "description": "一席话既讨贾母欢心又拉拢黛玉",
+      "content": "一席话既讨贾母欢心又拉拢黛玉",
+      "narration": "一席话既讨贾母欢心又拉拢黛玉",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "simUnitId": "present-perfect-tense",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "\"已经做过\"和\"做过但强调现在结果\"，英文为什么用两个不同时态？",
+  "chain": [
+    {
+      "k": "结构",
+      "t": "have/has + 过去分词"
+    },
+    {
+      "k": "用法",
+      "t": "过去的动作对现在有影响"
+    },
+    {
+      "k": "时间标志",
+      "t": "already / yet / just / ever / since"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "结构",
+      "description": "have/has + 过去分词",
+      "content": "have/has + 过去分词",
+      "narration": "have/has + 过去分词",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "用法",
+      "description": "过去的动作对现在有影响",
+      "content": "过去的动作对现在有影响",
+      "narration": "过去的动作对现在有影响",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "时间标志",
+      "description": "already / yet / just / ever / since",
+      "content": "already / yet / just / ever / since",
+      "narration": "already / yet / just / ever / since",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

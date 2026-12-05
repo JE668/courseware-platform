@@ -1,0 +1,78 @@
+{
+  "simUnitId": "cipai-dingfengbo",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "一场雨，怎么写出\"也无风雨也无晴\"的旷达？",
+  "chain": [
+    {
+      "k": "遇雨",
+      "t": "途中遇雨，同行皆狼狈"
+    },
+    {
+      "k": "无惧",
+      "t": "\"莫听穿林打叶声\"，何妨吟啸徐行"
+    },
+    {
+      "k": "超脱",
+      "t": "回首向来萧瑟处，也无风雨也无晴"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "遇雨",
+      "description": "途中遇雨，同行皆狼狈",
+      "content": "途中遇雨，同行皆狼狈",
+      "narration": "途中遇雨，同行皆狼狈",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "无惧",
+      "description": "\"莫听穿林打叶声\"，何妨吟啸徐行",
+      "content": "\"莫听穿林打叶声\"，何妨吟啸徐行",
+      "narration": "\"莫听穿林打叶声\"，何妨吟啸徐行",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "超脱",
+      "description": "回首向来萧瑟处，也无风雨也无晴",
+      "content": "回首向来萧瑟处，也无风雨也无晴",
+      "narration": "回首向来萧瑟处，也无风雨也无晴",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

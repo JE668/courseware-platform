@@ -1,0 +1,78 @@
+{
+  "simUnitId": "word-formation-prefix",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "认识几个前缀，为什么能猜出一大片生词的意思？",
+  "chain": [
+    {
+      "k": "un- 表否定",
+      "t": "happy→unhappy"
+    },
+    {
+      "k": "re- 表重复",
+      "t": "write→rewrite"
+    },
+    {
+      "k": "dis-/pre-",
+      "t": "agree→disagree；view→preview"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "un- 表否定",
+      "description": "happy→unhappy",
+      "content": "happy→unhappy",
+      "narration": "happy→unhappy",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "re- 表重复",
+      "description": "write→rewrite",
+      "content": "write→rewrite",
+      "narration": "write→rewrite",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "dis-/pre-",
+      "description": "agree→disagree；view→preview",
+      "content": "agree→disagree；view→preview",
+      "narration": "agree→disagree；view→preview",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

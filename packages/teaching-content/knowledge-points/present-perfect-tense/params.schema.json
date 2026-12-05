@@ -1,0 +1,31 @@
+[
+  {
+    "key": "subject",
+    "label": "主语人称",
+    "unit": "开关(0-2)",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "auxVerb",
+      "correctness"
+    ],
+    "description": "I/He/They",
+    "isAdvanced": false
+  },
+  {
+    "key": "verbType",
+    "label": "动词类型",
+    "unit": "开关(0-2)",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "correctness"
+    ],
+    "description": "规则/不规则/状态",
+    "isAdvanced": false
+  }
+]

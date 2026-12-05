@@ -1,0 +1,14 @@
+{
+  "publisher": "人教版",
+  "grade": 9,
+  "semester": 2,
+  "subject": "math",
+  "chapter": "立体几何",
+  "chapterTitle": "立体几何初步",
+  "section": "多面体",
+  "sectionTitle": "欧拉公式",
+  "page": 1,
+  "quote": "顶点数 V、棱数 E、面数 F 之间藏着什么不变的关系？",
+  "edition": "人教版·数学",
+  "sceneType": "solid-geometry"
+}

@@ -1,0 +1,78 @@
+{
+  "simUnitId": "jingye-si",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "一首二十字的小诗，为什么能让人想家？意象是怎么串起来的？",
+  "chain": [
+    {
+      "k": "找意象",
+      "t": "月光、霜、明月、故乡——四个核心意象"
+    },
+    {
+      "k": "串情感",
+      "t": "月光→疑是霜→望明月→思故乡，一条联想链"
+    },
+    {
+      "k": "悟主旨",
+      "t": "借景抒情，月是思乡的载体"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "找意象",
+      "description": "月光、霜、明月、故乡——四个核心意象",
+      "content": "月光、霜、明月、故乡——四个核心意象",
+      "narration": "月光、霜、明月、故乡——四个核心意象",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "串情感",
+      "description": "月光→疑是霜→望明月→思故乡，一条联想链",
+      "content": "月光→疑是霜→望明月→思故乡，一条联想链",
+      "narration": "月光→疑是霜→望明月→思故乡，一条联想链",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "悟主旨",
+      "description": "借景抒情，月是思乡的载体",
+      "content": "借景抒情，月是思乡的载体",
+      "narration": "借景抒情，月是思乡的载体",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

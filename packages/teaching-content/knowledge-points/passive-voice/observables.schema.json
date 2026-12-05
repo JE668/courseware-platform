@@ -1,0 +1,18 @@
+[
+  {
+    "key": "beForm",
+    "label": "be 动词形式",
+    "unit": "无量纲",
+    "description": "随时态变化的 be",
+    "precision": 0,
+    "isDerived": true
+  },
+  {
+    "key": "correctness",
+    "label": "转换正确度",
+    "unit": "无量纲",
+    "description": "be + 过去分词",
+    "precision": 2,
+    "isDerived": true
+  }
+]

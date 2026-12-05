@@ -1,0 +1,31 @@
+[
+  {
+    "key": "section",
+    "label": "聚焦段落",
+    "unit": "开关(0-3)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "structureScore",
+      "themeValue"
+    ],
+    "description": "叙事/写景/抒情/言志",
+    "isAdvanced": false
+  },
+  {
+    "key": "lens",
+    "label": "分析视角",
+    "unit": "开关(0-2)",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "themeValue"
+    ],
+    "description": "结构/语言/思想",
+    "isAdvanced": false
+  }
+]

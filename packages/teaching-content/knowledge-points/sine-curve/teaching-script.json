@@ -1,0 +1,78 @@
+{
+  "simUnitId": "sine-curve",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "正弦曲线为什么是那条平滑的波浪？振幅、周期由谁控制？",
+  "chain": [
+    {
+      "k": "五点作图",
+      "t": "取 0、π/2、π、3π/2、2π 五个关键点描出平滑曲线"
+    },
+    {
+      "k": "A 与 ω",
+      "t": "A 控制高低，ω 控制疏密（周期 2π/ω）"
+    },
+    {
+      "k": "相位平移",
+      "t": "φ 让整条曲线左右移动"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "五点作图",
+      "description": "取 0、π/2、π、3π/2、2π 五个关键点描出平滑曲线",
+      "content": "取 0、π/2、π、3π/2、2π 五个关键点描出平滑曲线",
+      "narration": "取 0、π/2、π、3π/2、2π 五个关键点描出平滑曲线",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "A 与 ω",
+      "description": "A 控制高低，ω 控制疏密（周期 2π/ω）",
+      "content": "A 控制高低，ω 控制疏密（周期 2π/ω）",
+      "narration": "A 控制高低，ω 控制疏密（周期 2π/ω）",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "相位平移",
+      "description": "φ 让整条曲线左右移动",
+      "content": "φ 让整条曲线左右移动",
+      "narration": "φ 让整条曲线左右移动",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

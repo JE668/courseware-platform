@@ -9,7 +9,10 @@
     "./physics": "./dist/physics/index.js",
     "./chemistry": "./dist/chemistry/index.js",
     "./biology": "./dist/biology/index.js",
-    "./geography": "./dist/geography/index.js"
+    "./geography": "./dist/geography/index.js",
+    "./math": "./dist/math/index.js",
+    "./chinese": "./dist/chinese/index.js",
+    "./english": "./dist/english/index.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

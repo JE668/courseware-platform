@@ -1,0 +1,33 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "王熙凤出场\"先声夺人\"的描写作用是",
+    "options": [
+      {
+        "key": "A",
+        "content": "制造混乱"
+      },
+      {
+        "key": "B",
+        "content": "突出其泼辣张扬与特殊地位"
+      },
+      {
+        "key": "C",
+        "content": "交代环境"
+      },
+      {
+        "key": "D",
+        "content": "渲染悲伤"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "在贾母面前敢放诞无礼，写出她受宠与泼辣。",
+    "difficulty": 2,
+    "tags": [
+      "chinese",
+      "古代小说",
+      "2"
+    ]
+  }
+]

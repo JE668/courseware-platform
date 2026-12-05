@@ -8,10 +8,12 @@ interface CoursewareSelectorProps {
 // 科目中文标签（数据库里 subject 可能是中文或英文 slug）
 const SUBJECT_LABELS: Record<string, string> = {
   chemistry: '化学', physics: '物理', biology: '生物', geography: '地理',
+  math: '数学', chinese: '语文', english: '英语',
   '化学': '化学', '物理': '物理', '生物': '生物', '地理': '地理',
+  '数学': '数学', '语文': '语文', '英语': '英语',
 };
 const subjectLabel = (s: string) => SUBJECT_LABELS[s] || s;
-const SUBJECT_ORDER = ['化学', '物理', '生物', '地理'];
+const SUBJECT_ORDER = ['数学', '语文', '英语', '化学', '物理', '生物', '地理'];
 
 export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
   const { coursewares, fetchCoursewares, loading } = useConsoleStore();

@@ -1,0 +1,78 @@
+{
+  "simUnitId": "pythagorean-theorem",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "直角三角形三边之间有什么确定的数量关系？",
+  "chain": [
+    {
+      "k": "猜想",
+      "t": "3、4、5 这组数满足 3²+4²=5²"
+    },
+    {
+      "k": "验证",
+      "t": "用面积拼图证明 a²+b²=c²"
+    },
+    {
+      "k": "应用",
+      "t": "已知两边求第三边"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "猜想",
+      "description": "3、4、5 这组数满足 3²+4²=5²",
+      "content": "3、4、5 这组数满足 3²+4²=5²",
+      "narration": "3、4、5 这组数满足 3²+4²=5²",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "验证",
+      "description": "用面积拼图证明 a²+b²=c²",
+      "content": "用面积拼图证明 a²+b²=c²",
+      "narration": "用面积拼图证明 a²+b²=c²",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "应用",
+      "description": "已知两边求第三边",
+      "content": "已知两边求第三边",
+      "narration": "已知两边求第三边",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

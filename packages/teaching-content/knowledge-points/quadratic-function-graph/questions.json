@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "二次函数 y = ax² + bx + c 的对称轴是",
+    "options": [
+      {
+        "key": "A",
+        "content": "x = b/2a"
+      },
+      {
+        "key": "B",
+        "content": "x = -b/2a"
+      },
+      {
+        "key": "C",
+        "content": "x = -b/a"
+      },
+      {
+        "key": "D",
+        "content": "x = c"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "配方或求导可得对称轴 x = -b/(2a)。",
+    "difficulty": 2,
+    "tags": [
+      "math",
+      "二次函数",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "a < 0 时抛物线开口",
+    "options": [
+      {
+        "key": "A",
+        "content": "向上"
+      },
+      {
+        "key": "B",
+        "content": "向下"
+      },
+      {
+        "key": "C",
+        "content": "向左"
+      },
+      {
+        "key": "D",
+        "content": "向右"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "a<0 时二次项为负，开口向下。",
+    "difficulty": 1,
+    "tags": [
+      "math",
+      "二次函数",
+      "1"
+    ]
+  }
+]

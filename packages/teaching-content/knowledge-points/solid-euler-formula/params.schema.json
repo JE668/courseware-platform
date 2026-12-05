@@ -1,0 +1,34 @@
+[
+  {
+    "key": "faces",
+    "label": "面数 F",
+    "unit": "个",
+    "min": 4,
+    "max": 20,
+    "step": 1,
+    "default": 6,
+    "affects": [
+      "vertices",
+      "edges",
+      "eulerChar"
+    ],
+    "description": "多面体的面",
+    "isAdvanced": false
+  },
+  {
+    "key": "shape",
+    "label": "多面体类型",
+    "unit": "开关(0-3)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "vertices",
+      "edges",
+      "eulerChar"
+    ],
+    "description": "0四/1六/2八/3十二面体",
+    "isAdvanced": false
+  }
+]

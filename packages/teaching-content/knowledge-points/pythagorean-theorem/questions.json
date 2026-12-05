@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "直角边为 6 和 8 的直角三角形，斜边为",
+    "options": [
+      {
+        "key": "A",
+        "content": "10"
+      },
+      {
+        "key": "B",
+        "content": "12"
+      },
+      {
+        "key": "C",
+        "content": "14"
+      },
+      {
+        "key": "D",
+        "content": "9"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "√(36+64)=√100=10。",
+    "difficulty": 1,
+    "tags": [
+      "math",
+      "勾股定理",
+      "1"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "勾股定理的表达式是",
+    "options": [
+      {
+        "key": "A",
+        "content": "a+b=c"
+      },
+      {
+        "key": "B",
+        "content": "a²+b²=c²"
+      },
+      {
+        "key": "C",
+        "content": "a²-b²=c²"
+      },
+      {
+        "key": "D",
+        "content": "abc"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "两直角边的平方和等于斜边的平方。",
+    "difficulty": 1,
+    "tags": [
+      "math",
+      "勾股定理",
+      "1"
+    ]
+  }
+]

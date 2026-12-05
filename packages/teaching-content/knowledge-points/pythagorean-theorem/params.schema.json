@@ -1,0 +1,32 @@
+[
+  {
+    "key": "a",
+    "label": "直角边 a",
+    "unit": "单位长",
+    "min": 1,
+    "max": 10,
+    "step": 0.5,
+    "default": 3,
+    "affects": [
+      "hypotenuse",
+      "area"
+    ],
+    "description": "一条直角边",
+    "isAdvanced": false
+  },
+  {
+    "key": "b",
+    "label": "直角边 b",
+    "unit": "单位长",
+    "min": 1,
+    "max": 10,
+    "step": 0.5,
+    "default": 4,
+    "affects": [
+      "hypotenuse",
+      "area"
+    ],
+    "description": "另一条直角边",
+    "isAdvanced": false
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "key": "stage",
+    "label": "情感阶段",
+    "unit": "开关(0-3)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "mood",
+      "broadminded"
+    ],
+    "description": "遇雨/无惧/回望/超脱",
+    "isAdvanced": false
+  },
+  {
+    "key": "intensity",
+    "label": "情感强度",
+    "unit": "无量纲",
+    "min": 0,
+    "max": 1,
+    "step": 0.1,
+    "default": 0.5,
+    "affects": [
+      "mood"
+    ],
+    "description": "情感浓淡",
+    "isAdvanced": false
+  }
+]

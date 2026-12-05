@@ -1,0 +1,26 @@
+[
+  {
+    "key": "amplitude",
+    "label": "振幅",
+    "unit": "无量纲",
+    "description": "波峰到平衡位置的距离",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "period",
+    "label": "周期 T",
+    "unit": "rad",
+    "description": "2π/ω",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "shiftX",
+    "label": "相位平移",
+    "unit": "rad",
+    "description": "-φ/ω",
+    "precision": 3,
+    "isDerived": true
+  }
+]

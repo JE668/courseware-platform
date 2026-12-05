@@ -1,0 +1,18 @@
+[
+  {
+    "key": "structureScore",
+    "label": "结构完整度",
+    "unit": "无量纲",
+    "description": "段落间的逻辑衔接",
+    "precision": 2,
+    "isDerived": true
+  },
+  {
+    "key": "themeValue",
+    "label": "主旨表达",
+    "unit": "无量纲",
+    "description": "先忧后乐的思想高度",
+    "precision": 2,
+    "isDerived": true
+  }
+]

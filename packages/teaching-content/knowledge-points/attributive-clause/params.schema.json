@@ -1,0 +1,31 @@
+[
+  {
+    "key": "antecedent",
+    "label": "先行词类型",
+    "unit": "开关(0-3)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "relPronoun",
+      "correctness"
+    ],
+    "description": "人/物/时间/地点",
+    "isAdvanced": false
+  },
+  {
+    "key": "role",
+    "label": "关系词成分",
+    "unit": "开关(0-2)",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "correctness"
+    ],
+    "description": "主语/宾语/所有格",
+    "isAdvanced": false
+  }
+]

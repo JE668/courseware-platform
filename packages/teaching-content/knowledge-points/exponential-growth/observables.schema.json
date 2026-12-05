@@ -1,0 +1,26 @@
+[
+  {
+    "key": "growth",
+    "label": "增减性",
+    "unit": "无量纲",
+    "description": "a>1 增，0<a<1 减",
+    "precision": 0,
+    "isDerived": true
+  },
+  {
+    "key": "yAtOne",
+    "label": "x=1 时的值",
+    "unit": "无量纲",
+    "description": "a",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "yValue",
+    "label": "f(x)",
+    "unit": "无量纲",
+    "description": "a^x",
+    "precision": 3,
+    "isDerived": true
+  }
+]

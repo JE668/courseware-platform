@@ -1,0 +1,31 @@
+[
+  {
+    "key": "layer",
+    "label": "描写层次",
+    "unit": "开关(0-3)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "vividness",
+      "status"
+    ],
+    "description": "声音/外貌/语言/地位",
+    "isAdvanced": false
+  },
+  {
+    "key": "angle",
+    "label": "赏析角度",
+    "unit": "开关(0-2)",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "status"
+    ],
+    "description": "写作手法/人物性格/社会地位",
+    "isAdvanced": false
+  }
+]

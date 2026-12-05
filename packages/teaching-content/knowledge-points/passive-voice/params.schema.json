@@ -1,0 +1,31 @@
+[
+  {
+    "key": "tense",
+    "label": "时态",
+    "unit": "开关(0-3)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "beForm",
+      "correctness"
+    ],
+    "description": "一般现在/一般过去/现在完成/将来",
+    "isAdvanced": false
+  },
+  {
+    "key": "voice",
+    "label": "语态",
+    "unit": "开关(0-1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1,
+    "affects": [
+      "correctness"
+    ],
+    "description": "0主动/1被动",
+    "isAdvanced": false
+  }
+]

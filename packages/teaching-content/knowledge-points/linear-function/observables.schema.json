@@ -1,0 +1,26 @@
+[
+  {
+    "key": "slope",
+    "label": "斜率",
+    "unit": "无量纲",
+    "description": "k",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "yIntercept",
+    "label": "y 轴截距",
+    "unit": "无量纲",
+    "description": "b",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "monotonic",
+    "label": "单调性",
+    "unit": "无量纲",
+    "description": "k>0 递增，k<0 递减",
+    "precision": 0,
+    "isDerived": true
+  }
+]

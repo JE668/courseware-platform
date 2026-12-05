@@ -11,8 +11,8 @@ import type { SimKernelInput, SimKernelOutput } from '@courseware/core/types';
 // 基础类型 Schema
 // ============================================================================
 
-export const SubjectSchema = z.enum(['physics', 'chemistry', 'biology', 'geography']);
-export const GradeSchema = z.union([z.literal(10), z.literal(11), z.literal(12)]);
+export const SubjectSchema = z.enum(['physics', 'chemistry', 'biology', 'geography', 'chinese', 'math', 'english']);
+export const GradeSchema = z.union([z.literal(7), z.literal(8), z.literal(9), z.literal(10), z.literal(11), z.literal(12)]);
 export const SemesterSchema = z.union([z.literal(1), z.literal(2)]);
 export const PublisherSchema = z.enum(['人教版', '北师大版', '苏教版', '鲁教版', '沪科版']);
 
@@ -30,6 +30,7 @@ export const TextbookRefSchema = z.object({
   quote: z.string().min(1), // 零容错：必须有教材原文引用
   isbn: z.string().optional(),
   edition: z.string().optional(),
+  sceneType: z.string().optional(),
 });
 
 export const SimParamSchema = z.object({

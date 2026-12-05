@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "\"先天下之忧而忧，后天下之乐而乐\"表达的是",
+    "options": [
+      {
+        "key": "A",
+        "content": "个人旷达"
+      },
+      {
+        "key": "B",
+        "content": "忧国忧民的政治抱负"
+      },
+      {
+        "key": "C",
+        "content": "山水之乐"
+      },
+      {
+        "key": "D",
+        "content": "离别之情"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "这是全文主旨，表达以天下为己任的胸怀。",
+    "difficulty": 2,
+    "tags": [
+      "chinese",
+      "古代散文",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "文章写景的作用是",
+    "options": [
+      {
+        "key": "A",
+        "content": "单纯写景"
+      },
+      {
+        "key": "B",
+        "content": "为下文抒情言志作铺垫"
+      },
+      {
+        "key": "C",
+        "content": "介绍地理"
+      },
+      {
+        "key": "D",
+        "content": "记录游记"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "一阴一晴之景引出两种情，为言志铺垫。",
+    "difficulty": 2,
+    "tags": [
+      "chinese",
+      "古代散文",
+      "2"
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "\"rewrite\" 的意思是",
+    "options": [
+      {
+        "key": "A",
+        "content": "重写"
+      },
+      {
+        "key": "B",
+        "content": "写错"
+      },
+      {
+        "key": "C",
+        "content": "不写"
+      },
+      {
+        "key": "D",
+        "content": "预写"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "re- 表示\"再、又\"，rewrite = 重写。",
+    "difficulty": 1,
+    "tags": [
+      "english",
+      "词汇",
+      "1"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "加前缀 un- 后意义通常",
+    "options": [
+      {
+        "key": "A",
+        "content": "不变"
+      },
+      {
+        "key": "B",
+        "content": "相反或否定"
+      },
+      {
+        "key": "C",
+        "content": "变成复数"
+      },
+      {
+        "key": "D",
+        "content": "变成动词"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "un- 多表否定，如 unhappy。",
+    "difficulty": 1,
+    "tags": [
+      "english",
+      "词汇",
+      "1"
+    ]
+  }
+]

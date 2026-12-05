@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "y = -2x + 3 的图像经过",
+    "options": [
+      {
+        "key": "A",
+        "content": "一、二、四象限"
+      },
+      {
+        "key": "B",
+        "content": "一、二、三象限"
+      },
+      {
+        "key": "C",
+        "content": "二、三、四象限"
+      },
+      {
+        "key": "D",
+        "content": "一、三、四象限"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "k<0 递减、b>0 交 y 轴正半轴，过一、二、四象限。",
+    "difficulty": 2,
+    "tags": [
+      "math",
+      "一次函数",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "k > 0 时一次函数",
+    "options": [
+      {
+        "key": "A",
+        "content": "递减"
+      },
+      {
+        "key": "B",
+        "content": "递增"
+      },
+      {
+        "key": "C",
+        "content": "恒定"
+      },
+      {
+        "key": "D",
+        "content": "不确定"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "k>0 时 y 随 x 增大而增大。",
+    "difficulty": 1,
+    "tags": [
+      "math",
+      "一次函数",
+      "1"
+    ]
+  }
+]

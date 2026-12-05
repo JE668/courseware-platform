@@ -1,0 +1,31 @@
+[
+  {
+    "key": "verb",
+    "label": "系动词类型",
+    "unit": "开关(0-3)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "predicative",
+      "correctness"
+    ],
+    "description": "be/become/look/sound",
+    "isAdvanced": false
+  },
+  {
+    "key": "complement",
+    "label": "表语形式",
+    "unit": "开关(0-2)",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "correctness"
+    ],
+    "description": "形容词/名词/介词短语",
+    "isAdvanced": false
+  }
+]

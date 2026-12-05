@@ -1,0 +1,31 @@
+[
+  {
+    "key": "focus",
+    "label": "聚焦意象",
+    "unit": "开关(0-3)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "connection",
+      "emotion"
+    ],
+    "description": "0月光/1霜/2明月/3故乡",
+    "isAdvanced": false
+  },
+  {
+    "key": "depth",
+    "label": "联想深度",
+    "unit": "层",
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "default": 2,
+    "affects": [
+      "connection"
+    ],
+    "description": "意象链展开层数",
+    "isAdvanced": false
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "simUnitId": "exponential-growth",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "底数大于 1 和小于 1，两条曲线为什么长成镜像？",
+  "chain": [
+    {
+      "k": "定义",
+      "t": "y = aˣ（a>0, a≠1）"
+    },
+    {
+      "k": "两类图像",
+      "t": "a>1 递增，0<a<1 递减，都过 (0,1)"
+    },
+    {
+      "k": "应用",
+      "t": "增长/衰减模型"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "定义",
+      "description": "y = aˣ（a>0, a≠1）",
+      "content": "y = aˣ（a>0, a≠1）",
+      "narration": "y = aˣ（a>0, a≠1）",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "两类图像",
+      "description": "a>1 递增，0<a<1 递减，都过 (0,1)",
+      "content": "a>1 递增，0<a<1 递减，都过 (0,1)",
+      "narration": "a>1 递增，0<a<1 递减，都过 (0,1)",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "应用",
+      "description": "增长/衰减模型",
+      "content": "增长/衰减模型",
+      "narration": "增长/衰减模型",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

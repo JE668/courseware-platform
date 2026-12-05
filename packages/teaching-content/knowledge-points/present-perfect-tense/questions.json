@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "He ___ already ___ his homework.",
+    "options": [
+      {
+        "key": "A",
+        "content": "has / finished"
+      },
+      {
+        "key": "B",
+        "content": "have / finished"
+      },
+      {
+        "key": "C",
+        "content": "has / finish"
+      },
+      {
+        "key": "D",
+        "content": "is / finishing"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "第三人称用 has，后面接过去分词 finished。",
+    "difficulty": 2,
+    "tags": [
+      "english",
+      "动词时态",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "现在完成时的结构是",
+    "options": [
+      {
+        "key": "A",
+        "content": "have/has + 过去分词"
+      },
+      {
+        "key": "B",
+        "content": "will + 动词"
+      },
+      {
+        "key": "C",
+        "content": "be + doing"
+      },
+      {
+        "key": "D",
+        "content": "did + 动词"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "现在完成时 = have/has + 过去分词。",
+    "difficulty": 1,
+    "tags": [
+      "english",
+      "动词时态",
+      "1"
+    ]
+  }
+]

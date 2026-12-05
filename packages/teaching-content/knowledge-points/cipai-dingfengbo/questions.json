@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "\"也无风雨也无晴\"表现了作者",
+    "options": [
+      {
+        "key": "A",
+        "content": "对天气的观察"
+      },
+      {
+        "key": "B",
+        "content": "超然旷达的人生态度"
+      },
+      {
+        "key": "C",
+        "content": "对雨的厌恶"
+      },
+      {
+        "key": "D",
+        "content": "迷路的不安"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "表面写天气，实写心境——不为外物所动。",
+    "difficulty": 2,
+    "tags": [
+      "chinese",
+      "古代诗词",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "本词的写作特色是",
+    "options": [
+      {
+        "key": "A",
+        "content": "直白叙事"
+      },
+      {
+        "key": "B",
+        "content": "以小见大、寓哲理于生活场景"
+      },
+      {
+        "key": "C",
+        "content": "华丽铺陈"
+      },
+      {
+        "key": "D",
+        "content": "用典繁多"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "从途中遇雨的小事写出人生哲理。",
+    "difficulty": 2,
+    "tags": [
+      "chinese",
+      "古代诗词",
+      "2"
+    ]
+  }
+]

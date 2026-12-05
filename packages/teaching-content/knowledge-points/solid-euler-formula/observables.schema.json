@@ -1,0 +1,26 @@
+[
+  {
+    "key": "vertices",
+    "label": "顶点数 V",
+    "unit": "个",
+    "description": "顶点数量",
+    "precision": 0,
+    "isDerived": true
+  },
+  {
+    "key": "edges",
+    "label": "棱数 E",
+    "unit": "条",
+    "description": "棱的数量",
+    "precision": 0,
+    "isDerived": true
+  },
+  {
+    "key": "eulerChar",
+    "label": "欧拉示性数 V-E+F",
+    "unit": "无量纲",
+    "description": "恒等于 2（凸多面体）",
+    "precision": 0,
+    "isDerived": true
+  }
+]

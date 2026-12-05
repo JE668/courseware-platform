@@ -1,0 +1,14 @@
+{
+  "publisher": "人教版",
+  "grade": 11,
+  "semester": 1,
+  "subject": "math",
+  "chapter": "指数函数",
+  "chapterTitle": "基本初等函数",
+  "section": "指数函数",
+  "sectionTitle": "指数增长与衰减",
+  "page": 1,
+  "quote": "底数大于 1 和小于 1，两条曲线为什么长成镜像？",
+  "edition": "人教版·数学",
+  "sceneType": "function-curve"
+}

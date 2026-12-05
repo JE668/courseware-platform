@@ -1,0 +1,18 @@
+[
+  {
+    "key": "mood",
+    "label": "情绪值",
+    "unit": "无量纲",
+    "description": "从狼狈到从容",
+    "precision": 2,
+    "isDerived": true
+  },
+  {
+    "key": "broadminded",
+    "label": "旷达度",
+    "unit": "无量纲",
+    "description": "超然物外的程度",
+    "precision": 2,
+    "isDerived": true
+  }
+]

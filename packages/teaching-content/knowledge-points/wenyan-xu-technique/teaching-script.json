@@ -1,0 +1,78 @@
+{
+  "simUnitId": "wenyan-xu-technique",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "一个\"之\"字，凭什么在文言文里当这么多词用？",
+  "chain": [
+    {
+      "k": "结构助词",
+      "t": "\"水之南\"——的"
+    },
+    {
+      "k": "代词",
+      "t": "\"学而时习之\"——它"
+    },
+    {
+      "k": "动词与音节",
+      "t": "\"吾欲之南海\"——去；\"顷之\"——凑音节"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "结构助词",
+      "description": "\"水之南\"——的",
+      "content": "\"水之南\"——的",
+      "narration": "\"水之南\"——的",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "代词",
+      "description": "\"学而时习之\"——它",
+      "content": "\"学而时习之\"——它",
+      "narration": "\"学而时习之\"——它",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "动词与音节",
+      "description": "\"吾欲之南海\"——去；\"顷之\"——凑音节",
+      "content": "\"吾欲之南海\"——去；\"顷之\"——凑音节",
+      "narration": "\"吾欲之南海\"——去；\"顷之\"——凑音节",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

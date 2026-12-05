@@ -1,0 +1,31 @@
+[
+  {
+    "key": "conditionalType",
+    "label": "条件句类型",
+    "unit": "开关(0-2)",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "verbForm",
+      "correctness"
+    ],
+    "description": "真实/虚拟现在/虚拟过去",
+    "isAdvanced": false
+  },
+  {
+    "key": "clause",
+    "label": "从句位置",
+    "unit": "开关(0-1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "correctness"
+    ],
+    "description": "if 在前/在后",
+    "isAdvanced": false
+  }
+]

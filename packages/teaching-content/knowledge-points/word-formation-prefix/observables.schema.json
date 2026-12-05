@@ -1,0 +1,18 @@
+[
+  {
+    "key": "coverage",
+    "label": "词汇覆盖率",
+    "unit": "%",
+    "description": "掌握该前缀可推断的词量",
+    "precision": 2,
+    "isDerived": true
+  },
+  {
+    "key": "meaningFlip",
+    "label": "意义反转度",
+    "unit": "无量纲",
+    "description": "是否改变词义极性",
+    "precision": 2,
+    "isDerived": true
+  }
+]

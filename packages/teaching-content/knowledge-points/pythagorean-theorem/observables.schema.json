@@ -1,0 +1,18 @@
+[
+  {
+    "key": "hypotenuse",
+    "label": "斜边 c",
+    "unit": "单位长",
+    "description": "√(a²+b²)",
+    "precision": 3,
+    "isDerived": true
+  },
+  {
+    "key": "area",
+    "label": "面积",
+    "unit": "平方单位",
+    "description": "ab/2",
+    "precision": 3,
+    "isDerived": true
+  }
+]

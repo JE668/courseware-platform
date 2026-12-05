@@ -3,8 +3,8 @@
  * 1对1理科3D交互课件平台 - 核心数据契约
  * 基于铜匠实验室/3d-courseware方法论
  */
-export type Subject = 'physics' | 'chemistry' | 'biology' | 'geography';
-export type Grade = 10 | 11 | 12;
+export type Subject = 'physics' | 'chemistry' | 'biology' | 'geography' | 'chinese' | 'math' | 'english';
+export type Grade = 7 | 8 | 9 | 10 | 11 | 12;
 export type Semester = 1 | 2;
 export type Publisher = '人教版' | '北师大版' | '苏教版' | '鲁教版' | '沪科版' | "People's Education Press";
 export interface TextbookRef {
@@ -21,6 +21,8 @@ export interface TextbookRef {
     quote: string;
     isbn?: string;
     edition?: string;
+    /** 学生端参数化 3D 场景模板类型（function-curve / solid-geometry / concept-map / structure-tree / text-cloud） */
+    sceneType?: string;
 }
 export interface SimParam {
     key: string;

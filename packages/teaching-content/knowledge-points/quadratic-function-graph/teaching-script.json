@@ -1,0 +1,78 @@
+{
+  "simUnitId": "quadratic-function-graph",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "为什么二次函数的图像一定是抛物线？开口方向、顶点、对称轴由谁决定？",
+  "chain": [
+    {
+      "k": "认识 a 的作用",
+      "t": "a 决定开口方向和宽窄：a>0 向上，|a| 越大越窄"
+    },
+    {
+      "k": "顶点与对称轴",
+      "t": "对称轴 x = -b/2a，顶点纵坐标代入即得"
+    },
+    {
+      "k": "平移关系",
+      "t": "y = a(x-h)²+k 是由 y=ax² 平移得到的"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "认识 a 的作用",
+      "description": "a 决定开口方向和宽窄：a>0 向上，|a| 越大越窄",
+      "content": "a 决定开口方向和宽窄：a>0 向上，|a| 越大越窄",
+      "narration": "a 决定开口方向和宽窄：a>0 向上，|a| 越大越窄",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "顶点与对称轴",
+      "description": "对称轴 x = -b/2a，顶点纵坐标代入即得",
+      "content": "对称轴 x = -b/2a，顶点纵坐标代入即得",
+      "narration": "对称轴 x = -b/2a，顶点纵坐标代入即得",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "平移关系",
+      "description": "y = a(x-h)²+k 是由 y=ax² 平移得到的",
+      "content": "y = a(x-h)²+k 是由 y=ax² 平移得到的",
+      "narration": "y = a(x-h)²+k 是由 y=ax² 平移得到的",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

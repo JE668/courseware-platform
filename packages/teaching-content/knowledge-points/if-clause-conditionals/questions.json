@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "If I ___ you, I would study harder.",
+    "options": [
+      {
+        "key": "A",
+        "content": "am"
+      },
+      {
+        "key": "B",
+        "content": "was"
+      },
+      {
+        "key": "C",
+        "content": "were"
+      },
+      {
+        "key": "D",
+        "content": "be"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "虚拟语气中 be 统一用 were。",
+    "difficulty": 2,
+    "tags": [
+      "english",
+      "状语从句",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "If it ___ tomorrow, we will cancel the trip.",
+    "options": [
+      {
+        "key": "A",
+        "content": "rains"
+      },
+      {
+        "key": "B",
+        "content": "will rain"
+      },
+      {
+        "key": "C",
+        "content": "rained"
+      },
+      {
+        "key": "D",
+        "content": "rain"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "真实条件句主将从现，从句用一般现在时。",
+    "difficulty": 2,
+    "tags": [
+      "english",
+      "状语从句",
+      "2"
+    ]
+  }
+]

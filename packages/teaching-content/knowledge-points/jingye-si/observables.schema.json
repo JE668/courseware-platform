@@ -1,0 +1,18 @@
+[
+  {
+    "key": "connection",
+    "label": "意象关联强度",
+    "unit": "无量纲",
+    "description": "意象之间的情感联结",
+    "precision": 2,
+    "isDerived": true
+  },
+  {
+    "key": "emotion",
+    "label": "思乡情感值",
+    "unit": "无量纲",
+    "description": "意象承载的思乡程度",
+    "precision": 2,
+    "isDerived": true
+  }
+]

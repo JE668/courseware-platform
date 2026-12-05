@@ -1,0 +1,18 @@
+[
+  {
+    "key": "complexity",
+    "label": "人物复杂度",
+    "unit": "无量纲",
+    "description": "性格的多面性",
+    "precision": 2,
+    "isDerived": true
+  },
+  {
+    "key": "tragedy",
+    "label": "悲剧根源",
+    "unit": "无量纲",
+    "description": "个人与社会因素的权重",
+    "precision": 2,
+    "isDerived": true
+  }
+]

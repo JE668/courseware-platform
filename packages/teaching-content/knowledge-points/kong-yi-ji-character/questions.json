@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "孔乙己始终不肯脱下长衫，这细节说明",
+    "options": [
+      {
+        "key": "A",
+        "content": "他怕冷"
+      },
+      {
+        "key": "B",
+        "content": "他放不下读书人的身份"
+      },
+      {
+        "key": "C",
+        "content": "衣服是新买的"
+      },
+      {
+        "key": "D",
+        "content": "店主要求"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "长衫是读书人身份的象征，他穷困却不肯脱下，写出其虚荣与迂腐。",
+    "difficulty": 2,
+    "tags": [
+      "chinese",
+      "现代小说",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "造成孔乙己悲剧的根本原因是",
+    "options": [
+      {
+        "key": "A",
+        "content": "他好吃懒做"
+      },
+      {
+        "key": "B",
+        "content": "封建科举制度与冷酷社会"
+      },
+      {
+        "key": "C",
+        "content": "酒客嘲笑"
+      },
+      {
+        "key": "D",
+        "content": "偶然意外"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "个人性格是表，制度与社会环境是根。",
+    "difficulty": 3,
+    "tags": [
+      "chinese",
+      "现代小说",
+      "3"
+    ]
+  }
+]

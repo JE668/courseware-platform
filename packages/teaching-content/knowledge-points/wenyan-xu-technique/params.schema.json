@@ -1,0 +1,31 @@
+[
+  {
+    "key": "usage",
+    "label": "用法类型",
+    "unit": "开关(0-3)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "frequency",
+      "gramRole"
+    ],
+    "description": "结构助词/代词/动词/音节",
+    "isAdvanced": false
+  },
+  {
+    "key": "corpus",
+    "label": "语料范围",
+    "unit": "开关(0-2)",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "default": 0,
+    "affects": [
+      "frequency"
+    ],
+    "description": "课内/课外/综合",
+    "isAdvanced": false
+  }
+]

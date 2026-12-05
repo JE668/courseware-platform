@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "\"学而时习之\"中的\"之\"是",
+    "options": [
+      {
+        "key": "A",
+        "content": "结构助词\"的\""
+      },
+      {
+        "key": "B",
+        "content": "代词，指代所学内容"
+      },
+      {
+        "key": "C",
+        "content": "动词\"去\""
+      },
+      {
+        "key": "D",
+        "content": "音节助词"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "这里\"之\"作代词，指代学过的知识。",
+    "difficulty": 2,
+    "tags": [
+      "chinese",
+      "文言文",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "\"吾欲之南海\"中\"之\"的意思是",
+    "options": [
+      {
+        "key": "A",
+        "content": "的"
+      },
+      {
+        "key": "B",
+        "content": "去、往"
+      },
+      {
+        "key": "C",
+        "content": "它"
+      },
+      {
+        "key": "D",
+        "content": "这"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "此处\"之\"是动词，意为\"到……去\"。",
+    "difficulty": 2,
+    "tags": [
+      "chinese",
+      "文言文",
+      "2"
+    ]
+  }
+]

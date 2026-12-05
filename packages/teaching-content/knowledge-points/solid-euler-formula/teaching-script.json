@@ -1,0 +1,78 @@
+{
+  "simUnitId": "solid-euler-formula",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "顶点数 V、棱数 E、面数 F 之间藏着什么不变的关系？",
+  "chain": [
+    {
+      "k": "数一数",
+      "t": "对立方体数顶点、棱、面：V=8, E=12, F=6"
+    },
+    {
+      "k": "发现规律",
+      "t": "V - E + F = 8 - 12 + 6 = 2"
+    },
+    {
+      "k": "验证",
+      "t": "换成四面体、八面体，欧拉示性数都是 2"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "数一数",
+      "description": "对立方体数顶点、棱、面：V=8, E=12, F=6",
+      "content": "对立方体数顶点、棱、面：V=8, E=12, F=6",
+      "narration": "对立方体数顶点、棱、面：V=8, E=12, F=6",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "发现规律",
+      "description": "V - E + F = 8 - 12 + 6 = 2",
+      "content": "V - E + F = 8 - 12 + 6 = 2",
+      "narration": "V - E + F = 8 - 12 + 6 = 2",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "验证",
+      "description": "换成四面体、八面体，欧拉示性数都是 2",
+      "content": "换成四面体、八面体，欧拉示性数都是 2",
+      "narration": "换成四面体、八面体，欧拉示性数都是 2",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

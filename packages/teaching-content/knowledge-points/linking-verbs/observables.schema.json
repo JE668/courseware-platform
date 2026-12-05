@@ -1,0 +1,18 @@
+[
+  {
+    "key": "predicative",
+    "label": "表语特征",
+    "unit": "无量纲",
+    "description": "说明主语状态",
+    "precision": 2,
+    "isDerived": true
+  },
+  {
+    "key": "correctness",
+    "label": "搭配正确度",
+    "unit": "无量纲",
+    "description": "系表结构是否正确",
+    "precision": 2,
+    "isDerived": true
+  }
+]

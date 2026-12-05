@@ -1,0 +1,78 @@
+{
+  "simUnitId": "yueyang-lou-structure",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "这篇散文是怎么从\"景\"走到\"情\"再到\"志\"的？",
+  "chain": [
+    {
+      "k": "叙事",
+      "t": "开头交代作记缘由"
+    },
+    {
+      "k": "写景",
+      "t": "一阴一晴两幅洞庭图"
+    },
+    {
+      "k": "言志",
+      "t": "由\"迁客骚人\"之情升到\"先忧后乐\"之志"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "叙事",
+      "description": "开头交代作记缘由",
+      "content": "开头交代作记缘由",
+      "narration": "开头交代作记缘由",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "写景",
+      "description": "一阴一晴两幅洞庭图",
+      "content": "一阴一晴两幅洞庭图",
+      "narration": "一阴一晴两幅洞庭图",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "言志",
+      "description": "由\"迁客骚人\"之情升到\"先忧后乐\"之志",
+      "content": "由\"迁客骚人\"之情升到\"先忧后乐\"之志",
+      "narration": "由\"迁客骚人\"之情升到\"先忧后乐\"之志",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

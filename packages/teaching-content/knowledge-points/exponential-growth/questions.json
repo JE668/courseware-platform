@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "指数函数 y = aˣ 恒过定点",
+    "options": [
+      {
+        "key": "A",
+        "content": "(1,0)"
+      },
+      {
+        "key": "B",
+        "content": "(0,1)"
+      },
+      {
+        "key": "C",
+        "content": "(1,1)"
+      },
+      {
+        "key": "D",
+        "content": "(0,0)"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "a⁰=1，恒过 (0,1)。",
+    "difficulty": 1,
+    "tags": [
+      "math",
+      "指数函数",
+      "1"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "0 < a < 1 时 y = aˣ 是",
+    "options": [
+      {
+        "key": "A",
+        "content": "增函数"
+      },
+      {
+        "key": "B",
+        "content": "减函数"
+      },
+      {
+        "key": "C",
+        "content": "常数"
+      },
+      {
+        "key": "D",
+        "content": "不确定"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "底数在 (0,1) 时递减。",
+    "difficulty": 1,
+    "tags": [
+      "math",
+      "指数函数",
+      "1"
+    ]
+  }
+]

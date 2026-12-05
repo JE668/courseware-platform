@@ -1,0 +1,78 @@
+{
+  "simUnitId": "if-clause-conditionals",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "\"如果是真的\"和\"如果是假想的\"，if 从句怎么区分？",
+  "chain": [
+    {
+      "k": "真实条件",
+      "t": "If it rains, I will stay."
+    },
+    {
+      "k": "虚拟现在",
+      "t": "If I were you, I would go."
+    },
+    {
+      "k": "虚拟过去",
+      "t": "If he had come, he would have seen it."
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "真实条件",
+      "description": "If it rains, I will stay.",
+      "content": "If it rains, I will stay.",
+      "narration": "If it rains, I will stay.",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "虚拟现在",
+      "description": "If I were you, I would go.",
+      "content": "If I were you, I would go.",
+      "narration": "If I were you, I would go.",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "虚拟过去",
+      "description": "If he had come, he would have seen it.",
+      "content": "If he had come, he would have seen it.",
+      "narration": "If he had come, he would have seen it.",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

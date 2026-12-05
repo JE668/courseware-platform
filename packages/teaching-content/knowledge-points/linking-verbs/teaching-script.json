@@ -1,0 +1,78 @@
+{
+  "simUnitId": "linking-verbs",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "为什么 be / become / look 后面接的是\"表语\"而不是宾语？",
+  "chain": [
+    {
+      "k": "be 动词",
+      "t": "She is a teacher.（名词表语）"
+    },
+    {
+      "k": "感官系动词",
+      "t": "look / sound / feel + 形容词"
+    },
+    {
+      "k": "变化系动词",
+      "t": "become / get / turn + 形容词"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "be 动词",
+      "description": "She is a teacher.（名词表语）",
+      "content": "She is a teacher.（名词表语）",
+      "narration": "She is a teacher.（名词表语）",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "感官系动词",
+      "description": "look / sound / feel + 形容词",
+      "content": "look / sound / feel + 形容词",
+      "narration": "look / sound / feel + 形容词",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "变化系动词",
+      "description": "become / get / turn + 形容词",
+      "content": "become / get / turn + 形容词",
+      "narration": "become / get / turn + 形容词",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

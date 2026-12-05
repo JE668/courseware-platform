@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "The man ___ is standing there is my teacher.",
+    "options": [
+      {
+        "key": "A",
+        "content": "who"
+      },
+      {
+        "key": "B",
+        "content": "which"
+      },
+      {
+        "key": "C",
+        "content": "whose"
+      },
+      {
+        "key": "D",
+        "content": "whom"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "先行词 the man 是人且作从句主语，用 who。",
+    "difficulty": 2,
+    "tags": [
+      "english",
+      "从句",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "先行词是物时定语从句关系词用",
+    "options": [
+      {
+        "key": "A",
+        "content": "who"
+      },
+      {
+        "key": "B",
+        "content": "which/that"
+      },
+      {
+        "key": "C",
+        "content": "whose"
+      },
+      {
+        "key": "D",
+        "content": "where"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "物用 which 或 that。",
+    "difficulty": 1,
+    "tags": [
+      "english",
+      "从句",
+      "1"
+    ]
+  }
+]

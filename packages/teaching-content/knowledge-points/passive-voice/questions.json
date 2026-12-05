@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "The bridge ___ in 1990.",
+    "options": [
+      {
+        "key": "A",
+        "content": "was built"
+      },
+      {
+        "key": "B",
+        "content": "built"
+      },
+      {
+        "key": "C",
+        "content": "is built"
+      },
+      {
+        "key": "D",
+        "content": "has built"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "过去时被动：was + built。",
+    "difficulty": 2,
+    "tags": [
+      "english",
+      "语态",
+      "2"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "被动语态的结构是",
+    "options": [
+      {
+        "key": "A",
+        "content": "be + 过去分词"
+      },
+      {
+        "key": "B",
+        "content": "have + 过去分词"
+      },
+      {
+        "key": "C",
+        "content": "be + 现在分词"
+      },
+      {
+        "key": "D",
+        "content": "do + 动词"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "被动语态 = be + 过去分词。",
+    "difficulty": 1,
+    "tags": [
+      "english",
+      "语态",
+      "1"
+    ]
+  }
+]

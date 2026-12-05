@@ -1,0 +1,78 @@
+{
+  "simUnitId": "kong-yi-ji-character",
+  "version": 1,
+  "totalEstimatedMinutes": 6,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "mainline": "孔乙己的悲剧，是他一个人的错，还是那个社会的病？",
+  "chain": [
+    {
+      "k": "看外表",
+      "t": "长衫、脸色、说话方式"
+    },
+    {
+      "k": "析性格",
+      "t": "迂腐又善良、虚荣又可怜"
+    },
+    {
+      "k": "挖根源",
+      "t": "科举制度与世态炎凉"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "step": 1,
+      "title": "看外表",
+      "description": "长衫、脸色、说话方式",
+      "content": "长衫、脸色、说话方式",
+      "narration": "长衫、脸色、说话方式",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 2,
+      "step": 2,
+      "title": "析性格",
+      "description": "迂腐又善良、虚荣又可怜",
+      "content": "迂腐又善良、虚荣又可怜",
+      "narration": "迂腐又善良、虚荣又可怜",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    },
+    {
+      "index": 3,
+      "step": 3,
+      "title": "挖根源",
+      "description": "科举制度与世态炎凉",
+      "content": "科举制度与世态炎凉",
+      "narration": "科举制度与世态炎凉",
+      "duration": 90,
+      "params": {},
+      "targetParams": {},
+      "annotations": [],
+      "points": [],
+      "ref": "",
+      "act": {
+        "kind": "orbit",
+        "text": "拖动视角观察（滚轮可拉近）"
+      }
+    }
+  ]
+}

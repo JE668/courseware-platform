@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000001",
+    "type": "single",
+    "stem": "《静夜思》中\"疑是地上霜\"的\"霜\"实际指的是",
+    "options": [
+      {
+        "key": "A",
+        "content": "真的霜"
+      },
+      {
+        "key": "B",
+        "content": "月光"
+      },
+      {
+        "key": "C",
+        "content": "雪"
+      },
+      {
+        "key": "D",
+        "content": "露水"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "诗人把洒在地上的月光错觉为霜，写出夜之静与心之清冷。",
+    "difficulty": 1,
+    "tags": [
+      "chinese",
+      "古代诗歌",
+      "1"
+    ]
+  },
+  {
+    "id": "0d0d0d06-0f03-420b-8701-070d0d000002",
+    "type": "single",
+    "stem": "这首诗表达的核心情感是",
+    "options": [
+      {
+        "key": "A",
+        "content": "喜悦"
+      },
+      {
+        "key": "B",
+        "content": "思乡"
+      },
+      {
+        "key": "C",
+        "content": "壮志"
+      },
+      {
+        "key": "D",
+        "content": "送别"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "全诗借明月抒发思乡之情。",
+    "difficulty": 1,
+    "tags": [
+      "chinese",
+      "古代诗歌",
+      "1"
+    ]
+  }
+]

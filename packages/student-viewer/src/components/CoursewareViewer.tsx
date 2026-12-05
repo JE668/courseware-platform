@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { SimUnit, SyncMessage, CameraState, Annotation } from '@courseware/core/types'
 import { getKernel, type SimKernel } from '@courseware/sim-kernels'
 import { useSyncStore } from '../stores/syncStore'
+import { hasTemplate, createTemplateScene, updateTemplateScene } from './sceneTemplates'
 
 interface CoursewareViewerProps {
   unit: SimUnit
@@ -164,6 +165,12 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
       case 'plate-tectonics':
         createPlateTectonicsScene(kernel, unit)
         break
+      default:
+        // 参数化 3D 模板：语文/数学/英语等无专属硬编码场景的学科走这里
+        if (hasTemplate(unit)) {
+          createTemplateScene(scene, objectsRef.current, kernel, unit)
+        }
+        break
     }
   }
 
@@ -192,6 +199,12 @@ export function CoursewareViewer({ unit }: CoursewareViewerProps) {
         break
       case 'plate-tectonics':
         updatePlateTectonicsScene(result, unit)
+        break
+      default:
+        // 参数化 3D 模板：参数变化时按当前值重建场景
+        if (hasTemplate(unit)) {
+          updateTemplateScene(scene, objectsRef.current, kernel, unit, paramValues)
+        }
         break
     }
   }

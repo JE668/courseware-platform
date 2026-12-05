@@ -1,0 +1,31 @@
+[
+  {
+    "key": "base",
+    "label": "底数 a",
+    "unit": "无量纲",
+    "min": 0.2,
+    "max": 4,
+    "step": 0.1,
+    "default": 2,
+    "affects": [
+      "growth",
+      "yAtOne"
+    ],
+    "description": "底数决定增减",
+    "isAdvanced": false
+  },
+  {
+    "key": "x",
+    "label": "自变量 x",
+    "unit": "无量纲",
+    "min": -3,
+    "max": 3,
+    "step": 0.1,
+    "default": 1,
+    "affects": [
+      "yValue"
+    ],
+    "description": "取值点",
+    "isAdvanced": false
+  }
+]
