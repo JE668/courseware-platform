@@ -68,6 +68,11 @@ if [ "$created" = "1" ]; then
   echo "[teacher-api] [3/3] 导入知识点"
   pnpm exec tsx ../../../scripts/import-knowledge-points.ts \
     || echo "⚠️ [teacher-api] 导入知识点失败（服务仍可用，可稍后重跑 import:knowledge）"
+
+  # --- 导入课件：把 229 个模板灌进 Courseware 表（挂到刚建的账号），主控台立刻有卡片 ---
+  echo "[teacher-api] [4/4] 导入示例课件 (seed-courseware)"
+  node ../../../scripts/seed-courseware.js \
+    || echo "⚠️ [teacher-api] 导入课件失败（不影响服务，可稍后手动重跑）"
 else
   echo "[teacher-api] [3/3] 跳过导入知识点（尚未有 teacher 账号）。建号后再运行一次本容器或手动 import 即可。"
 fi
