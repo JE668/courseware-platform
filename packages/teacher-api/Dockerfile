@@ -80,8 +80,13 @@ COPY --from=builder --chown=nestjs:nodejs /app/packages/db/prisma ./packages/db/
 # --- first-run auto-init assets: admin/knowledge-point scripts + content data ---
 COPY --from=builder --chown=nestjs:nodejs /app/scripts ./scripts
 COPY --from=builder --chown=nestjs:nodejs /app/packages/teaching-content ./packages/teaching-content
-COPY --from=builder --chown=nestjs:nodejs /app/packages/teacher-api/docker/entrypoint.sh ./docker/entrypoint.sh
-RUN chmod +x ./docker/entrypoint.sh
+# Put the entrypoint on PATH with a stable absolute path, and invoke it via `sh`
+# (not relying on the shebang / exec bit, which caused ENOENT under dumb-init).
+COPY --from=builder /app/packages/teacher-api/docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh \
+  && ls -l /usr/local/bin/entrypoint.sh \
+  && sh -n /usr/local/bin/entrypoint.sh \
+  && echo "entrypoint OK"
 
 # Run from the workspace package directory so node resolves packages/teacher-api/node_modules
 WORKDIR /app/packages/teacher-api
@@ -96,5 +101,5 @@ HEALTHCHECK --interval=10s --timeout=10s --start-period=180s --retries=12 \
   CMD wget -q --spider http://localhost:3001/api/health || exit 1
 
 # Use dumb-init for proper signal handling; entrypoint auto-inits empty DB then starts API
-ENTRYPOINT ["dumb-init", "--", "./docker/entrypoint.sh"]
+ENTRYPOINT ["dumb-init", "--", "sh", "/usr/local/bin/entrypoint.sh"]
 CMD ["node", "dist/main.js"]
