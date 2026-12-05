@@ -40,8 +40,9 @@ FROM node:20-alpine3.21 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
-# Install security updates, dumb-init, openssl + musl compat (Prisma engines need them)
-RUN apk add --no-cache --upgrade dumb-init openssl libc6-compat
+# Install security updates, dumb-init, su-exec (drop privileges for the API after
+# running first-boot init as root) + openssl + musl compat (Prisma engines need them)
+RUN apk add --no-cache --upgrade dumb-init su-exec openssl libc6-compat
 
 # Create non-root user
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs
@@ -91,7 +92,10 @@ RUN chmod +x /usr/local/bin/entrypoint.sh \
 # Run from the workspace package directory so node resolves packages/teacher-api/node_modules
 WORKDIR /app/packages/teacher-api
 ENV PORT=3001
-USER nestjs
+# NOTE: the container main process runs as root so the entrypoint's first-boot init
+# (prisma db push needs to write node_modules/@prisma/engines) can succeed. The entrypoint
+# drops back to the unprivileged `nestjs` user via `su-exec` right before exec'ing the API,
+# so the long-running server is still non-root.
 
 EXPOSE 3001
 
