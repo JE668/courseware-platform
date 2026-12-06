@@ -38,6 +38,7 @@ interface ConsoleState {
   fetchCoursewares: () => Promise<void>;
   setCurrentCourseware: (cw: SimUnit) => void;
   setCourseware: (cw: SimUnit) => void;
+  backToCatalog: () => void;
   createRoom: (coursewareId: string) => Promise<string>;
   setCurrentRoom: (room: { id: string; coursewareId: string }) => void;
   setRoomId: (id: string) => void;
@@ -188,6 +189,8 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
     currentCourseware: courseware,
     params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {},
   }),
+  // 返回课件目录：清空当前课件和教室，App 会重新渲染回 CoursewareSelector
+  backToCatalog: () => set({ currentCourseware: null, currentRoom: null, roomId: null }),
   createRoom: async (coursewareId) => {
     const res = await axios.post(`${API_BASE}/rooms`, { coursewareId });
     const room = { id: res.data.id, coursewareId };
