@@ -2,10 +2,45 @@ import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/commo
 import { PrismaClient } from '@prisma/client';
 import { Inject } from '@nestjs/common';
 import { SimUnitSchema } from '@courseware/core/zod';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 
 @Injectable()
 export class CoursewareService {
   constructor(@Inject('PRISMA_CLIENT') private prisma: PrismaClient) {}
+
+  /**
+   * 从 knowledge-points/<simUnitId>/ 读取真实的 params.schema.json 与 teaching-script.json
+   * 铜匠内容已随镜像打包在 /app/packages/teaching-content，前端 ParamPanel / TeachingFlowPanel
+   * 直接读 courseware.params / courseware.teachingScript，这里把文件内容附上去即可点亮侧边栏。
+   */
+  private loadTeachingContent(simUnitId: string): { params: any[]; teachingScript: any[] } {
+    const empty = { params: [], teachingScript: [] };
+    if (!simUnitId) return empty;
+    try {
+      // 容器 WORKDIR=/app/packages/teacher-api；本地 dev 也从包根运行，同一相对路径成立
+      const dir = path.resolve(process.cwd(), '../teaching-content/knowledge-points', simUnitId);
+      let params: any[] = [];
+      let teachingScript: any[] = [];
+      const schemaPath = path.join(dir, 'params.schema.json');
+      if (fs.existsSync(schemaPath)) {
+        params = JSON.parse(fs.readFileSync(schemaPath, 'utf-8'));
+      }
+      const scriptPath = path.join(dir, 'teaching-script.json');
+      if (fs.existsSync(scriptPath)) {
+        const script = JSON.parse(fs.readFileSync(scriptPath, 'utf-8'));
+        teachingScript = Array.isArray(script?.steps) ? script.steps : [];
+      }
+      return { params, teachingScript };
+    } catch {
+      return empty;
+    }
+  }
+
+  private attachContent<T extends { simUnitId: string }>(cw: T) {
+    const { params, teachingScript } = this.loadTeachingContent(cw.simUnitId);
+    return { ...cw, params, teachingScript };
+  }
 
   async create(teacherId: string, data: any) {
     const validated = SimUnitSchema.parse(data);
@@ -45,7 +80,7 @@ export class CoursewareService {
       }),
       this.prisma.courseware.count({ where }),
     ]);
-    return { items, total, page, limit, totalPages: Math.ceil(total / limit) };
+    return { items: items.map(cw => this.attachContent(cw)), total, page, limit, totalPages: Math.ceil(total / limit) };
   }
 
   async findById(id: string) {
@@ -54,7 +89,7 @@ export class CoursewareService {
       include: { author: { select: { id: true, name: true, subject: true } } },
     });
     if (!courseware) throw new NotFoundException('Courseware not found');
-    return courseware;
+    return this.attachContent(courseware);
   }
 
   async update(teacherId: string, id: string, data: any) {
