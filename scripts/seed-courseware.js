@@ -11,7 +11,14 @@ const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 const CONTENT_DIR = '/app/packages/teaching-content/knowledge-points';
-// Prisma Courseware.subject 无枚举约束，中文原样入库，前端按 subject 显示标签。
+// subject 统一成英文 slug（core Subject 类型），避免中文/英文混存导致前端分组分裂。
+// 老 knowledge-points 有 97 条用中文(化学/物理/生物/地理)，132 条用英文，这里归一化。
+const SUBJECT_MAP = {
+  '化学': 'chemistry', '物理': 'physics', '生物': 'biology', '地理': 'geography',
+  '数学': 'math', '语文': 'chinese', '英语': 'english',
+};
+const normalizeSubject = (s) => SUBJECT_MAP[s] || s;
+// Prisma Courseware.subject 无枚举约束，统一存英文 slug，前端按 slug 显示中文标签。
 const TITLE_FALLBACK = '知识点课件';
 
 async function main() {
@@ -49,7 +56,7 @@ async function main() {
         simUnitId: slug,
         title,
         description,
-        subject: ref.subject,
+        subject: normalizeSubject(ref.subject),
         grade: typeof ref.grade === 'number' ? ref.grade : 10,
         semester: typeof ref.semester === 'number' ? ref.semester : 1,
         tags: [ref.publisher, ref.chapterTitle].filter(Boolean),

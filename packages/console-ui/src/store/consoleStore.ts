@@ -162,7 +162,8 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
   fetchCoursewares: async () => {
     set({ loading: true });
     try {
-      const res = await axios.get(`${API_BASE}/courseware`);
+      // 后端默认 limit=20 会截断，显式传大 limit 拿全量课件
+      const res = await axios.get(`${API_BASE}/courseware`, { params: { limit: 500 } });
       set({ coursewares: res.data?.items ?? [] });
     } finally {
       set({ loading: false });

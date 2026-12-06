@@ -25,7 +25,7 @@ export class CoursewareService {
   }
 
   async findAll(teacherId?: string, query: { subject?: string; grade?: number; page?: number; limit?: number } = {}) {
-    const { subject, grade, page = 1, limit = 20 } = query;
+    const { subject, grade, page = 1, limit = 500 } = query;
     const where: any = {};
     if (teacherId) where.authorId = teacherId;
     if (subject) where.subject = subject;
