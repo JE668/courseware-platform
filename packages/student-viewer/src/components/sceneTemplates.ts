@@ -24,6 +24,10 @@ const SUBJECT_COLORS: Record<string, number> = {
   math: 0x3b82f6, // 蓝
   chinese: 0xdc2626, // 朱红（中式）
   english: 0x16a34a, // 绿
+  physics: 0x8b5cf6, // 紫
+  chemistry: 0x06b6d4, // 青
+  biology: 0x22c55e, // 草绿
+  geography: 0xf59e0b, // 土黄
 }
 const ACCENT = 0xf59e0b
 const GRID = 0x475569
@@ -282,8 +286,24 @@ function buildTextCloud(
 /* ────────────────────────────────────────────
  * 模板分派
  * ──────────────────────────────────────────── */
+/** 老学科默认模板：没有 sceneType 的知识点按学科兜底到合适模板 */
+const SUBJECT_DEFAULT_TEMPLATE: Record<string, string> = {
+  physics: 'function-curve', // 物理量间关系多可用曲线表达
+  chemistry: 'concept-map', // 化学概念/物质转化关系网
+  biology: 'structure-tree', // 生物结构/层级关系
+  geography: 'concept-map', // 地理要素关系网
+  math: 'function-curve',
+  chinese: 'text-cloud',
+  english: 'concept-map',
+}
+
 export function sceneTypeOf(unit: SimUnit): string {
-  return unit.textbookRefs?.[0]?.sceneType ?? ''
+  // 优先用知识点自带的 sceneType（语文/数学/英语 18 个有），否则按学科兜底
+  return (
+    unit.textbookRefs?.[0]?.sceneType ||
+    SUBJECT_DEFAULT_TEMPLATE[unit.subject] ||
+    ''
+  )
 }
 
 export function hasTemplate(unit: SimUnit): boolean {
