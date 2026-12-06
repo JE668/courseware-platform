@@ -1,5 +1,6 @@
 import React from 'react';
 import { useConsoleStore } from '../store/consoleStore';
+import { hasTongjiangCourse } from '../lib/tongjiang';
 
 interface CoursewareSelectorProps {
   onSelect: (courseware: any) => void;
@@ -127,7 +128,14 @@ export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
                   onMouseOver={e => e.currentTarget.style.borderColor = 'var(--color-primary)'}
                   onMouseOut={e => e.currentTarget.style.borderColor = 'var(--color-border)'}
                 >
-                  <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.4 }}>{cw.title}</h3>
+                  <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.4, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    {cw.title}
+                    {hasTongjiangCourse(cw) && (
+                      <span style={{ fontSize: 10, fontWeight: 500, padding: '1px 6px', borderRadius: 4, color: 'var(--color-primary)', background: 'rgba(56,189,248,0.14)', border: '1px solid rgba(56,189,248,0.35)' }}>
+                        铜匠
+                      </span>
+                    )}
+                  </h3>
                   {cw.description && (
                     <p style={{ fontSize: 12, color: 'var(--color-text-muted)', margin: 0, lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                       {cw.description}
