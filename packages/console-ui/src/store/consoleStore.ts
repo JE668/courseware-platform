@@ -168,13 +168,20 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
       set({ loading: false });
     }
   },
-  setCurrentCourseware: (courseware) => set({ 
-    currentCourseware: courseware, 
-    params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {} 
-  }),
-  setCourseware: (courseware) => set({ 
-    currentCourseware: courseware, 
-    params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {} 
+  setCurrentCourseware: (courseware) => {
+    set({
+      currentCourseware: courseware,
+      params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {},
+    });
+    // 直达模式：选完课件自动在后台建教室并进入主控台，免去手动"创建教室"一步
+    const { createRoom } = get();
+    createRoom(courseware.id).catch((err) => {
+      console.error('自动创建教室失败', err);
+    });
+  },
+  setCourseware: (courseware) => set({
+    currentCourseware: courseware,
+    params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {},
   }),
   createRoom: async (coursewareId) => {
     const res = await axios.post(`${API_BASE}/rooms`, { coursewareId });
