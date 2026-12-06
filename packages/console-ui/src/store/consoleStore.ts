@@ -165,6 +165,10 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
       // 后端默认 limit=20 会截断，显式传大 limit 拿全量课件
       const res = await axios.get(`${API_BASE}/courseware`, { params: { limit: 500 } });
       set({ coursewares: res.data?.items ?? [] });
+    } catch (err) {
+      // 请求失败（401/500/网络）时把错误打出来，别静默吞成空列表
+      console.error('fetchCoursewares 失败', err);
+      set({ coursewares: [] });
     } finally {
       set({ loading: false });
     }
