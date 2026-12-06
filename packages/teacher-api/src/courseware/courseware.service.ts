@@ -25,7 +25,11 @@ export class CoursewareService {
   }
 
   async findAll(teacherId?: string, query: { subject?: string; grade?: number; page?: number; limit?: number } = {}) {
-    const { subject, grade, page = 1, limit = 500 } = query;
+    // query 参数（?limit=500）是字符串，Prisma 的 take/skip 要整数，必须强转，否则 take:"500" 抛 500
+    const subject = query.subject;
+    const grade = query.grade != null ? Number(query.grade) : undefined;
+    const page = Number(query.page) || 1;
+    const limit = Number(query.limit) || 500;
     const where: any = {};
     if (teacherId) where.authorId = teacherId;
     if (subject) where.subject = subject;
