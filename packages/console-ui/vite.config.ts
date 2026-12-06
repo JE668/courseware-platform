@@ -67,6 +67,8 @@ export default defineConfig({
     manifest: true,
   },
   base: '/',
+  // 铜匠课件 HTML 静态目录：public/courses/<slug>.html 构建时原样拷进 dist/courses，nginx 直接 serve
+  publicDir: 'public',
   // Optimize dependencies
   optimizeDeps: {
     include: ['react', 'react-dom', 'react-router-dom', 'zustand', 'three', 'socket.io-client', 'axios', 'lucide-react'],

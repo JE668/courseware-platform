@@ -1,6 +1,11 @@
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { useConsoleStore } from '../store/consoleStore';
+// 铜匠课件 HTML 存放于 publicDir=courses（构建时进 dist/courses，nginx 直接 serve）。
+// courses-manifest.json 由 scripts/gen-course-manifest.mjs 在构建前生成，构建时被 Vite 内联进 bundle，
+// 运行时无需 fetch。iframe 只加载当前课件那一个 HTML，避免把 49MB 全打进 JS bundle。
+import courseManifest from '../../courses-manifest.json';
+const COURSE_IDS: Set<string> = new Set(courseManifest);
 
 interface Scene3DProps {
   courseware: any;
@@ -101,7 +106,25 @@ export function Scene3D({ courseware, camera }: Scene3DProps) {
   const { viewMode } = useConsoleStore();
   const isTeachingMode = viewMode === 'teaching';
   const subject: string = courseware?.subject || '';
+  const simUnitId: string = courseware?.simUnitId || '';
 
+  // 该课件是否有真实铜匠 HTML 课件（按 simUnitId 匹配 courses/<slug>.html）
+  const hasCourse = !!simUnitId && COURSE_IDS.has(simUnitId);
+
+  // 有真实铜匠课件：iframe 加载单文件 Three.js 课件，替换装饰几何
+  if (hasCourse) {
+    return (
+      <iframe
+        key={simUnitId}
+        src={`/courses/${simUnitId}.html`}
+        title={courseware?.title || simUnitId}
+        style={{ width: '100%', height: '100%', border: 'none', background: '#1a1a2e' }}
+        allow="fullscreen"
+      />
+    );
+  }
+
+  // 无对应铜匠课件：回退到按学科的主题几何示意
   return (
     <Canvas
       camera={{ position: camera?.position || [0, 5, 10], fov: camera?.fov || 50 }}
