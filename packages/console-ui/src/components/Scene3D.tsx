@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, useGLTF } from '@react-three/drei';
+import { OrbitControls } from '@react-three/drei';
 import { useConsoleStore } from '../store/consoleStore';
 
 interface Scene3DProps {
@@ -7,12 +7,8 @@ interface Scene3DProps {
   camera: any;
 }
 
-export function Scene3D({ courseware, camera }: Scene3DProps) {
+export function Scene3D({ courseware: _courseware, camera }: Scene3DProps) {
   const { viewMode } = useConsoleStore();
-  const modelUrl = courseware?.modelUrl || '/models/default.glb';
-  const gltf = useGLTF(modelUrl);
-  const gltfScene = (gltf as any)?.scene || (gltf as any)?.default?.scene;
-
   const isTeachingMode = viewMode === 'teaching';
 
   return (
@@ -26,7 +22,12 @@ export function Scene3D({ courseware, camera }: Scene3DProps) {
       <directionalLight position={[10, 10, 5]} intensity={1} castShadow />
       <directionalLight position={[-5, 5, -5]} intensity={0.5} />
 
-      {gltfScene && <primitive object={gltfScene} />}
+      {/* 教师主控台占位场景：真实 3D 演示在学生端(student-viewer)按 kernelId/sceneType 渲染 */}
+      <mesh position={[0, 0.5, 0]}>
+        <boxGeometry args={[1.5, 1.5, 1.5]} />
+        <meshStandardMaterial color="#4a90d9" />
+      </mesh>
+      <gridHelper args={[20, 20, '#333355', '#252540']} />
 
       <OrbitControls
         enablePan={isTeachingMode}
