@@ -46,3 +46,7 @@ docker-compose.override.yml
 ppt_decks/
 *课*
 *训*
+
+# python
+__pycache__/
+*.pyc

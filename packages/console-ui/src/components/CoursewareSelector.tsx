@@ -1,10 +1,14 @@
 import React from 'react';
 import { useConsoleStore } from '../store/consoleStore';
 import { hasTongjiangCourse } from '../lib/tongjiang';
+import { TextbookCatalog } from './TextbookCatalog';
 
 interface CoursewareSelectorProps {
   onSelect: (courseware: any) => void;
 }
+
+// 顶层视图：课件选择 / 教材目录
+type SelectorView = 'courseware' | 'catalog';
 
 // 科目中文标签（数据库里 subject 可能是中文或英文 slug）
 const SUBJECT_LABELS: Record<string, string> = {
@@ -16,9 +20,39 @@ const SUBJECT_LABELS: Record<string, string> = {
 const subjectLabel = (s: string) => SUBJECT_LABELS[s] || s;
 const SUBJECT_ORDER = ['数学', '语文', '英语', '化学', '物理', '生物', '地理'];
 
+// 课件 / 教材目录 视图切换条
+function ViewTabs({ view, onChange }: { view: SelectorView; onChange: (v: SelectorView) => void }) {
+  const tabs: { id: SelectorView; label: string }[] = [
+    { id: 'courseware', label: '课件' },
+    { id: 'catalog', label: '教材目录' },
+  ];
+  return (
+    <div style={{ display: 'flex', gap: 6 }}>
+      {tabs.map((t) => {
+        const active = view === t.id;
+        return (
+          <button
+            key={t.id}
+            onClick={() => onChange(t.id)}
+            style={{
+              padding: '4px 12px', fontSize: 13, borderRadius: 14, cursor: 'pointer',
+              border: '1px solid ' + (active ? 'var(--color-primary)' : 'var(--color-border)'),
+              background: active ? 'var(--color-primary)' : 'transparent',
+              color: active ? '#fff' : 'var(--color-text-muted)',
+            }}
+          >
+            {t.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
   const { coursewares, fetchCoursewares, loading } = useConsoleStore();
   const [subjectFilter, setSubjectFilter] = React.useState<string | null>(null);
+  const [view, setView] = React.useState<SelectorView>('courseware');
 
   React.useEffect(() => {
     fetchCoursewares();
@@ -67,12 +101,26 @@ export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
     );
   }
 
+  if (view === 'catalog') {
+    return (
+      <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+        <ViewTabs view={view} onChange={setView} />
+        <div style={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
+          <TextbookCatalog />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div style={{
       height: '100%', display: 'flex', flexDirection: 'column',
       maxWidth: 1200, width: '100%', margin: '0 auto', padding: 24, boxSizing: 'border-box',
     }}>
-      <h1 style={{ fontSize: 24, fontWeight: 600, marginBottom: 16 }}>选择课件</h1>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 16 }}>
+        <h1 style={{ fontSize: 24, fontWeight: 600, margin: 0 }}>选择课件</h1>
+        <ViewTabs view={view} onChange={setView} />
+      </div>
 
       {/* 科目筛选条 */}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
