@@ -4,7 +4,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
-import type { CoursewareService } from './courseware.service.js';
+import { CoursewareService } from './courseware.service.js';
 
 @ApiTags('courseware')
 @ApiBearerAuth()

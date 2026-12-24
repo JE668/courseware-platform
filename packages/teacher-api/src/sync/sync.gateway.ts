@@ -1,6 +1,6 @@
 import type { SyncMessage } from '@courseware/core/types';
 import { Inject } from '@nestjs/common';
-import type { JwtService } from '@nestjs/jwt';
+import { JwtService } from '@nestjs/jwt';
 import {
   ConnectedSocket,
   MessageBody,

@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import type { AuthService } from './auth.service.js';
+import { AuthService } from './auth.service.js';
 
 @ApiTags('auth')
 @Controller('auth')
