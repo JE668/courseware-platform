@@ -14,6 +14,12 @@ services:
         condition: service_healthy
       console-ui:
         condition: service_healthy
+      # student-viewer must be attached to the network before nginx loads its config:
+      # gateway/nginx.conf has a static `upstream student_viewer { server student-viewer:80; }`,
+      # which nginx resolves at config-load time. Without this dependency nginx aborts with
+      # "[emerg] host not found in upstream "student-viewer:80"" and crash-loops.
+      student-viewer:
+        condition: service_healthy
     networks:
       - courseware-net
     labels:
