@@ -1,17 +1,33 @@
-import { Controller, Get, Post, Put, Param, Body, Query, UseGuards } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import { RoomService } from './room.service.js';
+import { Body, Controller, Get, Param, Post, Put, Query, UseGuards } from '@nestjs/common';
+import type { JwtService } from '@nestjs/jwt';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
+import { Public } from '../auth/decorators/public.decorator.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
-import { Roles } from '../auth/decorators/roles.decorator.js';
-import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
+import type { RoomService } from './room.service.js';
 
 @ApiTags('room')
 @ApiBearerAuth()
 @Controller('rooms')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class RoomController {
-  constructor(private service: RoomService) {}
+  constructor(
+    private service: RoomService,
+    private jwtService: JwtService
+  ) {}
+
+  /**
+   * 学生免登录入房：匿名调用，校验教室存在且进行中，
+   * 签发一个短时 student JWT，返回教室与课件状态。
+   */
+  @Public()
+  @Get(':id/join')
+  @ApiOperation({ summary: '学生免登录入房（签发短时 student JWT）' })
+  async studentJoin(@Param('id') id: string) {
+    return this.service.studentJoin(id, this.jwtService);
+  }
 
   @Post()
   @Roles('teacher')
@@ -37,7 +53,11 @@ export class RoomController {
   @Put(':id/params')
   @Roles('teacher')
   @ApiOperation({ summary: '更新仿真参数' })
-  async updateParams(@CurrentUser() user: any, @Param('id') id: string, @Body() body: Record<string, any>) {
+  async updateParams(
+    @CurrentUser() user: any,
+    @Param('id') id: string,
+    @Body() body: Record<string, any>
+  ) {
     return this.service.updateParams(id, user.sub, body);
   }
 

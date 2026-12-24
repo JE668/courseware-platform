@@ -7,7 +7,7 @@
   "scripts": {
     "build": "echo 'teaching-content: no build step (static JSON only)'",
     "dev": "echo 'teaching-content: no dev server'",
-    "lint": "eslint . --ext .ts",
+    "lint": "echo 'teaching-content: no TypeScript sources to lint'",
     "test": "echo 'teaching-content: no tests'"
   },
   "keywords": [

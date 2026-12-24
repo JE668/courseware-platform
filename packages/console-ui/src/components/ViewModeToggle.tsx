@@ -1,4 +1,3 @@
-
 interface ViewModeToggleProps {
   viewMode: 'teaching' | 'student';
   onChange: (mode: 'teaching' | 'student') => void;
@@ -6,7 +5,15 @@ interface ViewModeToggleProps {
 
 export function ViewModeToggle({ viewMode, onChange }: ViewModeToggleProps) {
   return (
-    <div style={{ display: 'flex', background: 'var(--color-surface-hover)', border: '1px solid var(--color-border)', borderRadius: 8, padding: 4 }}>
+    <div
+      style={{
+        display: 'flex',
+        background: 'var(--color-surface-hover)',
+        border: '1px solid var(--color-border)',
+        borderRadius: 8,
+        padding: 4,
+      }}
+    >
       <button
         onClick={() => onChange('teaching')}
         style={{

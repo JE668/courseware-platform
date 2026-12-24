@@ -1,4 +1,4 @@
-import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import styles from './TeachingFlow.module.css';
 
 interface TeachingFlowProps {
@@ -23,11 +23,7 @@ export function TeachingFlow({
   onToggleNarration,
 }: TeachingFlowProps) {
   if (script.length === 0) {
-    return (
-      <div className={styles.emptyState}>
-        暂无教学流程脚本
-      </div>
-    );
+    return <div className={styles.emptyState}>暂无教学流程脚本</div>;
   }
 
   return (
@@ -54,7 +50,7 @@ export function TeachingFlow({
           </button>
         </div>
       </div>
-      
+
       <div className={styles.stepList}>
         {script.map((step, index) => (
           <div
@@ -63,27 +59,22 @@ export function TeachingFlow({
           >
             <div className={styles.stepHeader}>
               <div className={styles.stepIndicator}>
-                <span className={`${styles.stepNumber} ${index === currentStep ? styles.active : ''} ${index < currentStep ? styles.completed : ''}`}>
+                <span
+                  className={`${styles.stepNumber} ${index === currentStep ? styles.active : ''} ${index < currentStep ? styles.completed : ''}`}
+                >
                   {index < currentStep ? '✓' : index + 1}
                 </span>
                 <span className={styles.stepTitle}>{step.title || `步骤 ${index + 1}`}</span>
               </div>
               {index === currentStep && (
-                <button
-                  className={styles.executeButton}
-                  onClick={() => onExecuteStep(step)}
-                >
+                <button className={styles.executeButton} onClick={() => onExecuteStep(step)}>
                   执行
                 </button>
               )}
             </div>
-            {step.description && (
-              <p className={styles.stepDescription}>{step.description}</p>
-            )}
+            {step.description && <p className={styles.stepDescription}>{step.description}</p>}
             {step.params && (
-              <div className={styles.stepParams}>
-                参数: {JSON.stringify(step.params)}
-              </div>
+              <div className={styles.stepParams}>参数: {JSON.stringify(step.params)}</div>
             )}
           </div>
         ))}

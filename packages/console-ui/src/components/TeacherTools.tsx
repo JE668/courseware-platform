@@ -1,4 +1,4 @@
-import { Camera, Trash2, RotateCcw, Box } from 'lucide-react';
+import { Box, Camera, RotateCcw, Trash2 } from 'lucide-react';
 import styles from './TeacherTools.module.css';
 
 interface TeacherToolsProps {
@@ -23,7 +23,7 @@ export function TeacherTools({
   return (
     <div className={styles.toolsPanel}>
       <h2 className={styles.sectionTitle}>教师工具</h2>
-      
+
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <button className={styles.toolButton} onClick={onSaveCamera}>
           <Camera className={styles.toolIcon} size={16} />
@@ -49,7 +49,8 @@ export function TeacherTools({
           <div className={styles.replayList}>
             {replayData.slice(-20).map((item, i) => (
               <div key={i} className={styles.replayItem}>
-                {new Date(item.timestamp).toLocaleTimeString()} - {JSON.stringify(item).slice(0, 80)}...
+                {new Date(item.timestamp).toLocaleTimeString()} -{' '}
+                {JSON.stringify(item).slice(0, 80)}...
               </div>
             ))}
           </div>

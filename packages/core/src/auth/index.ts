@@ -3,16 +3,19 @@
  * JWT + Casbin RBAC
  */
 
-import { SignJWT, jwtVerify, JWTPayload } from 'jose';
 import bcrypt from 'bcryptjs';
-import type { Subject, Grade } from '@courseware/core/types';
+import type { JWTPayload } from 'jose';
+import { SignJWT, jwtVerify } from 'jose';
+import type { Grade, Subject } from '../types';
 
-const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || '{{SECRET_8eoovdau}}_change_in_production');
+const JWT_SECRET = new TextEncoder().encode(
+  process.env.JWT_SECRET || '{{SECRET_8eoovdau}}_change_in_production'
+);
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
 const BCRYPT_ROUNDS = 12;
 
 export interface UserPayload extends JWTPayload {
-  sub: string;              // userId
+  sub: string; // userId
   role: 'admin' | 'teacher' | 'student';
   name: string;
   subject?: Subject;

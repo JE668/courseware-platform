@@ -1,5 +1,5 @@
+import { useEffect, useState } from 'react';
 import * as THREE from 'three';
-import { useState, useEffect } from 'react';
 import { useConsoleStore } from '../store/consoleStore';
 
 interface AnnotationLayerProps {
@@ -28,7 +28,12 @@ export function AnnotationLayer({ camera, renderer }: AnnotationLayerProps) {
   );
 }
 
-function AnnotationMarker({ annotation, camera, renderer, editable }: {
+function AnnotationMarker({
+  annotation,
+  camera,
+  renderer,
+  editable,
+}: {
   annotation: any;
   camera: THREE.Camera;
   renderer: THREE.WebGLRenderer;
@@ -40,10 +45,10 @@ function AnnotationMarker({ annotation, camera, renderer, editable }: {
   useEffect(() => {
     const vector = new THREE.Vector3(...annotation.position);
     vector.project(camera);
-    
+
     const x = (vector.x * 0.5 + 0.5) * renderer.domElement.clientWidth;
     const y = (-vector.y * 0.5 + 0.5) * renderer.domElement.clientHeight;
-    
+
     setPosition([x, y, vector.z]);
     setVisible(vector.z < 1);
   }, [annotation.position, camera, renderer]);

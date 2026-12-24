@@ -1,6 +1,6 @@
 import React from 'react';
-import { useConsoleStore } from '../store/consoleStore';
 import { hasTongjiangCourse } from '../lib/tongjiang';
+import { useConsoleStore } from '../store/consoleStore';
 import { TextbookCatalog } from './TextbookCatalog';
 
 interface CoursewareSelectorProps {
@@ -12,10 +12,20 @@ type SelectorView = 'courseware' | 'catalog';
 
 // 科目中文标签（数据库里 subject 可能是中文或英文 slug）
 const SUBJECT_LABELS: Record<string, string> = {
-  chemistry: '化学', physics: '物理', biology: '生物', geography: '地理',
-  math: '数学', chinese: '语文', english: '英语',
-  '化学': '化学', '物理': '物理', '生物': '生物', '地理': '地理',
-  '数学': '数学', '语文': '语文', '英语': '英语',
+  chemistry: '化学',
+  physics: '物理',
+  biology: '生物',
+  geography: '地理',
+  math: '数学',
+  chinese: '语文',
+  english: '英语',
+  化学: '化学',
+  物理: '物理',
+  生物: '生物',
+  地理: '地理',
+  数学: '数学',
+  语文: '语文',
+  英语: '英语',
 };
 const subjectLabel = (s: string) => SUBJECT_LABELS[s] || s;
 const SUBJECT_ORDER = ['数学', '语文', '英语', '化学', '物理', '生物', '地理'];
@@ -35,7 +45,10 @@ function ViewTabs({ view, onChange }: { view: SelectorView; onChange: (v: Select
             key={t.id}
             onClick={() => onChange(t.id)}
             style={{
-              padding: '4px 12px', fontSize: 13, borderRadius: 14, cursor: 'pointer',
+              padding: '4px 12px',
+              fontSize: 13,
+              borderRadius: 14,
+              cursor: 'pointer',
               border: '1px solid ' + (active ? 'var(--color-primary)' : 'var(--color-border)'),
               background: active ? 'var(--color-primary)' : 'transparent',
               color: active ? '#fff' : 'var(--color-text-muted)',
@@ -113,10 +126,18 @@ export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
   }
 
   return (
-    <div style={{
-      height: '100%', display: 'flex', flexDirection: 'column',
-      maxWidth: 1200, width: '100%', margin: '0 auto', padding: 24, boxSizing: 'border-box',
-    }}>
+    <div
+      style={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        maxWidth: 1200,
+        width: '100%',
+        margin: '0 auto',
+        padding: 24,
+        boxSizing: 'border-box',
+      }}
+    >
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 16 }}>
         <h1 style={{ fontSize: 24, fontWeight: 600, margin: 0 }}>选择课件</h1>
         <ViewTabs view={view} onChange={setView} />
@@ -127,12 +148,19 @@ export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
         <button
           onClick={() => setSubjectFilter(null)}
           style={{
-            padding: '6px 14px', fontSize: 13, borderRadius: 16, cursor: 'pointer',
-            border: '1px solid ' + (subjectFilter === null ? 'var(--color-primary)' : 'var(--color-border)'),
+            padding: '6px 14px',
+            fontSize: 13,
+            borderRadius: 16,
+            cursor: 'pointer',
+            border:
+              '1px solid ' +
+              (subjectFilter === null ? 'var(--color-primary)' : 'var(--color-border)'),
             background: subjectFilter === null ? 'var(--color-primary)' : 'var(--color-surface)',
             color: subjectFilter === null ? '#fff' : 'var(--color-text)',
           }}
-        >全部 ({coursewares.length})</button>
+        >
+          全部 ({coursewares.length})
+        </button>
         {allSubjects.map((subj) => {
           const active = subjectFilter === subj;
           return (
@@ -140,12 +168,17 @@ export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
               key={subj}
               onClick={() => setSubjectFilter(active ? null : subj)}
               style={{
-                padding: '6px 14px', fontSize: 13, borderRadius: 16, cursor: 'pointer',
+                padding: '6px 14px',
+                fontSize: 13,
+                borderRadius: 16,
+                cursor: 'pointer',
                 border: '1px solid ' + (active ? 'var(--color-primary)' : 'var(--color-border)'),
                 background: active ? 'var(--color-primary)' : 'var(--color-surface)',
                 color: active ? '#fff' : 'var(--color-text)',
               }}
-            >{subj} ({(bySubject.get(subj) || []).length})</button>
+            >
+              {subj} ({(bySubject.get(subj) || []).length})
+            </button>
           );
         })}
       </div>
@@ -159,44 +192,117 @@ export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
         )}
         {byChapter.map(([chapter, items]) => (
           <div key={chapter} style={{ marginBottom: 24 }}>
-            <h2 style={{
-              fontSize: 15, fontWeight: 600, color: 'var(--color-text-muted)',
-              margin: '0 0 12px', paddingBottom: 8, borderBottom: '1px solid var(--color-border)',
-            }}>{chapter} <span style={{ fontSize: 12 }}>({items.length})</span></h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
+            <h2
+              style={{
+                fontSize: 15,
+                fontWeight: 600,
+                color: 'var(--color-text-muted)',
+                margin: '0 0 12px',
+                paddingBottom: 8,
+                borderBottom: '1px solid var(--color-border)',
+              }}
+            >
+              {chapter} <span style={{ fontSize: 12 }}>({items.length})</span>
+            </h2>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+                gap: 12,
+              }}
+            >
               {items.map((cw: any) => (
                 <div
                   key={cw.id}
                   onClick={() => onSelect(cw)}
                   style={{
-                    padding: 16, background: 'var(--color-surface)',
-                    border: '1px solid var(--color-border)', borderRadius: 10, cursor: 'pointer',
-                    transition: 'all 0.2s ease', display: 'flex', flexDirection: 'column', gap: 8,
+                    padding: 16,
+                    background: 'var(--color-surface)',
+                    border: '1px solid var(--color-border)',
+                    borderRadius: 10,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 8,
                   }}
-                  onMouseOver={e => e.currentTarget.style.borderColor = 'var(--color-primary)'}
-                  onMouseOut={e => e.currentTarget.style.borderColor = 'var(--color-border)'}
+                  onMouseOver={(e) => (e.currentTarget.style.borderColor = 'var(--color-primary)')}
+                  onMouseOut={(e) => (e.currentTarget.style.borderColor = 'var(--color-border)')}
                 >
-                  <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.4, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                  <h3
+                    style={{
+                      fontSize: 15,
+                      fontWeight: 600,
+                      margin: 0,
+                      lineHeight: 1.4,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      flexWrap: 'wrap',
+                    }}
+                  >
                     {cw.title}
                     {hasTongjiangCourse(cw) && (
-                      <span style={{ fontSize: 10, fontWeight: 500, padding: '1px 6px', borderRadius: 4, color: 'var(--color-primary)', background: 'rgba(56,189,248,0.14)', border: '1px solid rgba(56,189,248,0.35)' }}>
+                      <span
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 500,
+                          padding: '1px 6px',
+                          borderRadius: 4,
+                          color: 'var(--color-primary)',
+                          background: 'rgba(56,189,248,0.14)',
+                          border: '1px solid rgba(56,189,248,0.35)',
+                        }}
+                      >
                         铜匠
                       </span>
                     )}
                   </h3>
                   {cw.description && (
-                    <p style={{ fontSize: 12, color: 'var(--color-text-muted)', margin: 0, lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                    <p
+                      style={{
+                        fontSize: 12,
+                        color: 'var(--color-text-muted)',
+                        margin: 0,
+                        lineHeight: 1.4,
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden',
+                      }}
+                    >
                       {cw.description}
                     </p>
                   )}
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 'auto' }}>
-                    <span style={{ fontSize: 11, padding: '2px 8px', background: 'var(--color-surface-hover)', borderRadius: 4 }}>
+                    <span
+                      style={{
+                        fontSize: 11,
+                        padding: '2px 8px',
+                        background: 'var(--color-surface-hover)',
+                        borderRadius: 4,
+                      }}
+                    >
                       {subjectLabel(cw.subject)}
                     </span>
-                    <span style={{ fontSize: 11, padding: '2px 8px', background: 'var(--color-surface-hover)', borderRadius: 4 }}>
+                    <span
+                      style={{
+                        fontSize: 11,
+                        padding: '2px 8px',
+                        background: 'var(--color-surface-hover)',
+                        borderRadius: 4,
+                      }}
+                    >
                       {cw.grade}年级
                     </span>
-                    <span style={{ fontSize: 11, padding: '2px 8px', background: 'var(--color-surface-hover)', borderRadius: 4 }}>
+                    <span
+                      style={{
+                        fontSize: 11,
+                        padding: '2px 8px',
+                        background: 'var(--color-surface-hover)',
+                        borderRadius: 4,
+                      }}
+                    >
                       {cw.isPublished ? '已发布' : '草稿'}
                     </span>
                   </div>

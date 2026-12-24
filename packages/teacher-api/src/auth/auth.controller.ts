@@ -1,6 +1,6 @@
-import { Controller, Post, Body, Get, HttpCode, HttpStatus } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { AuthService } from './auth.service.js';
+import { Body, Controller, Get, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import type { AuthService } from './auth.service.js';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -19,7 +19,16 @@ export class AuthController {
   @ApiOperation({ summary: '首次运行：创建初始管理员（仅当还没有教师账号时生效）' })
   @ApiResponse({ status: 200, description: '创建成功并返回 token' })
   @ApiResponse({ status: 409, description: '已完成初始化，不允许重复创建' })
-  async setupFirst(@Body() body: { email: string; password: string; name: string; subject?: string; grade?: number }) {
+  async setupFirst(
+    @Body()
+    body: {
+      email: string;
+      password: string;
+      name: string;
+      subject?: string;
+      grade?: number;
+    }
+  ) {
     return this.authService.setupFirstAdmin(body);
   }
 
@@ -27,7 +36,17 @@ export class AuthController {
   @ApiOperation({ summary: '注册账号' })
   @ApiResponse({ status: 201, description: '注册成功' })
   @ApiResponse({ status: 409, description: '邮箱已注册' })
-  async register(@Body() body: { email: string; password: string; name: string; role: 'teacher' | 'student'; subject?: string; grade?: number }) {
+  async register(
+    @Body()
+    body: {
+      email: string;
+      password: string;
+      name: string;
+      role: 'teacher' | 'student';
+      subject?: string;
+      grade?: number;
+    }
+  ) {
     return this.authService.register(body);
   }
 

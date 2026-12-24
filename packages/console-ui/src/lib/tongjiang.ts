@@ -7,7 +7,7 @@ const COURSE_IDS: Set<string> = new Set(courseManifest);
 
 /** 给定课件对象，返回其 simUnitId 是否有铜匠 HTML 课件 */
 export function hasTongjiangCourse(
-  courseware: { simUnitId?: string | null } | null | undefined,
+  courseware: { simUnitId?: string | null } | null | undefined
 ): boolean {
   const id = courseware?.simUnitId;
   return !!id && COURSE_IDS.has(id);

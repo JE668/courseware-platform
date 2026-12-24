@@ -3,7 +3,8 @@
  * 基于角色的访问控制 + 基于属性的访问控制 (ABAC)
  */
 
-import { newEnforcer, Enforcer } from 'casbin';
+import type { Enforcer } from 'casbin';
+import { newEnforcer } from 'casbin';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 

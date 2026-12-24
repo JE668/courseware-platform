@@ -27,18 +27,47 @@ export function RoomCreator({ courseware, onCreate }: RoomCreatorProps) {
         <p style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>{courseware.description}</p>
       </div>
       <div style={{ marginBottom: 24 }}>
-        <label style={{ display: 'block', fontSize: 13, marginBottom: 6, color: 'var(--color-text-muted)' }}>教室名称</label>
+        <label
+          style={{
+            display: 'block',
+            fontSize: 13,
+            marginBottom: 6,
+            color: 'var(--color-text-muted)',
+          }}
+        >
+          教室名称
+        </label>
         <input
           type="text"
           value={name}
-          onChange={e => setName(e.target.value)}
-          style={{ width: '100%', padding: '12px 16px', fontSize: 14, background: 'var(--color-surface-hover)', border: '1px solid var(--color-border)', borderRadius: 8, color: 'var(--color-text)', boxSizing: 'border-box' }}
+          onChange={(e) => setName(e.target.value)}
+          style={{
+            width: '100%',
+            padding: '12px 16px',
+            fontSize: 14,
+            background: 'var(--color-surface-hover)',
+            border: '1px solid var(--color-border)',
+            borderRadius: 8,
+            color: 'var(--color-text)',
+            boxSizing: 'border-box',
+          }}
         />
       </div>
       <button
         onClick={handleCreate}
         disabled={loading}
-        style={{ width: '100%', padding: '14px', fontSize: 14, fontWeight: 600, background: 'var(--color-primary)', color: 'var(--color-bg)', border: 'none', borderRadius: 8, cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.6 : 1 }}
+        style={{
+          width: '100%',
+          padding: '14px',
+          fontSize: 14,
+          fontWeight: 600,
+          background: 'var(--color-primary)',
+          color: 'var(--color-bg)',
+          border: 'none',
+          borderRadius: 8,
+          cursor: loading ? 'not-allowed' : 'pointer',
+          opacity: loading ? 0.6 : 1,
+        }}
       >
         {loading ? '创建中...' : '创建教室并开始上课'}
       </button>

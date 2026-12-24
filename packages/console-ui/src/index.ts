@@ -3,6 +3,6 @@
  */
 
 export * from './components/ParamPanel';
-export * from './components/TeachingFlow';
 export * from './components/SyncToggle';
 export * from './components/TeacherTools';
+export * from './components/TeachingFlow';

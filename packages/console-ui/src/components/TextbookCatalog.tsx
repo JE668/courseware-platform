@@ -56,12 +56,16 @@ interface BookGroup {
   chapters: { chapter: string; chapterTitle?: string; sections: TreeNode[] }[];
 }
 function groupByBook(nodes: TreeNode[]): BookGroup[] {
-  const bookMap = new Map<string, { grade?: string; chMap: Map<string, { chapterTitle?: string; sections: TreeNode[] }> }>();
+  const bookMap = new Map<
+    string,
+    { grade?: string; chMap: Map<string, { chapterTitle?: string; sections: TreeNode[] }> }
+  >();
   for (const n of nodes) {
     if (!bookMap.has(n.book)) bookMap.set(n.book, { grade: n.grade, chMap: new Map() });
     const b = bookMap.get(n.book)!;
     b.grade = b.grade || n.grade;
-    if (!b.chMap.has(n.chapter)) b.chMap.set(n.chapter, { chapterTitle: n.chapterTitle, sections: [] });
+    if (!b.chMap.has(n.chapter))
+      b.chMap.set(n.chapter, { chapterTitle: n.chapterTitle, sections: [] });
     const c = b.chMap.get(n.chapter)!;
     c.chapterTitle = c.chapterTitle || n.chapterTitle;
     c.sections.push(n);
@@ -69,12 +73,16 @@ function groupByBook(nodes: TreeNode[]): BookGroup[] {
   return [...bookMap.entries()].map(([book, v]) => ({
     book,
     grade: v.grade,
-    chapters: [...v.chMap.entries()].map(([chapter, c]) => ({ chapter, chapterTitle: c.chapterTitle, sections: c.sections })),
+    chapters: [...v.chMap.entries()].map(([chapter, c]) => ({
+      chapter,
+      chapterTitle: c.chapterTitle,
+      sections: c.sections,
+    })),
   }));
 }
 
 function SourceBadge({ item }: { item: CatItem }) {
-  const isTongjiang = item.source === 'tongjiang' || !!item.mapNote && item.source !== 'feishu';
+  const isTongjiang = item.source === 'tongjiang' || (!!item.mapNote && item.source !== 'feishu');
   const badge =
     item.source === 'feishu' ? (
       <span style={pill('#94a3b8')}>飞书</span>
@@ -83,7 +91,9 @@ function SourceBadge({ item }: { item: CatItem }) {
     ) : item.source ? (
       <span style={pill('#64748b')}>{item.source}</span>
     ) : null;
-  return badge ? <span style={{ display: 'inline-flex', gap: 4, flexWrap: 'wrap' }}>{badge}</span> : null;
+  return badge ? (
+    <span style={{ display: 'inline-flex', gap: 4, flexWrap: 'wrap' }}>{badge}</span>
+  ) : null;
 }
 
 function pill(color: string): React.CSSProperties {
@@ -207,15 +217,29 @@ export function TextbookCatalog() {
   const q = query.trim().toLowerCase();
 
   // 过滤
-  const matchItem = (it: CatItem) => !q || (it.title || '').toLowerCase().includes(q) || (it.type || '').toLowerCase().includes(q);
+  const matchItem = (it: CatItem) =>
+    !q || (it.title || '').toLowerCase().includes(q) || (it.type || '').toLowerCase().includes(q);
   const visibleNodes = cur ? cur.nodes.filter((n) => n.items.some(matchItem)) : [];
   const visibleBuckets = cur
-    ? cur.buckets.filter((b) => b.items.some(matchItem)).map((b) => ({ ...b, items: b.items.filter(matchItem) }))
+    ? cur.buckets
+        .filter((b) => b.items.some(matchItem))
+        .map((b) => ({ ...b, items: b.items.filter(matchItem) }))
     : [];
   const bookGroups = groupByBook(visibleNodes);
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', maxWidth: 1200, width: '100%', margin: '0 auto', padding: 24, boxSizing: 'border-box' }}>
+    <div
+      style={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        maxWidth: 1200,
+        width: '100%',
+        margin: '0 auto',
+        padding: 24,
+        boxSizing: 'border-box',
+      }}
+    >
       <h1 style={{ fontSize: 24, fontWeight: 600, marginBottom: 4 }}>教材目录</h1>
       <p style={{ fontSize: 12, color: 'var(--color-text-muted)', margin: '0 0 16px' }}>
         {catalog.publisher ? catalog.publisher + ' · ' : ''}
@@ -232,13 +256,19 @@ export function TextbookCatalog() {
               key={s.id + s.label}
               onClick={() => setActiveSubject(s.label)}
               style={{
-                padding: '6px 14px', fontSize: 13, borderRadius: 16, cursor: 'pointer',
+                padding: '6px 14px',
+                fontSize: 13,
+                borderRadius: 16,
+                cursor: 'pointer',
                 border: '1px solid ' + (active ? 'var(--color-primary)' : 'var(--color-border)'),
                 background: active ? 'var(--color-primary)' : 'var(--color-surface)',
                 color: active ? '#fff' : 'var(--color-text)',
               }}
             >
-              {s.label} ({(s.nodes?.reduce((a, n) => a + n.items.length, 0) || 0) + (s.buckets?.reduce((a, b) => a + b.items.length, 0) || 0)})
+              {s.label} (
+              {(s.nodes?.reduce((a, n) => a + n.items.length, 0) || 0) +
+                (s.buckets?.reduce((a, b) => a + b.items.length, 0) || 0)}
+              )
             </button>
           );
         })}
@@ -248,8 +278,13 @@ export function TextbookCatalog() {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="搜索教材条目标题 / 类型…"
         style={{
-          marginBottom: 12, padding: '8px 12px', fontSize: 13, borderRadius: 8,
-          border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)',
+          marginBottom: 12,
+          padding: '8px 12px',
+          fontSize: 13,
+          borderRadius: 8,
+          border: '1px solid var(--color-border)',
+          background: 'var(--color-surface)',
+          color: 'var(--color-text)',
           outline: 'none',
         }}
       />
@@ -263,13 +298,30 @@ export function TextbookCatalog() {
             <div key={bkey} style={{ marginBottom: 8 }}>
               <div
                 onClick={() => setOpenBooks((p) => ({ ...p, [bkey]: !open }))}
-                style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 6px', cursor: 'pointer', fontWeight: 600, fontSize: 14 }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '8px 6px',
+                  cursor: 'pointer',
+                  fontWeight: 600,
+                  fontSize: 14,
+                }}
               >
                 <span style={chevron(open)}>▶</span>
                 <span>{g.book}</span>
-                {g.grade && <span style={{ fontSize: 11, color: 'var(--color-text-muted)', fontWeight: 400 }}>{g.grade}</span>}
+                {g.grade && (
+                  <span style={{ fontSize: 11, color: 'var(--color-text-muted)', fontWeight: 400 }}>
+                    {g.grade}
+                  </span>
+                )}
                 <span style={{ fontSize: 11, color: 'var(--color-text-muted)', fontWeight: 400 }}>
-                  ({g.chapters.reduce((a, c) => a + c.sections.reduce((x, s) => x + s.items.length, 0), 0)} 条)
+                  (
+                  {g.chapters.reduce(
+                    (a, c) => a + c.sections.reduce((x, s) => x + s.items.length, 0),
+                    0
+                  )}{' '}
+                  条)
                 </span>
               </div>
               {open &&
@@ -281,7 +333,15 @@ export function TextbookCatalog() {
                     <div key={ckey} style={{ marginLeft: 12 }}>
                       <div
                         onClick={() => setOpenChapters((p) => ({ ...p, [ckey]: !co }))}
-                        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 6px', cursor: 'pointer', fontSize: 13, color: 'var(--color-text-muted)' }}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 6,
+                          padding: '5px 6px',
+                          cursor: 'pointer',
+                          fontSize: 13,
+                          color: 'var(--color-text-muted)',
+                        }}
                       >
                         <span style={chevron(co)}>▶</span>
                         <span style={{ color: 'var(--color-text)' }}>{c.chapter}</span>
@@ -290,11 +350,39 @@ export function TextbookCatalog() {
                       </div>
                       {co &&
                         c.sections.map((s) => (
-                          <div key={s.chapter + s.section + (s.sectionTitle || '')} style={{ marginLeft: 16, padding: '4px 6px', background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 8, marginBottom: 4 }}>
-                            <div style={{ fontSize: 12, fontWeight: 600, padding: '4px 8px 6px', color: 'var(--color-text)' }}>
+                          <div
+                            key={s.chapter + s.section + (s.sectionTitle || '')}
+                            style={{
+                              marginLeft: 16,
+                              padding: '4px 6px',
+                              background: 'var(--color-surface)',
+                              border: '1px solid var(--color-border)',
+                              borderRadius: 8,
+                              marginBottom: 4,
+                            }}
+                          >
+                            <div
+                              style={{
+                                fontSize: 12,
+                                fontWeight: 600,
+                                padding: '4px 8px 6px',
+                                color: 'var(--color-text)',
+                              }}
+                            >
                               {s.section}
                               {s.sectionTitle ? ' ' + s.sectionTitle : ''}
-                              {s.pepOnly && <span style={{ marginLeft: 6, fontSize: 10, color: 'var(--color-text-muted)', fontWeight: 400 }}>(仅飞书映射)</span>}
+                              {s.pepOnly && (
+                                <span
+                                  style={{
+                                    marginLeft: 6,
+                                    fontSize: 10,
+                                    color: 'var(--color-text-muted)',
+                                    fontWeight: 400,
+                                  }}
+                                >
+                                  (仅飞书映射)
+                                </span>
+                              )}
                             </div>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                               {s.items.map((it, i) => (
@@ -313,7 +401,16 @@ export function TextbookCatalog() {
         {/* 主题桶 */}
         {visibleBuckets.length > 0 && (
           <div style={{ marginTop: 16 }}>
-            <h2 style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-text-muted)', margin: '0 0 10px' }}>主题分组（未挂 PEP 教材节点）</h2>
+            <h2
+              style={{
+                fontSize: 15,
+                fontWeight: 600,
+                color: 'var(--color-text-muted)',
+                margin: '0 0 10px',
+              }}
+            >
+              主题分组（未挂 PEP 教材节点）
+            </h2>
             {visibleBuckets.map((b) => {
               const bkey = cur?.label + '·' + b.label;
               const bo = openBuckets[bkey] !== false;
@@ -321,14 +418,37 @@ export function TextbookCatalog() {
                 <div key={bkey} style={{ marginBottom: 6 }}>
                   <div
                     onClick={() => setOpenBuckets((p) => ({ ...p, [bkey]: !bo }))}
-                    style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '7px 6px', cursor: 'pointer', fontSize: 14, fontWeight: 600, background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 8 }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      padding: '7px 6px',
+                      cursor: 'pointer',
+                      fontSize: 14,
+                      fontWeight: 600,
+                      background: 'var(--color-surface)',
+                      border: '1px solid var(--color-border)',
+                      borderRadius: 8,
+                    }}
                   >
                     <span style={chevron(bo)}>▶</span>
                     <span>{b.label}</span>
-                    <span style={{ fontSize: 11, color: 'var(--color-text-muted)', fontWeight: 400 }}>({b.items.length})</span>
+                    <span
+                      style={{ fontSize: 11, color: 'var(--color-text-muted)', fontWeight: 400 }}
+                    >
+                      ({b.items.length})
+                    </span>
                   </div>
                   {bo && (
-                    <div style={{ marginLeft: 12, padding: '6px 8px', display: 'flex', flexDirection: 'column', gap: 2 }}>
+                    <div
+                      style={{
+                        marginLeft: 12,
+                        padding: '6px 8px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 2,
+                      }}
+                    >
                       {b.items.map((it, i) => (
                         <ItemRow key={i} item={it} />
                       ))}

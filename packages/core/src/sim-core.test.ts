@@ -1,12 +1,12 @@
-import { describe, it, expect } from 'vitest';
 import {
-  convexLensKernel,
   circuitKernel,
-  kineticsKernel,
+  convexLensKernel,
   dnaReplicationKernel,
+  kineticsKernel,
   plateTectonicsKernel,
 } from '@courseware/core/sim-core';
-import type { SimParam, SimObservable, SimKernelInput } from '@courseware/core/types';
+import type { SimKernelInput, SimObservable, SimParam } from '@courseware/core/types';
+import { describe, expect, it } from 'vitest';
 
 describe('SimCore Kernels', () => {
   describe('convexLensKernel', () => {
@@ -101,7 +101,10 @@ describe('SimCore Kernels', () => {
     });
 
     it('step should return observables', () => {
-      const input: SimKernelInput = { params: { voltage: 12, r1: 4, r2: 6, connection: 0 }, time: 0 };
+      const input: SimKernelInput = {
+        params: { voltage: 12, r1: 4, r2: 6, connection: 0 },
+        time: 0,
+      };
       const result = circuitKernel.step?.(input);
       expect(result).toHaveProperty('observables.totalR');
       expect(result).toHaveProperty('observables.current');
@@ -147,7 +150,10 @@ describe('SimCore Kernels', () => {
     });
 
     it('step should return observables at time t', () => {
-      const input: SimKernelInput = { params: { k0: 1e13, ea: 75, temp: 298, c0: 1.0, time: 100 }, time: 5 };
+      const input: SimKernelInput = {
+        params: { k0: 1e13, ea: 75, temp: 298, c0: 1.0, time: 100 },
+        time: 5,
+      };
       const result = kineticsKernel.step?.(input);
       expect(result).toHaveProperty('observables.concentration');
       expect(result).toHaveProperty('observables.halfLife');
@@ -224,7 +230,9 @@ describe('SimCore Kernels', () => {
     });
 
     it('solve should calculate plate velocity correctly', () => {
-      const input: SimKernelInput = { params: { poleLat: 30, poleLon: 120, angularSpeed: 1, pointLat: 0, pointLon: 0 } };
+      const input: SimKernelInput = {
+        params: { poleLat: 30, poleLon: 120, angularSpeed: 1, pointLat: 0, pointLon: 0 },
+      };
       const result = plateTectonicsKernel.solve(input);
       expect(result.observables.linearVelocity).toBeGreaterThan(0);
       expect(result.observables.angularVelocityLat).toBe(30);
@@ -233,7 +241,10 @@ describe('SimCore Kernels', () => {
     });
 
     it('step should return observables', () => {
-      const input: SimKernelInput = { params: { poleLat: 30, poleLon: 120, angularSpeed: 1, pointLat: 0, pointLon: 0 }, time: 1 };
+      const input: SimKernelInput = {
+        params: { poleLat: 30, poleLon: 120, angularSpeed: 1, pointLat: 0, pointLon: 0 },
+        time: 1,
+      };
       const result = plateTectonicsKernel.step?.(input);
       expect(result).toHaveProperty('observables.linearVelocity');
       expect(result).toHaveProperty('observables.angularVelocityLat');
@@ -246,7 +257,13 @@ describe('SimCore Kernels', () => {
     });
 
     it('validate should work', () => {
-      const errors = plateTectonicsKernel.validate?.({ poleLat: 30, poleLon: 120, angularSpeed: 1, pointLat: 0, pointLon: 0 });
+      const errors = plateTectonicsKernel.validate?.({
+        poleLat: 30,
+        poleLon: 120,
+        angularSpeed: 1,
+        pointLat: 0,
+        pointLon: 0,
+      });
       expect(errors).toEqual([]);
     });
   });

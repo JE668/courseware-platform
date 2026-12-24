@@ -95,6 +95,31 @@ services:
       retries: 5
       start_period: 30s
 
+  student-viewer:
+    image: ghcr.io/je668/courseware-platform-student-viewer:latest
+    container_name: courseware-student-viewer
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - courseware-net
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
   db:
     image: postgres:16-alpine
     container_name: courseware-db

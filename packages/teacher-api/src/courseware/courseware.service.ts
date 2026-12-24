@@ -1,7 +1,6 @@
-import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
-import { PrismaClient } from '@prisma/client';
-import { Inject } from '@nestjs/common';
 import { SimUnitSchema } from '@courseware/core/zod';
+import { ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import type { PrismaClient } from '@prisma/client';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
@@ -59,7 +58,10 @@ export class CoursewareService {
     });
   }
 
-  async findAll(teacherId?: string, query: { subject?: string; grade?: number; page?: number; limit?: number } = {}) {
+  async findAll(
+    teacherId?: string,
+    query: { subject?: string; grade?: number; page?: number; limit?: number } = {}
+  ) {
     // query 参数（?limit=500）是字符串，Prisma 的 take/skip 要整数，必须强转，否则 take:"500" 抛 500
     const subject = query.subject;
     const grade = query.grade != null ? Number(query.grade) : undefined;
@@ -69,7 +71,7 @@ export class CoursewareService {
     if (teacherId) where.authorId = teacherId;
     if (subject) where.subject = subject;
     if (grade) where.grade = grade;
-    
+
     const [items, total] = await Promise.all([
       this.prisma.courseware.findMany({
         where,
@@ -80,7 +82,13 @@ export class CoursewareService {
       }),
       this.prisma.courseware.count({ where }),
     ]);
-    return { items: items.map(cw => this.attachContent(cw)), total, page, limit, totalPages: Math.ceil(total / limit) };
+    return {
+      items: items.map((cw) => this.attachContent(cw)),
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    };
   }
 
   async findById(id: string) {
@@ -118,8 +126,6 @@ export class CoursewareService {
 
   async importFromTemplate(templateId: string, teacherId: string) {
     // 从教学内容模板导入
-    const templatePath = `/app/teaching-content/knowledge-points/${templateId}`;
-    // 实现模板导入逻辑
     return this.create(teacherId, { simUnitId: templateId });
   }
 }

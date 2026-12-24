@@ -3,8 +3,9 @@
  * 基于 rate-limiter-flexible
  */
 
-import { RateLimiterMemory, RateLimiterRes } from 'rate-limiter-flexible';
-import type { Request, Response, NextFunction } from 'express';
+import type { NextFunction, Request, Response } from 'express';
+import type { RateLimiterRes } from 'rate-limiter-flexible';
+import { RateLimiterMemory } from 'rate-limiter-flexible';
 
 const ENABLED = process.env.ANTI_SCRAPE_ENABLED === 'true';
 const MAX_REQUESTS = parseInt(process.env.ANTI_SCRAPE_MAX_REQUESTS || '100', 10);
@@ -73,18 +74,21 @@ export async function consumeLimiter(
   }
 }
 
-export function createRateLimitMiddleware(limiter: RateLimiterMemory, keyGenerator?: (req: Request) => string) {
+export function createRateLimitMiddleware(
+  limiter: RateLimiterMemory,
+  keyGenerator?: (req: Request) => string
+) {
   return async (req: Request, res: Response, next: NextFunction) => {
     if (!ENABLED) {
       return next();
     }
     const key = keyGenerator ? keyGenerator(req) : req.ip || 'anonymous';
     const result = await consumeLimiter(limiter, key);
-    
+
     res.setHeader('X-RateLimit-Limit', result.total);
     res.setHeader('X-RateLimit-Remaining', result.remaining);
     res.setHeader('X-RateLimit-Reset', Math.ceil(result.resetTime.getTime() / 1000));
-    
+
     if (result.limited) {
       res.setHeader('Retry-After', Math.ceil((result.resetTime.getTime() - Date.now()) / 1000));
       return res.status(429).json({
@@ -101,7 +105,10 @@ export function createRateLimitMiddleware(limiter: RateLimiterMemory, keyGenerat
 export const apiRateLimit = createRateLimitMiddleware(apiLimiter);
 export const strictRateLimit = createRateLimitMiddleware(strictLimiter);
 export const exportRateLimit = createRateLimitMiddleware(exportLimiter);
-export const wsRateLimit = createRateLimitMiddleware(wsConnectionLimiter, (req) => req.ip || 'anonymous');
+export const wsRateLimit = createRateLimitMiddleware(
+  wsConnectionLimiter,
+  (req) => req.ip || 'anonymous'
+);
 
 // 重置限流（用于测试或管理员操作）
 export async function resetLimiter(limiter: RateLimiterMemory, key: string): Promise<void> {

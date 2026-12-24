@@ -3,16 +3,30 @@
  * 所有API输入输出、数据库模型、配置文件的运行时验证
  */
 
-import { z } from 'zod';
 import type { SimKernelInput, SimKernelOutput } from '@courseware/core/types';
-
+import { z } from 'zod';
 
 // ============================================================================
 // 基础类型 Schema
 // ============================================================================
 
-export const SubjectSchema = z.enum(['physics', 'chemistry', 'biology', 'geography', 'chinese', 'math', 'english']);
-export const GradeSchema = z.union([z.literal(7), z.literal(8), z.literal(9), z.literal(10), z.literal(11), z.literal(12)]);
+export const SubjectSchema = z.enum([
+  'physics',
+  'chemistry',
+  'biology',
+  'geography',
+  'chinese',
+  'math',
+  'english',
+]);
+export const GradeSchema = z.union([
+  z.literal(7),
+  z.literal(8),
+  z.literal(9),
+  z.literal(10),
+  z.literal(11),
+  z.literal(12),
+]);
 export const SemesterSchema = z.union([z.literal(1), z.literal(2)]);
 export const PublisherSchema = z.enum(['人教版', '北师大版', '苏教版', '鲁教版', '沪科版']);
 
@@ -33,28 +47,42 @@ export const TextbookRefSchema = z.object({
   sceneType: z.string().optional(),
 });
 
-export const SimParamSchema = z.object({
-  key: z.string().min(1).regex(/^[a-zA-Z][a-zA-Z0-9_]*$/),
-  label: z.string().min(1),
-  unit: z.string().min(1),
-  min: z.number(),
-  max: z.number(),
-  step: z.number().positive(),
-  default: z.number(),
-  affects: z.array(z.string()).default([]),
-  textbookRef: TextbookRefSchema.optional(),
-  description: z.string().optional(),
-  isAdvanced: z.boolean().default(false),
-}).refine((data: Record<string, unknown>) => (data.min as number) < (data.max as number), {
-  message: 'min must be less than max',
-  path: ['min'],
-}).refine((data: Record<string, unknown>) => (data.default as number) >= (data.min as number) && (data.default as number) <= (data.max as number), {
-  message: 'default must be between min and max',
-  path: ['default'],
-});
+export const SimParamSchema = z
+  .object({
+    key: z
+      .string()
+      .min(1)
+      .regex(/^[a-zA-Z][a-zA-Z0-9_]*$/),
+    label: z.string().min(1),
+    unit: z.string().min(1),
+    min: z.number(),
+    max: z.number(),
+    step: z.number().positive(),
+    default: z.number(),
+    affects: z.array(z.string()).default([]),
+    textbookRef: TextbookRefSchema.optional(),
+    description: z.string().optional(),
+    isAdvanced: z.boolean().default(false),
+  })
+  .refine((data: Record<string, unknown>) => (data.min as number) < (data.max as number), {
+    message: 'min must be less than max',
+    path: ['min'],
+  })
+  .refine(
+    (data: Record<string, unknown>) =>
+      (data.default as number) >= (data.min as number) &&
+      (data.default as number) <= (data.max as number),
+    {
+      message: 'default must be between min and max',
+      path: ['default'],
+    }
+  );
 
 export const SimObservableSchema = z.object({
-  key: z.string().min(1).regex(/^[a-zA-Z][a-zA-Z0-9_]*$/),
+  key: z
+    .string()
+    .min(1)
+    .regex(/^[a-zA-Z][a-zA-Z0-9_]*$/),
   label: z.string().min(1),
   unit: z.string().min(1),
   description: z.string().min(1),
@@ -63,49 +91,65 @@ export const SimObservableSchema = z.object({
   isDerived: z.boolean().default(true),
 });
 
-export const SimUnitSchema = z.object({
-  id: z.string().min(1).regex(/^[a-z][a-z0-9-]*$/),
-  subject: SubjectSchema,
-  grade: GradeSchema,
-  semester: SemesterSchema,
-  chapter: z.string().min(1),
-  section: z.string().min(1),
-  title: z.string().min(1),
-  description: z.string().min(1),
-  params: z.array(SimParamSchema).min(1),
-  observables: z.array(SimObservableSchema).min(1),
-  textbookRefs: z.array(TextbookRefSchema).min(1), // 零容错：至少1个教材溯源
-  kernelId: z.string().min(1),
-  threeSceneId: z.string().min(1),
-  thumbnail: z.string().url().optional(),
-  difficulty: z.number().int().min(1).max(5),
-  estimatedMinutes: z.number().int().positive(),
-  tags: z.array(z.string()).default([]),
-  prerequisites: z.array(z.string()).default([]),
-  learningObjectives: z.array(z.string()).min(1),
-  commonMisconceptions: z.array(z.string()).default([]),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-  version: z.number().int().positive(),
-}).refine((data) => {
-  // 验证params的key唯一
-  const keys = data.params.map(p => p.key);
-  return new Set(keys).size === keys.length;
-}, { message: 'param keys must be unique', path: ['params'] }).refine((data) => {
-  // 验证observables的key唯一
-  const keys = data.observables.map(o => o.key);
-  return new Set(keys).size === keys.length;
-}, { message: 'observable keys must be unique', path: ['observables'] }).refine((data) => {
-  // 验证affects引用的参数存在
-  for (const param of data.params) {
-    for (const affected of param.affects) {
-      if (!data.observables.some(o => o.key === affected)) {
-        return false;
+export const SimUnitSchema = z
+  .object({
+    id: z
+      .string()
+      .min(1)
+      .regex(/^[a-z][a-z0-9-]*$/),
+    subject: SubjectSchema,
+    grade: GradeSchema,
+    semester: SemesterSchema,
+    chapter: z.string().min(1),
+    section: z.string().min(1),
+    title: z.string().min(1),
+    description: z.string().min(1),
+    params: z.array(SimParamSchema).min(1),
+    observables: z.array(SimObservableSchema).min(1),
+    textbookRefs: z.array(TextbookRefSchema).min(1), // 零容错：至少1个教材溯源
+    kernelId: z.string().min(1),
+    threeSceneId: z.string().min(1),
+    thumbnail: z.string().url().optional(),
+    difficulty: z.number().int().min(1).max(5),
+    estimatedMinutes: z.number().int().positive(),
+    tags: z.array(z.string()).default([]),
+    prerequisites: z.array(z.string()).default([]),
+    learningObjectives: z.array(z.string()).min(1),
+    commonMisconceptions: z.array(z.string()).default([]),
+    createdAt: z.string().datetime(),
+    updatedAt: z.string().datetime(),
+    version: z.number().int().positive(),
+  })
+  .refine(
+    (data) => {
+      // 验证params的key唯一
+      const keys = data.params.map((p) => p.key);
+      return new Set(keys).size === keys.length;
+    },
+    { message: 'param keys must be unique', path: ['params'] }
+  )
+  .refine(
+    (data) => {
+      // 验证observables的key唯一
+      const keys = data.observables.map((o) => o.key);
+      return new Set(keys).size === keys.length;
+    },
+    { message: 'observable keys must be unique', path: ['observables'] }
+  )
+  .refine(
+    (data) => {
+      // 验证affects引用的参数存在
+      for (const param of data.params) {
+        for (const affected of param.affects) {
+          if (!data.observables.some((o) => o.key === affected)) {
+            return false;
+          }
+        }
       }
-    }
-  }
-  return true;
-}, { message: 'affects must reference existing observables', path: ['params'] });
+      return true;
+    },
+    { message: 'affects must reference existing observables', path: ['params'] }
+  );
 
 // ============================================================================
 // 仿真内核 Schema
@@ -173,27 +217,35 @@ export const SyncMessageSchema = z.object({
 // ============================================================================
 
 export const QuestionOptionSchema = z.object({
-  key: z.string().length(1).regex(/^[A-Z]$/),
+  key: z
+    .string()
+    .length(1)
+    .regex(/^[A-Z]$/),
   content: z.string().min(1),
 });
 
-export const QuestionSchema = z.object({
-  id: z.string().uuid(),
-  type: z.enum(['single', 'multiple', 'numeric', 'text', 'drawing']),
-  stem: z.string().min(1),
-  options: z.array(QuestionOptionSchema).optional().default([]),
-  correctAnswer: z.unknown(),
-  explanation: z.string().min(1),
-  textbookRef: TextbookRefSchema.optional(),
-  difficulty: z.number().int().min(1).max(5),
-  tags: z.array(z.string()).default([]),
-  timeLimit: z.number().int().positive().optional(),
-}).refine((data: Record<string, unknown>) => {
-  if (data.type === 'single' || data.type === 'multiple') {
-    return data.options && Array.isArray(data.options) && data.options.length >= 2;
-  }
-  return true;
-}, { message: 'single/multiple choice must have at least 2 options', path: ['options'] });
+export const QuestionSchema = z
+  .object({
+    id: z.string().uuid(),
+    type: z.enum(['single', 'multiple', 'numeric', 'text', 'drawing']),
+    stem: z.string().min(1),
+    options: z.array(QuestionOptionSchema).optional().default([]),
+    correctAnswer: z.unknown(),
+    explanation: z.string().min(1),
+    textbookRef: TextbookRefSchema.optional(),
+    difficulty: z.number().int().min(1).max(5),
+    tags: z.array(z.string()).default([]),
+    timeLimit: z.number().int().positive().optional(),
+  })
+  .refine(
+    (data: Record<string, unknown>) => {
+      if (data.type === 'single' || data.type === 'multiple') {
+        return data.options && Array.isArray(data.options) && data.options.length >= 2;
+      }
+      return true;
+    },
+    { message: 'single/multiple choice must have at least 2 options', path: ['options'] }
+  );
 
 export const StudentAnswerSchema = z.object({
   questionId: z.string().uuid(),
@@ -315,15 +367,19 @@ export const ApiResponseSchema = <T extends z.ZodTypeAny>(dataSchema: T) =>
   z.object({
     success: z.boolean(),
     data: dataSchema.optional(),
-    error: z.object({
-      code: z.string(),
-      message: z.string(),
-      details: z.unknown().optional(),
-    }).optional(),
-    meta: z.object({
-      timestamp: z.string().datetime(),
-      requestId: z.string().uuid(),
-    }).optional(),
+    error: z
+      .object({
+        code: z.string(),
+        message: z.string(),
+        details: z.unknown().optional(),
+      })
+      .optional(),
+    meta: z
+      .object({
+        timestamp: z.string().datetime(),
+        requestId: z.string().uuid(),
+      })
+      .optional(),
   });
 
 export const LoginRequestSchema = z.object({
@@ -332,7 +388,11 @@ export const LoginRequestSchema = z.object({
 });
 
 export const RegisterRequestSchema = z.object({
-  username: z.string().min(3).max(50).regex(/^[a-zA-Z0-9_]+$/),
+  username: z
+    .string()
+    .min(3)
+    .max(50)
+    .regex(/^[a-zA-Z0-9_]+$/),
   email: z.string().email(),
   password: z.string().min(8).max(128),
   role: z.enum(['teacher', 'student']),

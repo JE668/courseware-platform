@@ -1,7 +1,8 @@
-import { create } from 'zustand';
-import { SimUnit, SyncMessage, CameraState, Annotation } from '@courseware/core/types';
+import type { Annotation, CameraState, SimUnit, SyncMessage } from '@courseware/core/types';
 import axios from 'axios';
-import { io, Socket } from 'socket.io-client';
+import type { Socket } from 'socket.io-client';
+import { io } from 'socket.io-client';
+import { create } from 'zustand';
 
 type ViewMode = 'teaching' | 'student';
 type ConnectionState = 'disconnected' | 'connecting' | 'connected' | 'reconnecting';
@@ -34,7 +35,13 @@ interface ConsoleState {
   logout: () => void;
   login: (email: string, password: string) => Promise<void>;
   checkSetupStatus: () => Promise<void>;
-  setupFirstAdmin: (data: { email: string; password: string; name: string; subject?: string; grade?: number }) => Promise<void>;
+  setupFirstAdmin: (data: {
+    email: string;
+    password: string;
+    name: string;
+    subject?: string;
+    grade?: number;
+  }) => Promise<void>;
   fetchCoursewares: () => Promise<void>;
   setCurrentCourseware: (cw: SimUnit) => void;
   setCourseware: (cw: SimUnit) => void;
@@ -117,17 +124,17 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     delete axios.defaults.headers.common['Authorization'];
-    set({ 
-      token: null, 
-      user: null, 
-      isAuthenticated: false, 
-      currentCourseware: null, 
-      currentRoom: null, 
-      roomId: null, 
-      params: {}, 
-      camera: null, 
-      annotations: [], 
-      replayBuffer: [], 
+    set({
+      token: null,
+      user: null,
+      isAuthenticated: false,
+      currentCourseware: null,
+      currentRoom: null,
+      roomId: null,
+      params: {},
+      camera: null,
+      annotations: [],
+      replayBuffer: [],
       isReplaying: false,
       connectionState: 'disconnected',
       socket: null,
@@ -185,10 +192,11 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
       console.error('自动创建教室失败', err);
     });
   },
-  setCourseware: (courseware) => set({
-    currentCourseware: courseware,
-    params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {},
-  }),
+  setCourseware: (courseware) =>
+    set({
+      currentCourseware: courseware,
+      params: courseware.params?.reduce((acc, p) => ({ ...acc, [p.key]: p.default }), {}) || {},
+    }),
   // 返回课件目录：清空当前课件和教室，App 会重新渲染回 CoursewareSelector
   backToCatalog: () => set({ currentCourseware: null, currentRoom: null, roomId: null }),
   createRoom: async (coursewareId) => {
@@ -200,19 +208,25 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
   setCurrentRoom: (room) => set({ currentRoom: room, roomId: room.id }),
   setRoomId: (roomId) => set({ roomId }),
   setParams: (params) => set({ params }),
-  updateParam: (key, value) => set(state => ({ params: { ...state.params, [key]: value } })),
+  updateParam: (key, value) => set((state) => ({ params: { ...state.params, [key]: value } })),
   setCamera: (camera) => set({ camera }),
-  addAnnotation: (annotation) => set(state => ({ annotations: [...state.annotations, { ...annotation, createdAt: Date.now() }] })),
+  addAnnotation: (annotation) =>
+    set((state) => ({
+      annotations: [...state.annotations, { ...annotation, createdAt: Date.now() }],
+    })),
   setAnnotations: (annotations) => set({ annotations }),
   clearAnnotations: () => set({ annotations: [] }),
   setReplayBuffer: (replayBuffer) => set({ replayBuffer }),
-  addToReplayBuffer: (message) => set(state => ({ replayBuffer: [...state.replayBuffer, message] })),
+  addToReplayBuffer: (message) =>
+    set((state) => ({ replayBuffer: [...state.replayBuffer, message] })),
   setIsReplaying: (isReplaying) => set({ isReplaying }),
   setReplaySpeed: (replaySpeed) => set({ replaySpeed }),
-  seekReplay: () => { /* seek logic */ },
+  seekReplay: () => {
+    /* seek logic */
+  },
   clearReplay: () => set({ replayBuffer: [], isReplaying: false }),
   setViewMode: (viewMode) => set({ viewMode }),
-  toggleSidebar: () => set(state => ({ sidebarOpen: !state.sidebarOpen })),
+  toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
   setActiveTab: (activeTab) => set({ activeTab }),
   setLoading: (loading) => set({ loading }),
 
@@ -234,7 +248,7 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
     newSocket.on('connect', () => {
       console.log('[Console Sync] Connected to server');
       set({ connectionState: 'connected', socket: newSocket });
-      
+
       const { roomId } = get();
       if (roomId) {
         const { user } = get();
@@ -269,27 +283,27 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
     newSocket.on('sync-message', (message: SyncMessage) => {
       const { type, payload } = message;
       const p = payload as Record<string, unknown>;
-      
+
       if (type === 'params' && p.params) {
         set({ params: p.params as Record<string, number> });
       } else if (type === 'camera' && p.camera) {
         set({ camera: p.camera as CameraState });
       } else if (type === 'annotation' && p.annotation) {
-        set(state => ({ annotations: [...state.annotations, p.annotation as Annotation] }));
+        set((state) => ({ annotations: [...state.annotations, p.annotation as Annotation] }));
       } else if (type === 'mode' && p.mode) {
         // Handle mode change if needed
       }
-      
+
       get().addToReplayBuffer(message);
-      messageHandlers.forEach(handler => handler(message));
+      messageHandlers.forEach((handler) => handler(message));
     });
 
     newSocket.on('room-state', (state: any) => {
       if (state) {
-        set({ 
-          params: state.currentParams || {}, 
-          camera: state.cameraState || null, 
-          annotations: state.annotations || [] 
+        set({
+          params: state.currentParams || {},
+          camera: state.cameraState || null,
+          annotations: state.annotations || [],
         });
       }
     });
@@ -323,7 +337,7 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
       console.warn('[Console Sync] Cannot join room: not connected or no user');
       return;
     }
-    
+
     socket.emit('join-room', { roomId, role: 'teacher', userId: user.id });
     set({ roomId });
   },
@@ -439,6 +453,8 @@ if (typeof window !== 'undefined') {
       const user = JSON.parse(userStr);
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
       useConsoleStore.getState().setAuth(token, user);
-    } catch {}
+    } catch {
+      // token/user 解析失败时静默忽略，用户会重新登录
+    }
   }
 }

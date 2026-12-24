@@ -1,5 +1,5 @@
-import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
+import { Canvas } from '@react-three/fiber';
 import { useConsoleStore } from '../store/consoleStore';
 // 铜匠课件 HTML 存放于 publicDir=courses（构建时进 dist/courses，nginx 直接 serve）。
 // courses-manifest.json 由 scripts/gen-course-manifest.mjs 在构建前生成，构建时被 Vite 内联进 bundle，
@@ -32,10 +32,22 @@ function SubjectScene({ subject }: { subject: string }) {
     // 化学原子/键
     return (
       <group>
-        <mesh position={[-1.5, 0, 0]}><sphereGeometry args={[0.7, 32, 32]} /><meshStandardMaterial color={color} /></mesh>
-        <mesh position={[1.5, 0, 0]}><sphereGeometry args={[0.7, 32, 32]} /><meshStandardMaterial color="#f59e0b" /></mesh>
-        <mesh position={[0, 1.4, 0]}><sphereGeometry args={[0.5, 32, 32]} /><meshStandardMaterial color="#22c55e" /></mesh>
-        <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.08, 0.08, 3]} /><meshStandardMaterial color="#888" /></mesh>
+        <mesh position={[-1.5, 0, 0]}>
+          <sphereGeometry args={[0.7, 32, 32]} />
+          <meshStandardMaterial color={color} />
+        </mesh>
+        <mesh position={[1.5, 0, 0]}>
+          <sphereGeometry args={[0.7, 32, 32]} />
+          <meshStandardMaterial color="#f59e0b" />
+        </mesh>
+        <mesh position={[0, 1.4, 0]}>
+          <sphereGeometry args={[0.5, 32, 32]} />
+          <meshStandardMaterial color="#22c55e" />
+        </mesh>
+        <mesh rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.08, 0.08, 3]} />
+          <meshStandardMaterial color="#888" />
+        </mesh>
         <gridHelper args={[16, 16, '#333355', '#252540']} />
       </group>
     );
@@ -58,9 +70,15 @@ function SubjectScene({ subject }: { subject: string }) {
     // 物理波/轨道
     return (
       <group>
-        <mesh position={[0, 0, 0]}><sphereGeometry args={[0.6, 32, 32]} /><meshStandardMaterial color={color} /></mesh>
-        {[0, 1, 2].map(i => (
-          <mesh key={i} rotation={[Math.PI / 2 + i * 0.6, 0, 0]}><torusGeometry args={[1.4 + i * 0.5, 0.06, 8, 64]} /><meshStandardMaterial color={color} wireframe /></mesh>
+        <mesh position={[0, 0, 0]}>
+          <sphereGeometry args={[0.6, 32, 32]} />
+          <meshStandardMaterial color={color} />
+        </mesh>
+        {[0, 1, 2].map((i) => (
+          <mesh key={i} rotation={[Math.PI / 2 + i * 0.6, 0, 0]}>
+            <torusGeometry args={[1.4 + i * 0.5, 0.06, 8, 64]} />
+            <meshStandardMaterial color={color} wireframe />
+          </mesh>
         ))}
         <gridHelper args={[16, 16, '#333355', '#252540']} />
       </group>
@@ -70,8 +88,14 @@ function SubjectScene({ subject }: { subject: string }) {
     // 地理地球/地形
     return (
       <group>
-        <mesh><sphereGeometry args={[2, 32, 32]} /><meshStandardMaterial color={color} wireframe /></mesh>
-        <mesh position={[0, 0, 0]}><sphereGeometry args={[1.95, 32, 32]} /><meshStandardMaterial color="#1e40af" transparent opacity={0.5} /></mesh>
+        <mesh>
+          <sphereGeometry args={[2, 32, 32]} />
+          <meshStandardMaterial color={color} wireframe />
+        </mesh>
+        <mesh position={[0, 0, 0]}>
+          <sphereGeometry args={[1.95, 32, 32]} />
+          <meshStandardMaterial color="#1e40af" transparent opacity={0.5} />
+        </mesh>
         <gridHelper args={[16, 16, '#333355', '#252540']} />
       </group>
     );
@@ -83,20 +107,35 @@ function SubjectScene({ subject }: { subject: string }) {
     return (
       <group>
         {points.map((p, i) => (
-          <mesh key={i} position={p}><sphereGeometry args={[0.09, 8, 8]} /><meshStandardMaterial color={color} /></mesh>
+          <mesh key={i} position={p}>
+            <sphereGeometry args={[0.09, 8, 8]} />
+            <meshStandardMaterial color={color} />
+          </mesh>
         ))}
         <gridHelper args={[16, 16, '#333355', '#252540']} />
       </group>
     );
   }
   // 语文/英语/其他：节点结构示意
-  const nodes: [number, number, number][] = [[0, 2, 0], [-2, 0, 0], [2, 0, 0], [-1, -2, 0], [1, -2, 0]];
+  const nodes: [number, number, number][] = [
+    [0, 2, 0],
+    [-2, 0, 0],
+    [2, 0, 0],
+    [-1, -2, 0],
+    [1, -2, 0],
+  ];
   return (
     <group>
       {nodes.map((p, i) => (
-        <mesh key={i} position={p}><sphereGeometry args={[0.5, 24, 24]} /><meshStandardMaterial color={color} /></mesh>
+        <mesh key={i} position={p}>
+          <sphereGeometry args={[0.5, 24, 24]} />
+          <meshStandardMaterial color={color} />
+        </mesh>
       ))}
-      <mesh position={[0, 0, 0]}><cylinderGeometry args={[0.05, 0.05, 4]} /><meshStandardMaterial color="#888" /></mesh>
+      <mesh position={[0, 0, 0]}>
+        <cylinderGeometry args={[0.05, 0.05, 4]} />
+        <meshStandardMaterial color="#888" />
+      </mesh>
       <gridHelper args={[16, 16, '#333355', '#252540']} />
     </group>
   );
@@ -128,7 +167,9 @@ export function Scene3D({ courseware, camera }: Scene3DProps) {
   return (
     <Canvas
       camera={{ position: camera?.position || [0, 5, 10], fov: camera?.fov || 50 }}
-      onCreated={({ gl }) => { gl.setClearColor(0x1a1a2e, 1); }}
+      onCreated={({ gl }) => {
+        gl.setClearColor(0x1a1a2e, 1);
+      }}
       style={{ width: '100%', height: '100%' }}
     >
       <color attach="background" args={['#1a1a2e']} />

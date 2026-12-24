@@ -1,17 +1,17 @@
+import type { SyncMessage } from '@courseware/core/types';
+import { Inject } from '@nestjs/common';
+import type { JwtService } from '@nestjs/jwt';
 import {
-  WebSocketGateway,
-  WebSocketServer,
-  SubscribeMessage,
-  type OnGatewayConnection,
-  type OnGatewayDisconnect,
   ConnectedSocket,
   MessageBody,
+  SubscribeMessage,
+  WebSocketGateway,
+  WebSocketServer,
+  type OnGatewayConnection,
+  type OnGatewayDisconnect,
 } from '@nestjs/websockets';
-import { Server, Socket } from 'socket.io';
-import { JwtService } from '@nestjs/jwt';
-import { Inject } from '@nestjs/common';
-import { PrismaClient } from '@prisma/client';
-import type { SyncMessage } from '@courseware/core/types';
+import type { PrismaClient } from '@prisma/client';
+import type { Server, Socket } from 'socket.io';
 
 interface AuthenticatedSocket extends Socket {
   userId?: string;
@@ -35,12 +35,14 @@ export class SyncGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   constructor(
     @Inject('PRISMA_CLIENT') private prisma: PrismaClient,
-    private jwtService: JwtService,
+    private jwtService: JwtService
   ) {}
 
   async handleConnection(client: AuthenticatedSocket) {
     try {
-      const token = client.handshake.auth?.token || client.handshake.headers?.authorization?.replace('Bearer ', '');
+      const token =
+        client.handshake.auth?.token ||
+        client.handshake.headers?.authorization?.replace('Bearer ', '');
       if (!token) {
         client.disconnect();
         return;
@@ -51,7 +53,9 @@ export class SyncGateway implements OnGatewayConnection, OnGatewayDisconnect {
       client.userRole = payload.role || 'teacher';
       this.userSockets.set(payload.sub, client.id);
 
-      console.log(`[SyncGateway] Client connected: ${client.id}, user: ${payload.sub}, role: ${client.userRole}`);
+      console.log(
+        `[SyncGateway] Client connected: ${client.id}, user: ${payload.sub}, role: ${client.userRole}`
+      );
     } catch (error) {
       console.error('[SyncGateway] Auth error:', error);
       client.disconnect();
@@ -71,7 +75,7 @@ export class SyncGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @SubscribeMessage('join-room')
   async handleJoinRoom(
     @ConnectedSocket() client: AuthenticatedSocket,
-    @MessageBody() data: { roomId: string; role: 'teacher' | 'student'; userId: string },
+    @MessageBody() data: { roomId: string; role: 'teacher' | 'student'; userId: string }
   ) {
     const { roomId, role, userId } = data;
 
@@ -83,7 +87,10 @@ export class SyncGateway implements OnGatewayConnection, OnGatewayDisconnect {
     }
 
     if (role === 'teacher' && room.teacherId !== userId) {
-      client.emit('error', { message: 'Not authorized as teacher for this room', code: 'UNAUTHORIZED' });
+      client.emit('error', {
+        message: 'Not authorized as teacher for this room',
+        code: 'UNAUTHORIZED',
+      });
       return { success: false, error: 'Unauthorized' };
     }
 
@@ -129,7 +136,7 @@ export class SyncGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @SubscribeMessage('sync-message')
   handleSyncMessage(
     @ConnectedSocket() client: AuthenticatedSocket,
-    @MessageBody() message: SyncMessage,
+    @MessageBody() message: SyncMessage
   ) {
     if (!client.roomId || !client.userId) {
       return { success: false, error: 'Not in a room' };
@@ -155,10 +162,10 @@ export class SyncGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @SubscribeMessage('webrtc-offer')
   handleWebRTCOffer(
     @ConnectedSocket() client: AuthenticatedSocket,
-    @MessageBody() data: { targetId: string; offer: RTCSessionDescriptionInit },
+    @MessageBody() data: { targetId: string; offer: RTCSessionDescriptionInit }
   ) {
     if (!client.roomId || !client.userId) return { success: false };
-    
+
     const targetSocketId = this.userSockets.get(data.targetId);
     if (targetSocketId) {
       this.server.to(targetSocketId).emit('webrtc-offer', {
@@ -172,10 +179,10 @@ export class SyncGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @SubscribeMessage('webrtc-answer')
   handleWebRTCAnswer(
     @ConnectedSocket() client: AuthenticatedSocket,
-    @MessageBody() data: { targetId: string; answer: RTCSessionDescriptionInit },
+    @MessageBody() data: { targetId: string; answer: RTCSessionDescriptionInit }
   ) {
     if (!client.roomId || !client.userId) return { success: false };
-    
+
     const targetSocketId = this.userSockets.get(data.targetId);
     if (targetSocketId) {
       this.server.to(targetSocketId).emit('webrtc-answer', {
@@ -189,10 +196,10 @@ export class SyncGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @SubscribeMessage('webrtc-ice-candidate')
   handleWebRTCIceCandidate(
     @ConnectedSocket() client: AuthenticatedSocket,
-    @MessageBody() data: { targetId: string; candidate: RTCIceCandidateInit },
+    @MessageBody() data: { targetId: string; candidate: RTCIceCandidateInit }
   ) {
     if (!client.roomId || !client.userId) return { success: false };
-    
+
     const targetSocketId = this.userSockets.get(data.targetId);
     if (targetSocketId) {
       this.server.to(targetSocketId).emit('webrtc-ice-candidate', {
@@ -206,7 +213,7 @@ export class SyncGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @SubscribeMessage('request-sync')
   async handleRequestSync(
     @ConnectedSocket() client: AuthenticatedSocket,
-    @MessageBody() data: { roomId: string },
+    @MessageBody() data: { roomId: string }
   ) {
     if (!client.roomId || client.roomId !== data.roomId) {
       return { success: false, error: 'Not in this room' };

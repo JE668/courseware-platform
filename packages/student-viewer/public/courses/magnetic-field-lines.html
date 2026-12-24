@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>磁感线与磁通量</title>
+<style>
+  :root { --bg:#0b1220; --panel:#101a2e; --line:#1f2d4a; --text:#e6edf7; --muted:#93a4c0; --accent:#38bdf8; --accent2:#f59e0b; --good:#34d399; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--text); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; overflow:hidden; }
+  #app { display:flex; height:100%; }
+  /* 左：3D 舞台 */
+  #stage { flex:1; position:relative; min-width:0; }
+  #stage canvas { display:block; width:100%; height:100%; }
+  #readout { position:absolute; top:16px; left:16px; background:rgba(16,26,46,.82); border:1px solid var(--line); border-radius:12px; padding:12px 16px; backdrop-filter:blur(6px); min-width:220px; }
+  #readout .k { font-size:12px; color:var(--muted); }
+  #readout .v { font-size:22px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; }
+  #readout .row { display:flex; justify-content:space-between; gap:18px; margin-top:4px; }
+  #readout .row b { font-weight:600; font-variant-numeric:tabular-nums; }
+  #badge { position:absolute; top:16px; right:16px; background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.4); color:var(--good); font-size:12px; padding:5px 10px; border-radius:8px; }
+  /* 右：教学脚本 */
+  #side { width:360px; flex:none; background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; }
+  #side header { padding:18px; border-bottom:1px solid var(--line); }
+  #side h1 { margin:0; font-size:18px; }
+  #side .sub { font-size:12px; color:var(--muted); margin-top:4px; }
+  #steps { flex:1; overflow-y:auto; padding:12px; }
+  .step { border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; cursor:pointer; transition:.15s; }
+  .step:hover { border-color:#2c3f66; }
+  .step.active { border-color:var(--accent); background:rgba(56,189,248,.07); box-shadow:0 0 0 1px rgba(56,189,248,.25); }
+  .step .num { display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--line); color:var(--muted); align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-right:8px; }
+  .step.active .num { background:var(--accent); color:#04121f; }
+  .step .t { font-weight:600; font-size:14px; }
+  .step .q { margin-top:8px; font-size:13px; color:var(--text); }
+  .step .a { margin-top:8px; font-size:13px; color:var(--muted); display:none; line-height:1.6; }
+  .step.active .a { display:block; }
+  .step .kp { margin-top:10px; font-size:12px; color:var(--accent2); display:none; }
+  .step.active .kp { display:block; }
+  #nav { padding:14px; border-top:1px solid var(--line); display:flex; gap:10px; }
+  #nav button { flex:1; padding:10px; border:none; border-radius:10px; background:var(--line); color:var(--text); font-size:14px; cursor:pointer; }
+  #nav button:disabled { opacity:.4; cursor:default; }
+  #nav #next { background:var(--accent); color:#04121f; font-weight:600; }
+  #progress { height:3px; background:var(--line); }
+  #progress i { display:block; height:100%; background:var(--accent); transition:width .3s; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="readout">
+      <div class="k">穿过线圈的磁通量 Φ</div>
+      <div class="v" id="flux">0.00 Wb</div>
+      <div class="row"><span class="k">磁感应强度 B</span><b id="bval">1.20 T</b></div>
+      <div class="row"><span class="k">线圈面积 S</span><b id="sval">0.020 m²</b></div>
+      <div class="row"><span class="k">夹角 θ (B 与法线)</span><b id="tval">0°</b></div>
+      <div class="row"><span class="k">磁感线穿过数</span><b id="lines">—</b></div>
+    </div>
+    <div id="badge">磁感线与磁通量 · 交互课件</div>
+  </div>
+  <div id="side">
+    <header>
+      <h1>磁感线与磁通量</h1>
+      <div class="sub">人教版 · 选择性必修二 · 安培力与洛伦兹力前置</div>
+    </header>
+    <div id="steps"></div>
+    <div id="nav">
+      <button id="prev">上一步</button>
+      <button id="next">下一步</button>
+    </div>
+    <div id="progress"><i style="width:0%"></i></div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from './lib/three.module.js';
+
+/* ========== 教学脚本 ========== */
+const STEPS = [
+  { title:'磁感线是什么', q:'磁体周围看不见的"磁场"，怎么把它画出来？', a:'用一组带箭头的曲线——磁感线。它的疏密表示磁场强弱，箭头表示磁场方向（N 极出、S 极入）。曲线上每一点的切线方向，就是该点的磁场方向。', kp:'考点：磁感线是假想曲线，真实并不存在；永不相交。' },
+  { title:'条形磁铁的磁场', q:'条形磁铁的磁感线长什么样？', a:'从 N 极出发，弯曲绕回到 S 极，在磁体内部再从 S 回到 N，形成闭合曲线。两极附近最密（磁场最强），中部较疏。', kp:'注意：磁体内部也有磁场，方向从 S 指向 N，整体闭合。' },
+  { title:'磁场强弱看疏密', q:'怎么一眼判断哪里磁场强？', a:'磁感线越密的地方磁场越强。把磁铁拖近线圈，穿过线圈的磁感线变密，B 增大，Φ 也随之增大。', kp:'疏密 ⇔ 强弱，这是读图的核心。' },
+  { title:'磁通量 Φ = B·S·cosθ', q:'怎么量化"穿过某个面的磁场"？', a:'磁通量 Φ = B·S·cosθ，θ 是磁场 B 与平面法线的夹角。可以理解为"穿过这个面的磁感线条数"。B 越大、S 越大、B 越垂直于面（θ 越小），Φ 越大。', kp:'Φ 的单位是韦伯 Wb，1 Wb = 1 T·m²。' },
+  { title:'转动线圈看 Φ 变化', q:'转动线圈，Φ 怎么变？', a:'θ = 0° 时 B 垂直穿过线圈，Φ 最大（B·S）；θ = 90° 时 B 与线圈平行，没有磁感线穿过，Φ = 0。这就是交流发电机的原理雏形。', kp:'Φ 最大在 θ=0°，Φ=0 在 θ=90°，别记反。' },
+  { title:'匀强磁场 vs 非匀强', q:'公式 Φ = B·S·cosθ 什么时候能用？', a:'只在匀强磁场（磁感线平行且等间距）中才能直接用。非匀强磁场要用微元法：把面切成小块，每块近似匀强，再累加。', kp:'考点：匀强才可直接乘，非匀强需积分思想。' },
+  { title:'易错点辨析', q:'关于磁通量，最常见的三个误区？', a:'① 磁通量与线圈匝数无关（Φ 看单匝，感应电动势才与匝数有关）；② Φ 是标量，但有正负（表示穿入/穿出方向）；③ Φ=0 不代表 B=0，可能是 θ=90°。', kp:'高频易错：Φ 与匝数无关，别和 E=n·ΔΦ/Δt 混淆。' },
+];
+
+/* ========== Three.js 场景 ========== */
+const canvas = document.getElementById('cv');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
+camera.position.set(0, 3.2, 9); camera.lookAt(0, 0, 0);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const dl = new THREE.DirectionalLight(0xffffff, 1.0); dl.position.set(5,8,6); scene.add(dl);
+
+// 栅格地面
+const grid = new THREE.GridHelper(12, 12, 0x1f2d4a, 0x18253d);
+grid.material.opacity = 0.5; grid.material.transparent = true; scene.add(grid);
+
+// 条形磁铁
+const magnet = new THREE.Group();
+const mkBox = (color, x) => { const m = new THREE.Mesh(new THREE.BoxGeometry(2.4,0.5,0.5), new THREE.MeshStandardMaterial({color, roughness:0.4})); m.position.x = x; return m; };
+magnet.add(mkBox(0xd94a4a, -0.6));   // N (红)
+magnet.add(mkBox(0x4a78d9, 0.6));    // S (蓝)
+const nLab = new THREE.Mesh(new THREE.SphereGeometry(0.16,16,16), new THREE.MeshStandardMaterial({color:0xffffff}));
+nLab.position.set(-1.8,0,0); magnet.add(nLab);
+scene.add(magnet);
+
+// 磁感线（闭合曲线 N→S 外部，S→N 内部）
+const fieldGroup = new THREE.Group(); scene.add(fieldGroup);
+function buildFieldLines() {
+  fieldGroup.clear();
+  const lines = [];
+  for (let i=-2;i<=2;i++){
+    for (let s=-1;s<=1;s+=2){
+      const pts=[]; const spread = i*0.55 + 0.001;
+      for(let t=0;t<=1.0001;t+=0.05){
+        // 参数化偶极子近似场线
+        const r = 1.6 + t*4.2;
+        const ang = t*Math.PI;
+        const x = r*Math.cos(ang);
+        const y = spread*Math.sin(ang)*2.2 + i*0.12;
+        const z = s*spread*Math.sin(ang)*1.4;
+        pts.push(new THREE.Vector3(x,y,z));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(80));
+      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({color:0x6fe3ff, transparent:true, opacity:0.85}));
+      fieldGroup.add(line); lines.push(line);
+    }
+  }
+  return lines;
+}
+let fieldLines = buildFieldLines();
+
+// 探测线圈（可转动的方框）
+const coil = new THREE.Group();
+const coilMat = new THREE.MeshStandardMaterial({color:0xffc94d, roughness:0.3, metalness:0.3});
+const cw=1.4, cd=1.4; // 面积 ~ 1.4*1.4
+const bar = (len, rotZ, y) => { const b=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,len,8), coilMat); b.rotation.z=rotZ; b.position.y=y; return b; };
+coil.add(bar(cw, Math.PI/2, cd/2)); coil.add(bar(cw, Math.PI/2, -cd/2));
+coil.add(bar(cd, 0, cw/2)); coil.add(bar(cd, 0, -cw/2));
+// 法线箭头
+const normal = new THREE.ArrowHelper(new THREE.Vector3(0,1,0), new THREE.Vector3(0,0,0), 1.2, 0x34d399, 0.18, 0.1);
+coil.add(normal);
+coil.position.set(0,0,2.6);
+scene.add(coil);
+
+// 磁感线穿过高亮（按 Φ 强度点亮穿过线圈的线段）
+const fluxPlane = new THREE.Mesh(new THREE.PlaneGeometry(cw,cd), new THREE.MeshBasicMaterial({color:0x38bdf8, transparent:true, opacity:0.15, side:THREE.DoubleSide}));
+coil.add(fluxPlane);
+
+/* ========== 参数与 Φ 计算 ========== */
+const params = { B:1.2, S:cw*cd, theta:0, magnetX:0 };
+function flux(){ return params.B*params.S*Math.cos(params.theta*Math.PI/180); }
+function updateReadout(){
+  const phi = flux();
+  document.getElementById('flux').textContent = phi.toFixed(2)+' Wb';
+  document.getElementById('bval').textContent = params.B.toFixed(2)+' T';
+  document.getElementById('sval').textContent = params.S.toFixed(3)+' m²';
+  document.getElementById('tval').textContent = Math.round(params.theta)+'°';
+  document.getElementById('lines').textContent = Math.max(0,Math.round(phi*40))+' 条';
+  // 磁通面亮度随 |Φ|
+  fluxPlane.material.opacity = 0.06 + Math.min(0.4, Math.abs(phi)*0.18);
+  // 场线亮度随 B
+  fieldLines.forEach(l=>{ l.material.opacity = 0.35 + Math.min(0.6, params.B*0.4); });
+  magnet.position.x = params.magnetX;
+}
+
+/* ========== 交互：拖拽旋转视角 ========== */
+let drag=false, px=0, py=0, rotY=0, rotX=0.3;
+canvas.addEventListener('pointerdown', e=>{drag=true;px=e.clientX;py=e.clientY;});
+canvas.addEventListener('pointerup', ()=>drag=false);
+canvas.addEventListener('pointermove', e=>{ if(!drag)return; rotY += (e.clientX-px)*0.008; rotX += (e.clientY-py)*0.008; rotX=Math.max(-1,Math.min(1.2,rotX)); px=e.clientX; py=e.clientY; });
+
+function resize(){
+  const el=document.getElementById('stage'); const w=el.clientWidth, h=el.clientHeight;
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+/* ========== 步骤驱动 ========== */
+let cur = 0;
+function applyStep(i){
+  cur = Math.max(0, Math.min(STEPS.length-1, i));
+  const s = STEPS[cur];
+  // 每步联动场景
+  if(cur===0){ params.theta=0; params.B=1.2; params.magnetX=0; coil.rotation.x=0; }
+  if(cur===1){ params.theta=0; params.B=1.2; params.magnetX=0; }
+  if(cur===2){ params.theta=0; params.B=2.0; params.magnetX=-1.2; }        // 磁铁靠近→B大
+  if(cur===3){ params.theta=0; params.B=1.2; params.magnetX=0; }
+  if(cur===4){ params.theta=90; params.B=1.2; params.magnetX=0; }          // 转到平行
+  if(cur===5){ params.theta=0; params.B=1.2; params.magnetX=0; }
+  if(cur===6){ params.theta=0; params.B=1.2; params.magnetX=0; }
+  coil.rotation.x = params.theta*Math.PI/180 * (cur===4?1:0);
+  updateReadout();
+  document.querySelectorAll('.step').forEach((el,idx)=>el.classList.toggle('active', idx===cur));
+  document.getElementById('prev').disabled = cur===0;
+  document.getElementById('next').disabled = cur===STEPS.length-1;
+  document.querySelector('#progress i').style.width = ((cur+1)/STEPS.length*100)+'%';
+  document.getElementById('next').textContent = cur===STEPS.length-1 ? '已完成' : '下一步';
+}
+// 渲染步骤卡片
+const stepsEl = document.getElementById('steps');
+STEPS.forEach((s,i)=>{
+  const d=document.createElement('div'); d.className='step';
+  d.innerHTML = `<div class="t"><span class="num">${i+1}</span>${s.title}</div><div class="q">${s.q}</div><div class="a">${s.a}</div><div class="kp">★ ${s.kp}</div>`;
+  d.onclick = ()=>applyStep(i);
+  stepsEl.appendChild(d);
+});
+document.getElementById('prev').onclick=()=>applyStep(cur-1);
+document.getElementById('next').onclick=()=>applyStep(cur+1);
+
+/* ========== 动画循环 ========== */
+function loop(){
+  requestAnimationFrame(loop);
+  if(cur===4){ coil.rotation.x = (performance.now()*0.0006)%(Math.PI); params.theta = coil.rotation.x*180/Math.PI; updateReadout(); }
+  if(cur===2){ params.magnetX = -1.2 + Math.sin(performance.now()*0.001)*0.3; updateReadout(); }
+  // 场线沿磁铁轻微流动感
+  fieldGroup.children.forEach((l,idx)=>{ l.material.opacity = 0.4+Math.min(0.55,params.B*0.35) + Math.sin(performance.now()*0.002+idx)*0.08; });
+  camera.position.x = Math.sin(rotY)*9*Math.cos(rotX);
+  camera.position.z = Math.cos(rotY)*9*Math.cos(rotX);
+  camera.position.y = 9*Math.sin(rotX);
+  camera.lookAt(0,0,0.5);
+  renderer.render(scene,camera);
+}
+applyStep(0); loop();
+</script>
+</body>
+</html>

@@ -8,10 +8,12 @@
 // 基础类型
 // ============================================================================
 
-export type Subject = 'physics' | 'chemistry' | 'biology' | 'geography' | 'chinese' | 'math' | 'english';
+export type Subject =
+  'physics' | 'chemistry' | 'biology' | 'geography' | 'chinese' | 'math' | 'english';
 export type Grade = 7 | 8 | 9 | 10 | 11 | 12;
 export type Semester = 1 | 2;
-export type Publisher = '人教版' | '北师大版' | '苏教版' | '鲁教版' | '沪科版' | "People's Education Press";
+export type Publisher =
+  '人教版' | '北师大版' | '苏教版' | '鲁教版' | '沪科版' | "People's Education Press";
 
 export interface TextbookRef {
   publisher: Publisher;

@@ -1,9 +1,9 @@
 // Database package exports
 export * from './prisma-client';
+export { PrismaClient };
 
 // Re-export Prisma types
 import { PrismaClient } from '@prisma/client';
-export { PrismaClient };
 
 // Export a factory function for creating Prisma clients
 export function createPrismaClient(): PrismaClient {

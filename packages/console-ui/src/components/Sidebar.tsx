@@ -1,9 +1,9 @@
-import { useConsoleStore } from '../store/consoleStore';
 import { hasTongjiangCourse } from '../lib/tongjiang';
+import { useConsoleStore } from '../store/consoleStore';
 import { ParamPanel } from './ParamPanel';
-import { TeachingFlowPanel } from './TeachingFlowPanel';
-import { TeacherToolsPanel } from './TeacherToolsPanel';
 import { ReplayPanel } from './ReplayPanel';
+import { TeacherToolsPanel } from './TeacherToolsPanel';
+import { TeachingFlowPanel } from './TeachingFlowPanel';
 import { ViewModeToggle } from './ViewModeToggle';
 
 interface SidebarProps {
@@ -68,15 +68,23 @@ function TongjiangNotice() {
 }
 
 export function Sidebar({ courseware }: SidebarProps) {
+  // 注意：hook 必须在任何提前 return 之前调用（rules-of-hooks）
+  const { viewMode, setViewMode } = useConsoleStore();
   const isTongjiang = hasTongjiangCourse(courseware);
   if (isTongjiang) {
     return <TongjiangNotice />;
   }
 
-  const { viewMode, setViewMode } = useConsoleStore();
-
   return (
-    <aside style={{ width: 320, background: 'var(--color-surface)', borderLeft: '1px solid var(--color-border)', display: 'flex', flexDirection: 'column' }}>
+    <aside
+      style={{
+        width: 320,
+        background: 'var(--color-surface)',
+        borderLeft: '1px solid var(--color-border)',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
       <ViewModeToggle viewMode={viewMode} onChange={setViewMode} />
       <div style={{ flex: 1, overflow: 'hidden' }}>
         {viewMode === 'teaching' ? (
