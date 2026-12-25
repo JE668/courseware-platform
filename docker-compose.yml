@@ -9,18 +9,17 @@ services:
       - "18080:80"
     volumes:
       - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    # NOTE (post-216f63e): gateway/nginx.conf now uses `resolver 127.0.0.11` +
+    # variable proxy_pass, so nginx no longer resolves backend hostnames at
+    # config-load time. The depends_on below is for startup-ordering comfort
+    # only — even without it, the gateway boots and simply 502s routes whose
+    # backend is not up yet (self-healing). service_started (not service_healthy)
+    # deliberately avoids ever gating the gateway on backend health.
     depends_on:
       teacher-api:
         condition: service_started
       console-ui:
         condition: service_started
-      # student-viewer must be attached to the network before nginx loads its config:
-      # gateway/nginx.conf has a static `upstream student_viewer { server student-viewer:80; }`,
-      # which nginx resolves at config-load time. service_started guarantees the container is
-      # running (and thus DNS-resolvable) before nginx loads. We deliberately do NOT use
-      # service_healthy: gating the gateway on backend health makes it never start when any
-      # backend is slow or unhealthy. The gateway should come up on its own and return 502 for
-      # a not-yet-ready backend, recovering automatically once that backend is healthy.
       student-viewer:
         condition: service_started
     networks:
