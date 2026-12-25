@@ -1,5 +1,10 @@
 import React from 'react';
-import { hasTongjiangCourse } from '../lib/tongjiang';
+import {
+  COURSE_TYPE_FILTERS,
+  CourseTypeFilter,
+  coursewareMatchesType,
+  hasTongjiangCourse,
+} from '../lib/tongjiang';
 import { useConsoleStore } from '../store/consoleStore';
 import { TextbookCatalog } from './TextbookCatalog';
 
@@ -65,6 +70,7 @@ function ViewTabs({ view, onChange }: { view: SelectorView; onChange: (v: Select
 export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
   const { coursewares, fetchCoursewares, loading } = useConsoleStore();
   const [subjectFilter, setSubjectFilter] = React.useState<string | null>(null);
+  const [typeFilter, setTypeFilter] = React.useState<CourseTypeFilter['id']>('all');
   const [view, setView] = React.useState<SelectorView>('courseware');
 
   React.useEffect(() => {
@@ -91,9 +97,10 @@ export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
 
   // 当前展示的课件（受筛选影响），按章节分组
   const visible = React.useMemo(() => {
-    if (!subjectFilter) return coursewares;
-    return bySubject.get(subjectFilter) || [];
-  }, [subjectFilter, bySubject, coursewares]);
+    let list = subjectFilter ? bySubject.get(subjectFilter) || [] : coursewares;
+    if (typeFilter !== 'all') list = list.filter((cw) => coursewareMatchesType(cw, typeFilter));
+    return list;
+  }, [typeFilter, subjectFilter, bySubject, coursewares]);
 
   // 章节 -> coursewares（chapter 存在 tags[1]，缺失归入「其他」）
   const byChapter = React.useMemo(() => {
@@ -144,7 +151,7 @@ export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
       </div>
 
       {/* 科目筛选条 */}
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
         <button
           onClick={() => setSubjectFilter(null)}
           style={{
@@ -183,11 +190,40 @@ export function CoursewareSelector({ onSelect }: CoursewareSelectorProps) {
         })}
       </div>
 
+      {/* 类型一键筛选条：铜匠 / 飞书 / 微课堂 / 互动课件 / 视频 / PPT */}
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
+        {COURSE_TYPE_FILTERS.map((f) => {
+          const active = typeFilter === f.id;
+          const count =
+            f.id === 'all'
+              ? coursewares.length
+              : coursewares.filter((cw) => coursewareMatchesType(cw, f.id)).length;
+          return (
+            <button
+              key={f.id}
+              onClick={() => setTypeFilter(active && f.id !== 'all' ? 'all' : f.id)}
+              style={{
+                padding: '4px 12px',
+                fontSize: 12,
+                borderRadius: 14,
+                cursor: 'pointer',
+                border: '1px solid ' + (active ? 'var(--color-primary)' : 'var(--color-border)'),
+                background: active ? 'var(--color-primary)' : 'transparent',
+                color: active ? '#fff' : 'var(--color-text-muted)',
+              }}
+            >
+              {f.label}
+              {count > 0 ? ' ' + count : ''}
+            </button>
+          );
+        })}
+      </div>
+
       {/* 可滚动的分组列表 */}
       <div style={{ flex: 1, overflowY: 'auto', minHeight: 0, paddingRight: 4 }}>
         {byChapter.length === 0 && (
           <div style={{ textAlign: 'center', padding: 48, color: 'var(--color-text-muted)' }}>
-            暂无课件，请先创建
+            没有匹配的课件（可调整筛选条件）
           </div>
         )}
         {byChapter.map(([chapter, items]) => (

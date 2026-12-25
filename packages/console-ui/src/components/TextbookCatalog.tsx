@@ -41,6 +41,32 @@ interface Catalog {
   subjects: Subject[];
 }
 
+// 资源类型筛选：飞书「type」字段 + 铜匠专属类型（铜匠 = 教材目录里的 3D 交互课件）
+type TypeFilter = 'all' | 'tongjiang' | 'weike' | 'hudong' | 'shipi' | 'ppt';
+
+const TYPE_FILTERS: { id: TypeFilter; label: string }[] = [
+  { id: 'all', label: '全部' },
+  { id: 'tongjiang', label: '铜匠' },
+  { id: 'weike', label: '微课堂' },
+  { id: 'hudong', label: '互动课件' },
+  { id: 'shipi', label: '视频' },
+  { id: 'ppt', label: 'PPT' },
+];
+
+// 条目是否属于某类筛选（铜匠按 source，其余按飞书 type 字段匹配）
+function itemMatchesType(it: CatItem, f: TypeFilter): boolean {
+  if (f === 'all') return true;
+  if (f === 'tongjiang') return it.source === 'tongjiang';
+  if (f === 'weike') return (it.type || '').includes('微课堂');
+  if (f === 'hudong') return (it.type || '').includes('互动课件');
+  if (f === 'shipi') {
+    const t = it.type || '';
+    return t.includes('视频') || t === '听说';
+  }
+  if (f === 'ppt') return (it.type || '').toUpperCase().includes('PPT');
+  return true;
+}
+
 const CATALOG_URL = 'textbook-catalog.json'; // 相对 public/
 const SUBJECT_ORDER = ['数学', '语文', '英语', '化学', '物理', '生物', '地理'];
 
@@ -175,6 +201,7 @@ export function TextbookCatalog() {
   const [error, setError] = React.useState<string>('');
   const [activeSubject, setActiveSubject] = React.useState<string | null>(null);
   const [query, setQuery] = React.useState('');
+  const [typeFilter, setTypeFilter] = React.useState<TypeFilter>('all');
   const [openBooks, setOpenBooks] = React.useState<Record<string, boolean>>({});
   const [openChapters, setOpenChapters] = React.useState<Record<string, boolean>>({});
   const [openBuckets, setOpenBuckets] = React.useState<Record<string, boolean>>({});
@@ -197,6 +224,36 @@ export function TextbookCatalog() {
       .catch((e) => setError(String(e)));
   }, []);
 
+  // 类型筛选计数放在 early return 之前（hooks 必须无条件调用）
+  const subjects = catalog
+    ? catalog.subjects.slice().sort((a, b) => subjectOrder(a) - subjectOrder(b))
+    : [];
+  const cur = activeSubject ? subjects.find((s) => s.label === activeSubject) : subjects[0];
+  const countByType = React.useMemo(() => {
+    const c: Record<TypeFilter, number> = {
+      all: 0,
+      tongjiang: 0,
+      weike: 0,
+      hudong: 0,
+      shipi: 0,
+      ppt: 0,
+    };
+    if (!cur) return c;
+    const items: CatItem[] = [
+      ...cur.nodes.flatMap((n) => n.items),
+      ...cur.buckets.flatMap((b) => b.items),
+    ];
+    c.all = items.length;
+    for (const it of items) {
+      if (it.source === 'tongjiang') c.tongjiang++;
+      if ((it.type || '').includes('微课堂')) c.weike++;
+      if ((it.type || '').includes('互动课件')) c.hudong++;
+      if ((it.type || '').includes('视频') || it.type === '听说') c.shipi++;
+      if ((it.type || '').toUpperCase().includes('PPT')) c.ppt++;
+    }
+    return c;
+  }, [catalog, activeSubject]);
+
   if (error) {
     return (
       <div style={{ padding: 48, textAlign: 'center', color: 'var(--color-text-muted)' }}>
@@ -212,18 +269,22 @@ export function TextbookCatalog() {
     );
   }
 
-  const subjects = catalog.subjects.slice().sort((a, b) => subjectOrder(a) - subjectOrder(b));
-  const cur = activeSubject ? subjects.find((s) => s.label === activeSubject) : subjects[0];
   const q = query.trim().toLowerCase();
 
-  // 过滤
+  // 过滤：类型筛选 + 搜索（两者叠加生效）
   const matchItem = (it: CatItem) =>
-    !q || (it.title || '').toLowerCase().includes(q) || (it.type || '').toLowerCase().includes(q);
-  const visibleNodes = cur ? cur.nodes.filter((n) => n.items.some(matchItem)) : [];
+    itemMatchesType(it, typeFilter) &&
+    (!q || (it.title || '').toLowerCase().includes(q) || (it.type || '').toLowerCase().includes(q));
+
+  const visibleNodes = cur
+    ? cur.nodes
+        .map((n) => ({ ...n, items: n.items.filter(matchItem) }))
+        .filter((n) => n.items.length > 0)
+    : [];
   const visibleBuckets = cur
     ? cur.buckets
-        .filter((b) => b.items.some(matchItem))
         .map((b) => ({ ...b, items: b.items.filter(matchItem) }))
+        .filter((b) => b.items.length > 0)
     : [];
   const bookGroups = groupByBook(visibleNodes);
 
@@ -248,7 +309,7 @@ export function TextbookCatalog() {
       </p>
 
       {/* 科目 + 搜索 */}
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
         {subjects.map((s) => {
           const active = cur?.label === s.label;
           return (
@@ -273,6 +334,32 @@ export function TextbookCatalog() {
           );
         })}
       </div>
+
+      {/* 类型一键筛选条 */}
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+        {TYPE_FILTERS.map((f) => {
+          const active = typeFilter === f.id;
+          return (
+            <button
+              key={f.id}
+              onClick={() => setTypeFilter(active && f.id !== 'all' ? 'all' : f.id)}
+              style={{
+                padding: '4px 12px',
+                fontSize: 12,
+                borderRadius: 14,
+                cursor: 'pointer',
+                border: '1px solid ' + (active ? 'var(--color-primary)' : 'var(--color-border)'),
+                background: active ? 'var(--color-primary)' : 'transparent',
+                color: active ? '#fff' : 'var(--color-text-muted)',
+              }}
+            >
+              {f.label}
+              {countByType[f.id] > 0 ? ' ' + countByType[f.id] : ''}
+            </button>
+          );
+        })}
+      </div>
+
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -462,7 +549,9 @@ export function TextbookCatalog() {
 
         {bookGroups.length === 0 && visibleBuckets.length === 0 && (
           <div style={{ textAlign: 'center', padding: 48, color: 'var(--color-text-muted)' }}>
-            {q ? '没有匹配「' + query + '」的条目' : '该科目暂无条目'}
+            {q || typeFilter !== 'all'
+              ? '没有匹配「' + (q || '类型筛选') + '」的条目'
+              : '该科目暂无条目'}
           </div>
         )}
       </div>
