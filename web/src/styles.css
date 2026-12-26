@@ -104,3 +104,25 @@ a:hover { text-decoration: underline; }
 .qwhy { margin-top: 6px; padding: 7px 10px; border-radius: 8px; font-size: 12.5px; display: flex; gap: 8px; }
 .qwhy.wok { background: #f0fdf4; color: var(--ok); }
 .qwhy.wbad { background: #fef2f2; color: var(--bad); }
+/* 年级标签 */
+.gradeb { flex-shrink: 0; font-size: 10px; color: #b45309; background: #fef3c7; border: 1px solid #fde68a; padding: 2px 6px; border-radius: 5px; font-weight: 600; }
+.gradeb.lg { font-size: 11px; margin-right: 6px; }
+
+/* 3D 工具条 */
+.tjtoolbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8fafc; border: 1px solid var(--border); border-bottom: none; border-radius: 12px 12px 0 0; font-size: 12px; }
+.tjtoolbar a { color: var(--acc); font-weight: 500; }
+.tjtoolbar button { padding: 4px 12px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-size: 12px; cursor: pointer; font-weight: 500; color: var(--tx); }
+.tjtoolbar button:hover { border-color: var(--acc); color: var(--acc); }
+.tjwrap { border-radius: 0 0 12px 12px; }
+
+/* 3D 全屏模态 */
+.fsmodal { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, .92); display: flex; align-items: center; justify-content: center; }
+.fsmodalinner { width: 94vw; height: 90vh; display: flex; flex-direction: column; background: #0f172a; border-radius: 12px; overflow: hidden; }
+.fshead { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; color: #e2e8f0; font-size: 14px; font-weight: 600; }
+.fsclose { padding: 6px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 13px; cursor: pointer; }
+.fsclose:hover { border-color: var(--acc); color: #fff; }
+.fsmodalinner iframe { flex: 1; width: 100%; border: none; background: #0f172a; }
+
+/* chev 展开旋转 */
+.chev.o { transform: rotate(90deg); }
+.chev { transition: transform .12s; display: inline-block; }
