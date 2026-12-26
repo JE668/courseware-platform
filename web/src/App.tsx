@@ -11,7 +11,6 @@ const SUBJ_PILLS = [
   { id: "数学", label: "数学" },
   { id: "语文", label: "语文" },
   { id: "英语", label: "英语" },
-  { id: "高考真题", label: "高考真题" },
 ];
 
 const TYPE_PILLS = [
@@ -36,9 +35,18 @@ export function App() {
   const [subj, setSubj] = useState("all");
   const [type, setType] = useState("all");
   const [q, setQ] = useState("");
-  const [openCourses, setOpenCourses] = useState<Set<string>>(new Set());
-  
+  const [sel, setSel] = useState<string | null>(null); // 选中的课程 id
+  const [openSubj, setOpenSubj] = useState<Set<string>>(new Set());
+  const [openChap, setOpenChap] = useState<Set<string>>(new Set());
+
   useEffect(() => { loadUnified().then(u => setUnified(u.subjects)); }, []);
+
+  // 选中课程后，自动展开它所在的科目 + 章节
+  const selCourse = useMemo(() => {
+    if (!sel || !unified) return null;
+    for (const s of unified) for (const ch of s.chapters) for (const c of ch.courses) if (c.id === sel) return c;
+    return null;
+  }, [sel, unified]);
 
   const visibleSubjects = useMemo(() => {
     if (!unified) return [];
@@ -46,7 +54,6 @@ export function App() {
     return unified.filter(s => s.label === subj);
   }, [unified, subj]);
 
-  // 搜索 + 类型筛选：返回每个章节下要显示的 course 子集 + resource 子集
   const filteredView = useMemo(() => {
     if (!unified) return [];
     const ql = q.trim().toLowerCase();
@@ -54,15 +61,8 @@ export function App() {
       const chapters = s.chapters.map(ch => {
         let courses = ch.courses;
         let resources = ch.resources;
-        // 类型筛选
-        if (type === "tongjiang") {
-          courses = courses.filter(c => c.hasTongjiang);
-          resources = [];
-        } else if (type !== "all") {
-          resources = resources.filter(r => matchType(r, type));
-          // 铜匠3D 课件保留展示（它们不依赖 resource 类型）
-        }
-        // 搜索
+        if (type === "tongjiang") { courses = courses.filter(c => c.hasTongjiang); resources = []; }
+        else if (type !== "all") resources = resources.filter(r => matchType(r, type));
         if (ql) {
           courses = courses.filter(c =>
             c.title.toLowerCase().includes(ql) ||
@@ -77,146 +77,191 @@ export function App() {
         }
         return { name: ch.name, courses, resources };
       }).filter(ch => ch.courses.length > 0 || ch.resources.length > 0);
-      // 主题桶（只在无搜索、且类型筛选 active 时过滤）
       const buckets: Record<string, Resource[]> = {};
       for (const [k, v] of Object.entries(s.buckets)) {
         let items = v;
         if (type === "tongjiang") items = [];
         else if (type !== "all") items = items.filter(r => matchType(r, type));
-        if (ql) items = items.filter(r =>
-          r.title.toLowerCase().includes(ql) || (r.type||"").toLowerCase().includes(ql)
-        );
+        if (ql) items = items.filter(r => r.title.toLowerCase().includes(ql) || (r.type||"").toLowerCase().includes(ql));
         if (items.length) buckets[k] = items;
       }
       return { ...s, chapters, buckets } as any;
     }).filter(s => s.chapters.length > 0 || Object.keys(s.buckets).length > 0);
   }, [unified, visibleSubjects, type, q]);
 
-  const toggleCourse = (id: string) => {
-    setOpenCourses(prev => {
-      const n = new Set(prev);
-      if (n.has(id)) n.delete(id); else n.add(id);
-      return n;
-    });
-  };
+  // 选中课程时自动展开对应科目/章节
+  useEffect(() => {
+    if (!selCourse || !unified) return;
+    for (const s of unified) {
+      for (const ch of s.chapters) {
+        if (ch.courses.some(c => c.id === selCourse.id)) {
+          setOpenSubj(prev => { const n = new Set(prev); n.add(s.label); return n; });
+          setOpenChap(prev => { const n = new Set(prev); n.add(s.label + "|" + ch.name); return n; });
+          return;
+        }
+      }
+    }
+  }, [selCourse, unified]);
 
-  if (!unified) {
-    return <div style={{ padding: 60, textAlign: "center", color: "#64748b" }}>加载中…</div>;
-  }
+  const toggleSubj = (l: string) => setOpenSubj(p => { const n = new Set(p); n.has(l) ? n.delete(l) : n.add(l); return n; });
+  const toggleChap = (k: string) => setOpenChap(p => { const n = new Set(p); n.has(k) ? n.delete(k) : n.add(k); return n; });
+
+  if (!unified) return <div style={{ padding: 60, textAlign: "center", color: "#64748b" }}>加载中…</div>;
+
+  // 右侧面板：选中课程 or 占位
+  const detail = selCourse ? (<CoursePanel course={selCourse} resources={
+    (() => {
+      for (const s of visibleSubjects) for (const ch of s.chapters) if (ch.courses.some(c => c.id === selCourse.id)) return ch.resources;
+      return [] as Resource[];
+    })(
+  )} />) : (
+    <div className="detailplaceholder">
+      <div className="dphicon">📖</div>
+      <b>选择一个知识点</b>
+      <p>从左侧列表点击任意条目，这里会展示它的 3D 课件 / 教学讲解 / 随堂练习与相关资源。</p>
+    </div>
+  );
 
   return (
-    <div className="app">
+    <div className="layout">
       <nav className="topbar">
         <div className="brand">📚 课程资源库</div>
-        <input
-          className="search"
-          placeholder="搜索知识点 / 章节 / 资源标题 / 类型…"
-          value={q}
-          onChange={e => setQ(e.target.value)}
-        />
+        <input className="search" placeholder="搜索知识点 / 章节 / 资源…" value={q} onChange={e => setQ(e.target.value)} />
       </nav>
 
       <div className="filterbar">
-        <div className="fgroup">
-          {SUBJ_PILLS.map(p => (
-            <button key={p.id} className={subj === p.id ? "on" : ""} onClick={() => setSubj(p.id)}>{p.label}</button>
+        <div className="fgroup">{SUBJ_PILLS.map(p => <button key={p.id} className={subj === p.id ? "on" : ""} onClick={() => setSubj(p.id)}>{p.label}</button>)}</div>
+        <div className="fgroup">{TYPE_PILLS.map(p => <button key={p.id} className={type === p.id ? "on" : ""} onClick={() => setType(p.id)}>{p.label}</button>)}</div>
+      </div>
+
+      <div className="workbench">
+        <aside className="listpane">
+          {filteredView.length === 0 && <div className="empty">没有匹配的内容</div>}
+          {filteredView.map(s => (
+            <div key={s.label} className="subjectblock">
+              <h2 className="subjhead" onClick={() => toggleSubj(s.label)}>
+                <span className="chev">▸</span>
+                
+                <span>{s.label}</span>
+                <span className="subjcount">{s.courseCount}</span>
+              </h2>
+              {openSubj.has(s.label) && (
+                <>
+                  {s.chapters.map(ch => {
+                    const ck = s.label + "|" + ch.name;
+                    return (
+                      <div key={ck} className="chapter">
+                        <h3 className="chname" onClick={() => toggleChap(ck)}>
+                          <span className="chev">▸</span>
+                          
+                          <span>{ch.name}</span>
+                          <span className="subjcount">{ch.courses.length + ch.resources.length}</span>
+                        </h3>
+                        {openChap.has(ck) && (
+                          <div className="chbody">
+                            {ch.courses.map(c => (
+                              <div key={c.id} className={"course" + (sel === c.id ? " sel" : "")} onClick={() => setSel(c.id)}>
+                                {c.hasTongjiang && <span className="badge3d">3D</span>}
+                                <span className="ctitle">{c.title}</span>
+                                <span className="cmeta">{c.questions.length ? c.questions.length + "题" : ""}</span>
+                              </div>
+                            ))}
+                            {ch.resources.map(r => (
+                              <div key={r.id} className="resrow">
+                                <span className="restype">{r.type}</span>
+                                <a href={r.url} target="_blank" rel="noreferrer">{r.title}{r.alive === false ? "（失效）" : ""} ↗</a>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {Object.entries(s.buckets).map(([k, items]) => (
+                    <div key={k} className="bucket">
+                      <h3 className="bucketh">{k} <span className="subjcount">{items.length}</span></h3>
+                      {items.slice(0, 40).map(r => (
+                        <div key={r.id} className="resrow">
+                          <span className="restype">{r.type}</span>
+                          <a href={r.url} target="_blank" rel="noreferrer">{r.title}{r.alive === false ? "（失效）" : ""} ↗</a>
+                          <span className="resmeta">{r.chapter || r.book || ""}</span>
+                        </div>
+                      ))}
+                      {items.length > 40 && <div className="morehint">共 {items.length} 条</div>}
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
           ))}
-        </div>
-        <div className="fgroup">
-          {TYPE_PILLS.map(p => (
-            <button key={p.id} className={type === p.id ? "on" : ""} onClick={() => setType(p.id)}>{p.label}</button>
-          ))}
+        </aside>
+
+        <section className="detailpane">{detail}</section>
+      </div>
+    </div>
+  );
+}
+
+function CoursePanel({ course, resources }: { course: Course; resources: Resource[] }) {
+  return (
+    <div className="detail">
+      <div className="detailhead">
+        {course.hasTongjiang && <span className="badge3d">铜匠 3D</span>}
+        <h2>{course.title}</h2>
+        <div className="detailmeta">
+          {course.grade ? course.grade + "年级" + (course.semester === 1 ? "上" : "下") + " · " : ""}
+          {(course.chapter || "") + (course.section ? " / " + course.section : "")}
+          {course.page ? " · 教材 p." + course.page : ""}
+          {course.edition ? " · " + course.edition : ""}
         </div>
       </div>
 
-      {filteredView.length === 0 ? (
-        <div className="empty">没有匹配的内容</div>
-      ) : (
-        filteredView.map(s => (
-          <div key={s.label} className="subjectblock">
-            <h2 className="subjhead">{s.label} <span className="subjcount">{s.courseCount} 知识点</span></h2>
-            {s.chapters.map(ch => (
-              <div key={ch.name} className="chapter">
-                <h3 className="chname">{ch.name}</h3>
-                <div className="chbody">
-                  {ch.courses.map(c => (
-                    <div key={c.id} className={"course" + (openCourses.has(c.id) ? " open" : "")}>
-                      <div className="coursetitle" onClick={() => toggleCourse(c.id)}>
-                        {c.hasTongjiang && <span className="badge3d">3D</span>}
-                        <span>{c.title}</span>
-                        <span className="coursemeta">
-                          {c.grade ? c.grade + "年级" + (c.semester === 1 ? "上" : "下") : ""}
-                          {c.page ? " · p." + c.page : ""}
-                          {c.params.length ? " · " + c.params.length + " 参数" : ""}
-                          {c.questions.length ? " · " + c.questions.length + " 题" : ""}
-                        </span>
-                        <span className="chev">{openCourses.has(c.id) ? "▾" : "▸"}</span>
-                      </div>
-                      {openCourses.has(c.id) && (
-                        <div className="coursebody">
-                          {c.hasTongjiang && c.tongjiangHtml && (
-                            <div className="tjwrap">
-                              <iframe src={c.tongjiangHtml} title={c.title} />
-                            </div>
-                          )}
-                          {c.teachingScript.length > 0 && (
-                            <section>
-                              <h4>教学讲解</h4>
-                              {c.teachingScript.map(st => (
-                                <div key={st.step} className="step">
-                                  <b>{st.step}. {st.title}</b>
-                                  {st.duration ? <span className="stepdur">{st.duration}min</span> : null}
-                                  <p>{st.description}</p>
-                                  {st.narration && <div className="narration">{st.narration}</div>}
-                                </div>
-                              ))}
-                            </section>
-                          )}
-                          {c.formulas && c.formulas.length > 0 && (
-                            <section><h4>核心公式</h4><ul>{c.formulas.map((f, i) => <li key={i}>{f}</li>)}</ul></section>
-                          )}
-                          {c.mistakes && c.mistakes.length > 0 && (
-                            <section><h4>易错点</h4><ul>{c.mistakes.map((m, i) => <li key={i}>{m}</li>)}</ul></section>
-                          )}
-                          {c.examPoints && c.examPoints.length > 0 && (
-                            <section><h4>考点</h4><ul>{c.examPoints.map((e, i) => <li key={i}>{e}</li>)}</ul></section>
-                          )}
-                          {c.questions.length > 0 && (
-                            <section><h4>随堂练习</h4><QuizList qs={c.questions} /></section>
-                          )}
-                          {ch.resources.length > 0 && (
-                            <section className="ressec">
-                              <h4>相关飞书资源</h4>
-                              {ch.resources.map(r => (
-                                <div key={r.id} className="resrow">
-                                  <span className="restype">{r.type}</span>
-                                  <a href={r.url} target="_blank" rel="noreferrer">{r.title}{r.alive === false ? "（失效）" : ""} ↗</a>
-                                </div>
-                              ))}
-                            </section>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-            {Object.entries(s.buckets).map(([k, items]) => (
-              <div key={k} className="bucket">
-                <h3 className="bucketh">{k} <span className="subjcount">{items.length}</span></h3>
-                {items.slice(0, 60).map(r => (
-                  <div key={r.id} className="resrow">
-                    <span className="restype">{r.type}</span>
-                    <a href={r.url} target="_blank" rel="noreferrer">{r.title}{r.alive === false ? "（失效）" : ""} ↗</a>
-                    <span className="resmeta">{r.chapter || r.book || ""}</span>
-                  </div>
-                ))}
-                {items.length > 60 && <div className="morehint">共 {items.length} 条，显示前 60</div>}
-              </div>
-            ))}
-          </div>
-        ))
+      {course.hasTongjiang && course.tongjiangHtml && (
+        <div className="tjwrap">
+          <iframe src={course.tongjiangHtml} title={course.title} />
+        </div>
+      )}
+
+      {course.teachingScript.length > 0 && (
+        <section className="dsec">
+          <h3>教学讲解</h3>
+          {course.teachingScript.map(st => (
+            <div key={st.step} className="step">
+              <b>{st.step}. {st.title}</b>
+              {st.duration ? <span className="stepdur">{st.duration}min</span> : null}
+              <p>{st.description}</p>
+              {st.narration && <div className="narration">{st.narration}</div>}
+            </div>
+          ))}
+        </section>
+      )}
+
+      {course.formulas && course.formulas.length > 0 && (
+        <section className="dsec"><h3>核心公式</h3><ul>{course.formulas.map((f, i) => <li key={i}>{f}</li>)}</ul></section>
+      )}
+
+      {course.mistakes && course.mistakes.length > 0 && (
+        <section className="dsec"><h3>易错点</h3><ul>{course.mistakes.map((m, i) => <li key={i}>{m}</li>)}</ul></section>
+      )}
+
+      {course.examPoints && course.examPoints.length > 0 && (
+        <section className="dsec"><h3>考点</h3><ul>{course.examPoints.map((e, i) => <li key={i}>{e}</li>)}</ul></section>
+      )}
+
+      {course.questions.length > 0 && (
+        <section className="dsec"><h3>随堂练习</h3><QuizList qs={course.questions} /></section>
+      )}
+
+      {resources.length > 0 && (
+        <section className="dsec">
+          <h3>相关飞书资源</h3>
+          {resources.map(r => (
+            <div key={r.id} className="resrow">
+              <span className="restype">{r.type}</span>
+              <a href={r.url} target="_blank" rel="noreferrer">{r.title}{r.alive === false ? "（失效）" : ""} ↗</a>
+            </div>
+          ))}
+        </section>
       )}
     </div>
   );
