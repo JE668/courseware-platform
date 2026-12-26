@@ -1,3 +1,7 @@
+export interface Param { key: string; label: string; unit: string; min: number; max: number; step: number; default: number; desc: string; }
+export interface Obs { [k: string]: unknown; label?: string; unit?: string; }
+export interface Question { type?: string; stem: string; options?: { key: string; content: string }[]; correctAnswer?: string; explanation?: string; difficulty?: number; [k: string]: unknown; }
+export interface Step { step: number; title: string; description: string; targetParams?: Record<string, number>; duration?: number; narration?: string; }
 export interface Course {
   id: string;
   simUnitId: string;
@@ -22,10 +26,6 @@ export interface Course {
   questions: Question[];
   teachingScript: Step[];
 }
-export interface Param { key: string; label: string; unit: string; min: number; max: number; step: number; default: number; desc: string; }
-export interface Obs { [k: string]: unknown; label?: string; unit?: string; }
-export interface Question { type?: string; stem: string; options?: { key: string; content: string }[]; correctAnswer?: string; explanation?: string; difficulty?: number; [k: string]: unknown; }
-export interface Step { step: number; title: string; description: string; targetParams?: Record<string, number>; duration?: number; narration?: string; }
 export interface Resource {
   id: string;
   subject: string;
@@ -38,3 +38,6 @@ export interface Resource {
   section?: string;
   book?: string;
 }
+export interface ChapterGroup { name: string; courses: Course[]; resources: Resource[]; }
+export interface SubjectGroup { label: string; courseCount: number; chapters: ChapterGroup[]; buckets: Record<string, Resource[]>; }
+export interface Unified { generatedAt?: string; subjects: SubjectGroup[]; }
