@@ -2,6 +2,15 @@
 
 > 基于铜匠实验室 / 3d-courseware 方法论的「理科 3D 交互课件资源库」
 
+## 一键部署
+
+```bash
+./web/deploy.sh          # 一条命令：构建 + 部署到 Vercel 生产环境
+```
+
+首次会提示 Vercel 登录 / 选 Project，之后每次 push 改完直接再跑一次即可。
+详见 [web/README.md](./web/README.md)。
+
 ## 📋 项目简介
 
 面向教育培训机构的 **理科 3D 交互课件 + 教材资源库**，覆盖高中物理/化学/生物/地理/语文/数学/英语的人教版知识点。
@@ -25,6 +34,7 @@ courseware-platform/
 │   │   └── manifest.json     # 55 个铜匠 slug 清单（CI 校验同步）
 │   ├── src/                  # React SPA（hash 路由，无后端）
 │   ├── scripts/              # CI 校验脚本（check-tongjiang-sync / check-dist）
+│   ├── deploy.sh             # 一键构建 + 部署到 Vercel
 │   └── vercel.json           # Vercel 部署配置
 ├── packages/                 # 内容数据源（用于重新生成 web/public/*.json）
 │   ├── teaching-content/     # 247 个知识点目录（ref/params/observables/script/questions）
@@ -40,10 +50,10 @@ courseware-platform/
 
 ## 🚀 部署
 
-**Vercel**（推荐）：
-1. 网页新建 Project → 导入本仓库
-2. Root Directory 填 `web`，Build 命令 `npm install && npm run build`，Output 目录 `dist`
-3. 或本地：`cd web && npm run build && npx vercel --prod`
+**Vercel（推荐，一条命令）**：
+```bash
+./web/deploy.sh
+```
 
 **Cloudflare Pages**：导入 `web/`，构建命令 `npm install && npm run build`，输出目录 `dist`。
 

@@ -2,12 +2,26 @@
 
 纯静态站，一次部署到 Vercel / Cloudflare Pages / 任意静态托管即可运行。无后端、无数据库、无 WebSocket。
 
-## 一键部署到 Vercel
+## 一键部署到 Vercel（一条命令）
 
 ```bash
-cd web && npm install && npm run build && npx vercel --prod
+./web/deploy.sh        # 或：cd web && ./deploy.sh
 ```
-或 Vercel 网页：New Project → 导入仓库 → Root Directory 填 `web`，Build `npm install && npm run build`，Output `dist`。
+
+脚本自动完成 `npm install` → `npm run build` → `npx vercel --prod`。首次运行时 Vercel 会让你确认 Project / Scope，之后每次改完直接再跑一次即可。
+
+<details>
+<summary>没有装 Vercel CLI？用网页导入（等效）</summary>
+
+1. [Vercel 登录](https://vercel.com/login) → **Add New → Project**
+2. 导入本仓库（GitHub）
+3. 设置：
+   - **Root Directory**: `web`
+   - **Build Command**: `npm install && npm run build`
+   - **Output Directory**: `dist`
+4. Deploy。之后 push 到 main 自动重新部署。
+
+</details>
 
 ## 本地开发
 
