@@ -4,12 +4,15 @@
 
 ## 一键部署
 
-```bash
-./web/deploy.sh          # 一条命令：构建 + 部署到 Vercel 生产环境
-```
+[![Deploy to Vercel](https://raw.githubusercontent.com/vercel/vercel/master/packages/vercel/vercel-deploy.png)](https://vercel.com/new?repo=JE668/courseware-platform)
 
-首次会提示 Vercel 登录 / 选 Project，之后每次 push 改完直接再跑一次即可。
-详见 [web/README.md](./web/README.md)。
+点上面的按钮会跳到 Vercel 新建部署页并**预填本仓库 + 构建命令**（根目录 `vercel.json` 已配好 buildCommand/outputDirectory，全部指向 `web/`）。登录后直接 **Deploy** 即可，无需再改任何设置。之后每次 push 到 main 自动重新部署。
+
+**本地一条命令（等效）**：
+
+```bash
+./web/deploy.sh
+```
 
 ## 📋 项目简介
 
@@ -50,12 +53,19 @@ courseware-platform/
 
 ## 🚀 部署
 
-**Vercel（推荐，一条命令）**：
+### 方式 1：Vercel 网页导入（推荐，点按钮）
+
+点 [![Deploy to Vercel](https://raw.githubusercontent.com/vercel/vercel/master/packages/vercel/vercel-deploy.png)](https://vercel.com/new?repo=JE668/courseware-platform) 跳转 → 登录后**确认 Root Directory = `web`** → Deploy。之后每次 push 到 main 自动重新部署。
+
+### 方式 2：本地一条命令
+
 ```bash
-./web/deploy.sh
+./web/deploy.sh          # npm install + build + npx vercel --prod
 ```
 
-**Cloudflare Pages**：导入 `web/`，构建命令 `npm install && npm run build`，输出目录 `dist`。
+### 方式 3：Cloudflare Pages
+
+导入 `web/`，构建命令 `npm install && npm run build`，输出目录 `dist`。
 
 产物总大小 63MB（其中 54MB 是 55 门铜匠 HTML，其余代码+数据 gzip 后很小）。
 
