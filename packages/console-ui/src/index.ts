@@ -1,8 +1,0 @@
-/**
- * @courseware/console-ui - 教师中控台组件
- */
-
-export * from './components/ParamPanel';
-export * from './components/SyncToggle';
-export * from './components/TeacherTools';
-export * from './components/TeachingFlow';

@@ -1,38 +1,33 @@
 # 课程资源库 · Web 版（单镜像静态站）
 
-这是一个**单镜像静态站**，取代原来的 5 个 Docker 容器方案。
-所有数据（247 门知识点课件、55 门铜匠 3D、1631 条飞书资源）打包进一个 Vite 静态站点，
-一次部署到 Vercel / Cloudflare Pages / 任意静态托管即可运行，无需后端、无需数据库、无需 WebSocket。
+纯静态站，一次部署到 Vercel / Cloudflare Pages / 任意静态托管即可运行。无后端、无数据库、无 WebSocket。
 
 ## 一键部署到 Vercel
 
 ```bash
-cd web
-npm run build
-npx vercel --prod   # 首次会问 Project/Scope，填好即可
+cd web && npm install && npm run build && npx vercel --prod
 ```
-
-或在 Vercel 网页上 New Project → 导入本仓库 → 设置：
-- Root Directory: `web`
-- Build Command: `npm install && npm run build`
-- Output Directory: `dist`
+或 Vercel 网页：New Project → 导入仓库 → Root Directory 填 `web`，Build `npm install && npm run build`，Output `dist`。
 
 ## 本地开发
 
 ```bash
-cd web
-npm install
-npm run dev   # http://localhost:5173
+cd web && npm install && npm run dev   # http://localhost:5173
 ```
 
-## 结构
+## 数据（全部离线打包在 public/）
 
-- `web/public/courses/` — 55 门铜匠单文件 Three.js HTML（iframe 嵌入）
-- `web/public/courses.json` — 247 门课件完整数据（参数/公式/讲解/练习）
-- `web/public/resources.json` — 1631 条飞书教材资源（微课堂/互动课件/视频/PPT）
-- `web/src/` — React 单页应用（hash 路由，无后端）
+- `public/courses/` — 55 门铜匠单文件 Three.js HTML（iframe 嵌入，自带控制面板）
+- `public/courses.json` — 247 门知识点课件（参数/公式/讲解/练习）
+- `public/resources.json` — 1631 条飞书教材资源（微课堂/互动课件/视频/PPT）
+- `public/manifest.json` — 55 个铜匠 slug 清单（CI 校验 public/courses 与其一致）
 
-## 筛选说明
+## 页面
 
-- 课件视图「铜匠 3D」= hasTongjiang=true 的 55 门，点一下即出
-- 教材目录视图按飞书 `type` 字段一键筛选：微课堂 / 互动课件 / 实验视频 / 视频类 / PPT
+- **首页**：247 门课件网格，科目 + 「铜匠 3D」一键筛选（稳定命中 55 门）
+- **教材目录页**：1631 条飞书资源，按 type 字段筛选：微课堂(878) / 互动课件(525) / 实验视频(155) / 视频类(17) / PPT(25)
+- **课件详情页**：铜匠 = iframe 嵌单文件 HTML；其余 192 门 = 通用参数化 Three.js 场景 + 滑块 + 分步讲解 + 随堂练习
+
+## CI 校验
+
+`web/scripts/check-tongjiang-sync.mjs` + `web/scripts/check-dist.mjs`：push 到 main 自动跑，确保 55 门 HTML 一个不多一个不少。

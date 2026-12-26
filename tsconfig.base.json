@@ -32,17 +32,8 @@
       "@courseware/three-world/*": [
         "packages/three-world/src/*"
       ],
-      "@courseware/console-ui/*": [
-        "packages/console-ui/src/*"
-      ],
       "@courseware/teaching-content/*": [
         "packages/teaching-content/*"
-      ],
-      "@courseware/teacher-api/*": [
-        "packages/teacher-api/src/*"
-      ],
-      "@courseware/student-viewer/*": [
-        "packages/student-viewer/src/*"
       ],
       "@courseware/shared/*": [
         "packages/core/src/*"
